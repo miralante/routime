@@ -27,7 +27,7 @@ window.LocalePickerConfig = {
   path: null,
   requiredLocales: ['es', 'en'],
   defaultLocale: 'en',
-  /* The /config/ route already owns the success/encouragement switch, so
+  /* The /preferencias/ page already owns the success/encouragement switch, so
      the shared drawer drops its two sound rows instead of showing a second
      control for the same preference. */
   soundSettings: false

@@ -16,7 +16,7 @@
 
   /* Keys under 'routime:*' that are NOT an activity's progress:
      'locale' (language), 'prefs' (font size, sounds — see
-     /config/), 'achievements' (unlocked badges, see
+     /preferencias/), 'achievements' (unlocked badges, see
      assets/js/achievements.js) and 'activity-days' (legacy: days with a
      new star, written by older versions; nothing writes or reads it now,
      and the settings reset still removes it). Excluded from
@@ -49,7 +49,7 @@
     return localStorage.getItem(PREFIJO + id);
   }
 
-  /* Applies right away the font-size preference saved in /config/
+  /* Applies right away the font-size preference saved in /preferencias/
      (rule: only once in the shared core, never per tool — storage.js
      is loaded in the landing and in every activity before anything is
      painted). --escala-texto defaults to 1 (tokens.css), so anyone
@@ -165,7 +165,7 @@
   function listaToolIds() {
     var out = [];
     try {
-      /* Sweep both new and legacy prefixes so config/ shows legacy
+      /* Sweep both new and legacy prefixes so the progress view shows legacy
          progress as 'saved' the first time it inspects storage. The
          migrar() helper called by get() will then copy the value into
          the new prefix on the next per-id read. */

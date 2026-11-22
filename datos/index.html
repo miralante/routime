@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-title="title">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajustes | Routime</title>
+  <!-- Hidden route: not linked from the main menu and should not be indexed.
+       Aimed at families, therapists, or teachers managing the device. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF7F2">
+    <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/ajustes.css">
+  <link rel="stylesheet" href="../assets/css/locale-picker.css">
+</head>
+<body>
+  <div class="container settings">
+    <header class="cabecera-settings">
+      <div data-suite-header data-suite-logo="../assets/img/icono.svg" data-suite-name="Routime" data-suite-byline></div>
+      <p class="aviso-ruta" data-i18n="routeNotice">Página de ajustes. No aparece en el menú de la aplicación:
+        solo se llega escribiendo esta dirección.</p>
+      <h1 data-i18n="title">⚙️ Routime — Ajustes</h1>
+      <p class="entradilla" data-i18n="intro">Aquí se puede borrar lo guardado en este navegador. Pensada para
+        quien gestiona el dispositivo (familia, profesorado), no para la persona usuaria.</p>
+    </header>
+
+    <main class="suite-body pila">
+
+      <section id="mis-datos-personales" class="card">
+        <h2 data-i18n="myDetailsTitle">Mis Datos: dirección y teléfonos</h2>
+        <p data-i18n="myDetailsIntro">Esto alimenta la actividad "Mis Datos". Se guarda solo en este navegador y nunca se
+          envía a internet; se puede borrar en cualquier momento con "Restablecer los datos de la persona" más abajo.</p>
+
+        <label class="etiqueta-campo" for="inputOwnAddress" data-i18n="ownAddressLabel">Dirección de la persona</label>
+        <input type="text" id="inputOwnAddress" class="campo-texto">
+
+        <label class="etiqueta-campo" for="inputFamilyAddress" data-i18n="familyAddressLabel">Dirección de la familia (solo si es diferente)</label>
+        <input type="text" id="inputFamilyAddress" class="campo-texto">
+
+        <label class="etiqueta-campo" for="inputOwnPhone" data-i18n="ownPhoneLabel">Teléfono de la persona</label>
+        <input type="tel" id="inputOwnPhone" class="campo-texto">
+
+        <p class="etiqueta-pref" data-i18n="familyContactsLabel">Teléfonos de la familia (hasta 4, opcionales)</p>
+        <div class="fila-contacto">
+          <label class="etiqueta-campo" for="inputContact1Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
+          <input type="text" id="inputContact1Label" class="campo-texto campo-contacto-nombre">
+          <label class="etiqueta-campo" for="inputContact1Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
+          <input type="tel" id="inputContact1Phone" class="campo-texto campo-contacto-telefono">
+        </div>
+        <div class="fila-contacto">
+          <label class="etiqueta-campo" for="inputContact2Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
+          <input type="text" id="inputContact2Label" class="campo-texto campo-contacto-nombre">
+          <label class="etiqueta-campo" for="inputContact2Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
+          <input type="tel" id="inputContact2Phone" class="campo-texto campo-contacto-telefono">
+        </div>
+        <div class="fila-contacto">
+          <label class="etiqueta-campo" for="inputContact3Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
+          <input type="text" id="inputContact3Label" class="campo-texto campo-contacto-nombre">
+          <label class="etiqueta-campo" for="inputContact3Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
+          <input type="tel" id="inputContact3Phone" class="campo-texto campo-contacto-telefono">
+        </div>
+        <div class="fila-contacto">
+          <label class="etiqueta-campo" for="inputContact4Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
+          <input type="text" id="inputContact4Label" class="campo-texto campo-contacto-nombre">
+          <label class="etiqueta-campo" for="inputContact4Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
+          <input type="tel" id="inputContact4Phone" class="campo-texto campo-contacto-telefono">
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="btnSaveMyDetails" data-i18n="btnSaveMyDetails">💾 Guardar datos</button>
+        <p class="feedback" id="feedbackMyDetails" aria-live="polite"></p>
+      </section>
+
+      <section id="reset-persona" class="card tarjeta-reset">
+        <h2 data-i18n="resetPersonTitle">Restablecer los datos de la persona</h2>
+        <p><span data-i18n="resetPersonIntro1">Borra el </span><strong data-i18n="resetPersonIntroStrong1">idioma elegido</strong><span data-i18n="resetPersonIntro2"> (la próxima vez se detecta de nuevo o se vuelve a español) y el </span><strong data-i18n="resetPersonIntroStrong2">nombre</strong><span data-i18n="resetPersonIntro3"> escrito en Teclado y en Piano, y </span><strong data-i18n="resetPersonIntroStrong3">la dirección y los teléfonos</strong><span data-i18n="resetPersonIntro4"> de Mis Datos.</span></p>
+        <p class="nota-reset"><span data-i18n="resetPersonNote1">El progreso (estrellas, niveles y canciones guardadas) de todas las actividades </span><strong data-i18n="resetPersonNoteStrong">NO se borra</strong><span data-i18n="resetPersonNote2">.</span></p>
+        <button type="button" class="btn btn-secondary" id="btnResetPersona" data-i18n="btnResetPerson">🧑 Restablecer datos de la persona</button>
+        <p class="feedback" id="feedbackPersona" aria-live="polite"></p>
+      </section>
+      <footer data-suite-footer data-suite-base="../"></footer>
+
+    </main>
+  </div>
+
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="strings.es.js"></script>
+  <script src="strings.en.js"></script>
+  <script src="app.js"></script>
+  <script>
+    /* Register the SW from this entry point so it is active for any later
+       navigation, matching what the tools and site/ pages already do. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    }
+  </script>
+<!-- Controles compartidos con la pantalla principal: el desplegable de idioma
+     y el ⚙️ de la cabecera, con su cajón de accesibilidad. Mismos ficheros que la
+     portada, para que las dos páginas compartan la copia en caché. -->
+<script src="../assets/js/locale-picker-config.js"></script>
+<script src="../assets/js/locale-picker.js" defer></script>
+<script src="../assets/js/sw-update.js" defer></script>
+  <script src="../assets/js/suite-chrome.js"></script>
+</body>
+</html>

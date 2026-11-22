@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/css/ajustes.css">
   <link rel="stylesheet" href="../assets/css/locale-picker.css">
 </head>
 <body>
@@ -27,13 +27,6 @@
     </header>
 
     <main class="suite-body pila">
-
-      <section id="estado" class="card">
-        <h2 data-i18n="stateTitle">Estado actual de este navegador</h2>
-        <ul id="listaEstado">
-          <li data-i18n="core.loading">Cargando…</li>
-        </ul>
-      </section>
 
       <section id="progreso-actividades" class="card guia">
         <h2 data-i18n="progressTitle">Progreso por actividad</h2>
@@ -202,88 +195,6 @@
           las actividades que aparezcan en el archivo.</span></p>
         <p class="feedback" id="feedbackImportar" aria-live="polite"></p>
       </section>
-
-      <section id="preferencias" class="card">
-        <h2 data-i18n="prefsTitle">Preferencias de la persona usuaria</h2>
-        <p data-i18n="prefsIntro">Estos ajustes se aplican en todas las actividades. Los cambia quien gestiona el
-          dispositivo; la persona usuaria no necesita venir a esta página.</p>
-
-        <p class="etiqueta-pref" data-i18n="fontSizeLabel">Tamaño de letra</p>
-        <div class="selector-pref" id="selectorTamano" role="group" aria-label="Tamaño de letra">
-          <button type="button" class="btn-pref" data-valor="normal" aria-pressed="false" data-i18n="fontNormal">Normal</button>
-          <button type="button" class="btn-pref" data-valor="grande" aria-pressed="false" data-i18n="fontLarge">Grande</button>
-          <button type="button" class="btn-pref" data-valor="muygrande" aria-pressed="false" data-i18n="fontExtraLarge">Muy grande</button>
-        </div>
-
-        <p class="etiqueta-pref" data-i18n="soundsLabel">Sonidos de acierto y ánimo</p>
-        <div class="selector-pref" id="selectorSonidos" role="group" aria-label="Sonidos">
-          <button type="button" class="btn-pref" data-valor="on" aria-pressed="false" data-i18n="soundsOn">🔊 Activados</button>
-          <button type="button" class="btn-pref" data-valor="off" aria-pressed="false" data-i18n="soundsOff">🔇 Desactivados</button>
-        </div>
-        <p class="nota-reset" data-i18n="soundsNote">Esto no afecta a la voz que lee los textos (🔊 de cada pantalla),
-          solo a los pitidos cortos de acierto y ánimo.</p>
-      </section>
-
-      <section id="mis-datos-personales" class="card">
-        <h2 data-i18n="myDetailsTitle">Mis Datos: dirección y teléfonos</h2>
-        <p data-i18n="myDetailsIntro">Esto alimenta la actividad "Mis Datos". Se guarda solo en este navegador y nunca se
-          envía a internet; se puede borrar en cualquier momento con "Restablecer los datos de la persona" más abajo.</p>
-
-        <label class="etiqueta-campo" for="inputOwnAddress" data-i18n="ownAddressLabel">Dirección de la persona</label>
-        <input type="text" id="inputOwnAddress" class="campo-texto">
-
-        <label class="etiqueta-campo" for="inputFamilyAddress" data-i18n="familyAddressLabel">Dirección de la familia (solo si es diferente)</label>
-        <input type="text" id="inputFamilyAddress" class="campo-texto">
-
-        <label class="etiqueta-campo" for="inputOwnPhone" data-i18n="ownPhoneLabel">Teléfono de la persona</label>
-        <input type="tel" id="inputOwnPhone" class="campo-texto">
-
-        <p class="etiqueta-pref" data-i18n="familyContactsLabel">Teléfonos de la familia (hasta 4, opcionales)</p>
-        <div class="fila-contacto">
-          <label class="etiqueta-campo" for="inputContact1Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
-          <input type="text" id="inputContact1Label" class="campo-texto campo-contacto-nombre">
-          <label class="etiqueta-campo" for="inputContact1Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
-          <input type="tel" id="inputContact1Phone" class="campo-texto campo-contacto-telefono">
-        </div>
-        <div class="fila-contacto">
-          <label class="etiqueta-campo" for="inputContact2Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
-          <input type="text" id="inputContact2Label" class="campo-texto campo-contacto-nombre">
-          <label class="etiqueta-campo" for="inputContact2Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
-          <input type="tel" id="inputContact2Phone" class="campo-texto campo-contacto-telefono">
-        </div>
-        <div class="fila-contacto">
-          <label class="etiqueta-campo" for="inputContact3Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
-          <input type="text" id="inputContact3Label" class="campo-texto campo-contacto-nombre">
-          <label class="etiqueta-campo" for="inputContact3Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
-          <input type="tel" id="inputContact3Phone" class="campo-texto campo-contacto-telefono">
-        </div>
-        <div class="fila-contacto">
-          <label class="etiqueta-campo" for="inputContact4Label" data-i18n="contactLabelPlaceholder">Nombre (p. ej. Mamá)</label>
-          <input type="text" id="inputContact4Label" class="campo-texto campo-contacto-nombre">
-          <label class="etiqueta-campo" for="inputContact4Phone" data-i18n="contactPhonePlaceholder">Teléfono</label>
-          <input type="tel" id="inputContact4Phone" class="campo-texto campo-contacto-telefono">
-        </div>
-
-        <button type="button" class="btn btn-secondary" id="btnSaveMyDetails" data-i18n="btnSaveMyDetails">💾 Guardar datos</button>
-        <p class="feedback" id="feedbackMyDetails" aria-live="polite"></p>
-      </section>
-
-      <section id="reset-persona" class="card tarjeta-reset">
-        <h2 data-i18n="resetPersonTitle">Restablecer los datos de la persona</h2>
-        <p><span data-i18n="resetPersonIntro1">Borra el </span><strong data-i18n="resetPersonIntroStrong1">idioma elegido</strong><span data-i18n="resetPersonIntro2"> (la próxima vez se detecta de nuevo o se vuelve a español) y el </span><strong data-i18n="resetPersonIntroStrong2">nombre</strong><span data-i18n="resetPersonIntro3"> escrito en Teclado y en Piano, y </span><strong data-i18n="resetPersonIntroStrong3">la dirección y los teléfonos</strong><span data-i18n="resetPersonIntro4"> de Mis Datos.</span></p>
-        <p class="nota-reset"><span data-i18n="resetPersonNote1">El progreso (estrellas, niveles y canciones guardadas) de todas las actividades </span><strong data-i18n="resetPersonNoteStrong">NO se borra</strong><span data-i18n="resetPersonNote2">.</span></p>
-        <button type="button" class="btn btn-secondary" id="btnResetPersona" data-i18n="btnResetPerson">🧑 Restablecer datos de la persona</button>
-        <p class="feedback" id="feedbackPersona" aria-live="polite"></p>
-      </section>
-
-      <section id="reset-app" class="card tarjeta-reset tarjeta-peligro">
-        <h2 data-i18n="resetAppTitle">Restablecer toda la aplicación</h2>
-        <p><span data-i18n="resetAppIntro1">Borra </span><strong data-i18n="resetAppIntroStrong">todo</strong><span data-i18n="resetAppIntro2"> lo guardado en este navegador: idioma, nombres, estrellas, logros, niveles completados y canciones guardadas de todas las actividades.</span></p>
-        <p class="nota-reset"><strong data-i18n="resetAppNoteStrong">No se puede deshacer.</strong><span data-i18n="resetAppNote2"> Es como si la aplicación se abriera por primera vez.</span></p>
-        <button type="button" class="btn btn-secondary" id="btnResetApp" data-i18n="btnResetApp">🗑️ Restablecer toda la aplicación</button>
-        <p class="feedback" id="feedbackApp" aria-live="polite"></p>
-      </section>
-
       <footer data-suite-footer data-suite-base="../"></footer>
 
     </main>

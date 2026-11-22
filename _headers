@@ -20,7 +20,11 @@
 /tools/*
   Cache-Control: no-cache, must-revalidate
 
-/config/*
+/progreso/*
+  Cache-Control: no-cache, must-revalidate
+/datos/*
+  Cache-Control: no-cache, must-revalidate
+/preferencias/*
   Cache-Control: no-cache, must-revalidate
 /about/*
   Cache-Control: no-cache, must-revalidate

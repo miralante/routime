@@ -96,7 +96,6 @@ var archivosJs = []
     .map(function (f) { return path.join(RAIZ, f); })
     .filter(function (f) { return fs.existsSync(f); }))
   .concat(listarJs(path.join(RAIZ, 'assets', 'js')))
-  .concat(listarJs(path.join(RAIZ, 'config')))
   .concat(listarJs(path.join(RAIZ, 'about')))
   .concat(listarJs(path.join(RAIZ, 'legal')));
 
@@ -235,9 +234,9 @@ slugs.forEach(function (slug) {
   }
 });
 
-/* --- 4b. es/en key parity for the hidden routes (config/, about/,
+/* --- 4b. es/en key parity for the hidden routes (progreso/, datos/, preferencias/, about/,
    legal/), which follow the same strings.<locale>.js pattern as tools/. --- */
-['config', 'about', 'legal'].forEach(function (ruta) {
+['progreso', 'datos', 'preferencias', 'about', 'legal'].forEach(function (ruta) {
   var archivoEs = path.join(RAIZ, ruta, 'strings.es.js');
   var archivoEn = path.join(RAIZ, ruta, 'strings.en.js');
   if (!fs.existsSync(archivoEs) || !fs.existsSync(archivoEn)) return;
@@ -333,7 +332,7 @@ slugs.forEach(function (slug) {
    The set of activity slugs must match between:
      - tools/ folders on disk (source of truth)
      - the landing cards (<a href="tools/...") in index.html
-     - the progress rows (data-tool="<slug>") in config/index.html
+     - the progress rows (data-tool="<slug>") in progreso/index.html
      - the assets listed for tools in sw.js ARCHIVOS
    This guards against the historic drift (Spanish folder names left
    over, missing new activities, missing one in sw.js cache, etc.).
@@ -364,7 +363,7 @@ function parsearDataToolInSettings() {
   /* config/ — this directory was renamed from settings/; the read below was
      left pointing at the old name, so it threw ENOENT and check-lite could
      not run at all. scripts/check.js already uses config/. */
-  var html = fs.readFileSync(path.join(RAIZ, 'config', 'index.html'), 'utf8');
+  var html = fs.readFileSync(path.join(RAIZ, 'progreso', 'index.html'), 'utf8');
   var re = /data-tool="([^"]+)"/g;
   var set = new Set();
   var m;

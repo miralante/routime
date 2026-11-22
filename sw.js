@@ -6,7 +6,7 @@
    When adding new files: add them to ARCHIVOS and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'routime-v192';
+var VERSION = 'routime-v193';
 
 var ARCHIVOS = [
   './',
@@ -14,11 +14,19 @@ var ARCHIVOS = [
   './styles.css',
   './strings.es.js',
   './strings.en.js',
-  './config/',
-  './config/app.js',
-  './config/styles.css',
-  './config/strings.es.js',
-  './config/strings.en.js',
+  './progreso/',
+  './progreso/app.js',
+  './progreso/strings.es.js',
+  './progreso/strings.en.js',
+  './datos/',
+  './datos/app.js',
+  './datos/strings.es.js',
+  './datos/strings.en.js',
+  './preferencias/',
+  './preferencias/app.js',
+  './preferencias/strings.es.js',
+  './preferencias/strings.en.js',
+  './assets/css/ajustes.css',
   './about/',
   './about/styles.css',
   './about/strings.es.js',

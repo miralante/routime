@@ -55,8 +55,7 @@ test('the home offers the activity modules and the footer links to About and Leg
     /* The shared footer carries the legal pages and nothing else. The
        reader's settings — the data reset included — live in the ⚙️ drawer,
        so there is only ONE place to change them: the footer does not repeat
-       the link to config/ (the settings page itself stays in place, with
-       its own preferences and backup). */
+       a link to the settings pages (preferencias/, datos/, progreso/). */
     const links = page.locator('footer[data-suite-footer] a');
     await expect(links.first()).toBeVisible();
     const hrefs = await links.evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')));
@@ -70,7 +69,7 @@ test('the home offers the activity modules and the footer links to About and Leg
 test('the settings page applies the font size and keeps it after a reload',
   async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto('./config/');
+    await page.goto('./preferencias/');
 
     await page.locator('#selectorTamano [data-valor="muygrande"]').click();
 
@@ -88,10 +87,10 @@ test('the settings page applies the font size and keeps it after a reload',
     expect(errors).toEqual([]);
   });
 
-test('the settings page saves the personal data and offers a backup file',
+test('the personal-data page saves the data, and the progress page offers a backup file',
   async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto('./config/');
+    await page.goto('./datos/');
 
     await page.locator('#inputOwnAddress').fill('Calle de prueba 12');
     await page.locator('#btnSaveMyDetails').click();
@@ -103,6 +102,7 @@ test('the settings page saves the personal data and offers a backup file',
       JSON.parse(localStorage.getItem('routime:my-details') || '{}'));
     expect(details.ownAddress).toBe('Calle de prueba 12');
 
+    await page.goto('./progreso/');
     // The backup is the only way to keep the progress when the browser is
     // cleaned: it must be a JSON file with the progress inside.
     const downloadPromise = page.waitForEvent('download');
@@ -113,7 +113,7 @@ test('the settings page saves the personal data and offers a backup file',
     expect(errors).toEqual([]);
   });
 
-test('resetting the person keeps the progress and resetting the app wipes it',
+test('resetting the person keeps the progress and clears the personal data',
   async ({ page }) => {
     // The saved state is planted before the page boots, the way a person who
     // has used the app for a while would have it.
@@ -123,9 +123,9 @@ test('resetting the person keeps the progress and resetting the app wipes it',
       localStorage.setItem('routime:pairs', JSON.stringify({ stars: 4 }));
       localStorage.setItem('routime:my-details', JSON.stringify({ ownAddress: 'Calle de prueba 12' }));
     });
-    await page.goto('./config/');
+    await page.goto('./datos/');
 
-    // Both resets ask twice: the first tap asks to confirm, the second one
+    // The reset asks twice: the first tap asks to confirm, the second one
     // does the job.
     await page.locator('#btnResetPersona').click();
     await page.locator('#btnResetPersona').click();
@@ -140,14 +140,6 @@ test('resetting the person keeps the progress and resetting the app wipes it',
     // ...but the personal data is.
     expect(afterPerson.address).toBe('');
 
-    await page.locator('#btnResetApp').click();
-    await page.locator('#btnResetApp').click();
-    await expect(page.locator('#feedbackApp')).not.toBeEmpty();
-
-    // The whole app is back to its first day: no key of the app is left.
-    const remaining = await page.evaluate(() =>
-      Object.keys(localStorage).filter((key) => key.startsWith('routime:')));
-    expect(remaining).toEqual([]);
   });
 
 test('an activity plays a round and saves the star it wins', async ({ page }) => {
