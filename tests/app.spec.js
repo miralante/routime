@@ -55,7 +55,7 @@ test('the home offers the activity modules and the footer links to About and Leg
     /* The shared footer carries the legal pages and nothing else. The
        reader's settings — the data reset included — live in the ⚙️ drawer,
        so there is only ONE place to change them: the footer does not repeat
-       a link to the settings pages (preferencias/, datos/, progreso/). */
+       a link to the settings pages (datos/, progreso/). */
     const links = page.locator('footer[data-suite-footer] a');
     await expect(links.first()).toBeVisible();
     const hrefs = await links.evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')));
@@ -69,20 +69,18 @@ test('the home offers the activity modules and the footer links to About and Leg
 test('the settings page applies the font size and keeps it after a reload',
   async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto('./preferencias/');
-
-    await page.locator('#selectorTamano [data-valor="muygrande"]').click();
+    await page.goto('./');
+    await page.locator('.locale-settings-trigger').click();
+    await page.locator('[data-settings-size="large"]').click();
 
     // The preference must be VISIBLE, not only stored: the scale of the text
     // is what the person notices.
-    await expect.poll(() => readVariable(page, '--escala-texto')).toBe('1.3');
-    const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem('routime:prefs')));
-    expect(prefs.tamanoLetra).toBe('muygrande');
+    await expect(page.locator('html')).toHaveAttribute('data-a11y-text', 'large');
 
     // And it must survive a reload, because the preference is read from
     // localStorage when the app boots.
     await page.reload();
-    await expect.poll(() => readVariable(page, '--escala-texto')).toBe('1.3');
+    await expect(page.locator('html')).toHaveAttribute('data-a11y-text', 'large');
 
     expect(errors).toEqual([]);
   });
@@ -123,13 +121,14 @@ test('resetting the person keeps the progress and clears the personal data',
       localStorage.setItem('routime:pairs', JSON.stringify({ stars: 4 }));
       localStorage.setItem('routime:my-details', JSON.stringify({ ownAddress: 'Calle de prueba 12' }));
     });
-    await page.goto('./datos/');
+    await page.goto('./');
 
-    // The reset asks twice: the first tap asks to confirm, the second one
-    // does the job.
-    await page.locator('#btnResetPersona').click();
-    await page.locator('#btnResetPersona').click();
-    await expect(page.locator('#feedbackPersona')).not.toBeEmpty();
+    // The reset is in the gear drawer: it asks twice, the first tap asks to
+    // confirm, the second one does the job.
+    await page.locator('.locale-settings-trigger').click();
+    await page.locator('[data-settings-person]').click();
+    // Erasing the person reloads the page so the language change applies at once.
+    await Promise.all([page.waitForEvent('load'), page.locator('[data-settings-person-yes]').click()]);
 
     const afterPerson = await page.evaluate(() => ({
       pairs: localStorage.getItem('routime:pairs'),

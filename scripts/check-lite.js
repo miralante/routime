@@ -234,9 +234,9 @@ slugs.forEach(function (slug) {
   }
 });
 
-/* --- 4b. es/en key parity for the hidden routes (progreso/, datos/, preferencias/, about/,
+/* --- 4b. es/en key parity for the hidden routes (progreso/, datos/, about/,
    legal/), which follow the same strings.<locale>.js pattern as tools/. --- */
-['progreso', 'datos', 'preferencias', 'about', 'legal'].forEach(function (ruta) {
+['progreso', 'datos', 'about', 'legal'].forEach(function (ruta) {
   var archivoEs = path.join(RAIZ, ruta, 'strings.es.js');
   var archivoEn = path.join(RAIZ, ruta, 'strings.en.js');
   if (!fs.existsSync(archivoEs) || !fs.existsSync(archivoEn)) return;

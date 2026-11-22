@@ -27,8 +27,25 @@ window.LocalePickerConfig = {
   path: null,
   requiredLocales: ['es', 'en'],
   defaultLocale: 'en',
-  /* The /preferencias/ page already owns the success/encouragement switch, so
-     the shared drawer drops its two sound rows instead of showing a second
-     control for the same preference. */
-  soundSettings: false
+  soundSettings: true,
+  soundStorageKey: 'routime:sounds',
+  personalReset: function () {
+    try {
+      localStorage.removeItem('routime:locale');
+      var piano = JSON.parse(localStorage.getItem('routime:piano-keys') || 'null');
+      if (piano && typeof piano.nombre === 'string') {
+        piano.nombre = '';
+        localStorage.setItem('routime:piano-keys', JSON.stringify(piano));
+      }
+      var mine = JSON.parse(localStorage.getItem('routime:my-details') || 'null');
+      if (mine) {
+        mine.ownAddress = '';
+        mine.familyAddress = '';
+        mine.ownPhone = '';
+        mine.familyContacts = [];
+        localStorage.setItem('routime:my-details', JSON.stringify(mine));
+      }
+    } catch (e) { /* storage unavailable */ }
+    return true;
+  }
 };
