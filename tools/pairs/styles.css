@@ -8,20 +8,10 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
-.contador {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  color: var(--mod-memoria);
-  margin-bottom: 4px;
-}
+.contador { margin-bottom: 4px; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-  margin-bottom: var(--espacio);
-}
+.dificultad { color: var(--color-texto-suave, #666); margin-bottom: var(--espacio); }
 
 #tablero {
   display: grid;

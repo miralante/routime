@@ -12,33 +12,18 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
 .progress-bar {
   margin-top: var(--espacio);
 }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .personaje-current { font-size: 48px; }
 
-.consigna {
-  font-size: var(--texto-base);
-  font-weight: 700;
-}
+.consigna { font-size: var(--texto-base); }
 
-.escenario {
-  display: flex;
-  flex-direction: column;
-  margin: 0 auto;
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
-  overflow: hidden;
-  max-width: 420px;
-}
+.escenario { display: flex; flex-direction: column; margin: 0 auto; border: 3px solid var(--color-borde); overflow: hidden; max-width: 420px; }
 
 .banda {
   display: flex;

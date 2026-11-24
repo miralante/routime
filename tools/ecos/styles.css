@@ -8,20 +8,12 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.etiqueta {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  color: var(--mod-memoria);
-}
+.etiqueta { font-size: var(--texto-grande); color: var(--mod-memoria); }
 
 .rejilla-pads {
   display: grid;

@@ -7,9 +7,7 @@
   background: var(--mod-coordinacion);
 }
 
-.instruction { font-size: var(--texto-base); }
 
-.center-row { justify-content: center; }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -82,7 +80,6 @@
 
 .dot-hint { animation: connectDotsHintGlow 1.6s ease-in-out infinite; }
 
-.big-emoji { font-size: 96px; }
 
 #finishScreen { padding-top: 48px; }
 

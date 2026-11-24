@@ -8,7 +8,6 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
 .escena-titulo {
   font-size: var(--texto-grande);
@@ -79,11 +78,6 @@
   50% { background: var(--color-animo-suave); }
 }
 
-.contador {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  color: var(--mod-memoria);
-}
 
 .emoji-grande { font-size: 96px; }
 

@@ -9,24 +9,14 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centrado-fila { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.situacion-picto { font-size: 64px; }
 
-.texto-principal {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  margin: 0 auto;
-}
 
 .pregunta { color: var(--color-texto-suave); }
 

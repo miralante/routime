@@ -7,9 +7,7 @@
   background: var(--mod-secuencia);
 }
 
-.instruction { font-size: var(--texto-base); }
 
-.center-row { justify-content: center; }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -24,7 +22,6 @@
 /* ---- Fichas ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.card-picto { font-size: 64px; }
 
 .card-value {
   font-size: var(--texto-titulo);
@@ -34,37 +31,16 @@
 }
 
 /* ---- Test de options ---- */
-.situation-picto { font-size: 64px; }
 
-.quiz-text {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  margin: 0 auto;
-  text-align: center;
-}
 
 /* ---- Test escrito ---- */
-.text-input {
-  width: 100%;
-  min-height: var(--boton-min);
-  padding: 12px 16px;
-  font-size: var(--texto-grande);
-  font-family: 'Atkinson Hyperlegible', monospace;
-  text-align: center;
-  border: 3px solid var(--mod-secuencia);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-text);
-  margin-top: var(--espacio);
-  box-sizing: border-box;
-}
+.text-input { border: 3px solid var(--mod-secuencia); }
 
 .text-input:focus {
   outline: 4px solid var(--color-foco);
   outline-offset: 2px;
 }
 
-.big-emoji { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

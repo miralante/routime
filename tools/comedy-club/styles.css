@@ -12,11 +12,6 @@
 
 main { margin-top: var(--espacio-grande); }
 
-.text-principal {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  margin: 0 auto;
-}
 
 .card { border-color: var(--mod-lenguaje-suave); }
 

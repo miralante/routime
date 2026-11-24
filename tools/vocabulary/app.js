@@ -178,7 +178,7 @@
     rounds.forEach(function (round) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-level';
+      btn.className = 'btn btn-nivel';
       var done = progress.completed[round.id] ? ' ' + t('done') : '';
       btn.innerHTML =
         (round.chunkCount > 1

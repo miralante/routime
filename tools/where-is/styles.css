@@ -9,19 +9,12 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centrado-fila { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.consigna {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-}
+.consigna { font-size: var(--texto-grande); }
 
 .escena {
   display: flex;
@@ -38,19 +31,7 @@
 .escena.en-fila { flex-direction: row; }
 .escena.en-columna { flex-direction: column; }
 
-.objeto {
-  min-width: 100px;
-  min-height: 100px;
-  font-size: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-fondo);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
-  font-family: inherit;
-  cursor: pointer;
-}
+.objeto { min-width: 100px; min-height: 100px; font-size: 56px; background: var(--color-fondo); border: 3px solid var(--color-borde); font-family: inherit; cursor: pointer; }
 
 .objeto:not(:disabled):hover { border-color: var(--mod-memoria); }
 

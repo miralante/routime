@@ -15,29 +15,15 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
 
-.item-picto { font-size: 72px; }
 
-.item-palabra {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-}
 
-.row-caja {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio);
-}
 
 .caja {
   flex: 1;

@@ -10,19 +10,11 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centrado-fila { justify-content: center; }
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 2 activities ---- */
-.tarjeta-actividad {
-  position: relative;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 8px; min-height: 160px; padding: var(--espacio-grande);
-  background: var(--color-superficie); border: 3px solid var(--color-borde);
-  border-radius: var(--radio); box-shadow: var(--sombra);
-  font-family: inherit; color: var(--color-texto); cursor: pointer;
-}
+.tarjeta-actividad { position: relative; color: var(--color-texto); }
 .tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
 .tarjeta-actividad .picto { font-size: 48px; }
 .tarjeta-actividad .nombre { font-weight: 800; font-size: var(--texto-base); }
@@ -32,28 +24,13 @@
 /* ---- Actividad 1: ¿Qué hago ahora? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.situacion-picto { font-size: 64px; }
 
-.texto-principal {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  margin: 0 auto;
-}
 
 .pregunta { color: var(--color-texto-suave); }
 
 /* ---- Actividad 2: ordena los pasos (motor de ordenar) ---- */
-.lista-titulo {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  color: var(--mod-secuencia);
-}
 
-.etiqueta {
-  font-weight: 700;
-  color: var(--color-texto-suave);
-  margin-top: var(--espacio);
-}
+.etiqueta { color: var(--color-texto-suave); margin-top: var(--espacio); }
 
 .pila-secuencia, .pila-disponibles {
   display: flex;
@@ -62,23 +39,7 @@
   gap: var(--espacio);
 }
 
-.slot {
-  min-width: 150px;
-  min-height: 96px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 8px;
-  font-size: var(--texto-pequeno);
-  font-weight: 700;
-  text-align: center;
-  border: 3px dashed var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto-suave);
-}
+.slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--texto-pequeno); font-weight: 700; text-align: center; color: var(--color-texto-suave); }
 
 .slot.lleno {
   border-style: solid;
@@ -87,19 +48,7 @@
   color: var(--color-texto);
 }
 
-.tarea-btn {
-  min-width: 150px;
-  min-height: 96px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 8px;
-  background: var(--mod-secuencia-suave);
-  color: var(--color-texto);
-  border: 3px solid var(--mod-secuencia);
-}
+.tarea-btn { color: var(--color-texto); }
 
 .tarea-picto { font-size: 32px; }
 

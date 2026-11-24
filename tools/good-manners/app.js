@@ -60,7 +60,7 @@
     if (state.accumulatedStars > 0) {
       var starsEl = document.createElement('div');
       starsEl.className = 'estrellas centered';
-      starsEl.innerHTML = '⭐ ' + state.accumulatedStars;
+      starsEl.innerHTML = state.accumulatedStars + ' ⭐';
       app.appendChild(starsEl);
     }
 

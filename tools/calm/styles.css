@@ -8,12 +8,8 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 /* Breathing: circle that grows and shrinks (4 s per phase).
    Positioned absolutely so expansion doesn't push the text down. */

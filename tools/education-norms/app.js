@@ -63,7 +63,7 @@
     var levels = DATA.niveles || DATA.levels || [];
     levels.forEach(function (lvl, idx) {
       var btn = document.createElement('button');
-      btn.className = 'btn btn-level';
+      btn.className = 'btn btn-nivel';
       btn.setAttribute('data-i18n', lvl.name);
       btn.textContent = App.i18n.t(lvl.name);
       btn.onclick = function () {

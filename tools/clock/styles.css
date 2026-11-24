@@ -10,7 +10,6 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
 .btn-nivel { min-width: 300px; align-self: center; }
 

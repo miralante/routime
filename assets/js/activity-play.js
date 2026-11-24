@@ -83,7 +83,7 @@
 
     function paintStars() {
       if (!el.stars) return;
-      el.stars.textContent = '⭐ ' + progress.stars;
+      App.chrome.paintStars(progress.stars, el.stars);
     }
 
     /* "Ya tienes X estrellas · A por las Y estrellas" (stars-engine.js), added once to the

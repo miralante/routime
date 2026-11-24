@@ -11,31 +11,10 @@
   margin: var(--espacio) auto;
 }
 
-.estrellas {
-  font-size: var(--texto-grande);
-  margin: calc(var(--espacio) * 2) 0;
-}
 
-.escenario {
-  background: var(--mod-emocional-suave);
-  border-radius: var(--radio);
-  padding: calc(var(--espacio) * 2);
-  margin: calc(var(--espacio) * 2) 0;
-  border-left: 5px solid var(--mod-emocional);
-}
+.escenario { background: var(--mod-emocional-suave); padding: calc(var(--espacio) * 2); margin: calc(var(--espacio) * 2) 0; border-left: 5px solid var(--mod-emocional); }
 
-.contexto-titulo {
-  color: var(--mod-emocional);
-  margin: 0 0 var(--espacio) 0;
-  font-size: var(--texto-base);
-}
 
-.mensaje-dialogos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio);
-  align-items: flex-start;
-}
 
 .mensaje-dialogos .personaje {
   margin: 0;
@@ -51,18 +30,7 @@
   line-height: 1.6;
 }
 
-.btn-audio {
-  background: var(--color-superficie);
-  border: 2px solid var(--mod-emocional);
-  color: var(--mod-emocional);
-  padding: var(--espacio);
-  border-radius: var(--radio);
-  cursor: pointer;
-  font-size: var(--texto-pequeno);
-  min-width: var(--boton-min);
-  min-height: var(--boton-min);
-  transition: all 0.2s ease;
-}
+.btn-audio { border: 2px solid var(--mod-emocional); color: var(--mod-emocional); padding: var(--espacio); border-radius: var(--radio); cursor: pointer; font-size: var(--texto-pequeno); min-width: var(--boton-min); min-height: var(--boton-min); transition: all 0.2s ease; }
 
 .btn-audio:hover,
 .btn-audio:focus {
@@ -86,23 +54,8 @@
   font-weight: 500;
 }
 
-.options-contenedor {
-  gap: var(--espacio);
-  margin: calc(var(--espacio) * 2) 0;
-}
 
-.btn-opcion {
-  width: 100%;
-  text-align: left;
-  padding: calc(var(--espacio) * 1.5);
-  border: 2px solid var(--color-borde);
-  background: white;
-  border-radius: var(--radio);
-  cursor: pointer;
-  font-size: var(--texto-base);
-  min-height: var(--boton-min);
-  transition: all 0.2s ease;
-}
+.btn-opcion { padding: calc(var(--espacio) * 1.5); border: 2px solid var(--color-borde); background: white; cursor: pointer; transition: all 0.2s ease; }
 
 .btn-opcion:hover,
 .btn-opcion:focus {
@@ -132,15 +85,7 @@
   margin: var(--espacio) 0;
 }
 
-.feedback {
-  min-height: 60px;
-  padding: var(--espacio);
-  margin: var(--espacio) 0;
-  border-radius: var(--radio);
-  text-align: center;
-  font-size: var(--texto-base);
-  line-height: 1.5;
-}
+.feedback { min-height: 60px; padding: var(--espacio); margin: var(--espacio) 0; border-radius: var(--radio); font-size: var(--texto-base); line-height: 1.5; }
 
 .feedback.acierto {
   background: rgba(76, 175, 80, 0.1);
@@ -154,19 +99,7 @@
   border: 2px solid var(--color-animo);
 }
 
-.titulo-celebracion {
-  text-align: center;
-  font-size: var(--texto-titulo);
-  color: var(--mod-emocional);
-  margin: calc(var(--espacio) * 3) 0;
-}
 
-.estrellas-celebracion {
-  text-align: center;
-  font-size: calc(var(--texto-titulo) * 1.5);
-  margin: calc(var(--espacio) * 2) 0;
-  letter-spacing: var(--espacio);
-}
 
 .total-estrellas {
   text-align: center;
@@ -175,15 +108,7 @@
   margin: 0 0 calc(var(--espacio) * 2);
 }
 
-.transferencia {
-  margin: calc(var(--espacio) * 2) auto;
-  font-size: var(--texto-base);
-  color: var(--color-texto-suave);
-  max-width: 50ch;
-  text-align: center;
-  line-height: 1.5;
-  font-style: italic;
-}
+.transferencia { margin: calc(var(--espacio) * 2) auto; color: var(--color-texto-suave); max-width: 50ch; line-height: 1.5; font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-audio.hablando {

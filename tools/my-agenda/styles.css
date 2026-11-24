@@ -12,12 +12,8 @@
   border-color: var(--mod-secuencia);
 }
 
-.centered-row { justify-content: center; }
 
-.instruction {
-  max-width: 620px;
-  font-size: var(--texto-base);
-}
+.instruction { max-width: 620px; }
 
 .level-button {
   width: min(100%, 560px);
@@ -40,7 +36,6 @@
   font-weight: 700;
 }
 
-.question { color: var(--color-texto-suave); }
 
 .next-button {
   align-self: center;

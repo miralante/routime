@@ -19,7 +19,7 @@
       <a href="../../" class="back-link" data-i18n="core.back">← Volver</a>
       <h1 data-i18n="title">📅 Mi agenda</h1>
     </div>
-    <span class="stars" data-suite-stars id="stars" aria-live="polite">⭐ 0</span>
+    <span class="stars" data-suite-stars id="stars" aria-live="polite">0 ⭐</span>
 
     <main class="suite-body">
       <section id="startScreen" class="hidden pila centered">
@@ -70,12 +70,9 @@
   <script src="../../assets/js/i18n.js"></script>
   <script src="../../assets/js/storage.js"></script>
   <script src="../../assets/js/feedback.js"></script>
-  <script>
-    (function () {
-      var locale = window.App.i18n.locale();
-      document.write('<script src="strings.' + locale + '.js' + Date.now() + '"><\/script>');
-    })();
-  </script>
+  <script src="../../assets/js/suite-chrome.js"></script>
+  <script src="strings.es.js"></script>
+  <script src="strings.en.js"></script>
   <script src="data.js"></script>
   <script src="../../assets/js/stars-engine.js"></script>
   <script src="../../assets/js/stars-strings.js"></script>
@@ -89,6 +86,5 @@
 <script src="../../assets/js/sw-update.js" defer></script>
   <script src="../../assets/js/locale-picker-config.js"></script>
   <script src="../../assets/js/locale-picker.js" defer></script>
-  <script src="../../assets/js/suite-chrome.js"></script>
 </body>
 </html>

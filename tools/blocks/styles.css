@@ -10,12 +10,8 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -28,10 +24,7 @@
 
 .pila-grid { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 
-.etiqueta {
-  font-weight: 700;
-  color: var(--color-texto-suave);
-}
+.etiqueta { color: var(--color-texto-suave); }
 
 .grid-modelo, .grid-tuyo {
   display: grid;

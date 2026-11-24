@@ -6,7 +6,6 @@
   background: var(--mod-emocional);
 }
 
-.centered-row { justify-content: center; }
 
 body { transition: background 0.5s ease; }
 

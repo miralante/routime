@@ -462,7 +462,7 @@ slugs.forEach(function (slug) {
   if (/function\s+save\s*\(\)\s*\{\s*App\.storage\.set\(TOOL_ID,\s*progress\);?\s*\}/.test(appTxt)) {
     fallos.push('tools/' + slug + '/app.js: define su propio save(). Usar App.activityGlue (assets/js/activity-glue.js): var glue = App.activityGlue({...}); var save = glue.save;');
   }
-  if (/function\s+renderStars\s*\(\)\s*\{\s*[^}]*\.textContent = '⭐ ' \+ progress\.stars;\s*\}/.test(appTxt)) {
+  if (/function\s+renderStars\s*\(\)\s*\{\s*[^}]*\.textContent = progress\.stars \+ ' ⭐';\s*\}/.test(appTxt)) {
     fallos.push('tools/' + slug + '/app.js: define su propio renderStars(). Usar glue.paintStars de App.activityGlue');
   }
   if (/App\.activityGlue\(/.test(appTxt) && !/activity-glue\.js/.test(htmlTxt)) {

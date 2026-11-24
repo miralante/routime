@@ -10,19 +10,11 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 2 activities ---- */
-.tarjeta-actividad {
-  position: relative;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 8px; min-height: 160px; padding: var(--espacio-grande);
-  background: var(--color-superficie); border: 3px solid var(--color-borde);
-  border-radius: var(--radio); box-shadow: var(--sombra);
-  font-family: inherit; color: var(--color-text); cursor: pointer;
-}
+.tarjeta-actividad { position: relative; color: var(--color-text); }
 .tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
 .tarjeta-actividad .picto { font-size: 48px; }
 .tarjeta-actividad .name { font-weight: 800; font-size: var(--texto-base); }
@@ -32,22 +24,11 @@
 /* ---- Actividad 1: ¿Lo tengo ya? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.situacion-picto { font-size: 64px; }
 
-.text-principal {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  margin: 0 auto;
-}
 
 .pregunta { color: var(--color-texto-suave); }
 
 /* ---- Actividad 2: mi lista en casa (checklist) ---- */
-.lista-titulo {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  color: var(--mod-secuencia);
-}
 
 .pila-checklist {
   display: flex;

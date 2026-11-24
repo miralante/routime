@@ -81,7 +81,7 @@
       var data = App.storage.get(cell.dataset.tool);
       var stars = typeof data.stars === 'number' ? data.stars :
         (typeof data.estrellas === 'number' ? data.estrellas : 0);
-      cell.textContent = stars > 0 ? '⭐ ' + stars : App.i18n.t('notStarted');
+      cell.textContent = stars > 0 ? stars + ' ⭐' : App.i18n.t('notStarted');
     });
   }
 

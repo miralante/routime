@@ -7,18 +7,11 @@
   background: var(--mod-lenguaje);
 }
 
-.instruction { font-size: var(--texto-base); }
 
-.center-row { justify-content: center; }
 
-.btn-level { min-width: 300px; align-self: center; }
+.btn-nivel { min-width: 300px; align-self: center; }
 
-.level-info {
-  display: block;
-  font-weight: 400;
-  font-size: var(--texto-pequeno);
-  opacity: 0.9;
-}
+.level-info { display: block; font-weight: 400; opacity: 0.9; }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -34,9 +27,7 @@
   max-width: 520px;
 }
 
-.question { color: var(--color-texto-suave); }
 
-.big-emoji { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

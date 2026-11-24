@@ -13,26 +13,14 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
 .btn-nivel { min-width: 300px; align-self: center; }
 
-.nivel-info {
-  font-weight: 400;
-  font-size: var(--texto-pequeno);
-  opacity: 0.9;
-}
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- 2-activity menu ---- */
-.tarjeta-actividad {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 8px; min-height: 160px; padding: var(--espacio-grande);
-  background: var(--color-superficie); border: 3px solid var(--color-borde);
-  border-radius: var(--radio); box-shadow: var(--sombra);
-  font-family: inherit; color: var(--color-text); cursor: pointer;
-}
+.tarjeta-actividad { color: var(--color-text); }
 .tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
 .tarjeta-actividad .picto { font-size: 48px; }
 .tarjeta-actividad .name { font-weight: 800; font-size: var(--texto-base); }
@@ -40,12 +28,7 @@
 
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.item-picto { font-size: 72px; }
 
-.item-palabra {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-}
 
 /* ---- Activity 1: Which section? (large boxes in a column) ---- */
 #cajasSecciones .row-caja {
@@ -61,21 +44,7 @@
 }
 
 /* ---- Actividad 2: mi lista de la compra (columnas con lista) ---- */
-.listas-dia {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio);
-  margin-top: var(--espacio-grande);
-}
 
-.column-dia {
-  flex: 1 1 220px;
-  min-width: 220px;
-  padding: var(--espacio);
-  background: var(--color-superficie);
-  border: 3px solid var(--mod-secuencia-suave);
-  border-radius: var(--radio);
-}
 
 .column-dia .row-caja {
   display: flex;
@@ -90,15 +59,6 @@
   font-size: var(--texto-base);
 }
 
-.tasks-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 32px;
-}
 
 .tasks-list li {
   font-size: var(--texto-base);

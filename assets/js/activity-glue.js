@@ -30,7 +30,7 @@
     }
 
     function paintStars() {
-      host.starsEl().textContent = '⭐ ' + host.progress().stars;
+      App.chrome.paintStars(host.progress().stars, host.starsEl());
     }
 
     /* The level of the rounds completed so far, the last one once they run out. */

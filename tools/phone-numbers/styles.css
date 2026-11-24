@@ -7,16 +7,13 @@
   background: var(--mod-secuencia);
 }
 
-.instruction { font-size: var(--texto-base); }
 
-.center-row { justify-content: center; }
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Fichas ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.card-picto { font-size: 64px; }
 
 .card-situation {
   font-size: var(--texto-base);
@@ -46,18 +43,10 @@
 }
 
 /* ---- Test ---- */
-.situation-picto { font-size: 64px; }
 
-.quiz-text {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  margin: 0 auto;
-  text-align: center;
-}
 
 .quiz-question { color: var(--color-texto-suave); }
 
-.big-emoji { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
@@ -71,37 +60,14 @@
 }
 
 /* Keypad: the child types the emergency number (the number is built, not picked). */
-.answer-display {
-  min-height: 3.5rem;
-  margin: 0 auto;
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-align: center;
-  border: 2px dashed var(--color-borde);
-  border-radius: 12px;
-  width: min(100%, 320px);
-  padding: 8px 12px;
-}
+.answer-display { letter-spacing: 0.15em; }
 
 .answer-display.correcta {
   border-style: solid;
   border-color: var(--color-acierto);
 }
 
-.answer-pad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  width: min(100%, 320px);
-  margin: 0 auto;
-}
 
-.answer-key {
-  min-height: 56px;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
 
 .answer-key:disabled {
   opacity: 0.6;

@@ -9,23 +9,14 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centrado-fila { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.item-picto { font-size: 72px; }
 
-.item-palabra {
-  font-size: var(--texto-grande);
-  font-weight: 700;
-}
 
 .fila-caja {
   display: flex;

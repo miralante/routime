@@ -8,7 +8,6 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
 .tarjeta-dibujo {
   display: flex;
@@ -83,7 +82,6 @@
   box-shadow: 0 0 0 3px var(--color-text);
 }
 
-.acciones { margin-top: var(--espacio); }
 
 .emoji-grande { font-size: 96px; }
 

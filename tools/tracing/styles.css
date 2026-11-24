@@ -8,12 +8,8 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centrado-fila { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -54,7 +50,6 @@
   stroke-linejoin: round;
 }
 
-.acciones { margin-top: var(--espacio); }
 
 .emoji-grande { font-size: 96px; }
 

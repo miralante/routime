@@ -21,20 +21,11 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.status {
-  font-size: var(--texto-base);
-  font-weight: 700;
-  min-height: 1.4em;
-}
 
 /* ---- Piece palette, classic tetromino style ---- */
 .tablero-piezas {
@@ -120,11 +111,7 @@
 }
 
 /* ---- Mando tipo gamepad ---- */
-.mando {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-}
+.mando { gap: 12px; justify-content: center; }
 
 .btn-control {
   min-width: 72px;

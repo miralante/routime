@@ -12,20 +12,11 @@
 
 .instruccion { font-size: var(--texto-base); }
 
-.centered-row { justify-content: center; }
 
-.dificultad {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
-}
+.dificultad { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.status {
-  font-size: var(--texto-base);
-  font-weight: 700;
-  min-height: 1.4em;
-}
 
 .tablero-camino {
   display: grid;
@@ -52,12 +43,7 @@
 .casilla.tortuga { background: var(--mod-memoria-suave); }
 
 /* Mando de flechas en cruz */
-.mando {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
+.mando { flex-direction: column; align-items: center; gap: 8px; }
 
 .row-flechas {
   display: flex;

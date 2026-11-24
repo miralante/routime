@@ -418,15 +418,7 @@
 }
 
 /* ---- Feedback ---- */
-.feedback {
-  text-align: center;
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  min-height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.feedback { min-height: 50px; }
 
 .feedback.acierto {
   color: var(--color-acierto);
@@ -479,9 +471,6 @@
 }
 
 /* ---- Hidden ---- */
-.hidden {
-  display: none !important;
-}
 
 #endScreen .transferencia {
   margin: 8px auto 24px;
