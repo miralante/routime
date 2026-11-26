@@ -7,6 +7,10 @@
 > **persuasión** y **neuromarketing** adaptadas a personas con discapacidad
 > intelectual.
 >
+> Los principios pedagógicos compartidos por la suite están en la
+> [guía canónica de Apptonomia](https://github.com/miralante/apptonomia/blob/main/doc/es/guia-crear-elementos.md);
+> esta guía los concreta para el público y las actividades de Routime.
+>
 > Este documento **no sustituye** a [`tecnico.md`](tecnico.md): cuando una
 > regla choque, prevalece la fuente canónica técnica. Esta guía aporta la
 > capa **pedagógica, comunicativa y emocional** que `tecnico.md` no cubre.

@@ -7,6 +7,10 @@
 > **neuromarketing** techniques adapted for people with intellectual
 > disability.
 >
+> The pedagogical principles shared across the suite live in
+> Apptonomia's [canonical guide](https://github.com/miralante/apptonomia/blob/main/doc/en/creating-elements-guide.md);
+> this guide applies them to Routime's audience and activities.
+>
 > This document **does not replace** [`technical.md`](technical.md): if
 > a rule here clashes with the canonical technical source, the
 > technical source wins. This guide adds the **pedagogical,
