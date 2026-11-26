@@ -30,12 +30,11 @@ Aplicación web de terapia ocupacional para personas con discapacidad intelectua
 
 ### Restricciones técnicas innegociables
 
-- **HTML5 + CSS3 + JavaScript vanilla.** Sin frameworks, sin bundlers, sin build step,
-  sin backend, sin dependencias npm en absoluto. No hay `package.json` en el
-  repo (la app `sinonimia` de la suite consolidó este patrón), de modo
-  que Cloudflare Pages no ejecuta `npm install` durante el build y no
-  hay nada que bundlear. Las pruebas cross-browser locales instalan
-  `playwright` ad-hoc; CI no lo necesita.
+- **HTML5 + CSS3 + JavaScript vanilla.** Sin frameworks, bundlers, build step,
+  backend ni dependencias npm de ejecución. El `package.json` de la raíz solo
+  contiene comprobaciones de desarrollo y CI, incluido Playwright; la app sigue
+  siendo estática. Consulta [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) para los comandos de
+  prueba y [`CI-CD.md`](../../CI-CD.md) para el despliegue.
 - **Scripts clásicos**, no ES modules (compatibilidad con `file://` y navegadores viejos).
   Todo el código compartido se expone en `window.App.*`.
 - **Sin CDNs de JS.** Única excepción externa: Google Fonts (Atkinson Hyperlegible y Nunito).
@@ -52,23 +51,21 @@ Aplicación web de terapia ocupacional para personas con discapacidad intelectua
 
 ### 1.1 Hosting y despliegue
 
-La app se sirve como sitio estático en **Cloudflare Pages** mediante
-el conector de Git (`miralante/Routime` → `Routime` → rama
-`main`). URL canónica: **https://Routime.pages.dev**. El detalle
-operativo — configuración del dashboard, por qué no hay `wrangler.toml`
-ni `_redirects`, requisitos de nombres, rollback, dominio
-personalizado y la nota sobre el SW — vive en
-[`CLOUDFLARE.md`](../../CLOUDFLARE.md). Aquí basta con saber cinco
-cosas:
+La app se sirve como **Cloudflare Workers static assets** mediante el
+Git connector. Workers Builds publica los pushes a `main`; GitHub
+Actions valida por separado. La raíz del repo es el directorio de
+assets, sin paso de build de la app. La URL canónica y el detalle
+operativo — `wrangler.toml`, headers, rutas, rollback y workflow
+opcional de Pages — están en [`CI-CD.md`](../../CI-CD.md).
+La matriz completa de pruebas y publicación está en
+[`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md). Aquí bastan cinco cosas:
 
-- **Sin paso de build.** La raíz del repo *es* el directorio de
-  salida. No hay `npm install`, ni bundler, ni transformador.
-- **Sin `_redirects`, sin `wrangler.toml`, sin `functions/`.**
-  Cloudflare Pages ya hace búsqueda implícita de `index.html` por
-  directorio, así que cada sección (`tools/<slug>/`,
-  `settings/`, `about/`, `legal/`) incluye su propio `index.html` real
-  y Cloudflare resuelve `/tools/pairs/` a `tools/pairs/index.html`
-  automáticamente.
+- **Sin paso de build de la app.** La raíz del repo *es* el directorio
+  de assets. El `package.json` de la raíz solo contiene herramientas
+  de desarrollo y CI; la app no tiene dependencias npm de ejecución.
+- **`wrangler.toml` define el Worker y los assets estáticos.** No lo
+  conviertas a Cloudflare Pages ni añadas un `_redirects` catch-all.
+  Cada directorio usa su propio `index.html` para las rutas profundas.
 - **Las cabeceras de caché viven en `_headers`** en la raíz del repo.
   Cloudflare las lee en cada deploy. Los HTML de entrada y `sw.js`
   se fuerzan a `must-revalidate`; los JS/CSS/imágenes versionados
@@ -76,9 +73,8 @@ cosas:
   caché, edita `_headers` y no el panel de Cloudflare.
 - **`manifest.json` y `sw.js` deben usar rutas relativas** (empezar
   por `./`) para que la app funcione en cualquier host sin tocarlos.
-- **La configuración puntual vive en el panel** de Cloudflare, no en
-  el repo: nombre de proyecto `Routime`, framework preset `None`,
-  directorio de salida `.`, rama de producción `main`.
+- **Los ajustes del dashboard** controlan los dominios y las rutas
+  activos. El Worker y las URLs canónicas están en `CI-CD.md`.
 
 El service worker **nunca cachea ni sirve redirecciones.** El handler
 `fetch` de `sw.js` solo guarda en caché respuestas con `status === 200`
@@ -125,15 +121,12 @@ Reglas prácticas que se derivan de esto:
   reportes del tipo "en Chrome va, en Safari no". Todo el código
   compartido está commiteado en `assets/js/` y se carga con rutas
   relativas.
-- **La verificación cross-browser es obligatoria.** El repo incluye
-  `scripts/cross-browser.js`, que lanza cada actividad en Chromium +
-  Firefox + WebKit, en escritorio + iPhone 12 + Pixel 5, en ES (y
-  EN con `--lang en`). Las actividades nuevas y cualquier cambio
-  que afecte a navegación, al service worker o al layout deben
-  pasar `node scripts/cross-browser.js <slug>` antes de hacer
-  merge del PR. CI no lo ejecuta (no hay `playwright` en CI), así
-  que la persona que desarrolla es la última línea de defensa para
-  Safari.
+- **La comprobación cross-browser es manual para cambios relevantes.**
+  En actividades nuevas o cambios de navegación, service worker o
+  layout, ejecuta `node scripts/cross-browser.js <slug>` antes del
+  merge. Comprueba Chromium, Firefox y WebKit en escritorio y tamaños
+  móviles. CI instala Playwright y ejecuta la suite UI de Chromium,
+  el crawler y los checks del service worker; consulta [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).
 
 ---
 
@@ -1111,74 +1104,37 @@ node scripts/smoke.js
 
 Abre las 68 actividades en Chromium (ES y EN) y verifica que no hay errores de consola.
 
-### 12.4 Test cross-browser y cross-device
+### 12.4 Pruebas automatizadas
 
 ```bash
-# Solo prueba (3 navegadores × 3 dispositivos × 1 idioma = 9 pruebas por actividad)
-node scripts/cross-browser.js
-
-# Probar también en ambos idiomas (× 2 idiomas = 18 pruebas por actividad)
-node scripts/cross-browser.js --all-langs
-
-# Probar una sola actividad
-node scripts/cross-browser.js parejas
-
-# Vía scripts de npm (no disponibles — no hay package.json)
-# npm run test:cross
-# npm test          # check + smoke + cross-browser
+npm install --no-audit --no-fund
+npx playwright install --with-deps chromium
+npm run lint
+npm run lint:markup
+node scripts/check-version-bump.js
+npm run test:ui
+npm run test:crawl
+npm run test:sw
+npm run test:sw-redirects
 ```
 
-El proyecto no tiene `package.json`, así que no hay alias `npm run`:
-cada script se invoca directamente con `node scripts/<nombre>.js`. CI
-(`.github/workflows/ci.yml`) hace lo mismo.
-
-`scripts/cross-browser.js` abre cada actividad en **Chromium (Chrome/Edge),
-Firefox y WebKit (Safari)**, en **escritorio, iPhone 12 y Pixel 5**, y
-verifica:
-
-- Sin errores de consola ni de página
-- Botón "Volver" visible
-- Botón de audio (`.btn-audio`) presente
-- Todos los `.btn` son ≥ 64×64 px (regla 2 de accesibilidad)
-- Cambio de idioma ES → EN funciona (si hay selector en la actividad)
-- En móvil: no hay scroll horizontal (responsive 360 px)
-
-Requisitos (una sola vez, solo en desarrollo local — CI no los necesita):
-
-```bash
-npm install --no-save playwright
-npx playwright install chromium firefox webkit
-```
-
-El flag `--no-save` evita crear un `package.json` en el repo. Las
-pruebas cross-browser **no** forman parte del pipeline de CI (CI
-ejecuta los scripts sin dependencias `scripts/check.js`,
-`scripts/i18n-keys-smoke.js` y `scripts/scan-secrets.js`).
+Son los checks de validación y navegador de `.github/workflows/validate.yml`.
+El workflow también ejecuta `node scripts/i18n-keys-smoke.js` como informe
+informativo y `node scripts/scan-secrets.js` para buscar secretos subidos por
+error. Las pruebas de navegador usan las dependencias de desarrollo del repo;
+no son dependencias de ejecución de la app. La matriz completa de la suite y el
+flujo de publicación están en [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).
 
 ### 12.5 Despliegue
 
-El sitio se publica en **Cloudflare Pages** (proyecto `Routime`). La raíz
-del repositorio es el build output: no hay bundler ni paso de build.
-Cloudflare recoge `_headers` automáticamente. Consulta `CLOUDFLARE.md`
-en la raíz del repo para la configuración completa.
-
-No hay workflow personalizado de GitHub Actions ni script CLI de despliegue:
-los pushes a `main` disparan el build a través del conector Git de
-Cloudflare, y los pull requests reciben un canal de preview automático
-(`https://<hash>.Routime.pages.dev`). Redesplegar es hacer push, y
-cualquier rollback se hace desde el dashboard de Cloudflare
-(Workers & Pages → `Routime` → Deployments).
-
-El único "comando de despliegue" relevante para mantenimiento es abrir un PR
-— el canal de preview sustituye a las pruebas locales con navegador en
-sesiones **remote-control**, según `CLAUDE.md` §A.3 (las URLs de preview siguen
-siendo una operación de red, así que hay que avisar al usuario antes de
-hacer push).
-
-Los scripts anteriores (`check`, `smoke`, `test:cross`) automatizan estructura
-y carga básica. Los recorridos funcionales completos, la calidad del
-contenido y la revisión de accesibilidad siguen requiriendo comprobación
-manual.
+Routime se publica como **Cloudflare Workers static assets** mediante el
+Cloudflare Git connector. Workers Builds publica los pushes a `main`; GitHub
+Actions ejecuta la validación por separado. La raíz del repo es el directorio
+de assets y no hay paso de build de la app. Sigue existiendo un workflow aparte,
+`pages-deploy.yml`, como vía opcional de Cloudflare Pages, con secretos de
+despliegue; confirma el producto de Cloudflare previsto antes de activarlo.
+Consulta [`CI-CD.md`](../../CI-CD.md) para la configuración activa y
+[`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) para los pasos de publicación.
 
 ---
 

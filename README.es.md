@@ -166,7 +166,7 @@ Según tu rol y perfil, te interesa una u otra documentación:
 | [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) | Familias, terapeutas y desarrolladores que quieran contribuir |
 | [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md) | Pacto del colaborador (Contributor Covenant 2.1) |
 | `CLAUDE.md` | Agentes IA: reglas obligatorias y estado del proyecto |
-| [`CLOUDFLARE.md`](CLOUDFLARE.md) | Guía canónica de despliegue en Cloudflare Workers para la suite (Routime + landing Apptonomia + Calculia, Memofun, Okeymoney, Sinonimia, Teclatlon) |
+| [`CI-CD.md`](CI-CD.md) | Guía de CI/CD y despliegue en Cloudflare de este proyecto |
 | Historial del proyecto | En `git log`; no se mantiene una hoja de ruta externa |
 | `doc/es/i18n.md` / `doc/en/i18n.md` | Detalles del sistema multiidioma ES/EN |
 
@@ -195,7 +195,7 @@ lo quiera.
 | Sinonimia | Diccionario en lectura fácil | [github.com/miralante/sinonimia](https://github.com/miralante/sinonimia) |
 | Teclatlon | Mecanografía con el teclado físico | [github.com/miralante/teclatlon](https://github.com/miralante/teclatlon) |
 
-El [`CLOUDFLARE.md`](CLOUDFLARE.md) de este repo es la guía canónica
+El [`CI-CD.md`](CI-CD.md) de este repo es la guía canónica
 de despliegue de la suite; cada repo de la suite tiene su propio doc
 específico que apunta aquí.
 
@@ -255,7 +255,7 @@ Routime es un sitio totalmente estático (HTML/CSS/JS, sin build), así
 que se publica directamente en **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)**
 mediante su integración nativa con GitHub. Las cabeceras de seguridad
 HTTP viven en [`_headers`](_headers), y la metadata del proyecto en
-[`wrangler.toml`](wrangler.toml). Consulta [`CLOUDFLARE.md`](CLOUDFLARE.md)
+[`wrangler.toml`](wrangler.toml). Consulta [`CI-CD.md`](CI-CD.md)
 con la guía completa (rebuild, rollback, dominio personalizado,
 rotación de credenciales).
 

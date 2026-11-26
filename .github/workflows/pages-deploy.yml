@@ -45,8 +45,11 @@ jobs:
       - name: Install dev dependencies
         run: npm install --no-audit --no-fund
 
-      - name: node scripts/check.js
-        run: npm run check
+      - name: Structural and i18n checks
+        run: npm run lint
+
+      - name: Shared header/footer markup
+        run: npm run lint:markup
 
   deploy:
     name: wrangler pages deploy

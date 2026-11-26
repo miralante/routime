@@ -153,7 +153,7 @@ By role and profile, the most relevant docs are:
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Anyone who wants to contribute (family, therapists, devs) |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor covenant (Contributor Covenant 2.1) |
 | `CLAUDE.md` | AI agents: operational workflow, coordination and approvals |
-| [`CLOUDFLARE.md`](CLOUDFLARE.md) | Canonical Cloudflare Workers deploy guide for the suite (Routime + Apptonomia landing + Calculia, Memofun, Okeymoney, Sinonimia, Teclatlon) |
+| [`CI-CD.md`](CI-CD.md) | Project CI/CD and Cloudflare deployment guide |
 | Project history | Lives in `git log`; no external roadmap is maintained |
 | `doc/es/i18n.md` / `doc/en/i18n.md` | Details of the ES/EN multilanguage system |
 
@@ -211,7 +211,7 @@ Routime is a fully static site (HTML/CSS/JS, no build step), so it
 ships directly to **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)**
 through its built-in GitHub integration. The HTTP security headers
 live in [`_headers`](_headers), and the project metadata in
-[`wrangler.toml`](wrangler.toml). See [`CLOUDFLARE.md`](CLOUDFLARE.md)
+[`wrangler.toml`](wrangler.toml). See [`CI-CD.md`](CI-CD.md)
 for the full runbook (rebuild, rollback, custom domain, credential
 rotation).
 
@@ -285,7 +285,7 @@ install covers the whole catalogue for users who want it.
 | Sinonimia | Easy-read dictionary | [github.com/miralante/sinonimia](https://github.com/miralante/sinonimia) |
 | Teclatlon | Touch-typing with a physical keyboard | [github.com/miralante/teclatlon](https://github.com/miralante/teclatlon) |
 
-This repo's [`CLOUDFLARE.md`](CLOUDFLARE.md) is the canonical deploy
+This repo's [`CI-CD.md`](CI-CD.md) is the canonical deploy
 guide for the whole suite; each suite repo has its own
 project-specific doc that links back here.
 

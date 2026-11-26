@@ -26,7 +26,7 @@
       trailing quote — catches malformed quoting like ''self'' that
       browsers silently drop, turning a directive into "block
       everything" (this is why teclatlon's CSP was silently broken;
-      see the sibling repo's CLOUDFLARE.md). Routime's _headers has
+      see the sibling repo's CI-CD.md). Routime's _headers has
       no CSP line by design, so this check does not require one to
       exist — it only validates whatever is actually there.
   10. _redirects stays within Cloudflare's per-file limits

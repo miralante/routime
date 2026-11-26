@@ -1,4 +1,12 @@
-# Cloudflare Workers (static assets) — Routime
+# CI/CD and deployment — Routime
+
+This is the project-specific CI/CD and Cloudflare deployment runbook. For the suite-wide test matrix, see the [Miralante CI/CD guide](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).
+
+## CI validation
+
+Run the checks required by `.github/workflows/validate.yml` from this repository before merging. Project-specific checks and the suite-wide Playwright, crawler, service-worker, and release checks are listed in the linked CI/CD guide.
+
+## Cloudflare deployment profile — Routime
 
 > **Deploy:** automatic on every push to `main` through the Cloudflare Git connector; Workers Builds deploys the repo and GitHub Actions only validates. The Cloudflare dashboard is the source of truth for project settings. This is a Worker with static assets, not classic Pages. Canonical: <https://routime.apptonomia.uk>; fallback: <https://routime.miralante.workers.dev>.
 
@@ -15,7 +23,7 @@
 
 `wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Workers Builds reads it directly. `wrangler.toml` was re-added on 2026-08-21 to enable the 404 fallback; keep it.
 
-`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. No environment variables or Cloudflare service-account keys are required. `.github/workflows/pages-deploy.yml` is an optional self-hosted Wrangler fallback, a no-op unless both `CLOUDFLARE_*` secrets exist. No `_redirects`, `functions/`, or `package.json`.
+`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. The app needs no runtime environment variables. The root `package.json` contains development and CI test tooling only. `.github/workflows/pages-deploy.yml` is a separate optional Cloudflare Pages workflow: its check job runs on pushes and manual dispatches, and its deploy job runs when `CLOUDFLARE_API_TOKEN` is set (the Pages action also needs `CLOUDFLARE_ACCOUNT_ID`). The documented production app remains on Workers static assets through the Git connector. Do not enable the Pages secrets unless that separate target is intended. No `_redirects` or `functions/`.
 
 ## Routing and Workers.dev
 
@@ -45,4 +53,4 @@ The old `firebase.json` headers were replaced by `_headers`. No environment vari
 - [`_headers`](_headers) — security and cache policy.
 - [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation; it does not deploy unless stated above.
 - [`CLAUDE.md`](CLAUDE.md) — agent workflow and, where applicable, the canonical service-worker cache contract (§B.1).
-- [Miralante's shared Cloudflare runbook](https://github.com/miralante/apptonomia/blob/main/CLOUDFLARE.md) — common setup and recovery steps.
+- [Miralante's shared Cloudflare runbook](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) — common setup and recovery steps.
