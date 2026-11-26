@@ -900,7 +900,7 @@ understand what Routime is without opening the source code.
 Seven sections: the project's origin, the six non-negotiable principles
 (autonomy, no pressure, privacy, Easy Reading, accessibility, sober
 technology), how the application is built (static PWA, no backend, single
-`localStorage`, MIT, only external assets are the fontother apps of
+`localStorage`, GNU AGPL v3.0, only external assets are the fontother apps of
 the suite (Calculia, Okeymoney, Sinonimia, Teclatlon — same team and
 philosophy, independent services with an external link to their own
 domain), authorship, and five ways to help (testing, proposing,
@@ -1146,7 +1146,7 @@ accessibility review still require manual testing.
 
 ## 13. License
 
-This project is open source under MIT license. See the repository for more details.
+This project is open source under GNU AGPL v3.0 license. See the repository for more details.
 
 ## Compact application header
 

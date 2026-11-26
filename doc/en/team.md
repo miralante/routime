@@ -335,4 +335,4 @@ Routime was developed with the collaboration of:
 - Families and caregivers
 - Occupational therapists
 
-Open source project under MIT license.
+Open source project under GNU AGPL v3.0 license.

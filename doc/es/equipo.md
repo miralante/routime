@@ -336,4 +336,4 @@ Routime fue desarrollado con la colaboración de:
 - Familias y cuidadores
 - Terapeutas ocupacionales
 
-Proyecto de código abierto bajo licencia MIT.
+Proyecto de código abierto bajo licencia GNU AGPL v3.0.

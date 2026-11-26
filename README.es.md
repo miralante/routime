@@ -4,7 +4,7 @@
 >
 > 🚀 **Pruébalo en vivo:** [routime.apptonomia.uk](https://routime.apptonomia.uk)
 
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+[![Licencia GNU AGPL v3.0](https://img.shields.io/badge/licencia-AGPL--3.0-blue.svg)](LICENSE)
 [![Sin dependencias](https://img.shields.io/badge/dependencias-ninguna-success.svg)](#-caracter%C3%ADsticas)
 [![Sitio estático](https://img.shields.io/badge/build-ninguno-informational.svg)](#-arranque-r%C3%A1pido)
 [![PWA](https://img.shields.io/badge/PWA-instalable-5A0FC8.svg)](manifest.json)
@@ -289,7 +289,7 @@ privada (canal preferido:
 
 ## 📄 Licencia
 
-MIT — ver [`LICENSE`](LICENSE).
+GNU AGPL v3.0 — ver [`LICENSE`](LICENSE).
 
 ---
 

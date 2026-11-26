@@ -926,7 +926,7 @@ repositorio y quiere entender qué es Routime sin abrir el código.
 Tiene siete secciones: el origen del proyecto, los seis principios que no se
 negocian (autonomía, sin presión, privacidad, Lectura Fácil, accesibilidad,
 tecnología sobria), cómo está hecha la aplicación (PWA estática, sin backend,
-`localStorage` único, MIT, sólo fuentes externas), las seis áreas terapéuticas
+`localStorage` único, GNU AGPL v3.0, sólo fuentes externas), las seis áreas terapéuticas
 con el total de 68 actividades, las otras apps de la suite (Calculia,
 Okeymoney, Sinonimia, Teclatlon — mismo equipo y filosofía, servicios
 independientes con enlace externo a su propio dominio), autoría y cinco
@@ -1184,7 +1184,7 @@ manual.
 
 ## 13. Licencia
 
-Este proyecto es de código abierto bajo licencia MIT. Consulta el repositorio para más detalles.
+Este proyecto es de código abierto bajo licencia GNU AGPL v3.0. Consulta el repositorio para más detalles.
 
 ## Cabecera compacta de la aplicación
 
