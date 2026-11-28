@@ -6,7 +6,7 @@
 
 - Más de sesenta actividades breves, organizadas en seis módulos: coordinación, razonamiento, memoria, comunicación, autorregulación y vida diaria.
 - Pensada para practicar de forma autónoma entre sesiones, sin presión de tiempo y sin puntuación competitiva.
-- Gratuita, sin registro y con el progreso guardado en el navegador (con exportación JSON opcional como copia de seguridad).
+- Gratuita, sin registro y con el progreso guardado en el navegador.
 - Diseño compatible con lectura fácil y contraste alto.
 
 ## What it is not

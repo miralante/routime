@@ -79,8 +79,6 @@
     "phonenumbers_detalle": "Learn the number for police, firefighters and emergencies.",
     "doctorvisit_nombre": "Telling the Doctor",
     "doctorvisit_detalle": "Learn to describe a symptom to tell the doctor.",
-    "mydetails_nombre": "My Details",
-    "mydetails_detalle": "Review your address and phone, and your family's.",
     "shopping_nombre": "The Shopping",
     "shopping_detalle": "Shop sections and your list.",
     "healthyfood_nombre": "Healthy Food",

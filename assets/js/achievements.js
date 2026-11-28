@@ -62,7 +62,7 @@
       'lo-publico', 'social-safety', 'senales', 'partes-del-dia', 'clock',
       'que-primero', 'que-necesito', 'donde-lo-guardo', 'tasks-list', 'my-agenda',
       'que-me-pongo', 'la-calle', 'emergencias', 'while-help-arrives', 'be-prepared',
-      'phone-numbers', 'cuenta-al-medico', 'my-details', 'la-compra', 'la-tienda',
+      'phone-numbers', 'cuenta-al-medico', 'la-compra', 'la-tienda',
       'comida-sana', 'mi-botiquin'],
     emocional: ['emociones', 'calma', 'entre-amigos', 'mi-cuerpo-avisa', 'good-manners',
       'education-norms', 'self-esteem', 'resilience', 'trust-circle'],

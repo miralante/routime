@@ -234,9 +234,9 @@ slugs.forEach(function (slug) {
   }
 });
 
-/* --- 4b. es/en key parity for the hidden routes (progreso/, datos/, about/,
-   legal/), which follow the same strings.<locale>.js pattern as tools/. --- */
-['progreso', 'datos', 'about', 'legal'].forEach(function (ruta) {
+/* --- 4b. es/en key parity for the hidden routes (about/, legal/),
+   which follow the same strings.<locale>.js pattern as tools/. --- */
+['about', 'legal'].forEach(function (ruta) {
   var archivoEs = path.join(RAIZ, ruta, 'strings.es.js');
   var archivoEn = path.join(RAIZ, ruta, 'strings.en.js');
   if (!fs.existsSync(archivoEs) || !fs.existsSync(archivoEn)) return;
@@ -332,7 +332,6 @@ slugs.forEach(function (slug) {
    The set of activity slugs must match between:
      - tools/ folders on disk (source of truth)
      - the landing cards (<a href="tools/...") in index.html
-     - the progress rows (data-tool="<slug>") in progreso/index.html
      - the assets listed for tools in sw.js ARCHIVOS
    This guards against the historic drift (Spanish folder names left
    over, missing new activities, missing one in sw.js cache, etc.).
@@ -359,20 +358,8 @@ function parsearSlugsDeSw() {
   });
   return set;
 }
-function parsearDataToolInSettings() {
-  /* config/ — this directory was renamed from settings/; the read below was
-     left pointing at the old name, so it threw ENOENT and check-lite could
-     not run at all. scripts/check.js already uses config/. */
-  var html = fs.readFileSync(path.join(RAIZ, 'progreso', 'index.html'), 'utf8');
-  var re = /data-tool="([^"]+)"/g;
-  var set = new Set();
-  var m;
-  while ((m = re.exec(html)) !== null) set.add(m[1]);
-  return set;
-}
 var swSet = parsearSlugsDeSw();
-var settingsSet = parsearDataToolInSettings();
-var destinos = { portada: portadaSet, settings: settingsSet, sw: swSet };
+var destinos = { portada: portadaSet, sw: swSet };
 Object.keys(destinos).forEach(function (f) {
   var targetSet = destinos[f];
   var faltan = [];

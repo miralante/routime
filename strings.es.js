@@ -79,8 +79,6 @@
     "phonenumbers_detalle": "Aprende el número de policía, bomberos y emergencias.",
     "doctorvisit_nombre": "Se lo Cuento al Médico",
     "doctorvisit_detalle": "Aprende a describir un síntoma para contárselo al médico.",
-    "mydetails_nombre": "Mis Datos",
-    "mydetails_detalle": "Repasa tu dirección y tu teléfono, y los de tu familia.",
     "shopping_nombre": "La Compra",
     "shopping_detalle": "Secciones del súper y tu lista.",
     "healthyfood_nombre": "Comida Sana",

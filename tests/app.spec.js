@@ -3,8 +3,8 @@
  *
  * The shared smoke (tests/smoke.spec.js) checks the contract every app of the
  * suite promises: the chrome, the settings drawer and the 404 page. This file
- * checks what makes Routime Routime: the menu of activities, the settings page
- * of the person who manages the device (preferences, backup, resets) and two
+ * checks what makes Routime Routime: the menu of activities, the settings
+ * of the person who manages the device (text size, resets) and two
  * representative activities — a round of "Categorías" and the Socratic pause of
  * "Chat Seguro".
  *
@@ -55,7 +55,7 @@ test('the home offers the activity modules and the footer links to About and Leg
     /* The shared footer carries the legal pages and nothing else. The
        reader's settings — the data reset included — live in the ⚙️ drawer,
        so there is only ONE place to change them: the footer does not repeat
-       a link to the settings pages (datos/, progreso/). */
+       no link to a settings page. */
     const links = page.locator('footer[data-suite-footer] a');
     await expect(links.first()).toBeVisible();
     const hrefs = await links.evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')));
@@ -66,7 +66,7 @@ test('the home offers the activity modules and the footer links to About and Leg
     expect(errors).toEqual([]);
   });
 
-test('the settings page applies the font size and keeps it after a reload',
+test('the settings drawer applies the font size and keeps it after a reload',
   async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('./');
@@ -81,32 +81,6 @@ test('the settings page applies the font size and keeps it after a reload',
     // localStorage when the app boots.
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-a11y-text', 'large');
-
-    expect(errors).toEqual([]);
-  });
-
-test('the personal-data page saves the data, and the progress page offers a backup file',
-  async ({ page }) => {
-    const errors = watchErrors(page);
-    await page.goto('./datos/');
-
-    await page.locator('#inputOwnAddress').fill('Calle de prueba 12');
-    await page.locator('#btnSaveMyDetails').click();
-    await expect(page.locator('#feedbackMyDetails')).not.toBeEmpty();
-
-    // "Mis Datos" feeds the activity of the same name, so the address has to
-    // be in the storage of the app.
-    const details = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('routime:my-details') || '{}'));
-    expect(details.ownAddress).toBe('Calle de prueba 12');
-
-    await page.goto('./progreso/');
-    // The backup is the only way to keep the progress when the browser is
-    // cleaned: it must be a JSON file with the progress inside.
-    const downloadPromise = page.waitForEvent('download');
-    await page.locator('#btnExportar').click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe('Routime-progress.json');
 
     expect(errors).toEqual([]);
   });
