@@ -6,7 +6,7 @@
 
   App.i18n.register({
     "pageTitle": "About the app",
-    "backToCover": "Teclatlon menu",
+    "backToCover": "Routime menu",
     "tagline": "An app for autonomy.",
     "lead1": "Routime is an ",
     "leadStrong": "occupational therapy web app",

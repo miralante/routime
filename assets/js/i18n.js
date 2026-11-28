@@ -33,7 +33,7 @@
   var DICT = {
     es: {
       core: {
-        back: 'Menú de Teclatlon',
+        back: 'Menú de Routime',
         backToMenu: 'Volver al menú',
         playAgain: 'Jugar otra vez',
         next: '→',
@@ -62,7 +62,7 @@
     },
     en: {
       core: {
-        back: 'Teclatlon menu',
+        back: 'Routime menu',
         backToMenu: 'Back to menu',
         playAgain: 'Play again',
         next: '→',
