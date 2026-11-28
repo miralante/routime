@@ -3,20 +3,20 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-memoria);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.consigna { font-size: var(--texto-grande); }
+.brief { font-size: var(--texto-grande); }
 
-.escena {
+.scene {
   display: flex;
   gap: var(--espacio);
   justify-content: center;
@@ -28,37 +28,37 @@
   margin: 0 auto;
 }
 
-.escena.en-fila { flex-direction: row; }
-.escena.en-columna { flex-direction: column; }
+.scene.in-row { flex-direction: row; }
+.scene.in-column { flex-direction: column; }
 
-.objeto { min-width: 100px; min-height: 100px; font-size: 56px; background: var(--color-fondo); border: 3px solid var(--color-borde); font-family: inherit; cursor: pointer; }
+.object { min-width: 100px; min-height: 100px; font-size: 56px; background: var(--color-fondo); border: 3px solid var(--color-borde); font-family: inherit; cursor: pointer; }
 
-.objeto:not(:disabled):hover { border-color: var(--mod-memoria); }
+.object:not(:disabled):hover { border-color: var(--mod-memoria); }
 
-.objeto.correcta {
+.object.correct {
   border-color: var(--color-acierto);
   background: var(--color-acierto-suave);
 }
 
-.objeto.animo {
+.object.encourage {
   border-color: var(--color-animo);
   background: var(--color-animo-suave);
 }
 
 /* Objetivo marcado tras el segundo fallo */
-.objeto.sugerida {
+.object.suggested {
   border-color: var(--mod-memoria);
   box-shadow: 0 0 0 4px var(--mod-memoria-suave);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #pantallaFinal { padding-top: 48px; }
 
 #pantallaFinal .btn { align-self: center; min-width: 280px; }
 
 @media (max-width: 480px) {
-  .objeto { min-width: 80px; min-height: 80px; font-size: 44px; }
+  .object { min-width: 80px; min-height: 80px; font-size: 44px; }
 
 #pantallaFinal .transferencia {
   margin: 8px auto 24px;

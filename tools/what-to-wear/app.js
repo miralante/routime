@@ -54,11 +54,11 @@
       /* What the person is wearing for this weather: the right clothes go in the list. */
       mochilaEl.innerHTML = '';
       var title = document.createElement('p');
-      title.className = 'mochila-titulo';
+      title.className = 'backpack-title';
       title.textContent = App.i18n.t('mochilaTitulo');
       mochilaEl.appendChild(title);
       var empty = document.createElement('p');
-      empty.className = 'mochila-vacia';
+      empty.className = 'backpack-empty';
       empty.textContent = App.i18n.t('mochilaVacia');
       mochilaEl.appendChild(empty);
       var buttons = [];
@@ -67,14 +67,14 @@
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.texto;
         btn.addEventListener('click', function () {
           /* The hint points back to the situation already on screen. */
           if (op.isCorrect) {
             empty.remove();
             var chip = document.createElement('span');
-            chip.className = 'mochila-item';
+            chip.className = 'backpack-item';
             chip.textContent = op.texto;
             mochilaEl.appendChild(chip);
           }

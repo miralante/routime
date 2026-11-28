@@ -51,7 +51,7 @@
       App.utils.shuffle(currentLevel.categorias).forEach(function (categoria) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn btn-opcion caja';
+        btn.className = 'btn btn-option box';
         btn.textContent = categoria;
         btn.addEventListener('click', function () {
           play.attempt(categoria === item.categoria, {

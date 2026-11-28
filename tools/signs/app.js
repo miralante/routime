@@ -95,7 +95,7 @@
         if (chosen === pair) {
           pair.tile.classList.add('is-matched');
           pair.tile.disabled = true;
-          pair.button.classList.add('correcta');
+          pair.button.classList.add('correct');
           pair.button.disabled = true;
           matched += 1;
           App.feedback.success(feedbackEl);
@@ -108,7 +108,7 @@
         }
         /* A pair that does not go together: encouragement and the hint, no punishment. */
         misses += 1;
-        pair.button.classList.add('animo');
+        pair.button.classList.add('encourage');
         App.feedback.encourage(feedbackEl);
         showHint(misses > 1
           ? App.i18n.t('explicacionIncorrectaA') + chosen.item.options[chosen.item.correcta] + '.'
@@ -130,7 +130,7 @@
       App.utils.shuffle(pairs.slice()).forEach(function (pair) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = pair.item.options[pair.item.correcta];
         btn.addEventListener('click', function () { if (!btn.disabled) chooseMeaning(pair); });
         pair.button = btn;

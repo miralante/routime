@@ -58,7 +58,7 @@
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.text;
         btn.addEventListener('click', function () {
           /* Socratic hint for the option chosen: why it is not right and a clue toward the right one. */

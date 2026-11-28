@@ -116,13 +116,13 @@
       var media = document.createElement('div');
       media.className = 'routine-card-media';
       var picto = document.createElement('span');
-      picto.className = 'picto';
+      picto.className = 'pictogram';
       picto.setAttribute('aria-hidden', 'true');
       picto.textContent = rutina.picto;
       media.appendChild(picto);
 
       var cuerpo = document.createElement('div');
-      cuerpo.className = 'routine-card-cuerpo';
+      cuerpo.className = 'routine-card-body';
 
       var name = document.createElement('span');
       name.className = 'name';
@@ -136,9 +136,9 @@
         var progress = document.createElement('div');
         progress.className = 'routine-card-progress';
         var barra = document.createElement('div');
-        barra.className = 'routine-card-barra';
+        barra.className = 'routine-card-bar';
         var barraFill = document.createElement('span');
-        barraFill.className = 'routine-card-barra-fill';
+        barraFill.className = 'routine-card-bar-fill';
         barraFill.style.width = ((done / total) * 100) + '%';
         barra.appendChild(barraFill);
         var status = document.createElement('span');
@@ -151,7 +151,7 @@
       }
 
       var acciones = document.createElement('div');
-      acciones.className = 'routine-card-acciones';
+      acciones.className = 'routine-card-actions';
 
       var btnAccion = document.createElement('button');
       btnAccion.type = 'button';
@@ -163,7 +163,7 @@
           + ': ' + rutina.name);
         btnAccion.addEventListener('click', function () { openRoutine(rutina); });
       } else {
-        btnAccion.className = 'btn-ordenar-rutina';
+        btnAccion.className = 'btn-sort-routine';
         btnAccion.textContent = App.i18n.t('btnOrder');
         btnAccion.setAttribute('aria-label', App.i18n.t('btnOrder') + ': ' + rutina.name);
         btnAccion.addEventListener('click', function () { openOrder(rutina); });
@@ -229,8 +229,8 @@
     orderScreen.classList.add('hidden');
     menuScreen.classList.toggle('hidden', propias);
     freeListScreen.classList.toggle('hidden', !propias);
-    predefinedTab.classList.toggle('activa', !propias);
-    ownTab.classList.toggle('activa', propias);
+    predefinedTab.classList.toggle('active', !propias);
+    ownTab.classList.toggle('active', propias);
     predefinedTab.setAttribute('aria-selected', String(!propias));
     ownTab.setAttribute('aria-selected', String(propias));
     if (propias) {
@@ -253,7 +253,7 @@
     section.appendChild(heading);
 
     var descripcion = document.createElement('p');
-    descripcion.className = 'instruccion';
+    descripcion.className = 'instruction-text';
     descripcion.textContent = App.i18n.t('freeListsDescription');
     section.appendChild(descripcion);
 
@@ -266,13 +266,13 @@
     var media = document.createElement('div');
     media.className = 'routine-card-media';
     var picto = document.createElement('span');
-    picto.className = 'picto';
+    picto.className = 'pictogram';
     picto.setAttribute('aria-hidden', 'true');
     picto.textContent = '📝';
     media.appendChild(picto);
 
     var cuerpo = document.createElement('div');
-    cuerpo.className = 'routine-card-cuerpo';
+    cuerpo.className = 'routine-card-body';
     var name = document.createElement('span');
     name.className = 'name';
     name.textContent = App.i18n.t('freeListCardName');
@@ -283,7 +283,7 @@
     cuerpo.appendChild(descripcionTarjeta);
 
     var acciones = document.createElement('div');
-    acciones.className = 'routine-card-acciones';
+    acciones.className = 'routine-card-actions';
     var btnAccion = document.createElement('button');
     btnAccion.type = 'button';
     btnAccion.className = 'btn btn-start';
@@ -319,13 +319,13 @@
 
     currentRoutine.steps.forEach(function (paso, i) {
       var li = document.createElement('li');
-      li.className = 'paso' +
+      li.className = 'step' +
         (done[i] ? ' done' : '') +
         (i === current ? ' current' : '');
 
       var picto = (typeof paso.picto === 'string' && /^\.{1,2}\//.test(paso.picto))
-        ? '<img class="picto" src="' + paso.picto + '" alt="" aria-hidden="true" loading="lazy" decoding="async">'
-        : '<span class="picto" aria-hidden="true">' + paso.picto + '</span>';
+        ? '<img class="pictogram" src="' + paso.picto + '" alt="" aria-hidden="true" loading="lazy" decoding="async">'
+        : '<span class="pictogram" aria-hidden="true">' + paso.picto + '</span>';
       var text = '<span class="text">' + escapeHtml(paso.text) + '</span>';
       var hechoBtn = '<button type="button" class="btn btn-done"' +
         (i === current ? '' : ' disabled') + '>' +
@@ -434,7 +434,7 @@
     currentOrder.slots.forEach(function (idPaso, i) {
       var li = document.createElement('li');
       var filled = idPaso !== null;
-      li.className = 'slot-orden' + (filled ? ' filled' : '') + (i === sel ? ' selected' : '') +
+      li.className = 'slot-order' + (filled ? ' filled' : '') + (i === sel ? ' selected' : '') +
         (currentOrder.hintSlot === i ? ' pista' : '');
       li.dataset.slotIndex = i;
       li.setAttribute('role', 'button');
@@ -453,7 +453,7 @@
           App.i18n.t('ariaSlotFilled').replace('{n}', i + 1).replace('{text}', paso.text)
         );
         var picto = document.createElement('span');
-        picto.className = 'slot-picto';
+        picto.className = 'slot-pictogram';
         picto.setAttribute('aria-hidden', 'true');
         picto.textContent = paso.picto;
         li.appendChild(picto);
@@ -466,7 +466,7 @@
           'aria-label', App.i18n.t('ariaSlotEmpty').replace('{n}', i + 1)
         );
         var hint = document.createElement('span');
-        hint.className = 'slot-vacio-hint';
+        hint.className = 'slot-empty-hint';
         hint.setAttribute('aria-hidden', 'true');
         hint.textContent = '?';
         li.appendChild(hint);
@@ -490,19 +490,19 @@
       var paso = rutina.steps[idPaso];
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'paso-available';
+      btn.className = 'step-available';
       btn.dataset.pasoId = idPaso;
       btn.setAttribute(
         'aria-label',
         App.i18n.t('ariaStepAvailable').replace('{text}', paso.text)
       );
       var p = document.createElement('span');
-      p.className = 'paso-available-picto';
+      p.className = 'step-available-pictogram';
       p.setAttribute('aria-hidden', 'true');
       p.textContent = paso.picto;
       btn.appendChild(p);
       var t = document.createElement('span');
-      t.className = 'paso-available-text';
+      t.className = 'step-available-text';
       t.textContent = paso.text;
       btn.appendChild(t);
       btn.addEventListener('click', function () {
@@ -545,7 +545,7 @@
       if (!datos.activo) return;
       suppressDragClick = true;
       var destino = document.elementFromPoint(e.clientX, e.clientY);
-      var slot = destino && destino.closest ? destino.closest('.slot-orden') : null;
+      var slot = destino && destino.closest ? destino.closest('.slot-order') : null;
       if (slot) dropStepInSlot(datos.origen, Number(slot.dataset.slotIndex));
       setTimeout(function () { suppressDragClick = false; }, 0);
     });
@@ -923,7 +923,7 @@
       info.appendChild(count);
 
       var acciones = document.createElement('div');
-      acciones.className = 'saved-list-acciones';
+      acciones.className = 'saved-list-actions';
       var btnPractice = document.createElement('button');
       btnPractice.type = 'button';
       btnPractice.className = 'btn btn-start';

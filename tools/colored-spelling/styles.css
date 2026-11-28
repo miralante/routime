@@ -8,14 +8,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-lenguaje);
 }
 
 
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio); }
 
-.word-picto { line-height: 1.1; }
+.word-pictogram { line-height: 1.1; }
 
 /* Pista visible (1ª letra de cada palabra, resto '_') y, tras
    Comprobar, azulejos coloreados carácter a carácter. */
@@ -93,7 +93,7 @@
 
 .action-row .btn { min-width: 200px; }
 
-.explicacion {
+.explanation-box {
   margin-top: var(--espacio);
   background: var(--mod-lenguaje-suave);
   border-radius: var(--radio);

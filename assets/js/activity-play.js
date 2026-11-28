@@ -133,17 +133,17 @@
       if (!box) {
         box = document.createElement('div');
         box.id = collectId;
-        box.className = 'mochila';
+        box.className = 'backpack';
         box.setAttribute('aria-live', 'polite');
         var title = document.createElement('p');
-        title.className = 'mochila-titulo';
+        title.className = 'backpack-title';
         title.textContent = App.i18n.t('core.collectTitle');
         box.appendChild(title);
         var host = control.parentNode;
         if (host && host.parentNode) host.parentNode.insertBefore(box, host);
       }
       var chip = document.createElement('span');
-      chip.className = 'mochila-item';
+      chip.className = 'backpack-item';
       chip.textContent = control.textContent;
       box.appendChild(chip);
     }
@@ -151,7 +151,7 @@
     function clearCollect() {
       var box = document.getElementById(collectId);
       if (!box) return;
-      var chips = box.querySelectorAll('.mochila-item');
+      var chips = box.querySelectorAll('.backpack-item');
       for (var i = 0; i < chips.length; i += 1) chips[i].remove();
     }
 
@@ -199,7 +199,7 @@
       if (solved) return;
       if (correct) {
         solved = true;
-        if (info.control) info.control.classList.add('correcta');
+        if (info.control) info.control.classList.add('correct');
         if (info.control) App.feedback.markCorrect(info.control, controls);
         if (info.control) collectChoice(info.control);
         else controls.forEach(function (c) { c.disabled = true; });
@@ -226,7 +226,7 @@
       attempts += 1;
       if (!replaying) App.reinforce.add('q' + idx, current);
       if (info.control) {
-        info.control.classList.add('animo');
+        info.control.classList.add('encourage');
         info.control.disabled = true;
       }
       if (el.feedback) App.feedback.encourage(el.feedback);

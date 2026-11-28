@@ -219,11 +219,11 @@
     var idx = Number(e.currentTarget.dataset.idx);
     if (firstSel === -1) {
       firstSel = idx;
-      e.currentTarget.classList.add('sel');
+      e.currentTarget.classList.add('selected');
       return;
     }
     if (firstSel === idx) {
-      e.currentTarget.classList.remove('sel');
+      e.currentTarget.classList.remove('selected');
       firstSel = -1;
       return;
     }
@@ -231,8 +231,8 @@
   }
 
   function clearSelection() {
-    var sel = boardEl.querySelector('.sel');
-    if (sel) sel.classList.remove('sel');
+    var sel = boardEl.querySelector('.selected');
+    if (sel) sel.classList.remove('selected');
     firstSel = -1;
   }
 

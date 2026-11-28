@@ -23,41 +23,41 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <div class="routine-tabs" role="tablist" aria-label="Secciones de rutinas">
-      <button type="button" class="routine-tab activa" id="predefinedTab" role="tab" aria-selected="true" aria-controls="menuScreen" data-i18n="predefinedTab">Rutinas predefinidas</button>
+      <button type="button" class="routine-tab active" id="predefinedTab" role="tab" aria-selected="true" aria-controls="menuScreen" data-i18n="predefinedTab">Rutinas predefinidas</button>
       <button type="button" class="routine-tab" id="ownTab" role="tab" aria-selected="false" aria-controls="freeListScreen" data-i18n="ownTab">Mis listas</button>
     </div>
 
     <!-- Routine menu -->
-    <section id="menuScreen" class="pila">
+    <section id="menuScreen" class="stack-list">
       <div id="routinesList" class="routines-list"></div>
     </section>
 
     <!-- Vista de una rutina -->
-    <section id="routineScreen" class="hidden pila">
+    <section id="routineScreen" class="hidden stack-list">
       <h2 id="routineTitle" class="centered"></h2>
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
       </div>
-      <ol id="stepsList" class="pila"></ol>
+      <ol id="stepsList" class="stack-list"></ol>
       <div class="feedback" id="feedback" aria-live="polite"></div>
     </section>
 
     <!-- Ordenar steps de una rutina -->
-    <section id="orderScreen" class="hidden pila">
+    <section id="orderScreen" class="hidden stack-list">
       <h2 id="orderTitle" class="centered"></h2>
-      <p class="instruccion centered" id="orderInstruction" data-i18n="orderInstruction">Toca los steps en el orden correct, de primero a último.</p>
+      <p class="instruction-text centered" id="orderInstruction" data-i18n="orderInstruction">Toca los steps en el orden correct, de primero a último.</p>
 
-      <div class="orden-dos-columnas">
-        <div class="orden-col orden-col-tu">
-          <p class="etiqueta centered" data-i18n="labelYourOrder">Tu orden</p>
+      <div class="order-two-columns">
+        <div class="order-col order-col-your">
+          <p class="tag centered" data-i18n="labelYourOrder">Tu orden</p>
           <ol id="slotsList" class="slots-stack"></ol>
           <div class="move-slot-bar" role="group" aria-label="Mover el slot selected">
             <button type="button" class="btn-arrow-slot btn-move-slot-up" id="btnMoveStepUp" aria-label="Subir el paso selected" disabled>↑</button>
             <button type="button" class="btn-arrow-slot btn-move-slot-down" id="btnMoveStepDown" aria-label="Bajar el paso selected" disabled>↓</button>
           </div>
         </div>
-        <div class="orden-col orden-col-steps">
-          <p class="etiqueta centered" data-i18n="labelAvailableSteps">Pasos</p>
+        <div class="order-col order-col-steps">
+          <p class="tag centered" data-i18n="labelAvailableSteps">Pasos</p>
           <div id="availableStepsList" class="available-stack"></div>
         </div>
       </div>
@@ -71,9 +71,9 @@
     </section>
 
     <!-- Crea tu lista libre -->
-    <section id="freeListScreen" class="hidden pila" role="tabpanel" aria-labelledby="ownTab">
+    <section id="freeListScreen" class="hidden stack-list" role="tabpanel" aria-labelledby="ownTab">
       <h2 data-i18n="freeListTitle">📝 Crea tu lista</h2>
-      <p class="instruccion centered" data-i18n="freeListInstruction">Escribe las cosas de tu lista. Tú decides el orden.</p>
+      <p class="instruction-text centered" data-i18n="freeListInstruction">Escribe las cosas de tu lista. Tú decides el orden.</p>
       <p class="transferencia centered" data-i18n="freeListTransfer"></p>
 
       <div id="editingNotice" class="editing-notice hidden">
@@ -81,7 +81,7 @@
         <button type="button" class="btn-cancel-edit" id="btnCancelEdit" data-i18n="btnCancelEdit">Cancelar edición</button>
       </div>
 
-      <ul id="currentListItems" class="lista-items-current"></ul>
+      <ul id="currentListItems" class="list-items-current"></ul>
 
       <div class="add-item-row">
         <input type="text" id="inputNewItem" class="input-list" maxlength="60" autocomplete="off">
@@ -93,8 +93,8 @@
         <button type="button" class="btn btn-secondary" id="btnClearList" data-i18n="btnClearList" data-i18n-aria="ariaVaciarLista">🗑️ Vaciar</button>
       </div>
 
-      <div id="nameList" class="name-list hidden pila">
-        <label for="inputListName" class="instruccion centered" data-i18n="promptListName">¿Cómo quieres llamar a tu lista?</label>
+      <div id="nameList" class="name-list hidden stack-list">
+        <label for="inputListName" class="instruction-text centered" data-i18n="promptListName">¿Cómo quieres llamar a tu lista?</label>
         <input id="inputListName" class="input-list-name" type="text" maxlength="30" autocomplete="off" data-i18n-aria="ariaNombreLista">
         <div class="row centered">
           <button type="button" class="btn" id="btnConfirmSaveList" data-i18n="btnConfirmSaveList">✅ Guardar</button>
@@ -107,8 +107,8 @@
     </section>
 
     <!-- Rutina completada -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">🎉</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="routineCompletedTitle">¡Rutina completada!</h2>
       <p id="resumenFinal"></p>
       <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>

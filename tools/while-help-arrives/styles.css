@@ -4,35 +4,35 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 2 activities ---- */
-.tarjeta-actividad { position: relative; color: var(--color-texto); }
-.tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
-.tarjeta-actividad .picto { font-size: 48px; }
-.tarjeta-actividad .nombre { font-weight: 800; font-size: var(--texto-base); }
-.tarjeta-actividad .detalle { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
-.tarjeta-actividad .marca { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
+.card-tile-activity { position: relative; color: var(--color-texto); }
+.card-tile-activity:hover { border-color: var(--mod-secuencia); }
+.card-tile-activity .pictogram { font-size: 48px; }
+.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
+.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
+.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
 
 /* ---- Actividad 1: ¿Qué hago ahora? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
 
 
-.pregunta { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-texto-suave); }
 
 /* ---- Actividad 2: ordena los pasos (motor de ordenar) ---- */
 
-.etiqueta { color: var(--color-texto-suave); margin-top: var(--espacio); }
+.tag { color: var(--color-texto-suave); margin-top: var(--espacio); }
 
-.pila-secuencia, .pila-disponibles {
+.stack-sequence, .stack-available {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -41,27 +41,27 @@
 
 .slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--texto-pequeno); font-weight: 700; text-align: center; color: var(--color-texto-suave); }
 
-.slot.lleno {
+.slot.full {
   border-style: solid;
   border-color: var(--color-acierto);
   background: var(--color-acierto-suave);
   color: var(--color-texto);
 }
 
-.tarea-btn { color: var(--color-texto); }
+.task-btn { color: var(--color-texto); }
 
-.tarea-picto { font-size: 32px; }
+.task-pictogram { font-size: 32px; }
 
-.tarea-texto {
+.task-text {
   font-size: var(--texto-pequeno);
   font-weight: 700;
   text-align: center;
   line-height: 1.2;
 }
 
-.tarea-btn.colocada { opacity: 0.35; }
+.task-btn.placed { opacity: 0.35; }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #pantallaFinal { padding-top: 48px; }
 

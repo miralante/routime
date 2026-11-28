@@ -8,15 +8,15 @@
    Sin --texto-sobre-acento el boton salia con el texto claro del tema
    sobre el rosa claro: 1.81:1, dos veces por debajo del minimo. El
    mismo patron ya lo usa tools/word-search/styles.css. */
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-lenguaje);
   color: var(--texto-sobre-acento);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -25,21 +25,21 @@
 
 
 
-.caja {
+.box {
   flex: 1;
   min-height: 88px;
   font-size: var(--texto-grande);
 }
 
-.caja.correcta {
+.box.correct {
   background: var(--color-acierto);
 }
 
-.caja.animo {
+.box.encourage {
   background: var(--color-animo);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

@@ -191,7 +191,7 @@
       li.setAttribute('data-locale', loc);
       if (loc === active) li.setAttribute('aria-selected', 'true');
       li.innerHTML = '<span class="locale-picker-sigla">' + loc.toUpperCase() + '</span>' +
-                     '<span class="locale-picker-nombre">' + label + '</span>';
+                     '<span class="locale-picker-name">' + label + '</span>';
       panel.appendChild(li);
     });
 

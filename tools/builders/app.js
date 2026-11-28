@@ -50,7 +50,7 @@
   var sizeCurrent = DATA.tamanos[0];
   var blockSelected = null;
   var modeErase = false;
-  var cells = [];                 /* elementos .celda en orden row*cols+col */
+  var cells = [];                 /* elementos .cell en orden row*cols+col */
   var gridState = [];              /* matriz de null | id de bloque */
   var enPartida = false;
   var pistasListo = 0;             /* pulsaciones de ¡Listo! con modelo incompleto */
@@ -80,7 +80,7 @@
     DATA.tamanos.forEach(function (t) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-modo';
+      btn.className = 'btn btn-mode';
       btn.textContent = App.i18n.t('tam' + capitalize(t.id)) + ' · ' + t.cols + '×' + t.rows;
       btn.addEventListener('click', function () {
         sizeCurrent = t;
@@ -99,27 +99,27 @@
     DATA.plantillas.forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'tarjeta-plantilla';
+      btn.className = 'card-tile-template';
       btn.setAttribute('aria-label', App.i18n.t(p.name));
 
       /* Vista previa: SIEMPRE la matriz completa (antes se truncaba a
          6×4 y las plantillas grandes salían descolocadas) */
       var preview = document.createElement('div');
-      preview.className = 'preview-plantilla';
+      preview.className = 'preview-template';
       preview.style.gridTemplateColumns = 'repeat(' + p.gridSize.cols + ', 1fr)';
       preview.style.width = '96px';
       preview.style.height = Math.round(96 * p.gridSize.rows / p.gridSize.cols) + 'px';
       for (var i = 0; i < p.gridSize.rows; i++) {
         for (var j = 0; j < p.gridSize.cols; j++) {
           var cell = document.createElement('div');
-          cell.className = 'celda';
-          if (p.matriz[i] && p.matriz[i][j]) cell.classList.add('bloque-' + p.matriz[i][j]);
+          cell.className = 'cell';
+          if (p.matriz[i] && p.matriz[i][j]) cell.classList.add('block-' + p.matriz[i][j]);
           preview.appendChild(cell);
         }
       }
 
       var name = document.createElement('span');
-      name.className = 'name-plantilla';
+      name.className = 'name-template';
       name.textContent = App.i18n.t(p.name);
 
       btn.appendChild(preview);
@@ -146,7 +146,7 @@
       gridState[i] = [];
       for (var j = 0; j < cols(); j++) {
         var cell = document.createElement('div');
-        cell.className = 'celda sin-bloque';
+        cell.className = 'cell sin-block';
         cell.setAttribute('role', 'gridcell');
         cell.setAttribute('tabindex', '0');
         cell.dataset.row = i;
@@ -193,18 +193,18 @@
   }
 
   function updateCellVisual(cell, blockId) {
-    cell.className = 'celda';
+    cell.className = 'cell';
     if (blockId) {
-      cell.classList.add('con-bloque', 'bloque-' + blockId);
+      cell.classList.add('with-block', 'block-' + blockId);
       cell.setAttribute('aria-label',
         App.i18n.t('celdaConBloque').replace('{bloque}', nameBlock(blockId)));
     } else if (cell.dataset.bloquePlantilla) {
       /* Ghost: the target block dimmed, to show which one goes here */
-      cell.classList.add('fantasma', 'bloque-' + cell.dataset.bloquePlantilla);
+      cell.classList.add('ghost', 'block-' + cell.dataset.bloquePlantilla);
       cell.setAttribute('aria-label',
         App.i18n.t('celdaFantasma').replace('{bloque}', nameBlock(cell.dataset.bloquePlantilla)));
     } else {
-      cell.classList.add('sin-bloque');
+      cell.classList.add('sin-block');
       cell.setAttribute('aria-label', App.i18n.t('celdaVacia'));
     }
   }
@@ -257,7 +257,7 @@
     DATA.bloques.forEach(function (block) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'bloque-btn bloque-' + block.id;
+      btn.className = 'block-btn block-' + block.id;
       btn.dataset.bloqueId = block.id;
       btn.setAttribute('aria-label', nameBlock(block.id));
       btn.setAttribute('role', 'radio');
@@ -265,14 +265,14 @@
       btn.addEventListener('click', function () { selectBlock(block, btn); });
       blocksEl.appendChild(btn);
     });
-    selectBlock(DATA.bloques[0], blocksEl.querySelector('.bloque-btn'));
+    selectBlock(DATA.bloques[0], blocksEl.querySelector('.block-btn'));
   }
 
   function selectBlock(block, btn) {
     blockSelected = block;
     modeErase = false;
-    $('#btnErase').classList.remove('modo-borrar-activo');
-    var botones = blocksEl.querySelectorAll('.bloque-btn');
+    $('#btnErase').classList.remove('mode-delete-active');
+    var botones = blocksEl.querySelectorAll('.block-btn');
     botones.forEach(function (b) {
       b.classList.remove('selected');
       b.setAttribute('aria-checked', 'false');
@@ -288,14 +288,14 @@
     modeErase = !modeErase;
     if (modeErase) {
       blockSelected = null;
-      $('#btnErase').classList.add('modo-borrar-activo');
-      var botones = blocksEl.querySelectorAll('.bloque-btn');
+      $('#btnErase').classList.add('mode-delete-active');
+      var botones = blocksEl.querySelectorAll('.block-btn');
       botones.forEach(function (b) {
         b.classList.remove('selected');
         b.setAttribute('aria-checked', 'false');
       });
     } else {
-      $('#btnErase').classList.remove('modo-borrar-activo');
+      $('#btnErase').classList.remove('mode-delete-active');
     }
   });
 
@@ -387,7 +387,7 @@
         var clave = pistasListo === 1 ? 'pistaPlantilla1' : 'pistaPlantilla2';
         feedbackEl.textContent = App.i18n.t(clave);
         if (pistasListo >= 2) {
-          faltan.forEach(function (c) { c.classList.add('atencion'); });
+          faltan.forEach(function (c) { c.classList.add('attention'); });
         }
         return;
       }
@@ -434,11 +434,11 @@ $('#transferencia').textContent = '';
     for (var i = 0; i < rows(); i++) {
       for (var j = 0; j < cols(); j++) {
         var miniCell = document.createElement('div');
-        miniCell.className = 'celda';
+        miniCell.className = 'cell';
         if (gridState[i][j]) {
-          miniCell.classList.add('bloque-' + gridState[i][j]);
+          miniCell.classList.add('block-' + gridState[i][j]);
         } else {
-          miniCell.classList.add('sin-bloque');
+          miniCell.classList.add('sin-block');
         }
         viewThumb.appendChild(miniCell);
       }

@@ -1,29 +1,29 @@
 /* Education and Good Manners activity styles
  * Module accent: Emotions (--mod-emocional). Tokens from tokens.css.
- * Reuses the .escenario / .btn-opcion / .feedback / .progress-bar
+ * Reuses the .stage / .btn-option / .feedback / .progress-bar
  * patterns from tools/good-manners/styles.css for visual coherence within
  * the same module. Only one new class (personaje label) is added here.
  */
 
-.btn-nivel {
+.btn-level {
   width: 100%;
   max-width: 300px;
   margin: var(--espacio) auto;
 }
 
 
-.escenario { background: var(--mod-emocional-suave); padding: calc(var(--espacio) * 2); margin: calc(var(--espacio) * 2) 0; border-left: 5px solid var(--mod-emocional); }
+.stage { background: var(--mod-emocional-suave); padding: calc(var(--espacio) * 2); margin: calc(var(--espacio) * 2) 0; border-left: 5px solid var(--mod-emocional); }
 
 
 
-.mensaje-dialogos .personaje {
+.message-dialogs .character {
   margin: 0;
   font-size: var(--texto-pequeno);
   color: var(--color-texto-suave);
   font-weight: 600;
 }
 
-.mensaje-dialogos p:not(.personaje) {
+.message-dialogs p:not(.character) {
   margin: 0;
   font-size: var(--texto-base);
   font-weight: 500;
@@ -35,7 +35,7 @@
   50% { opacity: 0.7; }
 }
 
-.pregunta {
+.question-prompt {
   text-align: center;
   margin: calc(var(--espacio) * 2) 0;
   font-size: var(--texto-base);
@@ -43,25 +43,25 @@
 }
 
 
-.btn-opcion { padding: calc(var(--espacio) * 1.5); border: 2px solid var(--color-borde); background: white; cursor: pointer; transition: all 0.2s ease; }
+.btn-option { padding: calc(var(--espacio) * 1.5); border: 2px solid var(--color-borde); background: white; cursor: pointer; transition: all 0.2s ease; }
 
-.btn-opcion:hover,
-.btn-opcion:focus {
+.btn-option:hover,
+.btn-option:focus {
   border-color: var(--mod-emocional);
   background: var(--mod-emocional-suave);
 }
 
-.btn-opcion.correcta {
+.btn-option.correct {
   background: var(--color-acierto);
   border-color: var(--color-acierto);
   color: var(--texto-sobre-acierto);
 }
 
-.btn-opcion.error {
+.btn-option.error {
   opacity: 0.6;
 }
 
-.instruccion {
+.instruction-text {
   text-align: center;
   font-size: var(--texto-base);
   margin: var(--espacio) auto;
@@ -75,13 +75,13 @@
 
 .feedback { min-height: 60px; padding: var(--espacio); margin: var(--espacio) 0; border-radius: var(--radio); font-size: var(--texto-base); line-height: 1.5; }
 
-.feedback.acierto {
+.feedback.success {
   background: rgba(76, 175, 80, 0.1);
   color: var(--color-acierto);
   border: 2px solid var(--color-acierto);
 }
 
-.feedback.animo {
+.feedback.encourage {
   background: rgba(255, 193, 7, 0.1);
   color: var(--color-animo);
   border: 2px solid var(--color-animo);
@@ -89,7 +89,7 @@
 
 
 
-.total-estrellas {
+.total-stars {
   text-align: center;
   font-size: var(--texto-base);
   color: var(--color-texto-suave);

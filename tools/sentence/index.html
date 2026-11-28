@@ -22,25 +22,25 @@
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">&starf; 0</span>
 
-    <section id="startScreen" class="hidden pila centered">
+    <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruccion" data-i18n="instruccion">Pulsa Jugar para empezar.</p>
+        <p class="instruction-text" data-i18n="instruccion">Pulsa Jugar para empezar.</p>
       </div>
-      <button type="button" class="btn btn-principal" id="btnPlay">
+      <button type="button" class="btn btn-primary" id="btnPlay">
         <span data-i18n="btnJugar">Jugar!</span>
       </button>
     </section>
 
-    <section id="gameScreen" class="hidden pila centered">
+    <section id="gameScreen" class="hidden stack-list centered">
 
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText"></span>
-        <span class="dificultad" id="level"></span>
+        <span class="difficulty" id="level"></span>
       </div>
       <div class="card centered stack">
         <p id="fraseTexto" class="frase-text"></p>
-        <p id="preguntaTexto" class="pregunta-text"></p>
+        <p id="preguntaTexto" class="question-text"></p>
       </div>
       <div class="options stack" id="options"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
@@ -50,8 +50,8 @@
       <button type="button" class="btn hidden" id="btnNext">Siguiente &#8594;</button>
     </section>
 
-      <section id="endScreen" class="hidden centered pila" aria-live="polite">
-        <div class="emoji-grande" aria-hidden="true">&#x1F38A;</div>
+      <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+        <div class="emoji-large" aria-hidden="true">&#x1F38A;</div>
         <h2>Ronda completada!</h2>
         <p id="endSummary"></p>
         <p class="transferencia">Sigue praticando para aprender mas.</p>

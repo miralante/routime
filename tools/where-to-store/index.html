@@ -23,26 +23,26 @@
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">&starf; 0</span>
 
-    <section id="startScreen" class="hidden pila centered">
-      <div class="fila centered-fila">
-        <p class="instruccion" data-i18n="instruccion">Pulsa Jugar para empezar.</p>
+    <section id="startScreen" class="hidden stack-list centered">
+      <div class="row centered-row">
+        <p class="instruction-text" data-i18n="instruccion">Pulsa Jugar para empezar.</p>
       </div>
-      <button type="button" class="btn btn-principal" id="btnPlay">
+      <button type="button" class="btn btn-primary" id="btnPlay">
         <span data-i18n="btnJugar">Jugar!</span>
       </button>
     </section>
 
-    <section id="gameScreen" class="hidden pila centered">
+    <section id="gameScreen" class="hidden stack-list centered">
 
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText"></span>
-        <span class="dificultad" id="level"></span>
+        <span class="difficulty" id="level"></span>
       </div>
       <div class="card centered stack">
         <div class="item-row">
-          <span id="itemPicto" class="picto-grande"></span>
-          <span id="itemPalabra" class="palabra-item"></span>
+          <span id="itemPicto" class="pictogram-large"></span>
+          <span id="itemPalabra" class="word-item"></span>
         </div>
       </div>
       <div class="boxes-grid" id="cajas"></div>
@@ -54,7 +54,7 @@
       <button type="button" class="btn btn-secondary" id="btnVerTodas" data-i18n="verTodas">Ver todos los objetos</button>
     </section>
 
-      <section id="allScreen" class="hidden pila" aria-live="polite">
+      <section id="allScreen" class="hidden stack-list" aria-live="polite">
         <div class="row centered-row">
           <button type="button" class="btn btn-secondary" id="btnVolverTodas" data-i18n="volverLista">← Volver</button>
         </div>
@@ -62,8 +62,8 @@
         <div id="allList"></div>
       </section>
 
-      <section id="endScreen" class="hidden centered pila" aria-live="polite">
-        <div class="emoji-grande" aria-hidden="true">&#x1F38A;</div>
+      <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+        <div class="emoji-large" aria-hidden="true">&#x1F38A;</div>
         <h2>Ronda completada!</h2>
         <p id="endSummary"></p>
         <p class="transferencia">Sigue praticando para aprender mas.</p>

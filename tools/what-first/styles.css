@@ -3,14 +3,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -18,9 +18,9 @@
 
 
 
-.pregunta { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-texto-suave); }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #pantallaFinal { padding-top: 48px; }
 
@@ -34,7 +34,7 @@
 }
 
 /* The queue: the tasks in the order the person chose, numbered. */
-.cola {
+.queue {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -43,8 +43,8 @@
   gap: 8px;
   width: 100%;
 }
-.cola:empty { display: none; }
-.cola li {
+.queue:empty { display: none; }
+.queue li {
   min-height: 48px;
   padding: 10px 14px;
   border-radius: var(--radio);

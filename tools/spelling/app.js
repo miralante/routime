@@ -105,7 +105,7 @@
         tile.className += ' blank';
         tile.textContent = revealedLetter || '?';
         if (revealedLetter) {
-          tile.className += ' correcta';
+          tile.className += ' correct';
         } else {
           tile.setAttribute('role', 'button');
           tile.setAttribute('tabindex', '0');
@@ -146,7 +146,7 @@
     App.utils.shuffle(item.options).forEach(function (opt) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion letter-opcion';
+      btn.className = 'btn-option letter-option';
       btn.textContent = opt;
       btn.setAttribute('aria-pressed', 'false');
       if (opt === '—') btn.setAttribute('aria-label', t('noLetter'));
@@ -163,7 +163,7 @@
   /* Step 1: choose a letter from the bank. Only the gap places it. */
   function pickLetter(btn, isCorrect, item, correctLetter) {
     if (resolved || btn.disabled) return;
-    optionsEl.querySelectorAll('.letter-opcion').forEach(function (b) {
+    optionsEl.querySelectorAll('.letter-option').forEach(function (b) {
       b.classList.remove('is-selected');
       b.setAttribute('aria-pressed', 'false');
     });
@@ -196,8 +196,8 @@
       explanationEl.textContent = t('correctExplanation');
       explanationWrap.classList.remove('hidden');
       resolved = true;
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('#options .btn-opcion'));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option'));
       App.feedback.success(feedbackEl);
       progress.stars += 1;
       correctCount += 1;
@@ -210,10 +210,10 @@
       var answerAfterHint = attempts > 1;
       explanationEl.textContent = t('hint') + '"' + maskedWord(item) + '"';
       explanationWrap.classList.remove('hidden');
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-opcion'), explanationWrap, function () {
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), explanationWrap, function () {
         if (answerAfterHint) {
           explanationEl.textContent = t('wrongExplanationPrefix') + item.word;
           explanationWrap.classList.remove('hidden');

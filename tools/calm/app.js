@@ -45,7 +45,7 @@
     bank().niveles.forEach(function (level) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-nivel';
+      btn.className = 'btn btn-level';
       btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.descripcion + '</small>';
       btn.addEventListener('click', function () { startSession(level); });
       levelsEl.appendChild(btn);
@@ -69,18 +69,18 @@
       if (inhale) {
         textEl.textContent = App.i18n.t('cogeAire');
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('cogeAire'));
-        circle.className = 'crecer';
+        circle.className = 'grow';
       } else {
         textEl.textContent = App.i18n.t('sueltaAire');
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('sueltaAire'));
-        circle.className = 'encoger';
+        circle.className = 'shrink';
         cycle += 1;
       }
       timer = setTimeout(function () { step(!inhale); }, 4000);
     }
 
     /* Start small so the first "breathe in" truly animates from nothing */
-    circle.className = 'encoger';
+    circle.className = 'shrink';
     step(true);
   }
 

@@ -55,11 +55,11 @@
       var boxes = [];
       App.utils.shuffle(currentLevel.categorias).forEach(function (categoria) {
         var row = document.createElement('div');
-        row.className = 'row-caja';
+        row.className = 'row-box';
 
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn caja';
+        btn.className = 'btn box';
         btn.textContent = categoria;
         btn.addEventListener('click', function () {
           /* The explanation of a right try adds the food's effect on the body. */

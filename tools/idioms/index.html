@@ -22,7 +22,7 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <div class="row">
-      <p class="instruccion" id="instruccion" data-i18n="instruccion">Lee el dicho. Después elige qué significa.</p>
+      <p class="instruction-text" id="instruccion" data-i18n="instruccion">Lee el dicho. Después elige qué significa.</p>
     </div>
 
     <div class="progress-bar" data-suite-progress>
@@ -30,20 +30,20 @@
       <span class="progress-text" id="progressText">0 / 8</span>
     </div>
 
-    <main id="gameScreen" class="suite-body pila">
-      <div class="card centered pila">
-        <p class="text-principal" id="textoPregunta"></p>      </div>
-      <h2 class="pregunta centered" data-i18n="pregunta">¿Qué significa?</h2>
-      <div class="pila" id="options"></div>
+    <main id="gameScreen" class="suite-body stack-list">
+      <div class="card centered stack-list">
+        <p class="text-primary" id="textoPregunta"></p>      </div>
+      <h2 class="question-prompt centered" data-i18n="pregunta">¿Qué significa?</h2>
+      <div class="stack-list" id="options"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explicacion hidden" id="explicacionWrap">
+      <div class="row explanation-box hidden" id="explicacionWrap">
         <p id="explicacion" aria-live="polite"></p>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </main>
 
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">🎉</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="rondaCompletadaTitulo">¡Ronda completada!</h2>
       <p id="resumenFinal"></p>
       <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>

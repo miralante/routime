@@ -52,11 +52,11 @@
       /* The bag of the task: what the person has put in it so far. */
       mochilaEl.innerHTML = '';
       var title = document.createElement('p');
-      title.className = 'mochila-titulo';
+      title.className = 'backpack-title';
       title.textContent = App.i18n.t('mochilaTitulo');
       mochilaEl.appendChild(title);
       var empty = document.createElement('p');
-      empty.className = 'mochila-vacia';
+      empty.className = 'backpack-empty';
       empty.textContent = App.i18n.t('mochilaVacia');
       mochilaEl.appendChild(empty);
       var buttons = [];
@@ -65,7 +65,7 @@
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.texto;
         btn.addEventListener('click', function () {
           /* The hint points back to the task already on screen. */
@@ -73,7 +73,7 @@
             /* The right thing goes into the bag: a chip in it, the same word. */
             empty.remove();
             var chip = document.createElement('span');
-            chip.className = 'mochila-item';
+            chip.className = 'backpack-item';
             chip.textContent = op.texto;
             mochilaEl.appendChild(chip);
           }

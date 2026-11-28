@@ -3,13 +3,13 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-lenguaje);
 }
 
 
 
-.btn-nivel { min-width: 300px; align-self: center; }
+.btn-level { min-width: 300px; align-self: center; }
 
 .level-info { display: block; font-weight: 400; opacity: 0.9; }
 
@@ -45,7 +45,7 @@
   color: var(--mod-lenguaje);
 }
 
-.tile.blank.correcta {
+.tile.blank.correct {
   border-style: solid;
   border-color: var(--color-acierto);
   background: var(--color-acierto-suave);
@@ -55,7 +55,7 @@
 /* ---- Letter options: smaller and in a row, not a column ---- */
 .row-options { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 
-.letter-opcion {
+.letter-option {
   width: auto;
   min-width: var(--boton-min);
   text-align: center;
@@ -76,7 +76,7 @@
 }
 
 /* Tap-to-place: the chosen letter in the bank and the gap that receives it. */
-.letter-opcion.is-selected {
+.letter-option.is-selected {
   outline: 3px solid var(--mod-coordinacion);
   outline-offset: 2px;
 }

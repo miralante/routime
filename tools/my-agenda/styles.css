@@ -2,12 +2,12 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.btn-opcion:hover,
-.btn-opcion:focus-visible,
+.btn-option:hover,
+.btn-option:focus-visible,
 .back-link:hover {
   border-color: var(--mod-secuencia);
 }

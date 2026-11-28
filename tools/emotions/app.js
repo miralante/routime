@@ -42,11 +42,11 @@
     DATOS.emociones.forEach(function (emo) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-emocion';
+      btn.className = 'btn-emotion';
       btn.style.borderColor = emo.color;
       btn.style.background = emo.colorSuave;
       btn.innerHTML =
-        '<span class="picto" aria-hidden="true">' + emo.picto + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + emo.picto + '</span>' +
         '<span class="name" style="color:' + emo.color + '">' + emo.name + '</span>';
       btn.addEventListener('click', function () { select(emo); });
       cont.appendChild(btn);
@@ -95,7 +95,7 @@
     var total = 3;
 
     /* Start small so the first "coge aire" truly animates from nothing */
-    circulo.className = 'encoger';
+    circulo.className = 'shrink';
 
     function step(inhalar) {
       if (ciclo >= total) {
@@ -109,11 +109,11 @@
       if (inhalar) {
         text.textContent = App.i18n.t('cogeAire');
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('cogeAire'));
-        circulo.className = 'crecer';
+        circulo.className = 'grow';
       } else {
         text.textContent = App.i18n.t('sueltaAire');
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('sueltaAire'));
-        circulo.className = 'encoger';
+        circulo.className = 'shrink';
         ciclo += 1;
       }
       respiracionTimer = setTimeout(function () { step(!inhalar); }, 4000);
@@ -147,11 +147,11 @@
       var emo = registro ? DATOS.emociones.filter(function (e) { return e.id === registro.id; })[0] : null;
 
       var row = document.createElement('div');
-      row.className = 'dia-semana card';
+      row.className = 'day-week card';
       var nameDay = (i === 0) ? App.i18n.t('hoy') : DATOS.dias[d.getDay()];
       row.innerHTML =
-        '<span class="dia">' + nameDay + '</span>' +
-        '<span class="picto" aria-hidden="true">' + (emo ? emo.picto : '·') + '</span>' +
+        '<span class="day">' + nameDay + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + (emo ? emo.picto : '·') + '</span>' +
         '<span class="name">' + (emo ? emo.name : App.i18n.t('sinRegistro')) + '</span>';
       cont.appendChild(row);
     }

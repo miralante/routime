@@ -40,11 +40,11 @@
     app.appendChild(instruction);
 
     var levelsContainer = document.createElement('div');
-    levelsContainer.className = 'pila centered';
+    levelsContainer.className = 'stack-list centered';
 
     DATA.niveles.forEach(function (lvl, idx) {
       var btnEl = document.createElement('button');
-      btnEl.className = 'btn btn-nivel';
+      btnEl.className = 'btn btn-level';
       btnEl.setAttribute('data-i18n', lvl.name);
       btnEl.textContent = App.i18n.t(lvl.name);
       btnEl.onclick = function () {
@@ -59,7 +59,7 @@
     // Show accumulated stars
     if (state.accumulatedStars > 0) {
       var starsEl = document.createElement('div');
-      starsEl.className = 'estrellas centered';
+      starsEl.className = 'stars-block centered';
       starsEl.innerHTML = state.accumulatedStars + ' ⭐';
       app.appendChild(starsEl);
     }
@@ -113,16 +113,16 @@
 
     // Context and situation
     var ctx = document.createElement('div');
-    ctx.className = 'escenario';
+    ctx.className = 'stage';
 
     var headingContext = document.createElement('h3');
-    headingContext.className = 'contexto-titulo';
+    headingContext.className = 'context-title';
     headingContext.setAttribute('data-i18n', 'situacion.' + state.currentSituation.contexto.split('.')[1]);
     headingContext.textContent = App.i18n.t(state.currentSituation.contexto);
     ctx.appendChild(headingContext);
 
     var message = document.createElement('div');
-    message.className = 'mensaje-dialogos';
+    message.className = 'message-dialogs';
     var messageText = document.createElement('p');
     messageText.setAttribute('data-i18n', state.currentSituation.mensaje);
     messageText.textContent = App.i18n.t(state.currentSituation.mensaje);
@@ -133,7 +133,7 @@
 
     // Question
     var questionEl = document.createElement('div');
-    questionEl.className = 'pregunta';
+    questionEl.className = 'question-prompt';
     var p = document.createElement('p');
     p.textContent = App.i18n.t('queDices');
     p.setAttribute('data-i18n', 'queDices');
@@ -142,12 +142,12 @@
 
     // Options
     var options = document.createElement('div');
-    options.className = 'pila options-contenedor';
+    options.className = 'stack-list options-container';
 
     var optionsText = state.currentSituation.options;
     optionsText.forEach(function (optionKey) {
       var btnEl = document.createElement('button');
-      btnEl.className = 'btn btn-opcion';
+      btnEl.className = 'btn btn-option';
       btnEl.setAttribute('data-i18n', optionKey);
       btnEl.textContent = App.i18n.t(optionKey);
       btnEl.onclick = function () {
@@ -179,12 +179,12 @@
     /* The acknowledgement hides the feedback zone, so each new answer shows it again. */
     var feedbackZone = App.utils.$('#feedback');
     feedbackZone.classList.remove('hidden');
-    var optionBtns = App.utils.$$('.btn-opcion', App.utils.$('#app'));
+    var optionBtns = App.utils.$$('.btn-option', App.utils.$('#app'));
     var isCorrect = optionKey === state.currentSituation.correcta;
 
     if (isCorrect) {
       // Correct answer
-      btnEl.classList.add('correcta');
+      btnEl.classList.add('correct');
       App.feedback.success(feedbackZone);
       App.feedback.markCorrect(btnEl, optionBtns);
 
@@ -242,12 +242,12 @@
     app.innerHTML = '';
 
     var heading = document.createElement('h1');
-    heading.className = 'titulo-celebracion';
+    heading.className = 'title-celebration';
     heading.textContent = App.i18n.t('rondaTerminada');
     app.appendChild(heading);
 
     var starsEl = document.createElement('div');
-    starsEl.className = 'estrellas-celebracion';
+    starsEl.className = 'stars-celebration';
     var lvl = DATA.niveles[state.currentLevel];
     var starsEarned = 1 + state.currentLevel; // Level 1 = 1 star, Level 2 = 2 stars, Level 3 = 3 stars
     state.accumulatedStars += starsEarned;
@@ -263,7 +263,7 @@
     app.appendChild(text);
 
     var btns = document.createElement('div');
-    btns.className = 'pila centered';
+    btns.className = 'stack-list centered';
 
     var btnRepeat = document.createElement('button');
     btnRepeat.className = 'btn';

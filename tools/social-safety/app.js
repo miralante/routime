@@ -55,7 +55,7 @@
     bank.niveles.forEach(function (level) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'btn btn-nivel';
+      b.className = 'btn btn-level';
       var done = progress.completed[level.id] ? ' ⭐' : '';
       b.textContent = level.name + ' · ' + level.descripcion + done;
       b.addEventListener('click', function () { startTopic(level); });
@@ -100,7 +100,7 @@
     })).forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn-opcion';
+      button.className = 'btn-option';
       button.textContent = option.text;
       button.addEventListener('click', function () { answer(button, option.correct, item, option.index); });
       $('#options').appendChild(button);
@@ -119,19 +119,19 @@
     if (!correct) {
       attempts += 1;
       var answerAfterHint = attempts > 1;
-      button.classList.add('animo');
+      button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage($('#feedback'));
       showExplanation('🤔 ' + item.pistas[index]);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-opcion'), $('#explanationWrap'), function () {
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'), function () {
         if (answerAfterHint) showExplanation(item.explicacion);
       });
       return;
     }
 
     solved = true;
-    button.classList.add('correcta');
-    App.feedback.markCorrect(button, App.utils.$$('#options .btn-opcion'));
+    button.classList.add('correct');
+    App.feedback.markCorrect(button, App.utils.$$('#options .btn-option'));
     App.feedback.success($('#feedback'));
     /* The explanation stays until «Understood» (no timer); «Next» appears after it. */
     showExplanation(item.explicacion);
@@ -186,11 +186,11 @@
         var subheading = document.createElement('h3');
         subheading.textContent = level.grupos[group];
         var ul = document.createElement('ul');
-        ul.className = 'lista-casos';
+        ul.className = 'list-cases';
         level.casos.filter(function (item) { return item.grupo === group; }).forEach(function (item) {
           var li = document.createElement('li');
           var picto = document.createElement('span');
-          picto.className = 'lista-picto';
+          picto.className = 'list-pictogram';
           picto.setAttribute('aria-hidden', 'true');
           picto.textContent = item.picto;
           li.appendChild(picto);

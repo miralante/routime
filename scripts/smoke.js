@@ -129,13 +129,13 @@ function probarHerramienta(page, slug, locale) {
     var url = 'http://localhost:' + PUERTO + '/tools/' + slug + '/';
     page.goto(url, { waitUntil: 'networkidle', timeout: TIMEOUT_NAV })
       .then(function () { return page.waitForTimeout(ESPERA_ASENTAR); })
-      .then(function () { return page.locator('.btn-nivel').first(); })
+      .then(function () { return page.locator('.btn-level').first(); })
       .then(function (primerNivel) {
         return primerNivel.isVisible({ timeout: 500 }).catch(function () { return false; });
       })
       .then(function (hayNivel) {
         if (!hayNivel) return;
-        return page.locator('.btn-nivel').first().click({ timeout: 1000 }).catch(function () {});
+        return page.locator('.btn-level').first().click({ timeout: 1000 }).catch(function () {});
       })
       .then(function () { return page.waitForTimeout(ESPERA_ASENTAR); })
       .catch(function (e) { errores.push('navegación: ' + e.message); })

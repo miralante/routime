@@ -77,7 +77,7 @@
   var save = glue.save;
 
   /* ---- Available-task bank: built-in + user-added (session only) ---- */
-  /* Built-in tasks come from DATA.<locale>.tareas. They are immutable here. */
+  /* Built-in tasks come from DATA.<locale>.tasks. They are immutable here. */
   var catalogTasks = DATOS.tasks.slice();
 
   /* Tasks the user adds during this session. Stored in memory only. */
@@ -139,11 +139,11 @@
       h.textContent = DATOS.themes[topic];
       allList.appendChild(h);
       var ul = document.createElement('ul');
-      ul.className = 'lista-tareas';
+      ul.className = 'list-tasks';
       tareas.forEach(function (t) {
         var li = document.createElement('li');
         var picto = document.createElement('span');
-        picto.className = 'lista-picto';
+        picto.className = 'list-pictogram';
         picto.setAttribute('aria-hidden', 'true');
         picto.textContent = t.picto;
         li.appendChild(picto);
@@ -211,7 +211,7 @@
     li.dataset.taskId = t.id;
 
     var picto = document.createElement('span');
-    picto.className = 'row-picto';
+    picto.className = 'row-pictogram';
     picto.setAttribute('aria-hidden', 'true');
     picto.textContent = t.picto || '\u2605';
     li.appendChild(picto);
@@ -251,7 +251,7 @@
     li.appendChild(number);
 
     var picto = document.createElement('span');
-    picto.className = 'row-picto';
+    picto.className = 'row-pictogram';
     picto.setAttribute('aria-hidden', 'true');
     picto.textContent = t.picto || '\u2605';
     li.appendChild(picto);
@@ -376,7 +376,7 @@
 
       var picto = document.createElement('button');
       picto.type = 'button';
-      picto.className = 'step-picto';
+      picto.className = 'step-pictogram';
       picto.textContent = p;
       picto.setAttribute('aria-label', App.i18n.t('addStepTap'));
       picto.addEventListener('click', function () {

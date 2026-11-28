@@ -117,7 +117,7 @@
     options.forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.textContent = op.text;
       btn.addEventListener('click', function () { answerKnowledge(btn, op.isCorrect, item); });
       optionsSEl.appendChild(btn);
@@ -140,8 +140,8 @@
     if (isCorrect) {
       showExplanationS(isCorrect, item);
       resueltoS = true;
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('#opcionesSaber .btn-opcion'));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('#opcionesSaber .btn-option'));
       App.feedback.success(feedbackSEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -155,10 +155,10 @@
       var answerAfterHint = attemptsS > 1;
       explanationSEl.textContent = App.i18n.t('pista') + '"' + item.pregunta + '"';
         explanationSWrap.classList.remove('hidden');
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackSEl);
-      App.feedback.lockUntilAck(App.utils.$$('#opcionesSaber .btn-opcion'), explanationSWrap, function () { if (answerAfterHint) showExplanationS(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#opcionesSaber .btn-option'), explanationSWrap, function () { if (answerAfterHint) showExplanationS(isCorrect, item); });
     }
   }
 
@@ -219,8 +219,8 @@
     itemsChecklist.forEach(function (it) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'checklist-item' + (it.marcado ? ' marcado' : '');
-      btn.innerHTML = '<span class="check-picto" aria-hidden="true">' +
+      btn.className = 'checklist-item' + (it.marcado ? ' marked' : '');
+      btn.innerHTML = '<span class="check-pictogram" aria-hidden="true">' +
         (it.marcado ? '✅' : '⬜') + '</span>' +
         '<span class="check-name">' + it.name + '</span>';
       btn.setAttribute('aria-pressed', it.marcado ? 'true' : 'false');
@@ -245,8 +245,8 @@
     }
     save();
     /* Re-paint the single item without resetting scroll */
-    btn.classList.toggle('marcado', item.marcado);
-    btn.innerHTML = '<span class="check-picto" aria-hidden="true">' +
+    btn.classList.toggle('marked', item.marcado);
+    btn.innerHTML = '<span class="check-pictogram" aria-hidden="true">' +
       (item.marcado ? '✅' : '⬜') + '</span>' +
       '<span class="check-name">' + item.name + '</span>';
     btn.setAttribute('aria-pressed', item.marcado ? 'true' : 'false');

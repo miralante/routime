@@ -690,10 +690,10 @@ RUTAS_PIE_CANONICO.forEach(function (relPath) {
     return;
   }
   /* Reject any additional <footer> with a pie-app-ish class on the
-     same page (e.g. <footer class="pie-app">...</footer>) that would
+     same page (e.g. <footer class="footer-app">...</footer>) that would
      duplicate the canonical one. */
-  if (/<footer\s+class="pie-app[^"]*">/.test(html)) {
-    fallos.push(relPath + ': hay un <footer class="pie-app">...</footer> manual además del marcador canónico; quítalo.');
+  if (/<footer\s+class="footer-app[^"]*">/.test(html)) {
+    fallos.push(relPath + ': hay un <footer class="footer-app">...</footer> manual además del marcador canónico; quítalo.');
   }
 });
 

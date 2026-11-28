@@ -132,7 +132,7 @@
       cfg.options(instanceQ).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.text;
         btn.addEventListener('click', function () { answerQuiz(btn, op); });
         optionsQuizEl.appendChild(btn);
@@ -149,7 +149,7 @@
     resueltoQ = true;
     opcionBotones.forEach(function (par) {
       par.btn.disabled = true;
-      if (par.op.correcta) par.btn.classList.add('correcta');
+      if (par.op.correcta) par.btn.classList.add('correct');
     });
     if (keypadDisplay) keypadKeys.forEach(function (key) { key.disabled = true; });
     showTextQuiz(cfg.explicacion(instanceQ, bien));
@@ -172,7 +172,7 @@
       return;
     }
     attemptsQ += 1;
-    btn.classList.add('animo');
+    btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackQuizEl);
     if (attemptsQ === 1) {
@@ -204,7 +204,7 @@
     function addKey(label, aria, action, extra) {
       var key = document.createElement('button');
       key.type = 'button';
-      key.className = 'btn-opcion answer-key' + (extra ? ' ' + extra : '');
+      key.className = 'btn-option answer-key' + (extra ? ' ' + extra : '');
       key.textContent = label;
       if (aria) key.setAttribute('aria-label', aria);
       key.addEventListener('click', action);
@@ -263,8 +263,8 @@
         renderStars();
       }
       App.feedback.success(feedbackQuizEl);
-      keypadDisplay.classList.add('correcta');
-      keypadCheck.classList.add('correcta');
+      keypadDisplay.classList.add('correct');
+      keypadCheck.classList.add('correct');
       solveQuiz(true);
       return;
     }
@@ -570,7 +570,7 @@
     cfg.niveles().forEach(function (n) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-nivel';
+      btn.className = 'btn btn-level';
       var veces = progress[cfg.progresoClave][n.id] || 0;
       btn.innerHTML = n.name + ' — ' + n.descripcion ;
 
@@ -695,7 +695,7 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     [{ clave: 'si', valor: true }, { clave: 'no', valor: false }].forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.textContent = App.i18n.t(op.clave);
       btn.addEventListener('click', function () { alResponder(btn, op.valor); });
       accionesTiendaEl.appendChild(btn);
@@ -758,12 +758,12 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     }
     attemptsStep += 1;
     purchase.fallo = true;
-    btn.classList.add('animo');
+    btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackShopEl);
     if (attemptsStep === 1) {
       showTextShop(App.i18n.t('pistaPaso1'));
-      App.feedback.lockUntilAck(App.utils.$$('.btn-opcion', accionesTiendaEl), explanationShopWrap);
+      App.feedback.lockUntilAck(App.utils.$$('.btn-option', accionesTiendaEl), explanationShopWrap);
     } else {
       resolverPaso1();
     }
@@ -886,12 +886,12 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     }
     attemptsStep += 1;
     purchase.fallo = true;
-    btn.classList.add('animo');
+    btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackShopEl);
     if (attemptsStep === 1) {
       showTextShop(App.i18n.t('pistaPaso3'));
-      App.feedback.lockUntilAck(App.utils.$$('.btn-opcion', accionesTiendaEl), explanationShopWrap);
+      App.feedback.lockUntilAck(App.utils.$$('.btn-option', accionesTiendaEl), explanationShopWrap);
     } else {
       resolverPaso3();
     }
@@ -911,7 +911,7 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
   }
 
   /* ---- Eventos ---- */
-  App.utils.$$('.tarjeta-actividad').forEach(function (btn) {
+  App.utils.$$('.card-tile-activity').forEach(function (btn) {
     btn.addEventListener('click', function () { abrirActividad(btn.getAttribute('data-actividad')); });
   });
   var btnBackMenuLevels = $('#btnVolverMenuNiveles');

@@ -18,7 +18,7 @@
    Estructura:
      - FORMAS_COMUNES: catálogo geométrico compartido (ES y EN
        reutilizan los mismos puntos).
-     - DATA.<idioma>.niveles: los 5 niveles guiados.
+     - DATA.<idioma>.levels: los 5 niveles guiados.
      - DATA.<idioma>.alfabeto: listas de letras mayúsculas y
        minúsculas disponibles en ese idioma, con un id de
        referencia y un nombre a mostrar.

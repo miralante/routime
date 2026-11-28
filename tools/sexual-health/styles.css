@@ -1,16 +1,16 @@
 /* Sexual Health — tool-specific styles. */
 .suite-chrome-activity h1 { color: var(--mod-cuerpo); }
-.btn:not(.btn-secundario) { background: var(--mod-cuerpo); }
-.instruccion { font-size: var(--texto-base); }
+.btn:not(.btn-secondary-surface) { background: var(--mod-cuerpo); }
+.instruction-text { font-size: var(--texto-base); }
 .safety-note span { font-size: 40px; }
 .safety-note p { flex: 1; font-weight: 700; }
-.btn-nivel { min-width: min(100%, 420px); align-self: center; }
+.btn-level { min-width: min(100%, 420px); align-self: center; }
 .card { border-color: var(--mod-cuerpo-suave); margin-top: var(--espacio-grande); }
 .case-icon { font-size: 64px; }
-.pregunta { color: var(--color-texto-suave); }
-.explicacion { padding: var(--espacio); background: var(--color-acierto-suave); border: 3px solid var(--color-acierto); border-radius: var(--radio); }
-.explicacion p { flex: 1; font-weight: 700; }
-.emoji-grande { font-size: 96px; }
+.question-prompt { color: var(--color-texto-suave); }
+.explanation-box { padding: var(--espacio); background: var(--color-acierto-suave); border: 3px solid var(--color-acierto); border-radius: var(--radio); }
+.explanation-box p { flex: 1; font-weight: 700; }
+.emoji-large { font-size: 96px; }
 #endScreen { padding-top: 48px; }
 #endScreen .btn { align-self: center; min-width: 280px; }
 #endScreen .transferencia {
@@ -21,5 +21,5 @@
 }
 
 @media (max-width: 640px) {
-  .btn-nivel, #endScreen .btn { min-width: 100%; }
+  .btn-level, #endScreen .btn { min-width: 100%; }
 }

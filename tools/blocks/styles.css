@@ -4,29 +4,29 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-memoria);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.zona-grids {
+.zone-grids {
   display: flex;
   gap: var(--espacio-grande);
   justify-content: center;
   flex-wrap: wrap;
 }
 
-.pila-grid { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.stack-grid { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 
-.etiqueta { color: var(--color-texto-suave); }
+.tag { color: var(--color-texto-suave); }
 
-.grid-modelo, .grid-tuyo {
+.grid-model, .grid-yours {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 4px;
@@ -36,17 +36,17 @@
   border-radius: var(--radio);
 }
 
-.grid-modelo { border-color: var(--mod-memoria); }
+.grid-model { border-color: var(--mod-memoria); }
 
 /* The model is display-only (not interactive): smaller cells */
-.celda-modelo {
+.cell-model {
   width: 34px;
   height: 34px;
   background: var(--color-fondo);
   border-radius: 6px;
 }
 
-.celda-tuya {
+.cell-yours {
   width: 64px;
   height: 64px;
   background: var(--color-fondo);
@@ -56,23 +56,23 @@
   cursor: pointer;
 }
 
-.celda-tuya:not(:disabled):hover { border-color: var(--mod-memoria); }
+.cell-yours:not(:disabled):hover { border-color: var(--mod-memoria); }
 
-.celda-tuya:disabled { cursor: default; }
+.cell-yours:disabled { cursor: default; }
 
 /* Colores de bloque */
 .c-R { background: #C53030 !important; }
 .c-B { background: #2B6CB0 !important; }
 .c-Y { background: #D69E2E !important; }
 
-.celda-tuya.c-R, .celda-tuya.c-B, .celda-tuya.c-Y {
+.cell-yours.c-R, .cell-yours.c-B, .cell-yours.c-Y {
   border-style: solid;
   border-color: var(--color-borde);
 }
 
-.celda-tuya.recien { box-shadow: 0 0 0 3px var(--color-acierto-suave); }
+.cell-yours.fresh { box-shadow: 0 0 0 3px var(--color-acierto-suave); }
 
-.paleta {
+.palette {
   display: flex;
   gap: var(--espacio);
   justify-content: center;
@@ -91,16 +91,16 @@
   box-shadow: 0 0 0 4px var(--mod-memoria-suave);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
 #endScreen .btn { align-self: center; min-width: 280px; }
 
 @media (max-width: 640px) {
-  .zona-grids { gap: var(--espacio); }
-  .celda-modelo { width: 26px; height: 26px; }
-  .celda-tuya { width: 64px; height: 64px; }
+  .zone-grids { gap: var(--espacio); }
+  .cell-model { width: 26px; height: 26px; }
+  .cell-yours { width: 64px; height: 64px; }
 
 #endScreen .transferencia {
   margin: 8px auto 24px;

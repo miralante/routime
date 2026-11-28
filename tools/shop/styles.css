@@ -4,35 +4,35 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.btn-nivel { min-width: 300px; align-self: center; }
+.btn-level { min-width: 300px; align-self: center; }
 
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* Menu cards (same pattern as The Shop) */
-.tarjeta-actividad { color: var(--color-text); }
-.tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
-.tarjeta-actividad .picto { font-size: 48px; }
-.tarjeta-actividad .name { font-weight: 800; font-size: var(--texto-base); }
-.tarjeta-actividad .detalle { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
+.card-tile-activity { color: var(--color-text); }
+.card-tile-activity:hover { border-color: var(--mod-secuencia); }
+.card-tile-activity .pictogram { font-size: 48px; }
+.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
+.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
 
-.pregunta {
+.question-prompt {
   font-size: var(--texto-grande);
   font-weight: 700;
 }
 
 /* The table with the module's tint */
-.mesa-dinero { background: var(--mod-secuencia-suave); }
+.table-money { background: var(--mod-secuencia-suave); }
 
 /* El mostrador (paso de pagar) se distingue de tu monedero */
-.mesa-dinero.mostrador {
+.table-money.counter {
   background: var(--color-superficie);
   border-style: dashed;
   min-height: 88px;
@@ -40,14 +40,14 @@
 
 .options { align-items: center; }
 
-.options .btn-opcion { min-width: 220px; }
+.options .btn-option { min-width: 220px; }
 
 /* Productos (cartel de la compra) */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio); }
 
-.producto { font-size: 72px; }
+.product { font-size: 72px; }
 
-.precio {
+.price {
   font-size: var(--texto-grande);
   font-weight: 700;
 }
@@ -58,7 +58,7 @@
   color: var(--mod-secuencia);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
@@ -73,7 +73,7 @@
 
 /* Keypad (the amount left is typed). */
 
-.answer-display.correcta {
+.answer-display.correct {
   border-style: solid;
   border-color: var(--color-acierto);
 }

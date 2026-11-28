@@ -22,16 +22,16 @@
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">&starf; 0</span>
 
-    <section id="startScreen" class="hidden pila centered">
+    <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruccion" data-i18n="instruccion">Pon las tareas del día en su orden lógico: primero lo que va antes.</p>
+        <p class="instruction-text" data-i18n="instruccion">Pon las tareas del día en su orden lógico: primero lo que va antes.</p>
       </div>
-      <button type="button" class="btn btn-principal" id="btnPlay">
+      <button type="button" class="btn btn-primary" id="btnPlay">
         <span data-i18n="btnJugar">Jugar!</span>
       </button>
     </section>
 
-    <section id="gameScreen" class="hidden pila centered">
+    <section id="gameScreen" class="hidden stack-list centered">
 
       <div class="create-screen hidden" id="createScreen">
         <!-- Step 1: the name of the list, and the lists already saved -->
@@ -45,7 +45,7 @@
         <div id="panelEditor" class="hidden">
           <input type="text" id="inputNuevoItemCrear" placeholder-text="Nuevo item" />
           <button type="button" class="btn btn-secondary" id="btnAnadirItemCrear">Anadir</button>
-          <div id="itemsListaCrear" class="items-crear"></div>
+          <div id="itemsListaCrear" class="items-create"></div>
           <p id="progresoListaCrear"></p>
           <button type="button" class="btn" id="btnGuardarListaCrear">Guardar</button>
           <button type="button" class="btn btn-secondary" id="btnVaciarListaCrear">Vaciar</button>
@@ -55,13 +55,13 @@
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText"></span>
-        <span class="dificultad" id="level"></span>
+        <span class="difficulty" id="level"></span>
       </div>
       <div class="card centered stack">
-        <h3 id="listaTitulo" class="lista-titulo"></h3>
-        <div id="secuencia" class="secuencia-row"></div>
-        <div id="disponibles" class="disponibles-row"></div>
-        <div class="crear-controles">
+        <h3 id="listaTitulo" class="list-title"></h3>
+        <div id="secuencia" class="sequence-row"></div>
+        <div id="disponibles" class="available-row"></div>
+        <div class="create-controls">
           <button type="button" class="btn btn-secondary" id="btnSubirItemCrear">Subir</button>
           <button type="button" class="btn btn-secondary" id="btnBajarItemCrear">Bajar</button>
         </div>
@@ -71,8 +71,8 @@
       <button type="button" class="btn hidden" id="btnNext">Siguiente &#8594;</button>
     </section>
 
-      <section id="endScreen" class="hidden centered pila" aria-live="polite">
-        <div class="emoji-grande" aria-hidden="true">&#x1F38A;</div>
+      <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+        <div class="emoji-large" aria-hidden="true">&#x1F38A;</div>
         <h2>Ronda completada!</h2>
         <p id="endSummary"></p>
         <p class="transferencia">Sigue praticando para aprender mas.</p>

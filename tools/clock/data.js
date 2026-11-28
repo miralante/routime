@@ -12,9 +12,9 @@
    }
 
    Los textos viven en strings.<locale>.js:
-     App.i18n.t('modo.' + id + '.name' | '.descripcion' | '.pregunta')
+     App.i18n.t('modo.' + id + '.name' | '.descripcion' | '.question-prompt')
      App.i18n.t('nivel.' + id + '.name')
-     App.i18n.t('timeOfDay.' + id + '.name' | '.pregunta')
+     App.i18n.t('timeOfDay.' + id + '.name' | '.question-prompt')
 
    Para ampliar:
      - nuevo modo → añadir id aquí y su cuerpo en app.js bajo el

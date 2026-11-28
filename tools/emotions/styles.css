@@ -2,7 +2,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-emocional); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-emocional);
 }
 
@@ -10,7 +10,7 @@
 body { transition: background 0.5s ease; }
 
 /* Grid of 6 emotions (very large buttons, min. 120 px) */
-.rejilla-emociones {
+.grid-emotions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: var(--espacio-grande);
@@ -19,7 +19,7 @@ body { transition: background 0.5s ease; }
   width: 100%;
 }
 
-.btn-emocion {
+.btn-emotion {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -34,15 +34,15 @@ body { transition: background 0.5s ease; }
   transition: transform 0.15s ease;
 }
 
-.btn-emocion:hover { transform: scale(1.05); }
+.btn-emotion:hover { transform: scale(1.05); }
 
-.btn-emocion .picto { font-size: 64px; }
-.btn-emocion .name { font-size: var(--texto-base); font-weight: 700; }
+.btn-emotion .pictogram { font-size: 64px; }
+.btn-emotion .name { font-size: var(--texto-base); font-weight: 700; }
 
 #btnSemana { align-self: center; margin-top: var(--espacio-grande); }
 
 /* Respuesta */
-.picto-grande { font-size: 110px; }
+.pictogram-large { font-size: 110px; }
 
 #pantallaRespuesta .btn { align-self: center; min-width: 280px; }
 
@@ -75,13 +75,13 @@ body { transition: background 0.5s ease; }
   padding-bottom: 48px;
 }
 
-#circuloRespiracion.crecer { transform: translateX(-50%) translateY(-50%) scale(1.8); }
-#circuloRespiracion.encoger { transform: translateX(-50%) translateY(-50%) scale(1); }
+#circuloRespiracion.grow { transform: translateX(-50%) translateY(-50%) scale(1.8); }
+#circuloRespiracion.shrink { transform: translateX(-50%) translateY(-50%) scale(1); }
 
 #pantallaRespiracion .btn { align-self: center; min-width: 280px; margin-top: 48px; }
 
 /* Mi semana */
-.dia-semana {
+.day-week {
   display: flex;
   align-items: center;
   gap: var(--espacio);
@@ -91,9 +91,9 @@ body { transition: background 0.5s ease; }
   width: 100%;
 }
 
-.dia-semana .dia { min-width: 120px; font-weight: 700; text-align: left; }
-.dia-semana .picto { font-size: 40px; }
-.dia-semana .name { color: var(--color-texto-suave); }
+.day-week .day { min-width: 120px; font-weight: 700; text-align: left; }
+.day-week .pictogram { font-size: 40px; }
+.day-week .name { color: var(--color-texto-suave); }
 
 #pantallaSemana .btn { align-self: center; min-width: 280px; 
 #endScreen .transferencia {

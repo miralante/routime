@@ -6,26 +6,26 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-memoria);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
 .progress-bar {
   margin-top: var(--espacio);
 }
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
-.personaje-current { font-size: 48px; }
+.character-current { font-size: 48px; }
 
-.consigna { font-size: var(--texto-base); }
+.brief { font-size: var(--texto-base); }
 
-.escenario { display: flex; flex-direction: column; margin: 0 auto; border: 3px solid var(--color-borde); overflow: hidden; max-width: 420px; }
+.stage { display: flex; flex-direction: column; margin: 0 auto; border: 3px solid var(--color-borde); overflow: hidden; max-width: 420px; }
 
-.banda {
+.band {
   display: flex;
   gap: 8px;
   justify-content: center;
@@ -33,14 +33,14 @@
 }
 
 /* Back: sky band, smaller content (far) */
-.banda.fondo { background: var(--color-banda-cielo, #DCEBF5); }
-.banda.fondo .sitio { font-size: 34px; }
+.band.back { background: var(--color-banda-cielo, #DCEBF5); }
+.band.back .place { font-size: 34px; }
 
 /* Front: ground band, larger content (near) */
-.banda.delante { background: var(--color-banda-suelo, #E8E3D5); }
-.banda.delante .sitio { font-size: 52px; }
+.band.front { background: var(--color-banda-suelo, #E8E3D5); }
+.band.front .place { font-size: 52px; }
 
-.sitio {
+.place {
   width: 80px;
   height: 80px;
   display: flex;
@@ -53,30 +53,30 @@
   cursor: pointer;
 }
 
-.sitio:not(:disabled):hover { border-color: var(--mod-memoria); }
+.place:not(:disabled):hover { border-color: var(--mod-memoria); }
 
-.sitio.ocupado {
+.place.occupied {
   border-style: solid;
   cursor: default;
 }
 
 /* Sitio correct marcado tras el segundo fallo */
-.sitio.sugerida {
+.place.suggested {
   border-color: var(--mod-memoria);
   border-style: solid;
   box-shadow: 0 0 0 4px var(--mod-memoria-suave);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
 #endScreen .btn { align-self: center; min-width: 280px; }
 
 @media (max-width: 480px) {
-  .sitio { width: 64px; height: 64px; }
-  .banda.fondo .sitio { font-size: 28px; }
-  .banda.delante .sitio { font-size: 40px; }
+  .place { width: 64px; height: 64px; }
+  .band.back .place { font-size: 28px; }
+  .band.front .place { font-size: 40px; }
 
   #endScreen .transferencia {
     margin: 8px auto 24px;

@@ -22,17 +22,17 @@
     <main class="suite-body">
 
     <!-- Emotion selection -->
-    <section id="pantallaSeleccion" class="pila centered">
+    <section id="pantallaSeleccion" class="stack-list centered">
       <div class="row centered-row">
         <h2 id="pregunta" data-i18n="pregunta">¿Cómo te sientes hoy?</h2>
       </div>
-      <div id="emociones" class="rejilla-emociones"></div>
+      <div id="emociones" class="grid-emotions"></div>
       <button type="button" class="btn btn-secondary" id="btnSemana" data-i18n="verSemana">📅 Ver mi semana</button>
     </section>
 
     <!-- Respuesta adaptada -->
-    <section id="pantallaRespuesta" class="hidden centered pila" aria-live="polite">
-      <div class="picto-grande" id="respuestaPicto" aria-hidden="true"></div>
+    <section id="pantallaRespuesta" class="hidden centered stack-list" aria-live="polite">
+      <div class="pictogram-large" id="respuestaPicto" aria-hidden="true"></div>
       <h2 id="respuestaMensaje"></h2>
       <p id="respuestaSugerencia"></p>
       <button type="button" class="btn hidden" id="btnRespirar" data-i18n="respirarDespacio">🫁 Respirar despacio</button>
@@ -40,7 +40,7 @@
     </section>
 
     <!-- Breathing exercise -->
-    <section id="pantallaRespiracion" class="hidden centered pila">
+    <section id="pantallaRespiracion" class="hidden centered stack-list">
       <div id="circuloRespiracion" aria-hidden="true"></div>
       <h2 id="textoRespiracion" aria-live="polite" data-i18n="cogeAire">Coge aire…</h2>
       <p id="ciclosRespiracion"></p>
@@ -48,10 +48,10 @@
     </section>
 
     <!-- Mi semana -->
-    <section id="pantallaSemana" class="hidden centered pila">
+    <section id="pantallaSemana" class="hidden centered stack-list">
       <h2 data-i18n="miSemana">Mi semana</h2>
       <p data-i18n="semanaIntro">Así te has sentido estos días.</p>
-      <div id="listaSemana" class="pila"></div>
+      <div id="listaSemana" class="stack-list"></div>
       <button type="button" class="btn btn-secondary" id="btnVolverDeSemana" data-i18n="volver">Volver</button>
     </section>
     </main>

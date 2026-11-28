@@ -3,7 +3,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
@@ -62,7 +62,7 @@
 /* Keypad: the child types the emergency number (the number is built, not picked). */
 .answer-display { letter-spacing: 0.15em; }
 
-.answer-display.correcta {
+.answer-display.correct {
   border-style: solid;
   border-color: var(--color-acierto);
 }

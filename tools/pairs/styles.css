@@ -2,16 +2,16 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-memoria);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.contador { margin-bottom: 4px; }
+.counter { margin-bottom: 4px; }
 
-.dificultad { color: var(--color-texto-suave, #666); margin-bottom: var(--espacio); }
+.difficulty { color: var(--color-texto-suave, #666); margin-bottom: var(--espacio); }
 
 #tablero {
   display: grid;
@@ -34,17 +34,17 @@
 
 .carta:hover { transform: scale(1.04); }
 
-.carta.vista {
+.carta.view {
   background: var(--color-superficie);
 }
 
-.carta.descubierta {
+.carta.discovered {
   background: var(--color-acierto-suave);
   border-color: var(--color-acierto);
   cursor: default;
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

@@ -190,7 +190,7 @@
     function addKey(label, aria, action, extra) {
       var key = document.createElement('button');
       key.type = 'button';
-      key.className = 'btn-opcion answer-key' + (extra ? ' ' + extra : '');
+      key.className = 'btn-option answer-key' + (extra ? ' ' + extra : '');
       key.textContent = label;
       if (aria) key.setAttribute('aria-label', aria);
       key.addEventListener('click', action);
@@ -255,8 +255,8 @@
     if (isCorrect) {
       showQuizExplanation();
       quizResolved = true;
-      quizDisplay.classList.add('correcta');
-      quizCheckKey.classList.add('correcta');
+      quizDisplay.classList.add('correct');
+      quizCheckKey.classList.add('correct');
       quizKeys.forEach(function (key) { key.disabled = true; });
       App.feedback.success(quizFeedback);
       progress.stars += 1;
@@ -276,7 +276,7 @@
       quizTyped = '';
       paintTyped();
       App.feedback.encourage(quizFeedback);
-      App.feedback.lockUntilAck(App.utils.$$('#quizOptions .btn-opcion'), quizExplanationWrap);
+      App.feedback.lockUntilAck(App.utils.$$('#quizOptions .btn-option'), quizExplanationWrap);
     }
   }
 

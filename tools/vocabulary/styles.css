@@ -10,7 +10,7 @@
   margin: 0 0 var(--espacio-2);
 }
 
-.bloques-grid {
+.blocks-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--espacio);
@@ -42,19 +42,19 @@
   background: var(--mod-lenguaje-suave);
 }
 
-.bloque-id {
+.block-id {
   font-size: var(--texto-grande);
   font-weight: 700;
   color: var(--mod-lenguaje);
   letter-spacing: 0.05em;
 }
 
-.bloque-nombre {
+.block-name {
   font-size: var(--texto-base);
   font-weight: 600;
 }
 
-.bloque-meta {
+.block-meta {
   font-size: var(--texto-pequeno);
   color: var(--color-texto-suave);
 }
@@ -110,24 +110,24 @@
   text-align: center;
 }
 
-.btn-opcion { display: block; padding: var(--espacio); border: 2px solid var(--color-borde); cursor: pointer; margin-bottom: var(--espacio-2); transition: background 0.15s ease, border-color 0.15s ease; }
+.btn-option { display: block; padding: var(--espacio); border: 2px solid var(--color-borde); cursor: pointer; margin-bottom: var(--espacio-2); transition: background 0.15s ease, border-color 0.15s ease; }
 
-.btn-opcion:hover,
-.btn-opcion:focus-visible {
+.btn-option:hover,
+.btn-option:focus-visible {
   border-color: var(--mod-lenguaje);
 }
 
-.btn-opcion.correcta {
+.btn-option.correct {
   border-color: var(--color-exito, #2e7d32);
   background: rgba(46, 125, 50, 0.12);
 }
 
-.btn-opcion.animo {
+.btn-option.encourage {
   border-color: var(--color-animo, #f9a825);
   background: rgba(249, 168, 37, 0.12);
 }
 
-.btn-opcion:disabled {
+.btn-option:disabled {
   cursor: not-allowed;
 }
 
@@ -137,20 +137,20 @@
   font-size: var(--texto-base);
 }
 
-.explicacion {
+.explanation-box {
   align-items: center;
   gap: var(--espacio-2);
   margin: var(--espacio) 0;
 }
 
-.explicacion p {
+.explanation-box p {
   margin: 0;
   flex: 1;
   font-size: var(--texto-base);
 }
 
 
-.btn-nivel {
+.btn-level {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -160,7 +160,7 @@
 
 .level-info { color: var(--color-texto-suave); margin-top: var(--espacio-2); }
 
-.emoji-grande {
+.emoji-large {
   font-size: 3rem;
   margin-bottom: var(--espacio);
 }
@@ -184,7 +184,7 @@
 }
 
 /* Matching board: the words on the left, their meanings on the right. */
-.pareja-columna {
+.pair-column {
   display: grid;
   gap: 10px;
   min-width: 0;
@@ -197,8 +197,8 @@
   width: 100%;
 }
 
-.pareja-palabra,
-.pareja-significado {
+.pair-word,
+.pair-meaning {
   min-height: 56px;
   padding: 10px 12px;
   text-align: left;
@@ -206,11 +206,11 @@
   overflow-wrap: break-word;
 }
 
-.pareja-palabra {
+.pair-word {
   font-weight: 700;
 }
 
-.pareja-palabra.is-selected {
+.pair-word.is-selected {
   outline: 3px solid var(--mod-coordinacion);
   outline-offset: 2px;
 }

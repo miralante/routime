@@ -23,34 +23,34 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Screen: menu of the 3 activities -->
-    <section id="menuScreen" class="pila">
+    <section id="menuScreen" class="stack-list">
       <div class="row centered-row">
-        <p class="instruccion" id="instruccion" data-i18n="instruccion">Aquí practicas tres cosas: saber si algo es una emergencia de verdad, practicar cómo pedir ayuda y qué hacer si te quedas encerrado en el ascensor. El 112 solo es para emergencias de verdad.</p>
+        <p class="instruction-text" id="instruccion" data-i18n="instruccion">Aquí practicas tres cosas: saber si algo es una emergencia de verdad, practicar cómo pedir ayuda y qué hacer si te quedas encerrado en el ascensor. El 112 solo es para emergencias de verdad.</p>
       </div>
       <div class="cards-grid">
-        <button type="button" class="tarjeta-actividad" id="tarjetaReconocer">
-          <span class="picto" aria-hidden="true">🚨</span>
+        <button type="button" class="card-tile-activity" id="tarjetaReconocer">
+          <span class="pictogram" aria-hidden="true">🚨</span>
           <span class="name" data-i18n="menuReconocer">¿Es una emergencia?</span>
-          <span class="detalle" data-i18n="menuReconocerDetalle">Distingue lo que sí lo es de lo que no.</span>
-          <span class="marca" id="marcaReconocer"></span>
+          <span class="detail" data-i18n="menuReconocerDetalle">Distingue lo que sí lo es de lo que no.</span>
+          <span class="brand" id="marcaReconocer"></span>
         </button>
-        <button type="button" class="tarjeta-actividad" id="tarjetaLlamada">
-          <span class="picto" aria-hidden="true">📞</span>
+        <button type="button" class="card-tile-activity" id="tarjetaLlamada">
+          <span class="pictogram" aria-hidden="true">📞</span>
           <span class="name" data-i18n="menuLlamada">Practica la llamada</span>
-          <span class="detalle" data-i18n="menuLlamadaDetalle">Ordena qué decir si pides ayuda.</span>
-          <span class="marca" id="marcaLlamada"></span>
+          <span class="detail" data-i18n="menuLlamadaDetalle">Ordena qué decir si pides ayuda.</span>
+          <span class="brand" id="marcaLlamada"></span>
         </button>
-        <button type="button" class="tarjeta-actividad" id="tarjetaAscensor">
-          <span class="picto" aria-hidden="true">🛗</span>
+        <button type="button" class="card-tile-activity" id="tarjetaAscensor">
+          <span class="pictogram" aria-hidden="true">🛗</span>
           <span class="name" data-i18n="menuAscensor">Atrapado en el ascensor</span>
-          <span class="detalle" data-i18n="menuAscensorDetalle">Qué hacer y qué decir si te quedas encerrado.</span>
-          <span class="marca" id="marcaAscensor"></span>
+          <span class="detail" data-i18n="menuAscensorDetalle">Qué hacer y qué decir si te quedas encerrado.</span>
+          <span class="brand" id="marcaAscensor"></span>
         </button>
       </div>
     </section>
 
     <!-- Pantalla: ¿Es una emergencia? -->
-    <section id="pantallaReconocer" class="hidden pila">
+    <section id="pantallaReconocer" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnVolverReconocer" data-i18n="volverMenu">← Volver</button>
       </div>
@@ -59,67 +59,67 @@
         <span class="progress-text" id="progressReconocerText">0 / 8</span>
       </div>
 
-      <div class="card centered pila">
-        <div class="situacion-picto" id="situacionPicto"></div>
-        <p class="text-principal" id="situacionTexto" data-i18n="core.loading">Cargando…</p>      </div>
-      <h2 class="pregunta centered" id="faseReconocer" aria-live="polite"></h2>
-      <div class="pila" id="cajasReconocer"></div>
-      <div class="pila hidden" id="opcionesReconocer"></div>
+      <div class="card centered stack-list">
+        <div class="situation-pictogram" id="situacionPicto"></div>
+        <p class="text-primary" id="situacionTexto" data-i18n="core.loading">Cargando…</p>      </div>
+      <h2 class="question-prompt centered" id="faseReconocer" aria-live="polite"></h2>
+      <div class="stack-list" id="cajasReconocer"></div>
+      <div class="stack-list hidden" id="opcionesReconocer"></div>
       <div class="feedback" id="feedbackReconocer" aria-live="polite"></div>
-      <div class="row explicacion hidden" id="explicacionReconocerWrap">
+      <div class="row explanation-box hidden" id="explicacionReconocerWrap">
         <p id="explicacionReconocer" aria-live="polite"></p>
       </div>
       <button type="button" class="btn hidden" id="btnSiguienteReconocer" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </section>
 
     <!-- Pantalla: practica la llamada -->
-    <section id="pantallaLlamada" class="hidden pila">
+    <section id="pantallaLlamada" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnVolverLlamada" data-i18n="volverMenu">← Volver</button>
       </div>
       <div class="row centered-row">
-        <p class="instruccion" id="instruccionLlamada" data-i18n="instruccionLlamada">Toca los steps en el orden correct para pedir ayuda: primero quién eres, luego qué pasa, luego dónde estás.</p>
+        <p class="instruction-text" id="instruccionLlamada" data-i18n="instruccionLlamada">Toca los steps en el orden correct para pedir ayuda: primero quién eres, luego qué pasa, luego dónde estás.</p>
       </div>
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressLlamadaFill"></div>
         <span class="progress-text" id="progressLlamadaText">0 / 4</span>
       </div>
 
-      <p class="lista-titulo centered" id="listaTitulo"></p>
+      <p class="list-title centered" id="listaTitulo"></p>
 
-      <p class="etiqueta centered" data-i18n="etiquetaOrden">Tu llamada</p>
+      <p class="tag centered" data-i18n="etiquetaOrden">Tu llamada</p>
       <div class="sequence-stack" id="secuencia"></div>
 
-      <p class="etiqueta centered" data-i18n="etiquetaPasos">Pasos</p>
+      <p class="tag centered" data-i18n="etiquetaPasos">Pasos</p>
       <div class="available-stack" id="disponibles"></div>
 
       <div class="feedback" id="feedbackLlamada" aria-live="polite"></div>
     </section>
 
     <!-- Pantalla: atrapado en el ascensor -->
-    <section id="pantallaAscensor" class="hidden pila">
+    <section id="pantallaAscensor" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnVolverAscensor" data-i18n="volverMenu">← Volver</button>
-        <h2 class="titulo-seccion" id="ascensorTitulo">El ascensor se para</h2>
+        <h2 class="title-section" id="ascensorTitulo">El ascensor se para</h2>
       </div>
 
       <div class="asc-historia" id="ascensorHistoria" aria-live="polite"></div>
 
-      <p class="pregunta centered hidden" id="ascensorPregunta"></p>
-      <div class="pila" id="ascensorOpciones"></div>
+      <p class="question-prompt centered hidden" id="ascensorPregunta"></p>
+      <div class="stack-list" id="ascensorOpciones"></div>
 
       <div class="feedback" id="ascensorFeedback" aria-live="polite"></div>
 
-      <div class="consejo hidden" id="ascensorConsejo">
+      <div class="tip hidden" id="ascensorConsejo">
         <p id="ascensorConsejoTexto"></p>
       </div>
 
-      <div class="row explicacion hidden" id="ascensorExplicacionWrap">
+      <div class="row explanation-box hidden" id="ascensorExplicacionWrap">
         <p id="ascensorExplicacion" aria-live="polite"></p>
       </div>
       <button type="button" class="btn hidden" id="btnSiguienteAscensor" data-i18n="ascensorContinuar">Continuar →</button>
 
-      <div class="asc-regla hidden" id="ascensorRegla">
+      <div class="asc-rule hidden" id="ascensorRegla">
         <h3 data-i18n="ascensorParaRecordar">⭐ Para recordar</h3>
         <p id="ascensorReglaTexto"></p>
         <div class="row centered-row">
@@ -130,8 +130,8 @@
     </section>
 
     <!-- Pantalla final (compartida por las actividades) -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">🎉</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="resumenFinal"></p>
       <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>

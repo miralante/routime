@@ -49,8 +49,8 @@ test('the home offers the activity modules and the footer links to About and Leg
     // The menu is the heart of the app: the modules of activities must be on
     // screen, with their cards inside.
     await expect(page.locator('#mod-secuencia')).toBeVisible();
-    await expect(page.locator('#mod-secuencia .tarjeta').first()).toBeVisible();
-    await expect(page.locator('.modulo .tarjeta')).not.toHaveCount(0);
+    await expect(page.locator('#mod-secuencia .card-tile').first()).toBeVisible();
+    await expect(page.locator('.module .card-tile')).not.toHaveCount(0);
 
     /* The shared footer carries the legal pages and nothing else. The
        reader's settings — the data reset included — live in the ⚙️ drawer,
@@ -141,7 +141,7 @@ test('an activity plays a round and saves the star it wins', async ({ page }) =>
   // The round starts on its own: the word and its boxes are on screen.
   await expect(page.locator('#gameScreen')).toBeVisible();
   await expect(page.locator('#categoriaPrompt')).not.toBeEmpty();
-  const boxes = page.locator('#options .caja');
+  const boxes = page.locator('#options .box');
   await expect(boxes.first()).toBeVisible();
   expect(await boxes.count()).toBeGreaterThan(1);
 
@@ -163,7 +163,7 @@ test('an activity plays a round and saves the star it wins', async ({ page }) =>
   // explanation stays until «Entendido»; then the round offers the next word.
   await expect(page.locator('#feedback')).not.toBeEmpty();
   await expect(page.locator('#btnNext')).toBeHidden();
-  await page.locator('#explanationWrap .btn-entendido').click();
+  await page.locator('#explanationWrap .btn-got-it').click();
   await expect(page.locator('#btnNext')).toBeVisible();
 
   // The star won is kept in the browser, so the person finds it next time.
@@ -178,7 +178,7 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
   const errors = watchErrors(page);
   await page.goto('./tools/safe-chat/');
 
-  const cards = page.locator('#listaChats .tarjeta-chat');
+  const cards = page.locator('#listaChats .chat-card');
   await expect(cards.first()).toBeVisible();
   await cards.first().click();
   await expect(page.locator('#pantallaChat')).toBeVisible();
@@ -187,9 +187,9 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
   // or with both: the loop presses what has to be pressed until the scenario
   // offers its replies. Every message waits for «Entendido» before the next.
   for (let round = 0; round < 40; round += 1) {
-    const replies = page.locator('#chatOpciones .btn-opcion');
+    const replies = page.locator('#chatOpciones .btn-option');
     if (await replies.count() > 0 && await replies.first().isVisible()) break;
-    const ack = page.locator('#chatMensajes .chat-entendido .btn-entendido');
+    const ack = page.locator('#chatMensajes .chat-got-it .btn-got-it');
     if (await ack.count() > 0 && await ack.first().isVisible()) {
       await ack.first().click();
       await expect(ack.first()).toBeHidden({ timeout: NAV_TIMEOUT });
@@ -205,7 +205,7 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
     // The next message is still arriving.
     await page.waitForTimeout(300);
   }
-  const replies = page.locator('#chatOpciones .btn-opcion');
+  const replies = page.locator('#chatOpciones .btn-option');
   await expect(replies.first()).toBeVisible({ timeout: NAV_TIMEOUT });
 
   // The data of the app says which reply of this step is the risky one.
@@ -216,7 +216,7 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
     const group = data.escenarios.find((item) => item.variantes.some((v) => v.contacto === alias));
     const variant = group && group.variantes.find((v) => v.contacto === alias);
     if (!variant) return '';
-    const bubbles = document.querySelectorAll('#chatMensajes .burbuja.ellos');
+    const bubbles = document.querySelectorAll('#chatMensajes .bubble.them');
     const last = bubbles.length ? (bubbles[bubbles.length - 1].textContent || '').trim() : '';
     let index = -1;
     variant.steps.forEach((step, i) => {
@@ -235,11 +235,11 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
   await expect(page.locator('#consejo')).toBeVisible();
   await expect(page.locator('#consejoTexto')).not.toBeEmpty();
   // While the hint is on screen the answers are hidden: the pause is the rule.
-  await expect(page.locator('#chatOpciones .btn-opcion:visible')).toHaveCount(0);
+  await expect(page.locator('#chatOpciones .btn-option:visible')).toHaveCount(0);
 
-  await page.locator('#consejo .btn-entendido').click();
+  await page.locator('#consejo .btn-got-it').click();
   await expect(page.locator('#consejo')).toBeHidden();
-  expect(await page.locator('#chatOpciones .btn-opcion:visible').count()).toBeGreaterThan(0);
+  expect(await page.locator('#chatOpciones .btn-option:visible').count()).toBeGreaterThan(0);
   // The reply that was already tried stays blocked, so the person does not
   // fall again in the same mistake.
   await expect(riskyButton).toBeDisabled();

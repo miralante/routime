@@ -1,6 +1,6 @@
 /* ============================================================
    Data: Calm (guided breathing and relaxation). ES/EN.
-   Format: DATA.<language>.niveles = [{ id, name, descripcion,
+   Format: DATA.<language>.levels = [{ id, name, descripcion,
      estrellas, ciclos (number of inhale/exhale repetitions) }]
    app.js uses DATA[App.i18n.locale()] || DATA.es.
    To extend: add a session with a different number of cycles.

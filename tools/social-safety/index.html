@@ -24,22 +24,22 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Menu: one subactivity per topic, so each run stays short -->
-    <section id="menuScreen" class="pila">
-      <p class="instruccion centered" data-i18n="instruction">Practica cómo protegerte ante situaciones difíciles en redes sociales.</p>
-      <div class="pila" id="listaTemas"></div>
+    <section id="menuScreen" class="stack-list">
+      <p class="instruction-text centered" data-i18n="instruction">Practica cómo protegerte ante situaciones difíciles en redes sociales.</p>
+      <div class="stack-list" id="listaTemas"></div>
     </section>
 
-    <section id="caseScreen" class="hidden pila">
+    <section id="caseScreen" class="hidden stack-list">
       <div class="progress-bar" data-suite-progress><div class="progress-fill" id="progressFill"></div><span class="progress-text" id="progressText">1 / 5</span></div>
-      <span class="dificultad" id="grupoCaso" aria-live="polite"></span>
-      <div class="card centered pila">
+      <span class="difficulty" id="grupoCaso" aria-live="polite"></span>
+      <div class="card centered stack-list">
         <div class="case-icon" id="caseIcon" aria-hidden="true"></div>
-        <p class="text-principal" id="caseText"></p>
+        <p class="text-primary" id="caseText"></p>
       </div>
-      <h2 class="pregunta centered" data-i18n="question">¿Qué haces?</h2>
-      <div class="pila" id="options"></div>
+      <h2 class="question-prompt centered" data-i18n="question">¿Qué haces?</h2>
+      <div class="stack-list" id="options"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explicacion hidden" id="explanationWrap">
+      <div class="row explanation-box hidden" id="explanationWrap">
         <p id="explanation" aria-live="polite"></p>
       </div>
       <button type="button" class="btn hidden" id="nextButton" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
@@ -47,8 +47,8 @@
       <button type="button" class="btn btn-secondary" id="btnOtroTemaCaso" data-i18n="anotherTopic">Elegir otro tema</button>
     </section>
 
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">🛡️</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">🛡️</div>
       <div class="safety-note" role="note">
         <span aria-hidden="true">🛟</span>
         <p data-i18n="safetyNote">Si algo parecido te ha ocurrido, no es tu culpa. Para, guarda las pruebas y pide ayuda a una persona de confianza.</p>
@@ -62,7 +62,7 @@
       <button type="button" class="btn btn-secondary" id="btnVerTodasFin" data-i18n="verTodas">Ver todos los casos</button>
     </section>
 
-    <section id="listScreen" class="hidden pila" aria-live="polite">
+    <section id="listScreen" class="hidden stack-list" aria-live="polite">
       <div class="row centered-row">
         <button type="button" class="btn btn-secondary" id="btnVolverJugar" data-i18n="volverJugar">Volver a practicar</button>
       </div>

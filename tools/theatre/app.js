@@ -141,16 +141,16 @@
     scenarioEl.innerHTML = '';
     for (var row = 0; row < 2; row++) {
       var banda = document.createElement('div');
-      banda.className = row === 0 ? 'banda fondo' : 'banda delante';
+      banda.className = row === 0 ? 'band back' : 'band front';
       for (var col = 0; col < COLS; col++) {
         var i = row * COLS + col;
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'sitio' + (slots[i] ? ' ocupado' : '');
+        btn.className = 'place' + (slots[i] ? ' occupied' : '');
         btn.textContent = slots[i] ? slots[i].picto : '';
         btn.disabled = !insideScene || slots[i] !== null;
         btn.setAttribute('aria-label', ariaSlot(i));
-        if (markGoal && i === slotGoal()) btn.classList.add('sugerida');
+        if (markGoal && i === slotGoal()) btn.classList.add('suggested');
         (function (idx, b) {
           b.addEventListener('click', function () { tapPlace(idx); });
         })(i, btn);

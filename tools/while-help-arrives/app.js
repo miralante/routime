@@ -116,7 +116,7 @@
     options.forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.textContent = op.texto;
       btn.addEventListener('click', function () { responderQueHago(btn, op.isCorrect, item); });
       optionsQEl.appendChild(btn);
@@ -139,8 +139,8 @@
     if (isCorrect) {
       showExplanationQ(isCorrect, item);
       resueltoQ = true;
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('#opcionesQueHago .btn-opcion'));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('#opcionesQueHago .btn-option'));
       App.feedback.success(feedbackQEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -154,10 +154,10 @@
       var answerAfterHint = attemptsQ > 1;
       explanationQEl.textContent = App.i18n.t('pista') + '"' + item.situacion + '"';
         explanationQWrap.classList.remove('hidden');
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackQEl);
-      App.feedback.lockUntilAck(App.utils.$$('#opcionesQueHago .btn-opcion'), explanationQWrap, function () { if (answerAfterHint) showExplanationQ(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#opcionesQueHago .btn-option'), explanationQWrap, function () { if (answerAfterHint) showExplanationQ(isCorrect, item); });
     }
   }
 
@@ -226,9 +226,9 @@
     })).forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn tarea-btn';
-      btn.innerHTML = '<span class="tarea-picto" aria-hidden="true">' + p.item.picto + '</span>' +
-        '<span class="tarea-texto">' + p.item.texto + '</span>';
+      btn.className = 'btn task-btn';
+      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
+        '<span class="task-text">' + p.item.texto + '</span>';
       btn.setAttribute('aria-label', App.i18n.t('ariaPaso') + ': ' + p.item.texto);
       btn.addEventListener('click', function () { tapO(p.orden, btn); });
       disponiblesEl.appendChild(btn);
@@ -242,10 +242,10 @@
     sequenceEl.innerHTML = '';
     slotsO.forEach(function (item, i) {
       var div = document.createElement('div');
-      div.className = 'slot' + (item ? ' lleno' : '');
+      div.className = 'slot' + (item ? ' full' : '');
       if (item) {
-        div.innerHTML = '<span class="tarea-picto" aria-hidden="true">' + item.picto + '</span>' +
-          '<span class="tarea-texto">' + item.texto + '</span>';
+        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.picto + '</span>' +
+          '<span class="task-text">' + item.texto + '</span>';
       } else {
         div.textContent = String(i + 1);
       }
@@ -259,7 +259,7 @@
       slotsO[order] = list.items[order];
       paintSlotsO();
       btn.disabled = true;
-      btn.classList.add('colocada');
+      btn.classList.add('placed');
       App.feedback.success(feedbackOEl);
       nextExpectedO += 1;
       if (nextExpectedO >= list.items.length) {

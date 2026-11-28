@@ -197,7 +197,7 @@
     if (normalize(written) === '') {
       // input vacío no es un error, solo una invitación
       feedbackEl.textContent = t('wrongVisual');
-      feedbackEl.className = 'feedback animo';
+      feedbackEl.className = 'feedback encourage';
       return;
     }
     var item = items[idx];
@@ -208,7 +208,7 @@
 
     if (res.allOk) {
       feedbackEl.textContent = t('correctFull');
-      feedbackEl.className = 'feedback acierto';
+      feedbackEl.className = 'feedback success';
       App.feedback.success(feedbackEl);
       progress.stars += 1;
       save();
@@ -219,7 +219,7 @@
       nextBtn.focus();
     } else {
       feedbackEl.textContent = t('wrongVisual');
-      feedbackEl.className = 'feedback animo';
+      feedbackEl.className = 'feedback encourage';
       App.feedback.encourage(feedbackEl);
       legendText.textContent = t('wrongLegendPrefix');
       legendWrap.classList.remove('hidden');

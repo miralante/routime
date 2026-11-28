@@ -3,14 +3,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -18,27 +18,27 @@
 
 
 
-.fila-caja {
+.row-box {
   display: flex;
   align-items: center;
   gap: var(--espacio);
 }
 
-.caja {
+.box {
   flex: 1;
   min-height: 88px;
   font-size: var(--texto-grande);
 }
 
-.caja.correcta {
+.box.correct {
   background: var(--color-acierto);
 }
 
-.caja.animo {
+.box.encourage {
   background: var(--color-animo);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #pantallaFinal { padding-top: 48px; }
 

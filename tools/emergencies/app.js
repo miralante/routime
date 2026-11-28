@@ -140,7 +140,7 @@
     App.utils.shuffle(['emergency', 'urgent', 'none']).forEach(function (tipo) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.setAttribute('data-tipo', tipo);
       btn.textContent = App.i18n.t(BOX_KEYS[tipo]);
       btn.addEventListener('click', function () { answerBox(btn, tipo, item); });
@@ -152,8 +152,8 @@
     if (boxOkR || btn.disabled) return;
     if (tipo === item.tipo) {
       boxOkR = true;
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('#cajasReconocer .btn-opcion'));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('#cajasReconocer .btn-option'));
       App.feedback.success(feedbackREl);
       explanationREl.textContent = App.i18n.t('boxRight');
       explanationRWrap.classList.remove('hidden');
@@ -164,10 +164,10 @@
     var explainAfterHint = attemptsBoxR > 1;
     explanationREl.textContent = App.i18n.t('pista') + '"' + item.situacion + '"';
     explanationRWrap.classList.remove('hidden');
-    btn.classList.add('animo');
+    btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackREl);
-    App.feedback.lockUntilAck(App.utils.$$('#cajasReconocer .btn-opcion'), explanationRWrap, function () {
+    App.feedback.lockUntilAck(App.utils.$$('#cajasReconocer .btn-option'), explanationRWrap, function () {
       if (!explainAfterHint) return;
       explanationREl.textContent = App.i18n.t('boxExplain').replace('{tipo}', App.i18n.t(TYPE_KEYS[item.tipo]));
       explanationRWrap.classList.remove('hidden');
@@ -186,7 +186,7 @@
     options.forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.textContent = op.text;
       btn.addEventListener('click', function () { answerRecognize(btn, op.isCorrect, item); });
       optionsREl.appendChild(btn);
@@ -206,8 +206,8 @@
     if (isCorrect) {
       showExplanationR(isCorrect, item);
       resueltoR = true;
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('#opcionesReconocer .btn-opcion'));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('#opcionesReconocer .btn-option'));
       App.feedback.success(feedbackREl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -221,10 +221,10 @@
       var answerAfterHint = attemptsR > 1;
       explanationREl.textContent = App.i18n.t('pista') + '"' + item.situacion + '"';
         explanationRWrap.classList.remove('hidden');
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackREl);
-      App.feedback.lockUntilAck(App.utils.$$('#opcionesReconocer .btn-opcion'), explanationRWrap, function () { if (answerAfterHint) showExplanationR(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#opcionesReconocer .btn-option'), explanationRWrap, function () { if (answerAfterHint) showExplanationR(isCorrect, item); });
     }
   }
 
@@ -293,9 +293,9 @@ $('#transferencia').textContent = '';
     })).forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn tarea-btn';
-      btn.innerHTML = '<span class="task-picto" aria-hidden="true">' + p.item.picto + '</span>' +
-        '<span class="tarea-text">' + p.item.text + '</span>';
+      btn.className = 'btn task-btn';
+      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
+        '<span class="task-text">' + p.item.text + '</span>';
       btn.setAttribute('aria-label', App.i18n.t('ariaPaso') + ': ' + p.item.text);
       btn.addEventListener('click', function () { tapL(p.orden, btn); });
       disponiblesEl.appendChild(btn);
@@ -311,8 +311,8 @@ $('#transferencia').textContent = '';
       var div = document.createElement('div');
       div.className = 'slot' + (item ? ' filled' : '');
       if (item) {
-        div.innerHTML = '<span class="task-picto" aria-hidden="true">' + item.picto + '</span>' +
-          '<span class="tarea-text">' + item.text + '</span>';
+        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.picto + '</span>' +
+          '<span class="task-text">' + item.text + '</span>';
       } else {
         div.textContent = String(i + 1);
       }
@@ -326,7 +326,7 @@ $('#transferencia').textContent = '';
       slotsL[order] = list.items[order];
       paintSlotsL();
       btn.disabled = true;
-      btn.classList.add('colocada');
+      btn.classList.add('placed');
       App.feedback.success(feedbackLEl);
       nextExpectedL += 1;
       if (nextExpectedL >= list.items.length) {
@@ -409,11 +409,11 @@ $('#transferencia').textContent = '';
     var row = document.createElement('div');
     row.className = 'asc-linea';
     var picto = document.createElement('span');
-    picto.className = 'asc-picto';
+    picto.className = 'asc-pictogram';
     picto.setAttribute('aria-hidden', 'true');
     picto.textContent = step.picto || '';
     var texto = document.createElement('span');
-    texto.className = 'asc-texto';
+    texto.className = 'asc-text';
     texto.textContent = step.text;
     row.appendChild(picto);
     row.appendChild(texto);
@@ -458,7 +458,7 @@ $('#transferencia').textContent = '';
     App.utils.shuffle(step.opciones).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.textContent = op.texto;
       btn.addEventListener('click', function () { answerA(btn, op); });
       elevatorOptionsEl.appendChild(btn);
@@ -467,20 +467,20 @@ $('#transferencia').textContent = '';
 
   function answerA(btn, op) {
     if (op.correcta) {
-      App.feedback.markCorrect(btn, elevatorOptionsEl.querySelectorAll('.btn-opcion'));
-      btn.classList.add('correcta');
+      App.feedback.markCorrect(btn, elevatorOptionsEl.querySelectorAll('.btn-option'));
+      btn.classList.add('correct');
       App.feedback.success(elevatorFeedbackEl);
       elevatorExplanationEl.textContent = op.explicacion;
       elevatorExplanationWrap.classList.remove('hidden');
       btnNextElevator.classList.remove('hidden');
       btnNextElevator.focus();
     } else {
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(elevatorFeedbackEl);
       elevatorTipTextEl.textContent = op.pista || App.i18n.t('ascensorPista');
       elevatorTipEl.classList.remove('hidden');
-      App.feedback.lockUntilAck(elevatorOptionsEl.querySelectorAll('.btn-opcion'), elevatorTipEl);
+      App.feedback.lockUntilAck(elevatorOptionsEl.querySelectorAll('.btn-option'), elevatorTipEl);
     }
   }
 

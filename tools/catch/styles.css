@@ -2,11 +2,11 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-coordinacion);
 }
 
-.instruccion { font-size: var(--texto-grande); }
+.instruction-text { font-size: var(--texto-grande); }
 
 
 .progress-bar { margin-bottom: var(--espacio); }
@@ -39,7 +39,7 @@
 #objetivo:hover { transform: scale(1.08); }
 #objetivo:active { transform: scale(0.92); }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

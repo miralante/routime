@@ -2,20 +2,20 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-memoria);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.etiqueta { font-size: var(--texto-grande); color: var(--mod-memoria); }
+.tag { font-size: var(--texto-grande); color: var(--mod-memoria); }
 
-.rejilla-objetos {
+.grid-objects {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -26,21 +26,21 @@
   padding: var(--espacio-grande);
 }
 
-.objeto { min-width: 72px; min-height: 72px; font-size: 44px; background: var(--color-superficie); }
+.object { min-width: 72px; min-height: 72px; font-size: 44px; background: var(--color-superficie); }
 
-.objeto.vacio {
+.object.empty {
   border: 3px dashed var(--color-borde);
   background: transparent;
 }
 
-.pregunta { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-texto-suave); }
 
-.opcion-picto {
+.option-pictogram {
   text-align: center;
   font-size: 40px;
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
@@ -53,16 +53,16 @@
 }
 
 /* Tap-to-place: the chosen object in the tray and the gap that receives it. */
-.opcion-picto.is-selected {
+.option-pictogram.is-selected {
   outline: 3px solid var(--mod-coordinacion);
   outline-offset: 2px;
 }
 
-.objeto[role="button"] {
+.object[role="button"] {
   cursor: pointer;
 }
 
-.objeto[role="button"]:focus-visible {
+.object[role="button"]:focus-visible {
   outline: 3px solid var(--mod-coordinacion);
   outline-offset: 2px;
 }

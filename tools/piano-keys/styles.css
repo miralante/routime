@@ -8,7 +8,7 @@
    shown with the browser's default input, not meeting the rest
    of the app's minimum text/touch size. */
 .input-name,
-.input-name-cancion {
+.input-name-song {
   display: block; width: 100%; max-width: 420px; margin: 0 auto;
   min-height: var(--boton-min); padding: 8px 16px;
   font-family: inherit; font-size: 28px; font-weight: 700; text-align: center;
@@ -16,7 +16,7 @@
   border: 3px solid var(--color-borde); border-radius: var(--radio);
 }
 
-.nombrar-cancion { gap: var(--espacio); margin: var(--espacio) 0; }
+.name-song { gap: var(--espacio); margin: var(--espacio) 0; }
 
 /* ---- Piano visual (estilo madera pero coherente) ---- */
 /* Las teclas son <button> reales (accesibles por Tab/Enter), no divs
@@ -106,7 +106,7 @@
 }
 
 /* ---- Nota current ---- */
-.nota-current {
+.note-current {
   text-align: center;
   font-size: var(--texto-grande);
   font-weight: 800;
@@ -124,7 +124,7 @@
 }
 
 /* ---- Controles piano ---- */
-.controles-piano {
+.controls-piano {
   display: flex;
   justify-content: center;
   gap: var(--espacio);
@@ -136,7 +136,7 @@
   background: linear-gradient(135deg, var(--mod-coordinacion) 0%, var(--mod-coordinacion) 100%);
 }
 
-#btnGrabando.grabando {
+#btnGrabando.recording {
   animation: recording 1s ease-in-out infinite;
 }
 
@@ -188,7 +188,7 @@
   transform: scale(0.98);
 }
 
-.puntuacion-simon {
+.score-simon {
   display: flex;
   justify-content: center;
   gap: var(--espacio-grande);
@@ -198,21 +198,21 @@
   margin: var(--espacio) 0;
 }
 
-.puntuacion-simon span {
+.score-simon span {
   padding: 8px 20px;
   background: var(--mod-coordinacion-suave);
   border-radius: var(--radio);
 }
 
 /* ---- Canciones ---- */
-.grid-canciones {
+.grid-songs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--espacio);
   padding: var(--espacio);
 }
 
-.btn-cancion {
+.btn-song {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -226,21 +226,21 @@
   transition: all 0.2s ease;
 }
 
-.btn-cancion:hover {
+.btn-song:hover {
   border-color: var(--mod-coordinacion);
   box-shadow: var(--sombra);
 }
 
-.btn-cancion .icono {
+.btn-song .icon {
   font-size: 40px;
 }
 
-.btn-cancion .titulo {
+.btn-song .title {
   font-size: var(--texto-pequeno);
   font-weight: 700;
 }
 
-.btn-cancion .dificultad {
+.btn-song .difficulty {
   font-size: var(--texto-pequeno);
   color: var(--color-texto-suave);
 }
@@ -261,7 +261,7 @@
   width: 30px;
 }
 
-.secuencia-current {
+.sequence-current {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -274,12 +274,12 @@
   max-width: 500px;
 }
 
-.secuencia-current .placeholder-text {
+.sequence-current .placeholder-text {
   color: var(--color-texto-suave);
   font-style: italic;
 }
 
-.nota-sec {
+.note-secondary {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -289,25 +289,25 @@
   animation: notaPop 0.2s ease;
 }
 
-.nota-sec .name {
+.note-secondary .name {
   font-size: var(--texto-pequeno);
   font-weight: 700;
   color: var(--color-text);
 }
 
-.nota-sec .tecla {
+.note-secondary .key {
   font-size: 12px;
   color: var(--color-texto-suave);
 }
 
-.controles-compositor {
+.controls-composer {
   display: flex;
   justify-content: center;
   gap: var(--espacio);
   margin: var(--espacio) 0;
 }
 
-.canciones-guardadas {
+.songs-saved {
   margin-top: var(--espacio-grande);
   padding: var(--espacio);
   background: var(--color-superficie);
@@ -315,13 +315,13 @@
   box-shadow: var(--sombra);
 }
 
-.canciones-guardadas h3 {
+.songs-saved h3 {
   margin-bottom: var(--espacio);
   text-align: center;
   color: var(--color-text);
 }
 
-.cancion-guardada {
+.song-saved {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -331,17 +331,17 @@
   margin-bottom: 8px;
 }
 
-.cancion-guardada .name {
+.song-saved .name {
   font-weight: 600;
   color: var(--color-text);
 }
 
-.cancion-guardada .acciones {
+.song-saved .actions {
   display: flex;
   gap: 8px;
 }
 
-.cancion-guardada .acciones button {
+.song-saved .actions button {
   min-width: var(--boton-min);
   min-height: var(--boton-min);
   font-size: 22px;
@@ -352,19 +352,19 @@
   transition: background 0.2s;
 }
 
-.cancion-guardada .acciones button:hover {
+.song-saved .actions button:hover {
   background: var(--mod-coordinacion-suave);
 }
 
 /* ---- Progreso juego ---- */
-.progreso-juego {
+.progress-game {
   display: flex;
   justify-content: center;
   gap: 6px;
   margin: var(--espacio) 0;
 }
 
-.progreso-dot {
+.progress-dot {
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -372,12 +372,12 @@
   transition: all 0.2s ease;
 }
 
-.progreso-dot.current {
+.progress-dot.current {
   background: var(--mod-coordinacion);
   animation: dotPulse 1s ease-in-out infinite;
 }
 
-.progreso-dot.done {
+.progress-dot.done {
   background: var(--color-acierto);
 }
 
@@ -420,11 +420,11 @@
 /* ---- Feedback ---- */
 .feedback { min-height: 50px; }
 
-.feedback.acierto {
+.feedback.success {
   color: var(--color-acierto);
 }
 
-.feedback.animo {
+.feedback.encourage {
   color: var(--color-animo);
 }
 
@@ -444,7 +444,7 @@
     height: 120px;
   }
   
-  .grid-canciones {
+  .grid-songs {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 }
@@ -458,12 +458,12 @@
     transform: scale(0.4);
   }
   
-  .controles-piano {
+  .controls-piano {
     flex-direction: column;
     align-items: center;
   }
   
-  .puntuacion-simon {
+  .score-simon {
     flex-direction: column;
     gap: var(--espacio);
     align-items: center;

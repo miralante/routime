@@ -4,33 +4,33 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 2 activities ---- */
-.tarjeta-actividad { position: relative; color: var(--color-text); }
-.tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
-.tarjeta-actividad .picto { font-size: 48px; }
-.tarjeta-actividad .name { font-weight: 800; font-size: var(--texto-base); }
-.tarjeta-actividad .detalle { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
-.tarjeta-actividad .marca { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
+.card-tile-activity { position: relative; color: var(--color-text); }
+.card-tile-activity:hover { border-color: var(--mod-secuencia); }
+.card-tile-activity .pictogram { font-size: 48px; }
+.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
+.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
+.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
 
 /* ---- Actividad 1: ¿Lo tengo ya? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
 
 
-.pregunta { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-texto-suave); }
 
 /* ---- Actividad 2: mi lista en casa (checklist) ---- */
 
-.pila-checklist {
+.stack-checklist {
   display: flex;
   flex-direction: column;
   gap: var(--espacio);
@@ -59,12 +59,12 @@
 
 .checklist-item:hover { border-color: var(--mod-secuencia); }
 
-.checklist-item.marcado {
+.checklist-item.marked {
   border-color: var(--color-acierto);
   background: var(--color-acierto-suave);
 }
 
-.check-picto {
+.check-pictogram {
   font-size: 32px;
   flex-shrink: 0;
   width: 40px;
@@ -76,7 +76,7 @@
   line-height: 1.3;
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

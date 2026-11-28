@@ -24,9 +24,9 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Screen: chat menu -->
-    <section id="menuScreen" class="pila">
+    <section id="menuScreen" class="stack-list">
       <div class="row centered-row">
-        <p class="instruccion centered" id="instruccion" data-i18n="instruccion">Estos chats son simulaciones. Sirven para practicar.
+        <p class="instruction-text centered" id="instruccion" data-i18n="instruccion">Estos chats son simulaciones. Sirven para practicar.
           Elige un chat y responde con cuidado.</p>
       </div>
       <div class="cards-grid" id="listaChats"></div>
@@ -36,46 +36,46 @@
     </section>
 
     <!-- Pantalla: mis normas -->
-    <section id="pantallaNormas" class="hidden pila">
+    <section id="pantallaNormas" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnVolverDeNormas" data-i18n="volverChats">← Chats</button>
-        <h2 class="titulo-seccion" data-i18n="normasTitulo">Mis normas</h2>
+        <h2 class="title-section" data-i18n="normasTitulo">Mis normas</h2>
       </div>
-      <p class="instruccion" data-i18n="instruccionNormas">Estas normas te protegen en internet.</p>
-      <div class="pila" id="listaNormas"></div>
+      <p class="instruction-text" data-i18n="instruccionNormas">Estas normas te protegen en internet.</p>
+      <div class="stack-list" id="listaNormas"></div>
     </section>
 
     <!-- Pantalla: chat -->
-    <section id="pantallaChat" class="hidden pila">
+    <section id="pantallaChat" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnSalirChat" data-i18n="volverChats">← Chats</button>
-        <div class="chat-contacto">
+        <div class="chat-contact">
           <span class="chat-avatar" aria-hidden="true">👤</span>
-          <span class="pila-mini">
+          <span class="stack-mini">
             <span class="chat-alias" id="chatAlias" data-i18n="desconocido">Desconocido</span>
             <span class="chat-badge" data-i18n="noConoces">No conoces a esta persona</span>
           </span>
         </div>
       </div>
 
-      <div class="chat-marco">
-        <div class="chat-mensajes pila" id="chatMensajes"></div>
+      <div class="chat-frame">
+        <div class="chat-messages stack-list" id="chatMensajes"></div>
       </div>
 
       <div class="feedback" id="feedback" aria-live="polite"></div>
 
-      <div class="consejo hidden" id="consejo">
+      <div class="tip hidden" id="consejo">
         <p id="consejoTexto"></p>
       </div>
 
-      <div class="consejo consejo-seguro hidden" id="consejoSeguro">
+      <div class="tip tip-safe hidden" id="consejoSeguro">
         <p id="consejoSeguroTexto"></p>
       </div>
 
-      <p class="pregunta centered hidden" id="chatPregunta" data-i18n="chatPregunta">¿Qué respondes?</p>
-      <div class="pila" id="chatOpciones"></div>
+      <p class="question-prompt centered hidden" id="chatPregunta" data-i18n="chatPregunta">¿Qué respondes?</p>
+      <div class="stack-list" id="chatOpciones"></div>
 
-      <div class="regla-final hidden" id="reglaFinal">
+      <div class="rule-final hidden" id="reglaFinal">
         <h3 data-i18n="reglaFinalTitulo">⭐ Para recordar</h3>
         <p id="reglaTexto"></p>
         <div class="row centered-row">

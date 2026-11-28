@@ -109,7 +109,7 @@
     App.utils.shuffle(steps.map(function (step, i) { return { text: step, index: i }; })).forEach(function (item) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn-opcion agenda-step';
+      button.className = 'btn-option agenda-step';
       button.textContent = item.text;
       button.dataset.index = String(item.index);
       button.addEventListener('click', function () { placeStep(button, item.index, currentCase); });
@@ -133,7 +133,7 @@
     if (index !== nextStep) {
       /* The wrong step is not disabled: it stays in the tray, to be placed later. */
       attempts += 1;
-      button.classList.add('animo');
+      button.classList.add('encourage');
       App.feedback.encourage($('#feedback'));
       if (attempts === 1) {
         showExplanation('hintLabel', currentCase.hint);
@@ -143,7 +143,7 @@
       App.feedback.lockUntilAck(App.utils.$$('#options .agenda-step'), $('#explanationWrap'));
       return;
     }
-    button.classList.add('correcta');
+    button.classList.add('correct');
     button.disabled = true;
     nextStep += 1;
     paintSlots();

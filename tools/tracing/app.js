@@ -94,7 +94,7 @@
     group.forEach(function (letter) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-letra';
+      btn.className = 'btn-letter';
       btn.textContent = letter.id;
       btn.dataset.id = letter.id;
       btn.dataset.ref = letter.ref;
@@ -114,11 +114,11 @@
     });
     if (i === -1) {
       letrasSeleccionadas.push(letter);
-      btn.classList.add('seleccionada');
+      btn.classList.add('selected');
       btn.setAttribute('aria-pressed', 'true');
     } else {
       letrasSeleccionadas.splice(i, 1);
-      btn.classList.remove('seleccionada');
+      btn.classList.remove('selected');
       btn.setAttribute('aria-pressed', 'false');
     }
     paintSummarySelection();
@@ -141,7 +141,7 @@
       var on = letrasSeleccionadas.some(function (l) {
         return l.id === btn.dataset.id && l.ref === btn.dataset.ref;
       });
-      btn.classList.toggle('seleccionada', on);
+      btn.classList.toggle('selected', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
@@ -153,7 +153,7 @@
           var on = letrasSeleccionadas.some(function (l) {
             return l.id === btn.dataset.id && l.ref === btn.dataset.ref;
           });
-          btn.classList.toggle('seleccionada', on);
+          btn.classList.toggle('selected', on);
           btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
       }

@@ -3,33 +3,33 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 3 activities ---- */
-.tarjeta-actividad { position: relative; color: var(--color-text); }
-.tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
-.tarjeta-actividad .picto { font-size: 48px; }
-.tarjeta-actividad .name { font-weight: 800; font-size: var(--texto-base); }
-.tarjeta-actividad .detalle { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
-.tarjeta-actividad .marca { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
+.card-tile-activity { position: relative; color: var(--color-text); }
+.card-tile-activity:hover { border-color: var(--mod-secuencia); }
+.card-tile-activity .pictogram { font-size: 48px; }
+.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
+.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
+.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
 
 /* ---- Actividad 1: ¿Es una emergencia? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
 
 
-.pregunta { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-texto-suave); }
 
 /* ---- Actividad 2: practica la llamada (motor de ordenar) ---- */
 
-.etiqueta { color: var(--color-texto-suave); margin-top: var(--espacio); }
+.tag { color: var(--color-texto-suave); margin-top: var(--espacio); }
 
 .sequence-stack, .available-stack {
   display: flex;
@@ -47,12 +47,12 @@
   color: var(--color-text);
 }
 
-.tarea-btn { color: var(--color-text); }
+.task-btn { color: var(--color-text); }
 
-.task-picto { font-size: 32px; }
+.task-pictogram { font-size: 32px; }
 
 
-.tarea-btn.colocada { opacity: 0.35; }
+.task-btn.placed { opacity: 0.35; }
 
 /* ---- Subactividad 3: atrapado en el ascensor (motor de escenario) ---- */
 
@@ -70,33 +70,33 @@
 
 .asc-linea { display: flex; align-items: flex-start; gap: 10px; }
 
-.asc-picto { font-size: 1.4rem; line-height: 1.2; }
+.asc-pictogram { font-size: 1.4rem; line-height: 1.2; }
 
-.asc-texto {
+.asc-text {
   flex: 1;
   font-size: var(--texto-base);
   line-height: 1.45;
 }
 
-.consejo { border-left: 6px solid var(--color-animo); }
+.tip { border-left: 6px solid var(--color-animo); }
 
-.consejo p { margin: 0; }
+.tip p { margin: 0; }
 
-.asc-regla {
+.asc-rule {
   padding: var(--espacio);
   background: var(--color-acierto-suave);
   border: 2px solid var(--color-acierto);
   border-radius: var(--radio);
 }
 
-.asc-regla h3 { margin-top: 0; }
+.asc-rule h3 { margin-top: 0; }
 
-.asc-regla p {
+.asc-rule p {
   font-size: var(--texto-base);
   line-height: 1.5;
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

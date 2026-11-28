@@ -23,40 +23,40 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Start screen -->
-    <section id="startScreen" class="hidden pila centered">
+    <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruccion" id="instruccion" data-i18n="instruccion">Monta la escena. Pon cada personaje donde diga la frase.</p>
+        <p class="instruction-text" id="instruccion" data-i18n="instruccion">Monta la escena. Pon cada personaje donde diga la frase.</p>
       </div>
-      <button type="button" class="btn btn-principal" id="btnPlay">
+      <button type="button" class="btn btn-primary" id="btnPlay">
         <span data-i18n="btnJugar">¡Jugar!</span>
       </button>
     </section>
 
     <!-- Game screen -->
-    <section id="gameScreen" class="hidden pila centered">
+    <section id="gameScreen" class="hidden stack-list centered">
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 3</span>
       </div>
-      <span class="dificultad" id="dificultad"></span>
+      <span class="difficulty" id="dificultad"></span>
 
       <div class="row centered-row">
-        <span class="personaje-current" id="personajeActual" aria-hidden="true"></span>
-        <h2 class="consigna" id="consigna" aria-live="polite"></h2>
+        <span class="character-current" id="personajeActual" aria-hidden="true"></span>
+        <h2 class="brief" id="consigna" aria-live="polite"></h2>
       </div>
 
-      <div class="escenario" id="escenario"></div>
+      <div class="stage" id="escenario"></div>
 
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explicacion hidden" id="explicacionWrap">
+      <div class="row explanation-box hidden" id="explicacionWrap">
         <p id="explicacion" aria-live="polite"></p>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </section>
 
     <!-- End screen -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">🎉</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="resumenFinal"></p>
       <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>

@@ -88,7 +88,7 @@
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.texto;
         btn.addEventListener('click', function () {
           if (btn.disabled || step >= item.orden.length) return;
@@ -109,7 +109,7 @@
           step += 1;
           /* The tasks missed before are free again: each step needs the ones still missing. */
           buttons.forEach(function (other) {
-            if (placed.indexOf(other) === -1) { other.disabled = false; other.classList.remove('animo'); }
+            if (placed.indexOf(other) === -1) { other.disabled = false; other.classList.remove('encourage'); }
           });
           if (step < item.orden.length) {
             setPhase(PHASES[step]);

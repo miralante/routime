@@ -50,9 +50,9 @@
     /* "My rules" is the first card, in place of a button below the list */
     var rules = document.createElement('button');
     rules.type = 'button';
-    rules.className = 'tarjeta-chat';
+    rules.className = 'chat-card';
     rules.innerHTML =
-      '<span class="picto" aria-hidden="true">📜</span>' +
+      '<span class="pictogram" aria-hidden="true">📜</span>' +
       '<span class="name">' + App.i18n.t('normasTitulo') + '</span>' +
       '<span class="done"></span>';
     rules.addEventListener('click', function () {
@@ -63,10 +63,10 @@
     DATOS.escenarios.forEach(function (esc) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'tarjeta-chat';
+      b.className = 'chat-card';
       var done = progress.completed[esc.id] ? '⭐' : '';
       b.innerHTML =
-        '<span class="picto" aria-hidden="true">' + esc.picto + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + esc.picto + '</span>' +
         '<span class="name">' + esc.titulo + '</span>' +
         '<span class="done">' + done + '</span>';
       b.addEventListener('click', function () { abrirChat(esc); });
@@ -87,7 +87,7 @@
     cont.innerHTML = '';
     DATOS.normas.forEach(function (n) {
       var row = document.createElement('div');
-      row.className = 'norma';
+      row.className = 'rule';
       var text = document.createElement('p');
       text.textContent = n.picto + ' ' + n.text;
       row.appendChild(text);
@@ -99,31 +99,31 @@
   /* Chat bubble. In a group, the name and avatar show at the start of each run of messages from one person. */
   function burbuja(quien, text, remitente) {
     var row = document.createElement('div');
-    row.className = 'burbuja-row ' + quien;
+    row.className = 'bubble-row ' + (quien === 'ellos' ? 'them' : 'me');
     var columna = document.createElement('div');
-    columna.className = 'burbuja-columna';
+    columna.className = 'bubble-column';
     if (quien === 'ellos' && scenario && scenario.grupo) {
       var inicio = remitente !== ultimoRemitente;
       var avatar = document.createElement('span');
-      avatar.className = 'avatar-remitente' + (inicio ? '' : ' vacio');
+      avatar.className = 'avatar-sender' + (inicio ? '' : ' empty');
       avatar.setAttribute('aria-hidden', 'true');
       avatar.textContent = inicio ? remitente.charAt(0) : '';
       row.appendChild(avatar);
       if (inicio) {
         var nombre = document.createElement('span');
-        nombre.className = 'remitente';
+        nombre.className = 'sender';
         nombre.textContent = remitente;
         columna.appendChild(nombre);
       }
     }
     var b = document.createElement('div');
-    b.className = 'burbuja ' + quien;
+    b.className = 'bubble ' + (quien === 'ellos' ? 'them' : 'me');
     b.textContent = text;
     columna.appendChild(b);
     row.appendChild(columna);
     if (quien === 'yo') {
       var estado = document.createElement('span');
-      estado.className = 'estado';
+      estado.className = 'status-line';
       estado.setAttribute('aria-hidden', 'true');
       estado.textContent = '✓✓';
       columna.appendChild(estado);
@@ -136,9 +136,9 @@
   /* Typing indicator: the other person is writing (a bubble with no text yet). */
   function indicadorEscribiendo() {
     var row = document.createElement('div');
-    row.className = 'burbuja-row ellos';
+    row.className = 'bubble-row them';
     var b = document.createElement('div');
-    b.className = 'burbuja ellos escribiendo';
+    b.className = 'bubble them typing';
     b.setAttribute('role', 'status');
     b.setAttribute('aria-label', App.i18n.t('escribiendo'));
     b.textContent = '…';
@@ -194,9 +194,9 @@
   function contexto(text) {
     ultimoRemitente = null;
     var row = document.createElement('div');
-    row.className = 'nota-contexto';
+    row.className = 'note-context';
     var etiqueta = document.createElement('span');
-    etiqueta.className = 'nota-etiqueta';
+    etiqueta.className = 'note-tag';
     etiqueta.textContent = App.i18n.t('etiquetaContexto');
     var cuerpo = document.createElement('span');
     cuerpo.textContent = text;
@@ -210,9 +210,9 @@
   function separador(text) {
     ultimoRemitente = null;
     var row = document.createElement('div');
-    row.className = 'separador-contexto';
+    row.className = 'separator-context';
     var label = document.createElement('span');
-    label.className = 'separador-texto';
+    label.className = 'separator-text';
     label.textContent = text;
     row.appendChild(label);
     $('#chatMensajes').appendChild(row);
@@ -255,7 +255,7 @@
      it before the next one arrives. The button sits in its own zone at the end of the log. */
   function esperarEntendido() {
     var zona = document.createElement('div');
-    zona.className = 'chat-entendido';
+    zona.className = 'chat-got-it';
     $('#chatMensajes').appendChild(zona);
     App.feedback.waitAck(zona, function () {
       zona.remove();
@@ -298,7 +298,7 @@
     App.utils.shuffle(step.options).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.textContent = op.text;
       btn.addEventListener('click', function () { answer(btn, op); });
       cont.appendChild(btn);
@@ -307,8 +307,8 @@
 
   function answer(btn, op) {
     if (op.segura) {
-      App.feedback.markCorrect(btn, $$('#chatOpciones .btn-opcion'));
-      btn.classList.add('correcta');
+      App.feedback.markCorrect(btn, $$('#chatOpciones .btn-option'));
+      btn.classList.add('correct');
       App.feedback.success($('#feedback'));
       separador(App.i18n.t('separadorElegiste'));
       burbuja('yo', op.text);
@@ -324,12 +324,12 @@
       });
     } else {
       attempts += 1;
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage($('#feedback'));
       $('#consejoTexto').textContent = op.pista || op.aviso || App.i18n.t('pista');
       $('#consejo').classList.remove('hidden');
-      App.feedback.lockUntilAck($$('#chatOpciones .btn-opcion'), $('#consejo'));
+      App.feedback.lockUntilAck($$('#chatOpciones .btn-option'), $('#consejo'));
     }
   }
 

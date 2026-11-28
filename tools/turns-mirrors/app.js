@@ -124,7 +124,7 @@
 
     var esLetras = currentLevel.tipo === 'letras';
     modeloEl.textContent = esLetras ? item.modelo : item.picto;
-    modeloEl.classList.toggle('letra', esLetras);
+    modeloEl.classList.toggle('letter', esLetras);
     var tipoCap = currentLevel.tipo.charAt(0).toUpperCase() + currentLevel.tipo.slice(1);
     questionEl.textContent = App.i18n.t('pregunta' + tipoCap);
 
@@ -132,10 +132,10 @@
     construirOpciones(item).forEach(function (op, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'opcion-figura';
+      btn.className = 'option-figure';
       btn.setAttribute('aria-label', App.i18n.t('ariaOpcion').replace('{n}', i + 1));
       var span = document.createElement('span');
-      span.className = 'figura ' + op.clase + (op.esLetra ? ' letra' : '');
+      span.className = 'figure ' + op.clase + (op.esLetra ? ' letter' : '');
       span.textContent = op.contenido;
       btn.appendChild(span);
       if (op.isCorrect) botonCorrecto = btn;
@@ -156,8 +156,8 @@
     if (solved) return;
     if (isCorrect) {
       solved = true;
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('#options .opcion-figura'));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('#options .option-figure'));
       App.feedback.success(feedbackEl);
       explanationEl.textContent = App.i18n.t(keyType('ok'));
       explanationWrap.classList.remove('hidden');
@@ -170,7 +170,7 @@
       btnNext.focus();
     } else {
       attempts += 1;
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
       if (attempts === 1) {
@@ -181,10 +181,10 @@
         var text = App.i18n.t(keyType('mal'));
         if (currentLevel.tipo === 'letras') text = text.replace('{letra}', itemCurrent.opciones[itemCurrent.correcta]);
         explanationEl.textContent = text;
-        if (botonCorrecto) botonCorrecto.classList.add('sugerida');
+        if (botonCorrecto) botonCorrecto.classList.add('suggested');
       }
       explanationWrap.classList.remove('hidden');
-      App.feedback.lockUntilAck(App.utils.$$('#options .opcion-figura'), explanationWrap);
+      App.feedback.lockUntilAck(App.utils.$$('#options .option-figure'), explanationWrap);
     }
   }
 

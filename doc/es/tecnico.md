@@ -176,7 +176,7 @@ anatomía estándar de §4.
 ### 2.2 Nivel 2 — Módulos terapéuticos (agrupación de la landing)
 
 Las actividades se agrupan en **9 módulos** (áreas terapéuticas). Cada módulo es solo
-una `<section class="modulo">` en `index.html` con dos variables CSS de acento —
+una `<section class="module">` en `index.html` con dos variables CSS de acento —
 no hay código por módulo:
 
 | Módulo | Área | Token de color | Actividades |
@@ -342,8 +342,8 @@ actividad. Ejemplo típico: `{ estrellas: 3, completado: { nivel1: true }, opcio
 
 | Función | Firma | Descripción |
 |---|---|---|
-| `acierto` | `([zona]) → string` | Mensaje positivo aleatorio + sonido suave. Escribe en `zona` (elemento con `aria-live="polite"`) y le pone clase `.acierto` |
-| `animo` | `([zona]) → string` | Mensaje de ánimo tras fallo (nunca punitivo) + tono neutro. Clase `.animo` |
+| `success` | `([zona]) → string` | Mensaje positivo aleatorio + sonido suave. Escribe en `zona` (elemento con `aria-live="polite"`) y le pone clase `.success` |
+| `encourage` | `([zona]) → string` | Mensaje de ánimo tras fallo (nunca punitivo) + tono neutro. Clase `.encourage` |
 | `celebrar` | `(mensaje, [despues])` | Capa de celebración a pantalla completa ≤ 2 s (1,2 s con reduced motion); llama a `despues` al ocultarse |
 | `lockUntilAck` | `(botones, zona, [alConfirmar])` | Tras un fallo, oculta las opciones de la ronda mientras se ve la pista, bloquea las que no se han probado y muestra un botón "Entendido" (con foco automático) dentro de `zona`; al pulsarlo vuelven las opciones y la pista se oculta — pausa de lectura del método socrático (regla 12), nunca limita los reintentos |
 
@@ -374,13 +374,13 @@ coma flotante. Las actividades que lo usan cargan `dinero.js` después de
 
 Clases disponibles — **no duplicarlas** en los `styles.css` locales:
 
-- Estructura: `.container` (máx. 900 px), `.pila` (columna con gap), `.fila`
-  (fila con wrap), `.centrado`, `.oculto` (display none !important).
-- Botones: `.btn` (primario, ≥ 64 px), `.btn-secundario`, `.btn-acierto`, `.btn-opcion`
-  (respuesta de opción múltiple; estados `.correcta` / `.animo`), `.back-link`.
+- Estructura: `.container` (máx. 900 px), `.stack-list` (columna con gap), `.row`
+  (fila con wrap), `.centered-text`, `.oculto` (display none !important).
+- Botones: `.btn` (primario, ≥ 64 px), `.btn-secondary-surface`, `.btn-success`, `.btn-option`
+  (respuesta de opción múltiple; estados `.correct` / `.encourage`), `.back-link`.
 - Juego: `.card`, `.progress-bar` + `.progress-fill` + `.progress-text`, `.stars`,
-  `.feedback` (zona aria-live; estados `.acierto` / `.animo`), `.celebration`
-  (la crea feedback.js), `.tool-header`, `.grid-tarjetas`.
+  `.feedback` (zona aria-live; estados `.success` / `.encourage`), `.celebration`
+  (la crea feedback.js), `.tool-header`, `.grid-cards-large`.
 
 **Tokens principales** (`tokens.css`): colores base (`--color-fondo/superficie/texto/
 texto-suave/borde`), 6 pares de módulo (`--mod-*` / `--mod-*-suave`), feedback
@@ -608,8 +608,8 @@ App.activityPlay({
 - `mount(item, play, info)` dibuja el elemento. `info` dice si es una repetición.
   Devuelve los controles que se bloquean mientras se lee una pista.
 - `play.attempt(correcto, info)` comunica un intento. Intento acertado: la clase
-  `correcta`, el mensaje de acierto, una estrella, la explicación y el botón
-  siguiente. Intento fallado: la clase `animo`, el ánimo, la pista de inmediato,
+  `correct`, el mensaje de acierto, una estrella, la explicación y el botón
+  siguiente. Intento fallado: la clase `encourage`, el ánimo, la pista de inmediato,
   y los demás controles bloqueados hasta «Entendido»; la explicación llega tras
   la pista solo desde el segundo fallo (`secondMissAt`).
 - `reinforce: true` guarda los fallos (`App.reinforce.add`); al terminar la ronda
@@ -681,7 +681,7 @@ Al crear actividades nuevas, seguir estas **13 reglas obligatorias**:
 3. **Alto contraste** (WCAG AA mínimo)
 4. **Sin audio para leer textos**: ningún botón 🔊 y ninguna llamada a `App.tts.speak()` para texto; la síntesis de voz está aparcada en toda la suite (`App.tts.enabled = false`).
 5. **Sin presión**: sin cronómetros, puntuación negativa ni "game over"
-6. **Refuerzo positivo** al acertar: `App.feedback.acierto()`
+6. **Refuerzo positivo** al acertar: `App.feedback.success()`
 7. **Respetar `prefers-reduced-motion`**
 8. **Navegación por teclado** completa
 9. **ARIA** en botones de icono y zonas de feedback
@@ -796,7 +796,7 @@ Receta detallada y consideraciones (números, horas, contenido cultural) en
 - **Aislamiento**: una actividad nunca lee la clave de storage de otra. El único
   acoplamiento permitido es `estrellasTotales()` desde la landing.
 - **El error nunca castiga**: no restar estrellas ni progreso; el fallo produce
-  `animo()` y se puede reintentar sin límite.
+  `encourage()` y se puede reintentar sin límite.
 - **Pausa de lectura tras un fallo**: en toda actividad de opción múltiple, un fallo
   debe ocultar las opciones de esa ronda mientras se ve la pista, con
   `App.feedback.lockUntilAck()`, hasta que la persona pulse "Entendido"; las
@@ -1023,9 +1023,9 @@ Solo si el área no encaja en los 9 módulos existentes (comprobar la cobertura 
 1. Añadir el par de tokens en `assets/css/tokens.css`:
    `--mod-<nombre>: <color AA sobre blanco>;` y `--mod-<nombre>-suave: <fondo claro>;`.
    Verificar contraste AA del color sobre `--color-superficie`.
-2. Añadir la `<section class="modulo">` en `index.html` con
+2. Añadir la `<section class="module">` en `index.html` con
    `style="--acento: var(--mod-<nombre>); --acento-suave: var(--mod-<nombre>-suave);"`,
-   un `<h2>` con emoji + nombre en Lectura Fácil, y su `grid-tarjetas`.
+   un `<h2>` con emoji + nombre en Lectura Fácil, y su `grid-cards-large`.
 3. Documentar el módulo en `actividades.md` / `activities.md`, `equipo.md` /
    `team.md` y §2.2 de esta documentación.
 4. Crear la primera actividad del módulo (receta §9).

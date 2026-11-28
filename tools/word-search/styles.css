@@ -2,14 +2,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-lenguaje);
 }
 
 
 
 .btn-topic,
-.btn-nivel { min-width: 300px; align-self: center; }
+.btn-level { min-width: 300px; align-self: center; }
 
 .level-info { display: block; font-weight: 400; opacity: 0.9; }
 
@@ -64,7 +64,7 @@
   padding: 0;
 }
 
-.cell.sel {
+.cell.selected {
   background: var(--mod-lenguaje);
   color: var(--texto-sobre-acento);
   border-color: var(--mod-lenguaje);

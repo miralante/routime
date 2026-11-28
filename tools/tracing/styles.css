@@ -2,18 +2,18 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-coordinacion);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.forma-titulo {
+.shape-title {
   font-size: var(--texto-grande);
   font-weight: 700;
   color: var(--mod-coordinacion);
@@ -51,7 +51,7 @@
 }
 
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #pantallaFinal { padding-top: 48px; }
 
@@ -66,23 +66,23 @@
 
 /* ---- Modo libre: selección de letras ---- */
 
-.btn-modo-libre {
+.btn-mode-free {
   align-self: center;
   min-width: 300px;
 }
 
-.seleccion-atajos {
+.selection-shortcuts {
   flex-wrap: wrap;
   gap: var(--espacio);
 }
 
-.btn-atajo {
+.btn-shortcut {
   min-width: 0;
   font-size: var(--texto-pequeno);
   padding: 12px 16px;
 }
 
-.grupo-letras {
+.group-letters {
   border: 2px solid var(--mod-coordinacion-suave);
   border-radius: var(--radio);
   padding: var(--espacio);
@@ -91,14 +91,14 @@
   max-width: 560px;
 }
 
-.grupo-letras legend {
+.group-letters legend {
   font-weight: 700;
   color: var(--mod-coordinacion);
   padding: 0 8px;
   font-size: var(--texto-base);
 }
 
-.rejilla-letras {
+.grid-letters {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
@@ -106,10 +106,10 @@
 }
 
 @media (max-width: 480px) {
-  .rejilla-letras { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid-letters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
-.btn-letra {
+.btn-letter {
   min-width: 0;
   min-height: var(--boton-min);
   aspect-ratio: 1;
@@ -124,20 +124,20 @@
   transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-letra:hover { background: var(--mod-coordinacion-suave); }
+.btn-letter:hover { background: var(--mod-coordinacion-suave); }
 
-.btn-letra.seleccionada {
+.btn-letter.selected {
   background: var(--mod-coordinacion);
   color: var(--texto-sobre-acento);
   border-color: var(--mod-coordinacion);
 }
 
-.btn-letra:focus-visible {
+.btn-letter:focus-visible {
   outline: 3px solid var(--mod-coordinacion);
   outline-offset: 2px;
 }
 
-.seleccion-resumen {
+.selection-summary {
   font-size: var(--texto-base);
   color: var(--color-texto-suave, #555);
   min-height: 1.5em;

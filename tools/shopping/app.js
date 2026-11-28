@@ -94,11 +94,11 @@
     boxesSEl.innerHTML = '';
     App.utils.shuffle(levelS.categorias).forEach(function (categoria) {
       var row = document.createElement('div');
-      row.className = 'row-caja';
+      row.className = 'row-box';
 
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn caja';
+      btn.className = 'btn box';
       btn.textContent = categoria;
       btn.addEventListener('click', function () { answerSections(btn, categoria === item.categoria, item); });
 
@@ -123,8 +123,8 @@
     if (isCorrect) {
       showExplanationS(isCorrect, item);
       resueltoS = true;
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('.caja', boxesSEl));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('.box', boxesSEl));
       App.feedback.success(feedbackSEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -139,10 +139,10 @@
       var answerAfterHint = attemptsS > 1;
       explanationSEl.textContent = App.i18n.t('pista');
         explanationSWrap.classList.remove('hidden');
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackSEl);
-      App.feedback.lockUntilAck(App.utils.$$('.caja', boxesSEl), explanationSWrap, function () { if (answerAfterHint) showExplanationS(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('.box', boxesSEl), explanationSWrap, function () { if (answerAfterHint) showExplanationS(isCorrect, item); });
     }
   }
 
@@ -196,18 +196,18 @@
     listsEl = {};
     bank().lista.momentos.forEach(function (timeOfDay) {
       var column = document.createElement('div');
-      column.className = 'column-dia';
+      column.className = 'column-day';
 
       var btnBox = document.createElement('button');
       btnBox.type = 'button';
-      btnBox.className = 'btn caja';
+      btnBox.className = 'btn box';
       btnBox.textContent = timeOfDay;
       btnBox.addEventListener('click', function () {
         answerList(btnBox, timeOfDay === itemsL[idxL].timeOfDay, itemsL[idxL]);
       });
 
       var row = document.createElement('div');
-      row.className = 'row-caja';
+      row.className = 'row-box';
       row.appendChild(btnBox);
 
       var list = document.createElement('ul');
@@ -252,7 +252,7 @@
     itemWordLEl.textContent = item.palabra;
     App.utils.$$('.btn.caja', listsDayEl).forEach(function (b) {
       b.disabled = false;
-      b.classList.remove('animo', 'correcta');
+      b.classList.remove('encourage', 'correct');
     });
 
     if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(item.palabra);
@@ -296,7 +296,7 @@
       var answerAfterHint = attemptsL > 1;
       explanationLEl.textContent = App.i18n.t('pista');
         explanationLWrap.classList.remove('hidden');
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackLEl);
       App.feedback.lockUntilAck(App.utils.$$('.btn.caja', listsDayEl), explanationLWrap, function () { if (answerAfterHint) showExplanationL(isCorrect, item); });

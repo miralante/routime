@@ -28,8 +28,8 @@
          and ordered (the user's planned order). Tapping a task in
          either column opens the step-ordering screen for it.
          ========================================================= -->
-    <section id="listScreen" class="pila">
-      <p class="instruccion centered" data-i18n="instruccionLista">
+    <section id="listScreen" class="stack-list">
+      <p class="instruction-text centered" data-i18n="instruccionLista">
         Elige las tareas que vas a hacer y ordénalas. Toca una tarea para ver sus steps.
       </p>
 
@@ -60,7 +60,7 @@
          A small form: text + icon picker + 5 pictogram steps.
          Stored only for the current session, never persisted.
          ========================================================= -->
-    <section id="addScreen" class="hidden pila" aria-labelledby="tituloAnadir">
+    <section id="addScreen" class="hidden stack-list" aria-labelledby="tituloAnadir">
       <h2 id="tituloAnadir" class="centered" data-i18n="anadirTitulo">Añadir una tarea</h2>
 
       <label class="field">
@@ -89,7 +89,7 @@
          activity, one task at a time). "← Back to list" lets
          the user go back to the list screen.
          ========================================================= -->
-    <section id="allScreen" class="hidden pila" aria-live="polite">
+    <section id="allScreen" class="hidden stack-list" aria-live="polite">
       <div class="row centered-row">
         <button type="button" class="btn btn-secondary" id="btnVolverTodas" data-i18n="volverLista">← Volver a la lista</button>
       </div>
@@ -97,7 +97,7 @@
       <div id="allList"></div>
     </section>
 
-    <section id="gameScreen" class="hidden pila" aria-labelledby="taskTitle">
+    <section id="gameScreen" class="hidden stack-list" aria-labelledby="taskTitle">
       <button type="button" class="btn btn-secondary btn-back-to-list" id="btnBackToList" data-i18n="volverLista">← Volver a la lista</button>
 
       <div class="progress-bar" data-suite-progress>
@@ -105,10 +105,10 @@
         <span class="progress-text" id="progressText">0 / 5</span>
       </div>
 
-      <p class="instruccion centered" data-i18n="instruccion">Toca los steps en el orden correct, de primero a último.</p>
+      <p class="instruction-text centered" data-i18n="instruccion">Toca los steps en el orden correct, de primero a último.</p>
 
       <div class="task-header centered">
-        <span class="task-picto" id="taskPicto" aria-hidden="true"></span>
+        <span class="task-pictogram" id="taskPicto" aria-hidden="true"></span>
         <p class="task-title" id="taskTitle"></p>
       </div>
 
@@ -123,7 +123,7 @@
     </section>
 
     <!-- End screen (round of the step-ordering sub-mechanic) -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="big-emoji" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="resumenFinal"></p>

@@ -23,20 +23,20 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Pantalla inicial -->
-    <section id="startScreen" class="hidden pila centered">
+    <section id="startScreen" class="hidden stack-list centered">
       <div class="row center-row">
         <p class="instruction" id="instructionText" data-i18n="instruction">Escribe la oración como la ves. Cada letra cambia de color para ayudarte.</p>
       </div>
-      <span class="dificultad" id="dificultad" aria-live="polite"></span>
-      <button type="button" class="btn btn-principal" id="btnPlay">
+      <span class="difficulty" id="dificultad" aria-live="polite"></span>
+      <button type="button" class="btn btn-primary" id="btnPlay">
         <span data-i18n="btnJugar">¡Jugar!</span>
       </button>
     </section>
 
     <!-- Pantalla de escritura -->
-    <section id="quizScreen" class="hidden pila">
-      <div class="card centered pila">
-        <div class="word-picto" id="sentencePicto" aria-hidden="true"></div>
+    <section id="quizScreen" class="hidden stack-list">
+      <div class="card centered stack-list">
+        <div class="word-pictogram" id="sentencePicto" aria-hidden="true"></div>
         <div class="hint-line" id="hintLine" aria-hidden="true"></div>
       </div>
 
@@ -53,7 +53,7 @@
       />
 
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explicacion hidden" id="legendWrap">
+      <div class="row explanation-box hidden" id="legendWrap">
         <p id="legendText"></p>
       </div>
 
@@ -66,7 +66,7 @@
     </section>
 
     <!-- Pantalla final -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="big-emoji" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="finalSummary"></p>

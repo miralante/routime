@@ -84,7 +84,7 @@
     bank().niveles.forEach(function (level) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-nivel';
+      btn.className = 'btn btn-level';
       btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.descripcion + '</small>';
       btn.addEventListener('click', function () { selectLevel(level); });
       levelsEl.appendChild(btn);
@@ -163,8 +163,8 @@
     var total = rows() * cols();
     for (var i = 0; i < total; i++) {
       var div = document.createElement('div');
-      div.className = 'casilla';
-      if (i === turtle) { div.textContent = '🐢'; div.classList.add('tortuga'); }
+      div.className = 'cell';
+      if (i === turtle) { div.textContent = '🐢'; div.classList.add('turtle'); }
       else if (i === goal) { div.textContent = '⭐'; }
       else if (trees.indexOf(i) !== -1) { div.textContent = '🌳'; }
       boardEl.appendChild(div);

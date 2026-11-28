@@ -129,9 +129,9 @@
     })).forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn tarea-btn';
-      btn.innerHTML = '<span class="task-picto" aria-hidden="true">' + p.item.picto + '</span>' +
-        '<span class="tarea-text">' + itemText(p.item) + '</span>';
+      btn.className = 'btn task-btn';
+      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
+        '<span class="task-text">' + itemText(p.item) + '</span>';
       btn.setAttribute('aria-label', App.i18n.t('ariaTarea') + ': ' + itemText(p.item));
       btn.addEventListener('click', function () { tap(p.orden, btn); });
       disponiblesEl.appendChild(btn);
@@ -148,8 +148,8 @@
       var div = document.createElement('div');
       div.className = 'slot' + (item ? ' filled' : '');
       if (item) {
-        div.innerHTML = '<span class="task-picto" aria-hidden="true">' + item.picto + '</span>' +
-            '<span class="tarea-text">' + itemText(item) + '</span>';
+        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.picto + '</span>' +
+            '<span class="task-text">' + itemText(item) + '</span>';
       } else {
         div.textContent = String(i + 1);
       }
@@ -163,7 +163,7 @@
       slots[order] = list.items[order];
       paintSlots();
       btn.disabled = true;
-      btn.classList.add('colocada');
+      btn.classList.add('placed');
       App.feedback.success(feedbackEl);
       nextExpected += 1;
       if (nextExpected >= list.items.length) {
@@ -245,7 +245,7 @@
     var name = inputName.value.trim().slice(0, 30);
     if (!name) {
       feedbackCreateEl.textContent = App.i18n.t('nombreRequerido');
-      feedbackCreateEl.className = 'feedback animo';
+      feedbackCreateEl.className = 'feedback encourage';
       App.feedback.encourage(feedbackCreateEl);
       inputName.focus();
       return;
@@ -268,13 +268,13 @@
     el.innerHTML = '';
     if (listCreate.items.length === 0) {
       var p = document.createElement('li');
-      p.className = 'item-vacio';
+      p.className = 'item-empty';
       p.textContent = App.i18n.t('currentListEmpty');
       el.appendChild(p);
     } else {
       listCreate.items.forEach(function (it, i) {
         var li = document.createElement('li');
-        li.className = 'item-crear' +
+        li.className = 'item-create' +
           (it.done ? ' done' : '') +
           (i === listCreate.selected ? ' selected' : '');
 
@@ -304,7 +304,7 @@
 
         var sel = document.createElement('button');
         sel.type = 'button';
-        sel.className = 'item-seleccionar';
+        sel.className = 'item-select';
         sel.setAttribute('aria-label',
           App.i18n.t('ariaSeleccionarItem').replace('{n}', i + 1).replace('{text}', itemText(it)));
         sel.textContent = '↕';
@@ -315,7 +315,7 @@
 
         var quitar = document.createElement('button');
         quitar.type = 'button';
-        quitar.className = 'item-quitar';
+        quitar.className = 'item-remove';
         quitar.textContent = '✕';
         quitar.setAttribute('aria-label', App.i18n.t('ariaRemoveItem').replace('{text}', itemText(it)));
         quitar.addEventListener('click', function (e) {
@@ -489,7 +489,7 @@
       info.appendChild(count);
 
       var acciones = document.createElement('div');
-      acciones.className = 'saved-list-acciones';
+      acciones.className = 'saved-list-actions';
 
       var btnAbrir = document.createElement('button');
       btnAbrir.type = 'button';

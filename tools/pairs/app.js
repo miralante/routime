@@ -90,10 +90,10 @@
 
   function reveal(carta) {
     if (bloqueado) return;
-    if (carta.classList.contains('descubierta') || carta === primera) return;
+    if (carta.classList.contains('discovered') || carta === primera) return;
 
     carta.textContent = carta.dataset.simbolo;
-    carta.classList.add('vista');
+    carta.classList.add('view');
     carta.setAttribute('aria-label', App.i18n.t('cartaConSimbolo').replace('{picto}', carta.dataset.simbolo));
 
     if (!primera) {
@@ -103,8 +103,8 @@
 
     /* Segunda carta */
     if (primera.dataset.simbolo === carta.dataset.simbolo) {
-      primera.classList.add('descubierta');
-      carta.classList.add('descubierta');
+      primera.classList.add('discovered');
+      carta.classList.add('discovered');
       primera.disabled = true;
       carta.disabled = true;
       primera = null;
@@ -119,8 +119,8 @@
       setTimeout(function () {
         p.textContent = '❓';
         carta.textContent = '❓';
-        p.classList.remove('vista');
-        carta.classList.remove('vista');
+        p.classList.remove('view');
+        carta.classList.remove('view');
         p.setAttribute('aria-label', App.i18n.t('cartaTapada'));
         carta.setAttribute('aria-label', App.i18n.t('cartaTapada'));
         primera = null;

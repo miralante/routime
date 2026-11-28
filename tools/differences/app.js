@@ -72,7 +72,7 @@
     var celdas = [];
     for (var i = 0; i < CELDAS; i++) {
       var div = document.createElement('div');
-      div.className = 'celda';
+      div.className = 'cell';
       container.appendChild(div);
       celdas.push(div);
     }
@@ -102,7 +102,7 @@
       var picto = differencesMap.hasOwnProperty(obj.celda) ? differencesMap[obj.celda] : obj.picto;
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'objeto-btn';
+      btn.className = 'object-btn';
       btn.textContent = picto;
       btn.setAttribute('aria-label', App.i18n.t('ariaDibujo'));
       btn.dataset.celda = obj.celda;
@@ -125,7 +125,7 @@
 
     if (differencesMap.hasOwnProperty(cell)) {
       encontradas[cell] = true;
-      btn.classList.add('encontrada');
+      btn.classList.add('found');
       btn.disabled = true;
       fallosSeguidos = 0;
       App.feedback.success(feedbackEl);

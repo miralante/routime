@@ -2,11 +2,11 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { flex: 1; min-width: 200px; }
+.instruction-text { flex: 1; min-width: 200px; }
 
 .routine-tabs {
   display: flex;
@@ -29,7 +29,7 @@
 
 .routine-tab:hover,
 .routine-tab:focus-visible,
-.routine-tab.activa {
+.routine-tab.active {
   color: var(--mod-secuencia);
   border-bottom-color: var(--mod-secuencia);
 }
@@ -69,8 +69,8 @@
   text-transform: none;
 }
 
-.routine-card-ordenar { background: var(--color-superficie-2, #f7f4ef); }
-.routine-card-ordenar .routine-card-media {
+.routine-card-sort { background: var(--color-superficie-2, #f7f4ef); }
+.routine-card-sort .routine-card-media {
   background: var(--mod-secuencia-suave);
   opacity: 0.85;
 }
@@ -101,7 +101,7 @@
 }
 .card-completed .routine-card-media { background: var(--color-acierto-suave, #e0f4e6); }
 
-.routine-card-cuerpo {
+.routine-card-body {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -115,36 +115,36 @@
   line-height: 1.2;
 }
 
-.routine-card-progreso {
+.routine-card-progress {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.routine-card-barra {
+.routine-card-bar {
   width: 100%;
   height: 6px;
   background: var(--color-barra, #ddd9eb);
   border-radius: 4px;
   overflow: hidden;
 }
-.routine-card-barra-fill {
+.routine-card-bar-fill {
   display: block;
   height: 100%;
   background: var(--color-barra-fill, #7462bb);
   transition: width 0.25s ease-out;
 }
-.card-completed .routine-card-barra-fill { background: var(--color-acierto); }
+.card-completed .routine-card-bar-fill { background: var(--color-acierto); }
 .routine-card .status { font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
 
-.routine-card-acciones {
+.routine-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 4px;
   align-items: center;
 }
-.routine-card-acciones .btn-empezar,
-.routine-card-acciones .btn-ordenar-rutina {
+.routine-card-actions .btn-start,
+.routine-card-actions .btn-sort-routine {
   min-height: 48px;
   padding: 8px 20px;
 }
@@ -152,18 +152,18 @@
 @media (max-width: 480px) {
   .routine-card { grid-template-columns: 72px 1fr; }
   .routine-card-media { font-size: 40px; }
-  .routine-card-acciones .btn-empezar,
-  .routine-card-acciones .btn-ordenar-rutina { flex: 1 1 auto; }
+  .routine-card-actions .btn-start,
+  .routine-card-actions .btn-sort-routine { flex: 1 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .routine-card-barra-fill { transition: none; }
+  .routine-card-bar-fill { transition: none; }
 }
 
 /* Lista de steps */
 #stepsList { list-style: none; }
 
-.paso {
+.step {
   display: flex;
   align-items: center;
   gap: var(--espacio);
@@ -174,19 +174,19 @@
   opacity: 0.55;
 }
 
-.paso.current {
+.step.current {
   opacity: 1;
   border-color: var(--mod-secuencia);
   background: var(--mod-secuencia-suave);
 }
 
-.paso.done { opacity: 0.8; }
+.step.done { opacity: 0.8; }
 
-.paso .picto { font-size: 44px; }
-.paso .picto { width: 44px; height: 44px; object-fit: contain; }
-.paso .text { flex: 1; font-weight: 600; }
+.step .pictogram { font-size: 44px; }
+.step .pictogram { width: 44px; height: 44px; object-fit: contain; }
+.step .text { flex: 1; font-weight: 600; }
 
-.paso .check {
+.step .check {
   font-size: 32px;
   font-weight: 700;
   color: var(--color-acierto);
@@ -196,7 +196,7 @@
 
 .btn-done { white-space: nowrap; }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
@@ -206,23 +206,23 @@
 
 /* Pantalla "Ordena la rutina" — patrón La Casa.
    Dos columnas: izquierda = tu orden (slots), derecha = steps disponibles. */
-.orden-dos-columnas {
+.order-two-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--espacio);
   align-items: start;
 }
 
-.orden-col {
+.order-col {
   display: flex;
   flex-direction: column;
   gap: var(--espacio);
   min-width: 0;
 }
 
-.orden-col-tu { border-right: 3px solid var(--color-borde); padding-right: var(--espacio); }
+.order-col-your { border-right: 3px solid var(--color-borde); padding-right: var(--espacio); }
 
-.etiqueta { color: var(--color-texto-suave); margin: 0; }
+.tag { color: var(--color-texto-suave); margin: 0; }
 
 /* Slots de la column izquierda */
 .slots-stack {
@@ -234,7 +234,7 @@
   gap: var(--espacio);
 }
 
-.slot-orden {
+.slot-order {
   display: grid;
   grid-template-columns: 40px 56px 1fr;
   align-items: center;
@@ -251,22 +251,22 @@
   width: 100%;
 }
 
-.slot-orden.filled {
+.slot-order.filled {
   border-style: solid;
   border-color: var(--mod-secuencia);
   background: var(--mod-secuencia-suave);
 }
 
-.slot-orden.filled.selected {
+.slot-order.filled.selected {
   background: var(--mod-secuencia);
   color: var(--texto-sobre-acento);
   box-shadow: 0 0 0 4px var(--mod-secuencia-suave);
 }
 
-.slot-orden.selected .slot-text,
-.slot-orden.selected .slot-picto { color: var(--texto-sobre-acento); }
+.slot-order.selected .slot-text,
+.slot-order.selected .slot-pictogram { color: var(--texto-sobre-acento); }
 
-.slot-orden.pista {
+.slot-order.hint {
   border-color: var(--mod-secuencia);
   background: var(--color-pista, #FFF6D6);
   box-shadow: 0 0 0 4px rgba(245, 188, 66, 0.55);
@@ -278,16 +278,16 @@
   50%      { box-shadow: 0 0 0 10px rgba(245, 188, 66, 0.15); }
 }
 
-.slot-orden:focus-visible {
+.slot-order:focus-visible {
   outline: 3px solid var(--mod-secuencia);
   outline-offset: 2px;
 }
 
-.slot-orden,
-.paso-available { touch-action: none; }
+.slot-order,
+.step-available { touch-action: none; }
 
-.slot-orden.dragging,
-.paso-available.dragging {
+.slot-order.dragging,
+.step-available.dragging {
   opacity: 0.55;
   outline: 4px solid var(--mod-secuencia);
 }
@@ -299,10 +299,10 @@
   text-align: center;
 }
 
-.slot-picto { font-size: 36px; text-align: center; }
+.slot-pictogram { font-size: 36px; text-align: center; }
 .slot-text { font-weight: 600; font-size: var(--texto-base); }
 
-.slot-vacio-hint {
+.slot-empty-hint {
   font-size: 32px;
   font-weight: 800;
   color: var(--color-borde);
@@ -318,7 +318,7 @@
   align-items: stretch;
 }
 
-.paso-available {
+.step-available {
   display: grid;
   grid-template-columns: 56px 1fr;
   align-items: center;
@@ -337,17 +337,17 @@
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.paso-available:hover {
+.step-available:hover {
   background: var(--mod-secuencia-suave);
   transform: translateY(-1px);
 }
 
-.paso-available:focus-visible {
+.step-available:focus-visible {
   outline: 3px solid var(--mod-secuencia);
   outline-offset: 2px;
 }
 
-.paso-available-picto { font-size: 36px; text-align: center; }
+.step-available-pictogram { font-size: 36px; text-align: center; }
 
 /* Barra de flechas ↑/↓ para mover el slot selected */
 .move-slot-bar { margin-top: var(--espacio); }
@@ -361,36 +361,36 @@
 #btnCheck:disabled { opacity: 0.45; cursor: not-allowed; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slot-orden,
-  .paso-available { transition: none; }
-  .slot-orden.pista { animation: none; }
+  .slot-order,
+  .step-available { transition: none; }
+  .slot-order.hint { animation: none; }
 }
 
 @media (max-width: 760px) {
-  .orden-dos-columnas { grid-template-columns: 1fr; }
-  .orden-col-tu { border-right: none; border-bottom: 3px solid var(--color-borde); padding-right: 0; padding-bottom: var(--espacio); }
+  .order-two-columns { grid-template-columns: 1fr; }
+  .order-col-your { border-right: none; border-bottom: 3px solid var(--color-borde); padding-right: 0; padding-bottom: var(--espacio); }
 }
 
 /* Ordenar rutina: en teléfonos cada acción debe ser fácil de localizar,
    tocar y leer sin obligar a hacer zoom ni desplazar horizontalmente. */
 @media (max-width: 640px) {
-  #orderScreen .instruccion { min-width: 0; }
+  #orderScreen .instruction-text { min-width: 0; }
 
-  #orderScreen .orden-dos-columnas {
+  #orderScreen .order-two-columns {
     gap: var(--espacio);
   }
 
-  #orderScreen .slot-orden {
+  #orderScreen .slot-order {
     grid-template-columns: 36px 44px minmax(0, 1fr);
     gap: 8px;
     min-height: 60px;
     padding: 8px;
   }
 
-  #orderScreen .slot-picto,
-  #orderScreen .paso-available-picto { font-size: 32px; }
+  #orderScreen .slot-pictogram,
+  #orderScreen .step-available-pictogram { font-size: 32px; }
 
-  #orderScreen .paso-available {
+  #orderScreen .step-available {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 8px;
     min-height: 64px;
@@ -398,7 +398,7 @@
   }
 
   #orderScreen .slot-text,
-  #orderScreen .paso-available-text {
+  #orderScreen .step-available-text {
     overflow-wrap: anywhere;
     line-height: 1.15;
   }
@@ -419,7 +419,7 @@
 }
 
 /* ---- Crea tu lista libre ---- */
-.lista-items-current {
+.list-items-current {
   list-style: none;
   margin: 0;
   padding: var(--espacio);
@@ -431,7 +431,7 @@
   border-radius: var(--radio);
 }
 
-.lista-items-current .placeholder-text {
+.list-items-current .placeholder-text {
   margin: 0;
   color: var(--color-texto-suave);
   font-style: italic;
@@ -543,7 +543,7 @@
 .saved-list-info .count { font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
 
 
-.saved-list-acciones button {
+.saved-list-actions button {
   min-width: var(--boton-min);
   min-height: var(--boton-min);
   font-size: 22px;
@@ -552,7 +552,7 @@
   border-radius: 8px;
   cursor: pointer;
 }
-.saved-list-acciones button:hover { background: var(--color-superficie-2, #f7f4ef); }
+.saved-list-actions button:hover { background: var(--color-superficie-2, #f7f4ef); }
 
 .saved-list-items li {
   padding: 4px 0;

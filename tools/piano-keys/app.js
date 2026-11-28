@@ -185,7 +185,7 @@
 
   function renderMenu() {
     $('#saludo').textContent = '';
-    $$('.tarjeta-modo').forEach(function (t) {
+    $$('.card-tile-mode').forEach(function (t) {
       var m = t.dataset.modo;
       var badge = t.querySelector('.done');
       badge.textContent = state.completed[m] ? '⭐' : '';
@@ -275,12 +275,12 @@
 
   $('#btnGrabando').addEventListener('click', function () {
     state.grabando = !state.grabando;
-    this.classList.toggle('grabando', state.grabando);
+    this.classList.toggle('recording', state.grabando);
     this.textContent = App.i18n.t(state.grabando ? 'parar' : 'grabando');
     if (state.grabando) {
       state.grabacion = [];
       $('#btnReproducirGrabacion').classList.add('hidden');
-      showFeedback('feedbackLibre', App.i18n.t('grabandoAviso'), 'acierto');
+      showFeedback('feedbackLibre', App.i18n.t('grabandoAviso'), 'success');
     } else {
       showFeedback('feedbackLibre',
         state.grabacion.length > 0
@@ -360,7 +360,7 @@
       if (simon.idxJugador >= simon.secuencia.length) {
         simon.turnoJugador = false;
         simon.nivel++;
-        showFeedback('feedbackSimon', App.i18n.t('correct'), 'acierto');
+        showFeedback('feedbackSimon', App.i18n.t('correct'), 'success');
         crearParticulas();
 
         /* The praise stays until «Entendido»; then the next sequence starts. */
@@ -373,7 +373,7 @@
       }
     } else {
       simon.turnoJugador = false;
-      showFeedback('feedbackSimon', App.i18n.t('finJuego').replace('{n}', simon.puntos), 'animo');
+      showFeedback('feedbackSimon', App.i18n.t('finJuego').replace('{n}', simon.puntos), 'encourage');
       if (window.App && App.feedback && App.feedback.encourage) {
         App.feedback.encourage(document.getElementById('feedbackSimon'));
       }
@@ -436,16 +436,16 @@
     DATA.canciones.forEach(function (c) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-cancion';
+      btn.className = 'btn-song';
       var icono = document.createElement('span');
-      icono.className = 'icono';
+      icono.className = 'icon';
       icono.setAttribute('aria-hidden', 'true');
       icono.textContent = state.completed[c.id] ? '✅' : '🎹';
       var title = document.createElement('span');
-      title.className = 'titulo';
+      title.className = 'title';
       title.textContent = App.i18n.t(CANCION_KEYS[c.id]);
       var dificultad = document.createElement('span');
-      dificultad.className = 'dificultad';
+      dificultad.className = 'difficulty';
       dificultad.textContent = App.i18n.t(DIFICULTAD_KEYS[c.dificultad]);
       btn.appendChild(icono);
       btn.appendChild(title);
@@ -465,7 +465,7 @@
     var seq = cancion.secuencia.map(function (n) { return { nota: n, duracion: 0.35 }; });
     showFeedback('feedbackLibre', App.i18n.t('escuchando'), '');
     reproducirMelodia(seq, function () {
-      showFeedback('feedbackLibre', App.i18n.t('ahoraTuRepite'), 'acierto');
+      showFeedback('feedbackLibre', App.i18n.t('ahoraTuRepite'), 'success');
       premiar(cancion.id);
     });
   }
@@ -494,12 +494,12 @@
     } else {
       compositor.secuencia.forEach(function (item) {
         var div = document.createElement('div');
-        div.className = 'nota-sec';
+        div.className = 'note-secondary';
         var name = document.createElement('span');
         name.className = 'name';
         name.textContent = item.nota;
         var tecla = document.createElement('span');
-        tecla.className = 'tecla';
+        tecla.className = 'key';
         tecla.textContent = item.tecla;
         div.appendChild(name);
         div.appendChild(tecla);
@@ -519,14 +519,14 @@
 
     state.canciones.forEach(function (c, i) {
       var div = document.createElement('div');
-      div.className = 'cancion-guardada';
+      div.className = 'song-saved';
 
       var name = document.createElement('span');
       name.className = 'name';
       name.textContent = c.name + ' ' + App.i18n.t('notasCount').replace('{n}', c.notas.length);
 
       var acciones = document.createElement('div');
-      acciones.className = 'acciones';
+      acciones.className = 'actions';
       var btnPlay = document.createElement('button');
       btnPlay.type = 'button';
       btnPlay.textContent = '▶️';
@@ -567,12 +567,12 @@
 
   $('#btnReproducirComp').addEventListener('click', function () {
     if (compositor.secuencia.length === 0) {
-      showFeedback('feedbackComp', App.i18n.t('tocaNotasPrimero'), 'animo');
+      showFeedback('feedbackComp', App.i18n.t('tocaNotasPrimero'), 'encourage');
       return;
     }
     var seq = compositor.secuencia.map(function (n) { return { nota: n.nota, duracion: 0.35 }; });
     reproducirMelodia(seq, function () {
-      showFeedback('feedbackComp', App.i18n.t('bonitaMelodia'), 'acierto');
+      showFeedback('feedbackComp', App.i18n.t('bonitaMelodia'), 'success');
     });
   });
 
@@ -586,7 +586,7 @@
      (no audio, no Easy Read, breaks the app's whole style). */
   $('#btnGuardarComp').addEventListener('click', function () {
     if (compositor.secuencia.length === 0) {
-      showFeedback('feedbackComp', App.i18n.t('tocaNotasPrimero'), 'animo');
+      showFeedback('feedbackComp', App.i18n.t('tocaNotasPrimero'), 'encourage');
       return;
     }
     var input = $('#inputNombreCancion');
@@ -607,7 +607,7 @@
     $('#nombrarCancion').classList.add('hidden');
     renderCompositor();
     renderCancionesGuardadas();
-    showFeedback('feedbackComp', App.i18n.t('cancionGuardada'), 'acierto');
+    showFeedback('feedbackComp', App.i18n.t('cancionGuardada'), 'success');
     crearParticulas();
   });
 
@@ -660,12 +660,12 @@
           renderProgresoSeguir();
           if (seguir.idx >= seguir.melodia.secuencia.length) {
             seguir.esperando = true;
-            showFeedback('feedbackSeguir', App.i18n.t('perfecto'), 'acierto');
+            showFeedback('feedbackSeguir', App.i18n.t('perfecto'), 'success');
             premiar('seguir');
             crearParticulas();
           }
         } else {
-          showFeedback('feedbackSeguir', App.i18n.t('casiIntentalo'), 'animo');
+          showFeedback('feedbackSeguir', App.i18n.t('casiIntentalo'), 'encourage');
           seguir.idx = 0;
           renderProgresoSeguir();
         }
@@ -717,7 +717,7 @@
 
   /* ---------- Menu ---------- */
   $('#menuJuegos').addEventListener('click', function (e) {
-    var t = e.target.closest('.tarjeta-modo');
+    var t = e.target.closest('.card-tile-mode');
     if (!t) return;
     var m = t.dataset.modo;
 

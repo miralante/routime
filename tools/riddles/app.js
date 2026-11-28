@@ -46,7 +46,7 @@
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.text;
         btn.addEventListener('click', function () {
           play.attempt(op.isCorrect, {

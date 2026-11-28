@@ -66,7 +66,7 @@
     menuLevels.innerHTML = '';
     bank().niveles.forEach(function (level) {
       var block = document.createElement('div');
-      block.className = 'nivel-bloque';
+      block.className = 'level-block';
 
       var heading = document.createElement('h2');
       heading.textContent = level.name + ' · ' + level.descripcion;
@@ -80,10 +80,10 @@
 
         var card = document.createElement('button');
         card.type = 'button';
-        card.className = 'tarjeta-actividad';
+        card.className = 'card-tile-activity';
 
         var picto = document.createElement('span');
-        picto.className = 'picto';
+        picto.className = 'pictogram';
         picto.setAttribute('aria-hidden', 'true');
         picto.textContent = entries[0].item.picto;
 
@@ -92,11 +92,11 @@
         name.textContent = level.grupos[group];
 
         var detalle = document.createElement('span');
-        detalle.className = 'detalle';
+        detalle.className = 'detail';
         detalle.textContent = App.i18n.t('numSituaciones').replace('{n}', entries.length);
 
         var marca = document.createElement('span');
-        marca.className = 'marca';
+        marca.className = 'brand';
         marca.textContent = done ? '✅ ' + done : '';
 
         card.appendChild(picto);
@@ -154,7 +154,7 @@
     })).forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn-opcion';
+      button.className = 'btn-option';
       button.textContent = option.text;
       button.addEventListener('click', function () { answer(button, option.correct, item); });
       optionsEl.appendChild(button);
@@ -175,12 +175,12 @@
     if (!correct) {
       attempts += 1;
       var answerAfterHint = attempts > 1;
-      button.classList.add('animo');
+      button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage(feedbackEl);
       explanationEl.textContent = App.i18n.t('pista') + ' "' + item.situacion + '"';
       explanationWrap.classList.remove('hidden');
-      App.feedback.lockUntilAck(optionsEl.querySelectorAll('.btn-opcion'), explanationWrap, function () {
+      App.feedback.lockUntilAck(optionsEl.querySelectorAll('.btn-option'), explanationWrap, function () {
         if (answerAfterHint) {
           explanationEl.textContent = App.i18n.t('explicacionIncorrectaA') + item.options[item.correcta] + '.';
           explanationWrap.classList.remove('hidden');
@@ -190,8 +190,8 @@
     }
 
     solved = true;
-    button.classList.add('correcta');
-    App.feedback.markCorrect(button, optionsEl.querySelectorAll('.btn-opcion'));
+    button.classList.add('correct');
+    App.feedback.markCorrect(button, optionsEl.querySelectorAll('.btn-option'));
     App.feedback.success(feedbackEl);
     showExplanation(true, item);
     progress.stars += 1;
@@ -232,11 +232,11 @@
         var subheading = document.createElement('h3');
         subheading.textContent = level.grupos[group];
         var ul = document.createElement('ul');
-        ul.className = 'lista-situaciones';
+        ul.className = 'list-situations';
         level.items.filter(function (item) { return item.grupo === group; }).forEach(function (item) {
           var li = document.createElement('li');
           var picto = document.createElement('span');
-          picto.className = 'lista-picto';
+          picto.className = 'list-pictogram';
           picto.setAttribute('aria-hidden', 'true');
           picto.textContent = item.picto;
           li.appendChild(picto);

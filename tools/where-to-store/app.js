@@ -87,11 +87,11 @@
       var boxes = [];
       App.utils.shuffle(entry.level.categorias).forEach(function (categoria) {
         var row = document.createElement('div');
-        row.className = 'fila-caja';
+        row.className = 'row-box';
 
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn caja';
+        btn.className = 'btn box';
         btn.textContent = categoria;
         btn.addEventListener('click', function () {
           /* The hint is the same for every place; the explanation names the right one. */
@@ -135,11 +135,11 @@
         h3.textContent = categoria;
         cont.appendChild(h3);
         var ul = document.createElement('ul');
-        ul.className = 'lista-objetos';
+        ul.className = 'list-objects';
         tasks.forEach(function (it) {
           var li = document.createElement('li');
           var picto = document.createElement('span');
-          picto.className = 'lista-picto';
+          picto.className = 'list-pictogram';
           picto.setAttribute('aria-hidden', 'true');
           picto.textContent = it.picto;
           li.appendChild(picto);

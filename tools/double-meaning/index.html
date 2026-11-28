@@ -23,35 +23,35 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Pantalla inicial -->
-    <section id="startScreen" class="hidden pila centered">
+    <section id="startScreen" class="hidden stack-list centered">
       <div class="row center-row">
         <p class="instruction" id="instructionText" data-i18n="instruction">Algunas words pueden significar dos cosas distintas. Escucha la frase y decide si tiene un significado o dos.</p>
       </div>
-      <span class="dificultad" id="dificultad" aria-live="polite"></span>
-      <button type="button" class="btn btn-principal" id="btnPlay">
+      <span class="difficulty" id="dificultad" aria-live="polite"></span>
+      <button type="button" class="btn btn-primary" id="btnPlay">
         <span data-i18n="btnJugar">¡Jugar!</span>
       </button>
     </section>
 
     <!-- Game screen -->
-    <section id="quizScreen" class="hidden pila">
+    <section id="quizScreen" class="hidden stack-list">
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 8</span>
       </div>
-      <div class="card centered pila">
-        <div class="sentence-picto" aria-hidden="true">💬</div>
+      <div class="card centered stack-list">
+        <div class="sentence-pictogram" aria-hidden="true">💬</div>
         <p class="sentence-text" id="sentenceText" data-i18n="core.loading">Cargando…</p>      </div>
       <h2 class="question centered" data-i18n="question">¿Esta frase tiene doble sentido?</h2>
-      <div class="pila" id="options"></div>
+      <div class="stack-list" id="options"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explicacion hidden" id="explanationWrap">
+      <div class="row explanation-box hidden" id="explanationWrap">
         <p id="explanation" aria-live="polite"></p>      </div>
       <button type="button" class="btn hidden" id="nextBtn" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </section>
 
     <!-- End screen -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="big-emoji" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="finalSummary"></p>

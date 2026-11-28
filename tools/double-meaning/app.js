@@ -68,7 +68,7 @@
       ].forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.label;
         btn.addEventListener('click', function () {
           play.attempt(op.value === item.hasDouble, {

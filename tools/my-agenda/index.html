@@ -22,37 +22,37 @@
     <span class="stars" data-suite-stars id="stars" aria-live="polite">0 ⭐</span>
 
     <main class="suite-body">
-      <section id="startScreen" class="hidden pila centered">
+      <section id="startScreen" class="hidden stack-list centered">
         <div class="row centered-row">
           <p class="instruction" id="instruction" data-i18n="instruction">Elige el plan que está bien preparado.</p>
         </div>
-        <span class="dificultad" id="dificultad" aria-live="polite"></span>
-        <button type="button" class="btn btn-principal" id="btnPlay">
+        <span class="difficulty" id="dificultad" aria-live="polite"></span>
+        <button type="button" class="btn btn-primary" id="btnPlay">
           <span data-i18n="btnJugar">¡Jugar!</span>
         </button>
       </section>
 
-      <section id="caseScreen" class="hidden pila" aria-labelledby="questionHeading">
+      <section id="caseScreen" class="hidden stack-list" aria-labelledby="questionHeading">
         <div class="progress-bar" aria-hidden="true">
           <div class="progress-fill" id="progressFill"></div>
           <span class="progress-text" id="progressText">1 / 5</span>
         </div>
 
-        <article class="card case-card centered pila">
+        <article class="card case-card centered stack-list">
           <div class="case-icon" id="caseIcon" aria-hidden="true">📅</div>
           <p class="case-text" id="caseText" data-i18n="core.loading">Cargando…</p>
         </article>
 
         <h2 class="question centered" id="questionHeading" data-i18n="question">¿Qué plan eliges?</h2>
-        <div class="pila" id="options"></div>
+        <div class="stack-list" id="options"></div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
-        <div class="row explicacion hidden" id="explanationWrap">
+        <div class="row explanation-box hidden" id="explanationWrap">
           <p id="explanation" aria-live="polite"></p>
         </div>
         <button type="button" class="btn next-button hidden" id="nextButton" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
       </section>
 
-      <section id="endScreen" class="hidden pila centered" aria-labelledby="endHeading">
+      <section id="endScreen" class="hidden stack-list centered" aria-labelledby="endHeading">
         <div class="end-icon" aria-hidden="true">🎉</div>
         <h2 id="endHeading" tabindex="-1" data-i18n="core.roundComplete">¡Ronda completada!</h2>
         <div class="row centered-row">

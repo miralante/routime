@@ -23,35 +23,35 @@
     <span class="stars" data-suite-stars id="stars">&starf; 0</span>
 
     <!-- Pantalla inicial: elegir actividad -->
-    <section id="startScreen" class="pila centered">
+    <section id="startScreen" class="stack-list centered">
       <div class="row centered-row">
-        <p class="instruccion" data-i18n="instruccion">Practica dos cosas del supermercado.</p>
+        <p class="instruction-text" data-i18n="instruccion">Practica dos cosas del supermercado.</p>
       </div>
-      <div class="fila" style="justify-content: center; gap: var(--espacio); flex-wrap: wrap;">
-        <div class="tarjeta-actividad" id="tarjetaSecciones" role="button" tabindex="0">
-          <span class="tarjeta-icono" aria-hidden="true">🏪</span>
+      <div class="row" style="justify-content: center; gap: var(--espacio); flex-wrap: wrap;">
+        <div class="card-tile-activity" id="tarjetaSecciones" role="button" tabindex="0">
+          <span class="card-tile-icon" aria-hidden="true">🏪</span>
           <strong data-i18n="menuSecciones">¿En qué sección?</strong>
-          <span class="tarjeta-desc" data-i18n="menuSeccionesDetalle">Cada producto a su sección del súper.</span>
+          <span class="card-tile-description" data-i18n="menuSeccionesDetalle">Cada producto a su sección del súper.</span>
         </div>
-        <div class="tarjeta-actividad" id="tarjetaLista" role="button" tabindex="0">
-          <span class="tarjeta-icono" aria-hidden="true">📝</span>
+        <div class="card-tile-activity" id="tarjetaLista" role="button" tabindex="0">
+          <span class="card-tile-icon" aria-hidden="true">📝</span>
           <strong data-i18n="menuLista">Mi lista de la compra</strong>
-          <span class="tarjeta-desc" data-i18n="menuListaDetalle">Cada producto para su comida del día.</span>
+          <span class="card-tile-description" data-i18n="menuListaDetalle">Cada producto para su comida del día.</span>
         </div>
       </div>
     </section>
 
-    <section id="gameScreen" class="hidden pila centered">
+    <section id="gameScreen" class="hidden stack-list centered">
 
       <!-- Secciones mode -->
-      <div class="secciones-screen" id="pantallaJuegoSecciones">
+      <div class="sections-screen" id="pantallaJuegoSecciones">
         <div class="progress-bar" data-suite-progress>
           <div class="progress-fill" id="progressSeccionesFill"></div>
           <span class="progress-text" id="progressSeccionesText"></span>
         </div>
         <div class="card centered stack">
-          <span id="itemPictoSecciones" class="picto-grande"></span>
-          <span id="itemPalabraSecciones" class="palabra-item"></span>
+          <span id="itemPictoSecciones" class="pictogram-large"></span>
+          <span id="itemPalabraSecciones" class="word-item"></span>
         </div>
         <div class="boxes-grid" id="cajasSecciones"></div>
         <div class="feedback" id="feedbackSecciones" aria-live="polite"></div>
@@ -62,16 +62,16 @@
       </div>
 
       <!-- Lista mode -->
-      <div class="lista-screen" id="pantallaJuegoLista">
+      <div class="list-screen" id="pantallaJuegoLista">
         <div class="progress-bar" data-suite-progress>
           <div class="progress-fill" id="progressListaFill"></div>
           <span class="progress-text" id="progressListaText"></span>
         </div>
         <div class="card centered stack">
-          <span id="itemPictoLista" class="picto-grande"></span>
-          <span id="itemPalabraLista" class="palabra-item"></span>
+          <span id="itemPictoLista" class="pictogram-large"></span>
+          <span id="itemPalabraLista" class="word-item"></span>
         </div>
-        <div class="listas-dia" id="listasDia"></div>
+        <div class="lists-day" id="listasDia"></div>
         <div class="feedback" id="feedbackLista" aria-live="polite"></div>
         <div class="row explanation hidden" id="explanationListaWrap">
           <p id="explanationLista"></p>
@@ -80,8 +80,8 @@
       </div>
     </section>
 
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">&#x1F38A;</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">&#x1F38A;</div>
       <h2 data-i18n="core.roundComplete">Ronda completada!</h2>
       <p id="resumenFinal"></p>
       <p id="transferencia" class="transferencia" data-i18n="transferencia">Sigue praticando para aprender mas.</p>

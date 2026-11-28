@@ -168,7 +168,7 @@ anatomy in §4.
 ### 2.2 Level 2 — Therapeutic modules (landing grouping)
 
 Activities are grouped in **9 modules** (therapeutic areas). Each module is just
-a `<section class="modulo">` in `index.html` with two CSS accent variables —
+a `<section class="module">` in `index.html` with two CSS accent variables —
 no code per module:
 
 | Module | Area | Color token | Activities |
@@ -335,8 +335,8 @@ per activity. Typical example: `{ estrellas: 3, completado: { nivel1: true }, op
 
 | Function | Signature | Description |
 |---|---|---|
-| `acierto` | `([zone]) → string` | Random positive message + soft sound. Writes to `zone` (element with `aria-live="polite"`) and adds `.acierto` class |
-| `animo` | `([zone]) → string` | Encouragement message after failure (never punitive) + neutral tone. Class `.animo` |
+| `success` | `([zone]) → string` | Random positive message + soft sound. Writes to `zone` (element with `aria-live="polite"`) and adds `.success` class |
+| `encourage` | `([zone]) → string` | Encouragement message after failure (never punitive) + neutral tone. Class `.encourage` |
 | `celebrar` | `(message, [after])` | Fullscreen celebration layer ≤ 2s (1.2s with reduced motion); calls `after` when hidden |
 | `lockUntilAck` | `(buttons, zone, [onConfirm])` | After a wrong answer, hides the round's option buttons while the hint shows, locks the not-yet-tried ones, and shows a "Got it" button (auto-focused) inside `zone`; tapping it brings the options back and hides the hint — a Socratic reading pause (rule 12), never a retry cap |
 
@@ -366,13 +366,13 @@ Activities that use it load `dinero.js` after `feedback.js` and before
 
 Available classes — **don't duplicate them** in local `styles.css`:
 
-- Structure: `.container` (max 900px), `.pila` (column with gap), `.fila`
-  (row with wrap), `.centrado`, `.oculto` (display none !important).
-- Buttons: `.btn` (primary, ≥ 64px), `.btn-secundario`, `.btn-acierto`, `.btn-opcion`
-  (multiple choice answer; states `.correcta` / `.animo`), `.back-link`.
+- Structure: `.container` (max 900px), `.stack-list` (column with gap), `.row`
+  (row with wrap), `.centered-text`, `.oculto` (display none !important).
+- Buttons: `.btn` (primary, ≥ 64px), `.btn-secondary-surface`, `.btn-success`, `.btn-option`
+  (multiple choice answer; states `.correct` / `.encourage`), `.back-link`.
 - Game: `.card`, `.progress-bar` + `.progress-fill` + `.progress-text`, `.stars`,
-  `.feedback` (aria-live zone; states `.acierto` / `.animo`), `.celebration`
-  (created by feedback.js), `.tool-header`, `.grid-tarjetas`.
+  `.feedback` (aria-live zone; states `.success` / `.encourage`), `.celebration`
+  (created by feedback.js), `.tool-header`, `.grid-cards-large`.
 
 **Main tokens** (`tokens.css`): base colors (`--color-fondo/superficie/texto/
 texto-suave/borde`), 6 module pairs (`--mod-*` / `--mod-*-suave`), feedback
@@ -598,9 +598,9 @@ App.activityPlay({
   The progress lets an activity pick its level (`street` does).
 - `mount(item, play, info)` draws the item. `info` tells whether it is a replay.
   It returns the controls to lock while a hint is read.
-- `play.attempt(correct, info)` reports a try. A right try: the `correcta`
+- `play.attempt(correct, info)` reports a try. A right try: the `correct`
   class, the success message, a star, the explanation, and the next button. A
-  wrong try: the `animo` class, the encouragement, the hint at once, the other
+  wrong try: the `encourage` class, the encouragement, the hint at once, the other
   controls locked until «Understood»; the explanation comes after the hint only
   from the second wrong try (`secondMissAt`).
 - `reinforce: true` keeps the misses (`App.reinforce.add`); at the end of the
@@ -669,7 +669,7 @@ When creating new activities, follow these **13 mandatory rules**:
 3. **High contrast** (WCAG AA minimum)
 4. **No audio for reading texts**: no 🔊 buttons and no `App.tts.speak()` calls for text. Text-to-speech is parked suite-wide (`App.tts.enabled = false`).
 5. **No pressure**: no timers, negative scoring or "game over"
-6. **Positive reinforcement** when correct: `App.feedback.acierto()`
+6. **Positive reinforcement** when correct: `App.feedback.success()`
 7. **Respect `prefers-reduced-motion`**
 8. **Complete keyboard navigation**
 9. **ARIA** on icon buttons and feedback zones
@@ -781,7 +781,7 @@ Detailed recipe and considerations (numbers, hours, cultural content) in
 - **Isolation**: an activity never reads another activity's storage key. The only
   allowed coupling is `estrellasTotales()` from the landing.
 - **Error never punishes**: don't subtract stars or progress; failure produces
-  `animo()` and can be retried without limit.
+  `encourage()` and can be retried without limit.
 - **Reading pause after a mistake**: in every multiple-choice activity, a wrong
   answer must hide the round's options while the hint shows, through
   `App.feedback.lockUntilAck()`, until the person taps "Got it"; the options
@@ -996,9 +996,9 @@ Only if the area does not fit the 9 existing modules (check coverage in
 1. Add the token pair in `assets/css/tokens.css`:
    `--mod-<name>: <AA color over white>;` and `--mod-<name>-suave: <light background>;`.
    Verify AA contrast of the color against `--color-superficie`.
-2. Add the `<section class="modulo">` in `index.html` with
+2. Add the `<section class="module">` in `index.html` with
    `style="--acento: var(--mod-<name>); --acento-suave: var(--mod-<name>-suave);"`,
-   an `<h2>` with emoji + name in Easy Reading, and its `grid-tarjetas`.
+   an `<h2>` with emoji + name in Easy Reading, and its `grid-cards-large`.
 3. Document the module in `activities.md`, `team.md` and
    §2.2 of this document.
 4. Create the first activity of the module (recipe §9).

@@ -23,31 +23,31 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Pantalla 1: elegir bloque + tier -->
-    <section id="startScreen" class="pila centered">
-      <div class="fila center-row">
+    <section id="startScreen" class="stack-list centered">
+      <div class="row center-row">
         <p class="instruction" id="instructionText" data-i18n="instruction">Elige un bloque y un nivel de dificultad. Cada ronda te enseña 8 palabras nuevas con su significado y un ejemplo.</p>
       </div>
 
       <h2 data-i18n="chooseBlock">Elige un bloque</h2>
-      <div class="bloques-grid" id="bloques"></div>
+      <div class="blocks-grid" id="bloques"></div>
 
       <h2 data-i18n="chooseTier">Elige un nivel (más bajo = más fácil)</h2>
       <div class="tier-row" id="tiers"></div>
 
       <h2 data-i18n="chooseLevel" id="roundsTitle" class="hidden">Elige una ronda</h2>
-      <div class="pila" id="rounds"></div>
+      <div class="stack-list" id="rounds"></div>
     </section>
 
     <!-- Pantalla 2: fichas -->
-    <section id="cardsScreen" class="hidden pila centered">
-      <div class="fila">
+    <section id="cardsScreen" class="hidden stack-list centered">
+      <div class="row">
         <button type="button" class="btn btn-secondary" id="backLevelsBtnCards" data-i18n="core.back">← Volver</button>
       </div>
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="cardsProgressFill"></div>
         <span class="progress-text" id="cardsProgressText">1 / 8</span>
       </div>
-      <div class="card centered pila">
+      <div class="card centered stack-list">
         <div class="word-display" id="wordDisplay"></div>
         <p class="definition-text"><span data-i18n="definitionLabel">Significa:</span> <span id="definitionText"></span></p>
         <p class="example-text"><span data-i18n="exampleLabel">Por ejemplo:</span> <span id="exampleText"></span></p>
@@ -56,27 +56,27 @@
     </section>
 
     <!-- Pantalla 3: test -->
-    <section id="quizScreen" class="hidden pila">
-      <div class="fila">
+    <section id="quizScreen" class="hidden stack-list">
+      <div class="row">
         <button type="button" class="btn btn-secondary" id="backLevelsBtnQuiz" data-i18n="core.back">← Volver</button>
       </div>
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="quizProgressFill"></div>
         <span class="progress-text" id="quizProgressText">0 / 8</span>
       </div>
-      <div class="card centered pila">
+      <div class="card centered stack-list">
         <div class="word-display" id="quizWordDisplay"></div>      </div>
       <h2 class="question centered" data-i18n="quizQuestion">¿Qué significa esta palabra?</h2>
-      <div class="pila" id="quizOptions"></div>
+      <div class="stack-list" id="quizOptions"></div>
       <div class="feedback" id="quizFeedback" aria-live="polite"></div>
-      <div class="fila explicacion hidden" id="quizExplanationWrap">
+      <div class="row explanation-box hidden" id="quizExplanationWrap">
         <p id="quizExplanation" aria-live="polite"></p>      </div>
       <button type="button" class="btn hidden" id="quizNextBtn" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </section>
 
     <!-- Pantalla final -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">🎉</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="finalSummary"></p>
       <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>

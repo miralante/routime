@@ -3,14 +3,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-secuencia);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -21,18 +21,18 @@
 /* ---- The 3 time-of-day boxes, each with its own list ---- */
 
 
-.caja {
+.box {
   width: 100%;
   min-height: 64px;
   margin-bottom: var(--espacio);
   font-size: var(--texto-base);
 }
 
-.caja.correcta {
+.box.correct {
   background: var(--color-acierto);
 }
 
-.caja.animo {
+.box.encourage {
   background: var(--color-animo);
 }
 
@@ -45,13 +45,13 @@
   border-radius: var(--radio);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 #endScreen .btn { align-self: center; min-width: 280px; }
 
 @media (max-width: 640px) {
-  .column-dia { flex: 1 1 100%; }
+  .column-day { flex: 1 1 100%; }
 
 #endScreen .transferencia {
   margin: 8px auto 24px;

@@ -2,14 +2,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-memoria);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.escena-titulo {
+.scene-title {
   font-size: var(--texto-grande);
   font-weight: 700;
   color: var(--mod-memoria);
@@ -17,22 +17,22 @@
 
 .progress-bar { margin-top: var(--espacio); }
 
-.escenas {
+.scenes {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--espacio-grande);
 }
 
-.panel-escena { text-align: center; }
+.panel-scene { text-align: center; }
 
-.panel-etiqueta {
+.panel-tag {
   font-weight: 700;
   color: var(--color-texto-suave);
   margin-bottom: 8px;
 }
 
-.rejilla {
+.grid {
   display: grid;
   grid-template-columns: repeat(4, 72px);
   grid-template-rows: repeat(4, 72px);
@@ -43,13 +43,13 @@
   padding: var(--espacio);
 }
 
-.celda {
+.cell {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.objeto-btn {
+.object-btn {
   width: 100%;
   height: 100%;
   min-width: 64px;
@@ -61,15 +61,15 @@
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.objeto-btn:hover { background: var(--color-superficie); transform: scale(1.05); }
+.object-btn:hover { background: var(--color-superficie); transform: scale(1.05); }
 
-.objeto-btn.encontrada {
+.object-btn.found {
   background: var(--color-acierto-suave);
   border: 3px solid var(--color-acierto);
   cursor: default;
 }
 
-.objeto-btn.ayuda {
+.object-btn.help {
   animation: parpadeo 0.8s ease-in-out infinite;
 }
 
@@ -79,15 +79,15 @@
 }
 
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
 #endScreen .btn { align-self: center; min-width: 280px; }
 
 @media (max-width: 480px) {
-  .rejilla { grid-template-columns: repeat(4, 64px); grid-template-rows: repeat(4, 64px); }
-  .objeto-btn { font-size: 32px; }
+  .grid { grid-template-columns: repeat(4, 64px); grid-template-rows: repeat(4, 64px); }
+  .object-btn { font-size: 32px; }
 
 #endScreen .transferencia {
   margin: 8px auto 24px;

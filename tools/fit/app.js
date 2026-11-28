@@ -10,7 +10,7 @@
    encaja sola con explicación (nadie se queda atascado).
    Ronda de 4 piezas; 1 estrella por pieza encajada.
    Cada tipo de pieza (clavePieza: duo/triI/triL/cuadrado/barra/te/
-   ele) recibe una clase 't-<clave>' en las celdas .pieza/.encajada
+   ele) recibe una clase 't-<clave>' en las celdas .piece/.fitted
    para pintarla de un color fijo tipo tetrominó clásico (ver
    styles.css) — mecánica intacta, solo aspecto más "gaming".
    ============================================================ */
@@ -160,11 +160,11 @@
     var total = fils() * cols();
     for (var i = 0; i < total; i++) {
       var div = document.createElement('div');
-      div.className = 'celda';
-      if (llenas.indexOf(i) !== -1) div.classList.add('llena');
-      if (up.indexOf(i) !== -1) { div.classList.add('pieza'); div.classList.add('t-' + keyPiece); }
-      if (extra.marcarHueco && gap.indexOf(i) !== -1) div.classList.add('sugerida');
-      if (extra.encajada && gap.indexOf(i) !== -1) { div.classList.add('encajada'); div.classList.add('t-' + keyPiece); }
+      div.className = 'cell';
+      if (llenas.indexOf(i) !== -1) div.classList.add('full');
+      if (up.indexOf(i) !== -1) { div.classList.add('piece'); div.classList.add('t-' + keyPiece); }
+      if (extra.marcarHueco && gap.indexOf(i) !== -1) div.classList.add('suggested');
+      if (extra.encajada && gap.indexOf(i) !== -1) { div.classList.add('fitted'); div.classList.add('t-' + keyPiece); }
       boardEl.appendChild(div);
     }
   }

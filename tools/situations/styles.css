@@ -1,27 +1,27 @@
 /* Situaciones — activity-specific layout. */
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
-.btn:not(.btn-secundario) { background: var(--mod-secuencia); transition: none; }
+.btn:not(.btn-secondary-surface) { background: var(--mod-secuencia); transition: none; }
 .centered, .centered-row { text-align: center; justify-content: center; }
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 .progress-bar { margin-top: var(--espacio); }
-.progress-bar .dificultad { display: block; margin-top: 10px; font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
+.progress-bar .difficulty { display: block; margin-top: 10px; font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 .stack, .options { display: flex; flex-direction: column; gap: var(--espacio); }
 .explanation p { margin: 0; }
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 #endScreen { padding-top: 48px; }
 #endScreen .btn { align-self: center; min-width: 280px; }
 #listScreen { text-align: left; width: 100%; max-width: 720px; margin: 0 auto; }
 #listScreen h2 { margin-top: var(--espacio-grande); }
 #listScreen h3 { color: var(--mod-secuencia); margin: var(--espacio) 0 0; }
-.lista-situaciones li { padding: 10px 12px; background: var(--color-superficie); border: 2px solid var(--mod-secuencia-suave); border-radius: var(--radio); overflow-wrap: anywhere; }
-.nivel-bloque { display: flex; flex-direction: column; gap: var(--espacio); text-align: left; }
-.nivel-bloque h2 { color: var(--mod-secuencia); margin: var(--espacio-grande) 0 0; }
+.list-situations li { padding: 10px 12px; background: var(--color-superficie); border: 2px solid var(--mod-secuencia-suave); border-radius: var(--radio); overflow-wrap: anywhere; }
+.level-block { display: flex; flex-direction: column; gap: var(--espacio); text-align: left; }
+.level-block h2 { color: var(--mod-secuencia); margin: var(--espacio-grande) 0 0; }
 .cards-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.tarjeta-actividad { position: relative; color: var(--color-text); }
-.tarjeta-actividad:hover { border-color: var(--mod-secuencia); }
-.tarjeta-actividad .picto { font-size: 48px; }
-.tarjeta-actividad .name { font-weight: 800; font-size: var(--texto-base); }
-.tarjeta-actividad .detalle { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
-.tarjeta-actividad .marca { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
-@media (max-width: 640px) { .situacion-text { font-size: var(--texto-base); } .picto-situacion { font-size: 52px; } #endScreen .btn { min-width: 240px; } }
+.card-tile-activity { position: relative; color: var(--color-text); }
+.card-tile-activity:hover { border-color: var(--mod-secuencia); }
+.card-tile-activity .pictogram { font-size: 48px; }
+.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
+.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
+.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
+@media (max-width: 640px) { .situation-text { font-size: var(--texto-base); } .pictogram-situation { font-size: 52px; } #endScreen .btn { min-width: 240px; } }

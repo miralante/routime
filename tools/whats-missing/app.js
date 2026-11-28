@@ -106,7 +106,7 @@
     objetosEl.innerHTML = '';
     list.forEach(function (picto) {
       var div = document.createElement('div');
-      div.className = 'objeto' + (picto ? '' : ' vacio');
+      div.className = 'object' + (picto ? '' : ' empty');
       div.textContent = picto || '';
       objetosEl.appendChild(div);
     });
@@ -137,7 +137,7 @@
     options.forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion opcion-picto';
+      btn.className = 'btn-option option-pictogram';
       btn.textContent = op.picto;
       btn.setAttribute('aria-label', App.i18n.t('ariaObjeto'));
       btn.setAttribute('aria-pressed', 'false');
@@ -155,7 +155,7 @@
 
   function bindGap(i) {
     gapIdx = i;
-    var slot = objetosEl.querySelectorAll('.objeto')[i];
+    var slot = objetosEl.querySelectorAll('.object')[i];
     if (!slot) return;
     slot.setAttribute('role', 'button');
     slot.setAttribute('tabindex', '0');
@@ -172,7 +172,7 @@
   /* Step 1: choose an object from the tray. */
   function pickObject(btn, isCorrect) {
     if (solved || btn.disabled) return;
-    optionsEl.querySelectorAll('.opcion-picto').forEach(function (b) {
+    optionsEl.querySelectorAll('.option-pictogram').forEach(function (b) {
       b.classList.remove('is-selected');
       b.setAttribute('aria-pressed', 'false');
     });
@@ -221,8 +221,8 @@
       solved = true;
       /* The scene is complete again: the object goes back into its gap. */
       pintarObjetos(sceneCurrent);
-      btn.classList.add('correcta');
-      App.feedback.markCorrect(btn, App.utils.$$('#options .btn-opcion'));
+      btn.classList.add('correct');
+      App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option'));
       App.feedback.success(feedbackEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -236,10 +236,10 @@
       var answerAfterHint = attempts > 1;
       showHint();
       /* Reveal the explanation only after the hint is acknowledged. */
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-opcion'), explanationWrap, function () { if (answerAfterHint) showExplanation(isCorrect); });
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), explanationWrap, function () { if (answerAfterHint) showExplanation(isCorrect); });
     }
   }
 

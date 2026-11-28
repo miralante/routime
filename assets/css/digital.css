@@ -3,28 +3,28 @@
    phishing-alert, post-or-not, social-safety).
    Linked only by those five pages, after components.css. Each icon is a
    pseudo-element on a shared class, so the markup and the strings do not change:
-     ⚠️  warning: the hint of a wrong option (.consejo)
-     ✅  safe advice (.consejo-seguro)
-     🔒  safe note (.nota-segura)
+     ⚠️  warning: the hint of a wrong option (.tip)
+     ✅  safe advice (.tip-safe)
+     🔒  safe note (.note-safe)
      ℹ️  information: explanations and context notes
-     💛  encouragement after a mistake (.feedback.animo)
+     💛  encouragement after a mistake (.feedback.encourage)
    ========================================================================== */
 
-.consejo::before,
-.consejo-seguro::before,
-.nota-segura::before,
+.tip::before,
+.tip-safe::before,
+.note-safe::before,
 .explanation::before,
-.explicacion::before,
-.nota-contexto::before,
-.feedback.animo:not(:empty)::before {
+.explanation-box::before,
+.note-context::before,
+.feedback.encourage:not(:empty)::before {
   flex: none;
   line-height: 1;
 }
 
-.consejo::before { content: '⚠️'; font-size: 1.6em; }
-.consejo-seguro::before { content: '✅'; font-size: 1.6em; }
-.nota-segura::before { content: '🔒'; margin-right: 0.4em; }
+.tip::before { content: '⚠️'; font-size: 1.6em; }
+.tip-safe::before { content: '✅'; font-size: 1.6em; }
+.note-safe::before { content: '🔒'; margin-right: 0.4em; }
 .explanation::before,
-.explicacion::before,
-.nota-contexto::before { content: 'ℹ️'; font-size: 1.3em; }
-.feedback.animo:not(:empty)::before { content: '💛'; margin-right: 0.4em; }
+.explanation-box::before,
+.note-context::before { content: 'ℹ️'; font-size: 1.3em; }
+.feedback.encourage:not(:empty)::before { content: '💛'; margin-right: 0.4em; }

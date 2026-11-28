@@ -181,12 +181,12 @@
     bank().modos.forEach(function (m) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-modo';
+      btn.className = 'btn btn-mode';
       btn.innerHTML =
         '<strong data-i18n="modo.' + m.id + '.name">' +
           App.i18n.t('modo.' + m.id + '.name') +
         '</strong>' +
-        '<span class="modo-desc" data-i18n="modo.' + m.id + '.descripcion">' +
+        '<span class="mode-description" data-i18n="modo.' + m.id + '.descripcion">' +
           App.i18n.t('modo.' + m.id + '.descripcion') +
         '</span>';
       btn.addEventListener('click', function () { chooseMode(m); });
@@ -207,7 +207,7 @@
     bank().niveles.forEach(function (n) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-nivel';
+      btn.className = 'btn btn-level';
       btn.innerHTML = n.name + ' — ' + n.descripcion;
       btn.addEventListener('click', function () { startRound(n); });
       cont.appendChild(btn);
@@ -258,7 +258,7 @@
     explanationEl.textContent = '';
     btnNext.classList.add('hidden');
     optionsEl.innerHTML = '';
-    optionsEl.className = 'pila';
+    optionsEl.className = 'stack-list';
     var live = zoneQuestionEl.querySelector('.digital-live');
     if (live) detenerDigital(live);
     zoneQuestionEl.innerHTML = '';
@@ -282,7 +282,7 @@
     App.utils.shuffle(p.options).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion';
+      btn.className = 'btn-option';
       btn.textContent = op.textContent;
       btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
       optionsEl.appendChild(btn);
@@ -297,19 +297,19 @@
     draftMinute = startM;
 
     zoneQuestionEl.innerHTML =
-      '<div class="objetivo-poner">' +
-        '<span class="objetivo-etiqueta">' + App.i18n.t('etiquetaPoner') + '</span>' +
-        '<span class="objetivo-hora">' + textHour(p.hora, p.minuto) + '</span>' +
+      '<div class="objective-set">' +
+        '<span class="objective-tag">' + App.i18n.t('etiquetaPoner') + '</span>' +
+        '<span class="objective-time">' + textHour(p.hora, p.minuto) + '</span>' +
       '</div>' +
       svgClock(draftHour, draftMinute);
 
     textQuestionEl.textContent = App.i18n.t('modo.poner.pregunta');
 
-    optionsEl.className = 'pila options-steppers';
+    optionsEl.className = 'stack-list options-steppers';
     optionsEl.innerHTML =
       htmlStepper('hora', App.i18n.t('ponerHora'), startH, 1, 12) +
       htmlStepper('minuto', App.i18n.t('ponerMinuto'), startM, 0, 59) +
-      '<button type="button" class="btn btn-confirmar" id="btnConfirmarPoner">' +
+      '<button type="button" class="btn btn-confirm" id="btnConfirmarPoner">' +
         App.i18n.t('ponerConfirmar') + '</button>';
 
     enlazarStepper('hora', 1, 12);
@@ -324,10 +324,10 @@
 
   function htmlStepper(tipo, etiqueta, valor, min, max) {
     return '<div class="stepper" data-tipo="' + tipo + '">' +
-      '<span class="stepper-etiqueta">' + etiqueta + '</span>' +
+      '<span class="stepper-tag">' + etiqueta + '</span>' +
       '<button type="button" class="btn-step btn-step-down" aria-label="' +
         App.i18n.t('ponerDecrementar') + '">−</button>' +
-      '<span class="stepper-valor" data-value="' + valor + '">' + valor + '</span>' +
+      '<span class="stepper-value" data-value="' + valor + '">' + valor + '</span>' +
       '<button type="button" class="btn-step btn-step-up" aria-label="' +
         App.i18n.t('ponerIncrementar') + '">+</button>' +
       '</div>';
@@ -336,7 +336,7 @@
   function enlazarStepper(tipo, min, max) {
     var root = optionsEl.querySelector('.stepper[data-tipo="' + tipo + '"]');
     if (!root) return;
-    var valEl = root.querySelector('.stepper-valor');
+    var valEl = root.querySelector('.stepper-value');
     function setVal(v) {
       if (v < min) v = max;
       if (v > max) v = min;
@@ -372,7 +372,7 @@
       App.utils.shuffle(p.options).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.innerHTML = '<span class="dig-pair">' + hourDigital(op.h, op.m) + '</span>';
         btn.setAttribute('aria-label', App.i18n.t('ariaReloj').replace('{text}', hourDigital(op.h, op.m)));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
@@ -382,11 +382,11 @@
       zoneQuestionEl.innerHTML = '<div class="digital-face">' +
         '<span class="dig-pair">' + hourDigital(p.hora, p.minuto) + '</span></div>';
       textQuestionEl.textContent = App.i18n.t('convertirDigitalAnalogico');
-      optionsEl.className = 'pila options-reloj';
+      optionsEl.className = 'stack-list options-clock';
       App.utils.shuffle(p.options).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion opcion-reloj';
+        btn.className = 'btn-option option-clock';
         btn.innerHTML = svgClock(op.h, op.m);
         btn.setAttribute('aria-label', App.i18n.t('ariaReloj').replace('{text}', textHour(op.h, op.m)));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
@@ -396,14 +396,14 @@
   }
 
   function renderSituation(p) {
-    zoneQuestionEl.innerHTML = '<div class="timeOfDay-picto" aria-hidden="true">' +
+    zoneQuestionEl.innerHTML = '<div class="timeOfDay-pictogram" aria-hidden="true">' +
       p.timeOfDay.picto + '</div>';
-    textQuestionEl.textContent = App.i18n.t('timeOfDay.' + p.timeOfDay.id + '.pregunta');
-    optionsEl.className = 'pila options-reloj';
+    textQuestionEl.textContent = App.i18n.t('timeOfDay.' + p.timeOfDay.id + '.question-prompt');
+    optionsEl.className = 'stack-list options-clock';
     App.utils.shuffle(p.options).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion opcion-reloj';
+      btn.className = 'btn-option option-clock';
       btn.innerHTML = svgClock(op.h, op.m);
       btn.setAttribute('aria-label', App.i18n.t('ariaReloj').replace('{text}', textHour(op.h, op.m)));
       btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
@@ -461,9 +461,9 @@
         showExplanation(isCorrect, p);
       }
       solved = true;
-      App.feedback.markCorrect(btn, App.utils.$$('#options .btn-opcion, #options .btn-step'));
+      App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option, #options .btn-step'));
       App.utils.$$('#btnConfirmarPoner').forEach(function (b) { b.disabled = true; });
-      btn.classList.add('correcta');
+      btn.classList.add('correct');
       App.feedback.success(feedbackEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -477,18 +477,18 @@
       if (attempts === 1 && !enRefuerzo) App.reinforce.add('q' + idx, p);
       var answerAfterHint = attempts > 1;
       showHint(p);
-      btn.classList.add('animo');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
       App.feedback.lockUntilAck(
-        App.utils.$$('#options .btn-opcion, #options .btn-step, #btnConfirmarPoner'),
+        App.utils.$$('#options .btn-option, #options .btn-step, #btnConfirmarPoner'),
         explanationWrap, function () { if (answerAfterHint) showExplanation(isCorrect, p); });
     }
   }
 
   function next() {
     idx += 1;
-    optionsEl.className = 'pila';
+    optionsEl.className = 'stack-list';
     if (idx >= questions.length) {
       if (!enRefuerzo) {
         var replay = App.reinforce.consume();

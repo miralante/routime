@@ -2,14 +2,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-coordinacion);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.tarjeta-dibujo {
+.card-tile-drawing {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -25,17 +25,17 @@
   color: var(--color-text);
 }
 
-.tarjeta-dibujo:hover { border-color: var(--mod-coordinacion); }
+.card-tile-drawing:hover { border-color: var(--mod-coordinacion); }
 
-.tarjeta-dibujo .picto { font-size: 60px; }
+.card-tile-drawing .pictogram { font-size: 60px; }
 
-.tarjeta-dibujo .name {
+.card-tile-drawing .name {
   font-size: var(--texto-base);
   font-weight: 800;
   color: var(--mod-coordinacion);
 }
 
-.dibujo-titulo {
+.drawing-title {
   font-size: var(--texto-grande);
   font-weight: 700;
   color: var(--mod-coordinacion);
@@ -55,15 +55,15 @@
   border-radius: var(--radio);
 }
 
-.zona {
+.zone {
   stroke: var(--color-text);
   stroke-width: 1.5;
   cursor: pointer;
 }
 
-.zona:hover { opacity: 0.85; }
+.zone:hover { opacity: 0.85; }
 
-.pila-colores {
+.stack-colores {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -83,7 +83,7 @@
 }
 
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

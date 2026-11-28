@@ -37,11 +37,11 @@
     listsEl = {};
     bank().momentos.forEach(function (timeOfDay) {
       var column = document.createElement('div');
-      column.className = 'column-dia';
+      column.className = 'column-day';
 
       var btnBox = document.createElement('button');
       btnBox.type = 'button';
-      btnBox.className = 'btn caja';
+      btnBox.className = 'btn box';
       btnBox.textContent = timeOfDay;
       btnBox.addEventListener('click', function () { answer(btnBox, timeOfDay); });
 
@@ -110,7 +110,7 @@
       boxes.forEach(function (b) {
         b.disabled = false;
         b.removeAttribute('aria-disabled');
-        b.classList.remove('animo', 'correcta', 'hidden');
+        b.classList.remove('encourage', 'correct', 'hidden');
       });
       return boxes;
     },

@@ -91,7 +91,7 @@
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.text;
         btn.addEventListener('click', function () {
           /* The hint points back to the situation already on screen. */
@@ -129,11 +129,11 @@
       heading.textContent = level.name + ' · ' + level.descripcion;
       listEl.appendChild(heading);
       var ul = document.createElement('ul');
-      ul.className = 'lista-situaciones';
+      ul.className = 'list-situations';
       level.items.forEach(function (item) {
         var li = document.createElement('li');
         var picto = document.createElement('span');
-        picto.className = 'lista-picto';
+        picto.className = 'list-pictogram';
         picto.setAttribute('aria-hidden', 'true');
         picto.textContent = item.picto;
         li.appendChild(picto);

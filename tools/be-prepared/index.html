@@ -23,28 +23,28 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- Screen: menu of the 2 activities -->
-    <section id="menuScreen" class="pila">
+    <section id="menuScreen" class="stack-list">
       <div class="row centered-row">
-        <p class="instruccion" id="instruccion" data-i18n="instruccion">La mejor emergencia es la que no pasa. Aquí se trabaja lo que se puede preparar en casa con la familia, antes de que algo ocurra.</p>
+        <p class="instruction-text" id="instruccion" data-i18n="instruccion">La mejor emergencia es la que no pasa. Aquí se trabaja lo que se puede preparar en casa con la familia, antes de que algo ocurra.</p>
       </div>
       <div class="cards-grid">
-        <button type="button" class="tarjeta-actividad" id="tarjetaSaber">
-          <span class="picto" aria-hidden="true">📍</span>
+        <button type="button" class="card-tile-activity" id="tarjetaSaber">
+          <span class="pictogram" aria-hidden="true">📍</span>
           <span class="name" data-i18n="menuSaber">¿Lo tengo ya?</span>
-          <span class="detalle" data-i18n="menuSaberDetalle">Mira qué cosas importantes están en su sitio.</span>
-          <span class="marca" id="marcaSaber"></span>
+          <span class="detail" data-i18n="menuSaberDetalle">Mira qué cosas importantes están en su sitio.</span>
+          <span class="brand" id="marcaSaber"></span>
         </button>
-        <button type="button" class="tarjeta-actividad" id="tarjetaChecklist">
-          <span class="picto" aria-hidden="true">✅</span>
+        <button type="button" class="card-tile-activity" id="tarjetaChecklist">
+          <span class="pictogram" aria-hidden="true">✅</span>
           <span class="name" data-i18n="menuChecklist">Mi lista en casa</span>
-          <span class="detalle" data-i18n="menuChecklistDetalle">Comprueba con tu familia lo que ya está listo.</span>
-          <span class="marca" id="marcaChecklist"></span>
+          <span class="detail" data-i18n="menuChecklistDetalle">Comprueba con tu familia lo que ya está listo.</span>
+          <span class="brand" id="marcaChecklist"></span>
         </button>
       </div>
     </section>
 
     <!-- Pantalla: ¿Lo tengo ya? (quiz de 3 options) -->
-    <section id="pantallaSaber" class="hidden pila">
+    <section id="pantallaSaber" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnVolverSaber" data-i18n="volverMenu">← Volver</button>
       </div>
@@ -53,40 +53,40 @@
         <span class="progress-text" id="progressSaberText">0 / 8</span>
       </div>
 
-      <div class="card centered pila">
-        <div class="situacion-picto" id="saberPicto"></div>
-        <p class="text-principal" id="saberTexto" data-i18n="core.loading">Cargando…</p>      </div>
-      <h2 class="pregunta centered" data-i18n="preguntaSaber">¿Dónde tiene que estar?</h2>
-      <div class="pila" id="opcionesSaber"></div>
+      <div class="card centered stack-list">
+        <div class="situation-pictogram" id="saberPicto"></div>
+        <p class="text-primary" id="saberTexto" data-i18n="core.loading">Cargando…</p>      </div>
+      <h2 class="question-prompt centered" data-i18n="preguntaSaber">¿Dónde tiene que estar?</h2>
+      <div class="stack-list" id="opcionesSaber"></div>
       <div class="feedback" id="feedbackSaber" aria-live="polite"></div>
-      <div class="row explicacion hidden" id="explicacionSaberWrap">
+      <div class="row explanation-box hidden" id="explicacionSaberWrap">
         <p id="explicacionSaber" aria-live="polite"></p>      </div>
       <button type="button" class="btn hidden" id="btnSiguienteSaber" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </section>
 
     <!-- Pantalla: mi lista en casa (checklist con motor de task-list) -->
-    <section id="pantallaChecklist" class="hidden pila">
+    <section id="pantallaChecklist" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnVolverChecklist" data-i18n="volverMenu">← Volver</button>
       </div>
       <div class="row centered-row">
-        <p class="instruccion" id="instruccionChecklist" data-i18n="instruccionChecklist">Marca lo que ya está en tu casa. Lo que no, lo apuntas para hacerlo con tu familia esta semana.</p>
+        <p class="instruction-text" id="instruccionChecklist" data-i18n="instruccionChecklist">Marca lo que ya está en tu casa. Lo que no, lo apuntas para hacerlo con tu familia esta semana.</p>
       </div>
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressChecklistFill"></div>
         <span class="progress-text" id="progressChecklistText">0 / 8</span>
       </div>
 
-      <p class="lista-titulo centered" id="checklistTitulo"></p>
+      <p class="list-title centered" id="checklistTitulo"></p>
 
-      <div class="pila-checklist" id="checklist"></div>
+      <div class="stack-checklist" id="checklist"></div>
 
       <div class="feedback" id="feedbackChecklist" aria-live="polite"></div>
     </section>
 
     <!-- Pantalla final (compartida por las 2 actividades) -->
-    <section id="endScreen" class="hidden centered pila" aria-live="polite">
-      <div class="emoji-grande" aria-hidden="true">🎉</div>
+    <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+      <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="resumenFinal"></p>
       <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>

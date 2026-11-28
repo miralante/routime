@@ -66,7 +66,7 @@
     bank().niveles.forEach(function (level) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-nivel';
+      btn.className = 'btn btn-level';
       btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.descripcion + '</small>';
       btn.addEventListener('click', function () { selectLevel(level); });
       levelsEl.appendChild(btn);
@@ -130,7 +130,7 @@
     modelEl.innerHTML = '';
     model.forEach(function (c) {
       var div = document.createElement('div');
-      div.className = 'celda-modelo' + (c ? ' c-' + c : '');
+      div.className = 'cell-model' + (c ? ' c-' + c : '');
       modelEl.appendChild(div);
     });
   }
@@ -150,7 +150,7 @@
     for (var i = 0; i < 16; i++) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'celda-tuya' + (painted[i] ? ' c-' + painted[i] : '');
+      btn.className = 'cell-yours' + (painted[i] ? ' c-' + painted[i] : '');
       btn.disabled = painted[i] !== null || completed;
       btn.setAttribute('aria-label', ariaCell(i));
       (function (idx, b) {
@@ -195,7 +195,7 @@
   function paintCell(i, color) {
     painted[i] = color;
     var btn = cellBtns[i];
-    btn.classList.add('c-' + color, 'recien');
+    btn.classList.add('c-' + color, 'fresh');
     btn.disabled = true;
     btn.setAttribute('aria-label', ariaCell(i));
   }

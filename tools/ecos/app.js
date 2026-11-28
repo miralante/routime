@@ -99,7 +99,7 @@
 
   function paintPads() {
     padsEl.innerHTML = '';
-    padsEl.className = 'options stack rejilla-pads';
+    padsEl.className = 'options stack grid-pads';
     bank().colores.forEach(function (c) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -146,10 +146,10 @@
         var color = sequence[i];
         var pad = padsEl.querySelector('[data-id="' + color + '"]');
         var frecuencia = bank().colores.filter(function (c) { return c.id === color; })[0].frecuencia;
-        pad.classList.add('activo');
+        pad.classList.add('active');
         tone(frecuencia, 0.35);
         setTimeout(function () {
-          pad.classList.remove('activo');
+          pad.classList.remove('active');
           i += 1;
           setTimeout(step, 200);
         }, 450);
@@ -161,8 +161,8 @@
     if (reproduciendo) return;
     var frecuencia = bank().colores.filter(function (c) { return c.id === color; })[0].frecuencia;
     tone(frecuencia, 0.2);
-    btn.classList.add('activo');
-    setTimeout(function () { btn.classList.remove('activo'); }, 200);
+    btn.classList.add('active');
+    setTimeout(function () { btn.classList.remove('active'); }, 200);
 
     if (color === sequence[posicionEsperada]) {
       posicionEsperada += 1;

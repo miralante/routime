@@ -46,9 +46,9 @@
     drawings.forEach(function (d) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'tarjeta tarjeta-dibujo';
+      btn.className = 'card-tile card-tile-drawing';
       btn.innerHTML =
-        '<span class="picto" aria-hidden="true">' + d.picto + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + d.picto + '</span>' +
         '<span class="name">' + App.i18n.t('dibujo.' + d.id) + '</span>';
       btn.addEventListener('click', function () { start(d); });
       container.appendChild(btn);
@@ -88,7 +88,7 @@
       Object.keys(zone.attrs).forEach(function (attr) {
         el.setAttribute(attr, zone.attrs[attr]);
       });
-      el.setAttribute('class', 'zona');
+      el.setAttribute('class', 'zone');
       el.setAttribute('fill', '#FFFFFF');
       el.setAttribute('tabindex', '0');
       el.setAttribute('role', 'button');

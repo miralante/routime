@@ -108,9 +108,9 @@
       btn.className = 'btn btn-block' + (selectedBlockId === bloque.id ? ' selected' : '');
       btn.setAttribute('aria-pressed', selectedBlockId === bloque.id ? 'true' : 'false');
       btn.innerHTML =
-        '<span class="bloque-id">' + bloque.id + '</span> ' +
-        '<span class="bloque-nombre">' + nameInLocale(bloque.nombre) + '</span>' +
-        '<span class="bloque-meta">' + countRounds + ' ' + t('roundsCount') + '</span>';
+        '<span class="block-id">' + bloque.id + '</span> ' +
+        '<span class="block-name">' + nameInLocale(bloque.nombre) + '</span>' +
+        '<span class="block-meta">' + countRounds + ' ' + t('roundsCount') + '</span>';
       btn.addEventListener('click', function () {
         selectedBlockId = bloque.id;
         selectedTier = null;
@@ -175,7 +175,7 @@
     rounds.forEach(function (round) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-nivel';
+      btn.className = 'btn btn-level';
       var done = progress.completed[round.id] ? ' ' + t('done') : '';
       btn.innerHTML =
         (round.chunkCount > 1
@@ -286,14 +286,14 @@
     quizOptions.innerHTML = '';
 
     var wordsCol = document.createElement('div');
-    wordsCol.className = 'pareja-columna pareja-palabras';
+    wordsCol.className = 'pair-column pair-words';
     var meaningsCol = document.createElement('div');
-    meaningsCol.className = 'pareja-columna pareja-significados';
+    meaningsCol.className = 'pair-column pair-meanings';
 
     board.forEach(function (item) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion pareja-palabra';
+      btn.className = 'btn-option pair-word';
       btn.textContent = item.word;
       btn.addEventListener('click', function () { pickWord(item, btn); });
       wordsCol.appendChild(btn);
@@ -301,7 +301,7 @@
     App.utils.shuffle(board.slice()).forEach(function (item) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-opcion pareja-significado';
+      btn.className = 'btn-option pair-meaning';
       btn.textContent = item.definition;
       btn.addEventListener('click', function () { pickMeaning(item, btn); });
       meaningsCol.appendChild(btn);
@@ -336,8 +336,8 @@
     wordBtn.classList.remove('is-selected');
     quizSelectedWord = null;
     if (chosen.item.word === item.word) {
-      wordBtn.classList.add('correcta');
-      btn.classList.add('correcta');
+      wordBtn.classList.add('correct');
+      btn.classList.add('correct');
       wordBtn.disabled = true;
       btn.disabled = true;
       quizMatched += 1;
@@ -358,16 +358,16 @@
   function answerWrong(wordBtn, meaningBtn, item) {
     quizAttempts += 1;
     quizMissed[item.word] = true;
-    wordBtn.classList.add('animo');
-    meaningBtn.classList.add('animo');
+    wordBtn.classList.add('encourage');
+    meaningBtn.classList.add('encourage');
     App.feedback.encourage(quizFeedback);
     quizExplanation.textContent = quizAttempts === 1
       ? t('hint') + ' ' + item.example
       : t('wrongExplanationPrefix') + ' ' + item.word + ': ' + item.definition + '.';
     quizExplanationWrap.classList.remove('hidden');
     setTimeout(function () {
-      wordBtn.classList.remove('animo');
-      meaningBtn.classList.remove('animo');
+      wordBtn.classList.remove('encourage');
+      meaningBtn.classList.remove('encourage');
     }, 900);
   }
 

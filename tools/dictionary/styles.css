@@ -3,7 +3,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-lenguaje);
 }
 
@@ -50,7 +50,7 @@
 }
 
 /* Matching board: the words on the left, their meanings on the right. */
-.pareja-columna {
+.pair-column {
   display: grid;
   gap: 10px;
   min-width: 0;
@@ -63,8 +63,8 @@
   width: 100%;
 }
 
-.pareja-palabra,
-.pareja-significado {
+.pair-word,
+.pair-meaning {
   min-height: 56px;
   padding: 10px 12px;
   text-align: left;
@@ -78,11 +78,11 @@
   line-height: 1.3;
 }
 
-.pareja-palabra {
+.pair-word {
   font-weight: 700;
 }
 
-.pareja-palabra.is-selected {
+.pair-word.is-selected {
   outline: 3px solid var(--mod-coordinacion);
   outline-offset: 2px;
 }

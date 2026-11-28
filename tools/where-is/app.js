@@ -79,13 +79,13 @@
       consignaEl.textContent = App.i18n.t('consigna')
         .replace('{rel}', App.i18n.t('rel_' + item.rel))
         .replace('{ref}', item.ref.del);
-      sceneEl.className = 'escena ' + (item.eje === 'fila' ? 'en-fila' : 'en-columna');
+      sceneEl.className = 'scene ' + (item.eje === 'fila' ? 'in-row' : 'in-column');
       sceneEl.innerHTML = '';
       var buttons = [];
       orderVisual(item).forEach(function (obj) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'objeto';
+        btn.className = 'object';
         btn.textContent = obj.picto;
         btn.setAttribute('aria-label', App.i18n.t('ariaObjeto').replace('{objeto}', obj.el));
         if (obj === item.objetivo) botonObjetivo = btn;
@@ -94,7 +94,7 @@
           if (!isCorrect) {
             tries += 1;
             /* Second miss: the target is marked, as before. */
-            if (tries >= 2 && botonObjetivo) botonObjetivo.classList.add('sugerida');
+            if (tries >= 2 && botonObjetivo) botonObjetivo.classList.add('suggested');
           }
           play.attempt(isCorrect, {
             control: btn,

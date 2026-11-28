@@ -71,7 +71,7 @@
     })).forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn-opcion';
+      button.className = 'btn-option';
       button.textContent = option.text;
       button.addEventListener('click', function () { answer(button, option.correct, item); });
       $('#options').appendChild(button);
@@ -88,19 +88,19 @@
     if (!correct) {
       attempts += 1;
       var answerAfterHint = attempts > 1;
-      button.classList.add('animo');
+      button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage($('#feedback'));
       showExplanation(item.pista);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-opcion'), $('#explanationWrap'), function () {
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'), function () {
         if (answerAfterHint) showExplanation(item.explicacion);
       });
       return;
     }
 
     solved = true;
-    button.classList.add('correcta');
-    App.feedback.markCorrect(button, App.utils.$$('#options .btn-opcion'));
+    button.classList.add('correct');
+    App.feedback.markCorrect(button, App.utils.$$('#options .btn-option'));
     App.feedback.success($('#feedback'));
     showExplanation(item.explicacion);
     $('#nextButton').classList.remove('hidden');

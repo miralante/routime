@@ -2,11 +2,11 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-lenguaje);
 }
 
-.instruccion { flex: 1; min-width: 200px; }
+.instruction-text { flex: 1; min-width: 200px; }
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -15,9 +15,9 @@ main { margin-top: var(--espacio-grande); }
 
 .card { border-color: var(--mod-lenguaje-suave); }
 
-.pregunta { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-texto-suave); }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 

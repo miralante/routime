@@ -57,7 +57,7 @@
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-opcion';
+        btn.className = 'btn-option';
         btn.textContent = op.text;
         btn.addEventListener('click', function () {
           /* The hint points back to the scene already on screen; the explanation names the right phrase. */

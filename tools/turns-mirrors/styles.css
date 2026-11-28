@@ -1,27 +1,27 @@
 /* Turns and Mirrors — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Memoria y atención (naranja --mod-memoria).
-   Las transformaciones (giro/espejo) se aplican al span .figura
+   Las transformaciones (giro/espejo) se aplican al span .figure
    interior, nunca al botón (bordes y foco quedan derechos). */
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secundario) {
+.btn:not(.btn-secondary-surface) {
   background: var(--mod-memoria);
 }
 
-.instruccion { font-size: var(--texto-base); }
+.instruction-text { font-size: var(--texto-base); }
 
 
-.dificultad { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
-.etiqueta-modelo {
+.tag-model {
   font-weight: 700;
   color: var(--color-texto-suave);
 }
 
-.modelo-marco {
+.model-frame {
   width: 130px;
   height: 130px;
   margin: 0 auto;
@@ -33,13 +33,13 @@
   border-radius: var(--radio);
 }
 
-.figura {
+.figure {
   display: inline-block;
   font-size: 64px;
   line-height: 1;
 }
 
-.figura.letra {
+.figure.letter {
   font-family: 'Atkinson Hyperlegible', sans-serif;
   font-weight: 700;
   font-size: 72px;
@@ -52,19 +52,19 @@
 .t-espejoH { transform: scaleX(-1); }
 .t-espejoV { transform: scaleY(-1); }
 
-.pregunta {
+.question-prompt {
   font-size: var(--texto-base);
   color: var(--color-texto);
 }
 
-.opciones-figuras {
+.options-figures {
   display: flex;
   gap: var(--espacio);
   justify-content: center;
   flex-wrap: wrap;
 }
 
-.opcion-figura {
+.option-figure {
   min-width: 110px;
   min-height: 110px;
   display: flex;
@@ -77,34 +77,34 @@
   cursor: pointer;
 }
 
-.opcion-figura:not(:disabled):hover { border-color: var(--mod-memoria); }
+.option-figure:not(:disabled):hover { border-color: var(--mod-memoria); }
 
-.opcion-figura.correcta {
+.option-figure.correct {
   border-color: var(--color-acierto);
   background: var(--color-acierto-suave);
 }
 
-.opcion-figura.animo {
+.option-figure.encourage {
   border-color: var(--color-animo);
   background: var(--color-animo-suave);
 }
 
 /* Correct option marked after the second failure */
-.opcion-figura.sugerida {
+.option-figure.suggested {
   border-color: var(--mod-memoria);
   box-shadow: 0 0 0 4px var(--mod-memoria-suave);
 }
 
-.emoji-grande { font-size: 96px; }
+.emoji-large { font-size: 96px; }
 
 #pantallaFinal { padding-top: 48px; }
 
 #pantallaFinal .btn { align-self: center; min-width: 280px; }
 
 @media (max-width: 480px) {
-  .opcion-figura { min-width: 88px; min-height: 88px; }
-  .figura { font-size: 48px; }
-  .figura.letra { font-size: 56px; }
+  .option-figure { min-width: 88px; min-height: 88px; }
+  .figure { font-size: 48px; }
+  .figure.letter { font-size: 56px; }
 
 #pantallaFinal .transferencia {
   margin: 8px auto 24px;
