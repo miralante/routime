@@ -250,7 +250,7 @@
 
     itemPictoLEl.textContent = item.picto;
     itemWordLEl.textContent = item.palabra;
-    App.utils.$$('.btn.caja', listsDayEl).forEach(function (b) {
+    App.utils.$$('.btn.box', listsDayEl).forEach(function (b) {
       b.disabled = false;
       b.classList.remove('encourage', 'correct');
     });
@@ -281,7 +281,7 @@
       showExplanationL(isCorrect, item);
       resueltoL = true;
       addAList(item);
-      App.utils.$$('.btn.caja', listsDayEl).forEach(function (b) { b.disabled = true; });
+      App.utils.$$('.btn.box', listsDayEl).forEach(function (b) { b.disabled = true; });
       App.feedback.success(feedbackLEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -299,7 +299,7 @@
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackLEl);
-      App.feedback.lockUntilAck(App.utils.$$('.btn.caja', listsDayEl), explanationLWrap, function () { if (answerAfterHint) showExplanationL(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('.btn.box', listsDayEl), explanationLWrap, function () { if (answerAfterHint) showExplanationL(isCorrect, item); });
     }
   }
 

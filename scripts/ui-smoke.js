@@ -669,7 +669,7 @@ async function exerciseForms(page) {
 }
 
 const ANSWER_SELECTOR = [
-  'button.game-option:visible', 'button.btn-opcion:visible',
+  'button.game-option:visible', 'button.btn-option:visible',
   'button.option-btn:visible', '.course-answers button:visible',
   '#options button:visible', '#quizOptions button:visible',
   '#chatOpciones button:visible', '#opcionesSaber button:visible',
@@ -1642,17 +1642,17 @@ async function exerciseNumbers(page, baseUrl) {
   await page.waitForURL('**/tools/numbers-group/', { timeout: NAV_TIMEOUT });
 
   /* El grupo ya no ofrece Positivos y negativos ni Cuentas rápidas (ahora dentro de Cuentas rápidas): quedan cuatro actividades. */
-  await page.waitForSelector('#activitiesMenu a.btn-actividad', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-actividad').count(), 4,
+  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
     'El grupo Números no muestra las cuatro actividades esperadas');
-  assert.equal(await page.locator('#activitiesMenu a.btn-actividad[href*="positivos"]').count(), 0,
+  assert.equal(await page.locator('#activitiesMenu a.btn-activity[href*="positivos"]').count(), 0,
     'El grupo Números sigue enlazando Positivos y negativos');
   actions += 1;
 
   /* Una actividad que sigue existente se abre desde el grupo (con su
      explicación de la sección de expo). La migración de estrellas se
      comprueba después, porque se ejecuta al abrir tools/numbers/. */
-  await page.locator('#activitiesMenu a.btn-actividad[href="../numbers/?sub=unidades"]').click();
+  await page.locator('#activitiesMenu a.btn-activity[href="../numbers/?sub=unidades"]').click();
   await page.waitForURL('**/tools/numbers/?sub=unidades', { timeout: NAV_TIMEOUT });
   await page.waitForSelector('#expoScreen:not(.hidden)', { timeout: NAV_TIMEOUT });
   actions += 1;
@@ -1671,8 +1671,8 @@ async function exerciseNumbers(page, baseUrl) {
 
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.goto(baseUrl + '/tools/numbers-group/');
-  await page.waitForSelector('#activitiesMenu a.btn-actividad', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-actividad').count(), 4,
+  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
     'The numbers group does not show the four expected activities');
   actions += 1;
 

@@ -102,7 +102,7 @@
       currentItem = item;
       itemPictoEl.textContent = item.picto;
       itemTaskEl.textContent = item.tarea;
-      var boxes = App.utils.$$('.btn.caja', listsDayEl);
+      var boxes = App.utils.$$('.btn.box', listsDayEl);
       /* The boxes persist for the whole round. A correct answer on the previous
          task hides the other boxes and marks the right one aria-disabled
          (App.feedback.markCorrect), so reset all of that here, or the next
