@@ -166,9 +166,11 @@ test('an activity plays a round and saves the star it wins', async ({ page }) =>
 
   await page.locator('#options').getByRole('button', { name: categoria, exact: true }).click();
 
-  // A right answer is never punished and never silent: it is praised and the
-  // round offers the next word.
+  // A right answer is never punished and never silent: it is praised and its
+  // explanation stays until «Entendido»; then the round offers the next word.
   await expect(page.locator('#feedback')).not.toBeEmpty();
+  await expect(page.locator('#btnNext')).toBeHidden();
+  await page.locator('#explanationWrap .btn-entendido').click();
   await expect(page.locator('#btnNext')).toBeVisible();
 
   // The star won is kept in the browser, so the person finds it next time.
