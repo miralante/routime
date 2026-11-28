@@ -252,9 +252,6 @@
   /* Events */
   btnNext.addEventListener('click', next);
   $('#btnRepeat').addEventListener('click', function () { startGame(); });
-  $('#btnConsigna').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(consignaEl.textContent);
-  });
 
   renderStars();
   // Iniciar directamente la actividad

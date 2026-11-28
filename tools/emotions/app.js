@@ -83,7 +83,6 @@
     }
 
     showScreen(responseScreen);
-    /* Audio only plays if the user taps the "Listen" button (btnOirRespuesta) */
   }
 
   /* ---- Breathing exercise (3 cycles) ---- */
@@ -165,12 +164,6 @@
   }
 
   /* Events */
-  $('#btnPregunta').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(App.i18n.t('pregunta'));
-  });
-  $('#btnOirRespuesta').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(emotionCurrent.mensaje + ' ' + emotionCurrent.sugerencia.textContent);
-  });
   $('#btnRespirar').addEventListener('click', breathe);
   $('#btnSalirRespiracion').addEventListener('click', salirRespiracion);
   $('#btnVolverSeleccion').addEventListener('click', backSelection);

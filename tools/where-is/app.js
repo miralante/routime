@@ -124,8 +124,4 @@
       $('#endSummary').textContent = '\n' + App.i18n.t('proximoNivel', { n: Math.min(play.progress.roundsCompleted + 1, bank().niveles.length) });
     }
   });
-
-  $('#btnConsigna').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(consignaEl.textContent);
-  });
 })();

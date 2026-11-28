@@ -305,14 +305,9 @@ Las capacidades que el producto no pretende cubrir y sus motivos se definen en
 2. Introduce una actividad nueva
 3. Deja que decida cuándo repetir o cambiar de actividad
 
-### No funciona el audio en una actividad que debería tenerlo
+### No suenan los sonidos
 
-Recuerda: solo algunas actividades usan audio (gamificación o por
-diseño, p. ej. escuchar lo escrito con el teclado o una secuencia).
-Si una actividad no tiene botón 🔊, es lo esperado: el audio no se
-aplica por defecto.
-
-Cuando sí hay botón 🔊 y el audio no se oye:
+Las actividades no leen los textos en voz alta y no tienen botón 🔊; es lo esperado. Los únicos sonidos son los pitidos cortos de acierto y ánimo. Si no suenan:
 
 1. Comprueba el volumen del dispositivo
 2. Comprueba los permisos del navegador

@@ -73,15 +73,7 @@
           });
         });
 
-        var btnAudio = document.createElement('button');
-        btnAudio.type = 'button';
-        btnAudio.className = 'btn btn-audio';
-        btnAudio.textContent = '🔊';
-        btnAudio.setAttribute('aria-label', App.i18n.t('escucharCategoria').replace('{categoria}', categoria));
-        btnAudio.addEventListener('click', function () { if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(categoria); });
-
         row.appendChild(btn);
-        row.appendChild(btnAudio);
         boxesEl.appendChild(row);
         boxes.push(btn);
       });

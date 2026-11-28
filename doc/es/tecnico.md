@@ -376,8 +376,7 @@ Clases disponibles — **no duplicarlas** en los `styles.css` locales:
 
 - Estructura: `.container` (máx. 900 px), `.pila` (columna con gap), `.fila`
   (fila con wrap), `.centrado`, `.oculto` (display none !important).
-- Botones: `.btn` (primario, ≥ 64 px), `.btn-secundario`, `.btn-acierto`, `.btn-audio`
-  (botón 🔊; estado `.hablando` o `aria-pressed="true"`), `.btn-opcion`
+- Botones: `.btn` (primario, ≥ 64 px), `.btn-secundario`, `.btn-acierto`, `.btn-opcion`
   (respuesta de opción múltiple; estados `.correcta` / `.animo`), `.back-link`.
 - Juego: `.card`, `.progress-bar` + `.progress-fill` + `.progress-text`, `.stars`,
   `.feedback` (zona aria-live; estados `.acierto` / `.animo`), `.celebration`
@@ -680,9 +679,7 @@ Al crear actividades nuevas, seguir estas **13 reglas obligatorias**:
 1. **Lectura Fácil**: frases cortas, una idea por frase
 2. **Botones ≥ 64×64 px**, separación ≥ 16 px
 3. **Alto contraste** (WCAG AA mínimo)
-4. **Audio solo cuando la gamificación o el diseño de la actividad lo requiera** (p. ej. escuchar lo escrito con el teclado, lectura de secuencias): usa el botón 🔊 con `App.tts.speak()` únicamente donde la actividad lo pida. No es una regla general para todo texto importante.
-   - **Sí, cuando el audio aporta algo que el usuario no puede obtener de otro modo**: una palabra o expresión nueva que está aprendiendo a pronunciar (vocabulario, spelling, diccionario, palabra del día); un estímulo sonoro al que tiene que reaccionar (una secuencia a recordar, lo que acaba de escribir o tocar, la operación a calcular, el caso sobre el que decidir); una guía hablada no visible (el ritmo de respiración en un ejercicio de calma, la etiqueta de una octava al explorar el piano).
-   - **No, cuando el audio repite un texto ya en pantalla**: no se reproduce automáticamente el feedback ("muy bien / casi"), la explicación visible tras un ejercicio, el texto de la solución de una rutina ni el estado del juego en pantalla. Si la persona quiere oír ese texto, se ofrece un botón 🔊 al lado del bloque concreto, **nunca** por defecto: leer y escuchar a la vez cansa y ralentiza la actividad.
+4. **Sin audio para leer textos**: ningún botón 🔊 y ninguna llamada a `App.tts.speak()` para texto; la síntesis de voz está aparcada en toda la suite (`App.tts.enabled = false`).
 5. **Sin presión**: sin cronómetros, puntuación negativa ni "game over"
 6. **Refuerzo positivo** al acertar: `App.feedback.acierto()`
 7. **Respetar `prefers-reduced-motion`**

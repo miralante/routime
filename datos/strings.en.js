@@ -95,7 +95,7 @@
     soundsLabel: 'Success and encouragement sounds',
     soundsOn: '🔊 On',
     soundsOff: '🔇 Off',
-    soundsNote: 'This does not affect the voice that reads the text out loud (🔊 on each screen), only the short success and encouragement chimes.',
+    soundsNote: 'This only affects the short success and encouragement chimes.',
 
     resetPersonTitle: 'Reset the person’s data',
     resetPersonIntro1: 'Deletes the ',

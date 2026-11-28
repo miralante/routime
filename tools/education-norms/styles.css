@@ -1,6 +1,6 @@
 /* Education and Good Manners activity styles
  * Module accent: Emotions (--mod-emocional). Tokens from tokens.css.
- * Reuses the .escenario / .btn-opcion / .btn-audio / .feedback / .progress-bar
+ * Reuses the .escenario / .btn-opcion / .feedback / .progress-bar
  * patterns from tools/good-manners/styles.css for visual coherence within
  * the same module. Only one new class (personaje label) is added here.
  */
@@ -28,18 +28,6 @@
   font-size: var(--texto-base);
   font-weight: 500;
   line-height: 1.6;
-}
-
-.btn-audio { border: 2px solid var(--mod-emocional); color: var(--mod-emocional); padding: var(--espacio); border-radius: var(--radio); cursor: pointer; font-size: var(--texto-pequeno); min-width: var(--boton-min); min-height: var(--boton-min); transition: all 0.2s ease; }
-
-.btn-audio:hover,
-.btn-audio:focus {
-  background: var(--mod-emocional);
-  color: var(--texto-sobre-acento);
-}
-
-.btn-audio.hablando {
-  animation: pulse 0.8s ease-in-out infinite;
 }
 
 @keyframes pulse {
@@ -111,11 +99,6 @@
 .transferencia { margin: calc(var(--espacio) * 2) auto; color: var(--color-texto-suave); max-width: 50ch; line-height: 1.5; font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-audio.hablando {
-    animation: none;
-    opacity: 0.8;
-  }
-
   * {
     animation: none !important;
     transition: none !important;

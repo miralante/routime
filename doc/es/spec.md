@@ -344,7 +344,7 @@ conflicto con ellos, ganan los principios. Son la brújula del producto.
 3. **Objetos táctiles grandes**: botones mínimo **64×64 px**, separación mínima 16 px.
 4. **Tipografía grande**: base 20 px, títulos 28–36 px, fuente legible (Atkinson Hyperlegible o Nunito).
 5. **Tema claro por defecto** con alto contraste (WCAG AA mínimo, AAA cuando sea posible).
-6. **Audio solo cuando aporta valor**: el audio (botón 🔊, Web Speech API, es-ES / en-US, velocidad 0.9) se utiliza solo para gamificación o cuando el diseño de la actividad lo requiere (p. ej. escuchar lo escrito con el teclado, lectura de secuencias). No se aplica por defecto a cada texto importante.
+6. **Sin audio para leer textos**: la app no lee los textos en voz alta y no tiene botones 🔊. La síntesis de voz (Web Speech API) está aparcada en toda la suite (`App.tts.enabled = false`); el audio solo aparecería si el propio contenido de una actividad es sonoro, y se decidiría caso por caso.
 7. **Sin presión**: sin cronómetros visibles, sin puntuación negativa, sin "game over".
 8. **Refuerzo positivo inmediato**: celebración visual + sonora al acertar (≤ 2 s).
 9. **`prefers-reduced-motion`**: todas las animaciones se desactivan si el sistema lo pide.

@@ -504,10 +504,6 @@ $('#transferencia').textContent = '';
     clearZoneA();
     nextStepA();
   });
-  var btnListenRecognize = $('#btnEscucharReconocer');
-  if (btnListenRecognize) btnListenRecognize.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(itemsRecognize[idxR].situacion);
-  });
   $('#btnRepeat').addEventListener('click', function () {
     if (activityCurrent === 'reconocer') startRecognize();
     else if (activityCurrent === 'ascensor') startElevator();

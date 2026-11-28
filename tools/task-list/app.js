@@ -491,18 +491,6 @@
       var acciones = document.createElement('div');
       acciones.className = 'saved-list-acciones';
 
-      var btnListen = document.createElement('button');
-      btnListen.type = 'button';
-      btnListen.textContent = '🔊';
-      btnListen.setAttribute('aria-label', App.i18n.t('ariaListenList').replace('{name}', list.name));
-      btnListen.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var done = list.items.filter(function (x) { return x.done; }).length;
-        if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(list.name + '. ' + list.items.length + ' ' +
-          App.i18n.t('elementosCount').replace('{n}', list.items.length) + '. ' +
-          list.items.map(itemText).join(', '));
-      });
-
       var btnAbrir = document.createElement('button');
       btnAbrir.type = 'button';
       btnAbrir.textContent = '✏️';
@@ -525,7 +513,6 @@
         feedbackCreateEl.textContent = App.i18n.t('listDeletedFeedback');
       });
 
-      acciones.appendChild(btnListen);
       acciones.appendChild(btnAbrir);
       acciones.appendChild(btnErase);
 

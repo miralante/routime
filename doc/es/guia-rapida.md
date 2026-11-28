@@ -239,7 +239,6 @@ local). **No funciona** con el método **B** (`file://`).
 |---|---|---|
 | Doble clic en `index.html` y se ve en blanco | El navegador está abriendo desde una ruta rara | Abre `index.html` directamente |
 | "No se puede cargar `manifest.json`" o faltan iconos | Moviste archivos de sitio | Asegúrate de que `index.html`, `tools/`, `assets/`, `manifest.json` están en la **misma carpeta raíz** |
-| Las voces (TTS) no suenan en `file://` | Algunos navegadores desactivan TTS en `file://` | Usa el método C o D (servidor local) |
 | Service Worker no se registra | Estás en `file://` | Es normal. Usa método C o D |
 | `python: command not found` | Python no está instalado | Usa método D (Node), o instala Python |
 | El puerto 8080 ya está ocupado | Otra app usa ese puerto | Cambia el puerto: `python -m http.server 9000` y abre `http://localhost:9000/index.html` |
@@ -303,7 +302,6 @@ La mayoría de actividades tienen estos elementos:
 
 | Botón | Para qué sirve |
 |-------|----------------|
-| **🔊 Escuchar** | Escuchar el texto en voz alta |
 | **← Volver** | Volver al menú de módulos |
 | **Jugar otra vez** | Repetir la actividad |
 
@@ -326,16 +324,9 @@ Algunas actividades tienen **niveles** (más fácil → más difícil):
 
 ---
 
-## 5. Cómo funciona el audio
+## 5. Audio
 
-Verás un botón **🔊** **solo** en las actividades en las que el
-audio resulta útil — por ejemplo, para escuchar lo que escribes con
-el teclado o para oír una secuencia.
-
-**Para escuchar:**
-1. Toca el botón 🔊
-2. Escucha la voz
-3. Si la voz está hablando, puedes tocarla de nuevo para que se pare
+Las actividades no leen los textos en voz alta, así que no hay botón de escuchar. Los únicos sonidos son los pitidos cortos de acierto y ánimo.
 
 ---
 
@@ -446,7 +437,6 @@ Si necesitas más información:
 | Qué quiero hacer | Cómo hacerlo |
 |------------------|--------------|
 | Elegir una actividad | Toca un módulo → toca una actividad |
-| Escuchar un texto | Toca el botón 🔊 |
 | Cambiar idioma | Toca 🇪🇸 o 🇬🇧 arriba |
 | Ver mi progreso | Mira las estrellas ⭐ en el menú |
 | Repetir una actividad | Toca "Jugar otra vez" |

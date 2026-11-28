@@ -45,32 +45,27 @@
   var cardPicto = $('#cardPicto');
   var cardLabel = $('#cardLabel');
   var cardValue = $('#cardValue');
-  var cardListenBtn = $('#cardListenBtn');
   var nextCardBtn = $('#nextCardBtn');
 
   var choiceProgressFill = $('#choiceProgressFill');
   var choiceProgressText = $('#choiceProgressText');
   var choicePicto = $('#choicePicto');
   var choiceQuestion = $('#choiceQuestion');
-  var choiceListenBtn = $('#choiceListenBtn');
   var choiceOptions = $('#choiceOptions');
   var choiceFeedback = $('#choiceFeedback');
   var choiceExplanationWrap = $('#choiceExplanationWrap');
   var choiceExplanation = $('#choiceExplanation');
-  var choiceExplanationListenBtn = $('#choiceExplanationListenBtn');
   var choiceNextBtn = $('#choiceNextBtn');
 
   var typedProgressFill = $('#typedProgressFill');
   var typedProgressText = $('#typedProgressText');
   var typedPicto = $('#typedPicto');
   var typedQuestion = $('#typedQuestion');
-  var typedListenBtn = $('#typedListenBtn');
   var typedInput = $('#typedInput');
   var typedCheckBtn = $('#typedCheckBtn');
   var typedFeedback = $('#typedFeedback');
   var typedExplanationWrap = $('#typedExplanationWrap');
   var typedExplanation = $('#typedExplanation');
-  var typedExplanationListenBtn = $('#typedExplanationListenBtn');
   var typedNextBtn = $('#typedNextBtn');
 
   /* Persistent progress. ownAddress/familyAddress/ownPhone/
@@ -479,25 +474,9 @@
       renderCard();
     }
   });
-  if (cardListenBtn) cardListenBtn.addEventListener('click', function () {
-    var card = cards[cardIdx];
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(card.label + '. ' + card.value);
-  });
 
-  if (choiceListenBtn) choiceListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(t(choiceItems[choiceIdx].questionKey));
-  });
-  if (choiceExplanationListenBtn) choiceExplanationListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(choiceExplanation.textContent);
-  });
   choiceNextBtn.addEventListener('click', nextChoice);
 
-  if (typedListenBtn) typedListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(t(typedItems[typedIdx].questionKey));
-  });
-  if (typedExplanationListenBtn) typedExplanationListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(typedExplanation.textContent);
-  });
   typedCheckBtn.addEventListener('click', checkTyped);
   typedInput.addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter') {
@@ -508,11 +487,6 @@
   typedNextBtn.addEventListener('click', nextTyped);
 
   $('#replayBtn').addEventListener('click', startCards);
-
-  var emptyListenBtn = $('#emptyListenBtn');
-  if (emptyListenBtn) emptyListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(t('emptyTitle') + '. ' + t('emptyText'));
-  });
 
   function init() {
     App.i18n.apply();

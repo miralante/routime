@@ -239,7 +239,6 @@ Works with methods **A** (internet), **C** and **D** (local server).
 |---|---|---|
 | Double-click on `index.html` and the page is blank | Browser is opening from a weird path | Open `index.html` directly |
 | "Can't load `manifest.json`" or icons missing | Files were moved | Make sure `index.html`, `tools/`, `assets/`, `manifest.json` are all in the **same root folder** |
-| TTS voices don't play on `file://` | Some browsers disable TTS on `file://` for security | Use method C or D (local server) |
 | Service Worker won't register | You're on `file://` | That's expected. Use method C or D |
 | `python: command not found` | Python isn't installed | Use method D (Node), or install Python |
 | Port 8080 is already in use | Another app is using that port | Change the port: `python -m http.server 9000` and open `http://localhost:9000/index.html` |
@@ -303,7 +302,6 @@ Most activities have these elements:
 
 | Button | What it's for |
 |--------|---------------|
-| **🔊 Listen** | Hear the text read aloud |
 | **← Back** | Return to the modules menu |
 | **Play again** | Repeat the activity |
 
@@ -326,16 +324,9 @@ Some activities have **levels** (easier → harder):
 
 ---
 
-## 5. How audio works
+## 5. Audio
 
-You'll see a **🔊** button **only** in activities where audio is
-useful — for example, hearing what you type on the keyboard or
-listening to a sequence.
-
-**To listen:**
-1. Tap the 🔊 button
-2. Listen to the voice
-3. If the voice is speaking, you can tap it again to stop
+The activities do not read texts aloud, so there is no listen button. The only sounds are the short success and encouragement chimes.
 
 ---
 
@@ -446,7 +437,6 @@ If you need more information:
 | What I want to do | How to do it |
 |-------------------|--------------|
 | Choose an activity | Tap a module → tap an activity |
-| Listen to a text | Tap the 🔊 button |
 | Change language | Tap 🇪🇸 or 🇬🇧 at the top |
 | See my progress | Look at the stars ⭐ in the menu |
 | Repeat an activity | Tap "Play again" |

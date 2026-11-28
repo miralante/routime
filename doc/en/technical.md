@@ -368,8 +368,7 @@ Available classes — **don't duplicate them** in local `styles.css`:
 
 - Structure: `.container` (max 900px), `.pila` (column with gap), `.fila`
   (row with wrap), `.centrado`, `.oculto` (display none !important).
-- Buttons: `.btn` (primary, ≥ 64px), `.btn-secundario`, `.btn-acierto`, `.btn-audio`
-  (🔊 button; state `.hablando` or `aria-pressed="true"`), `.btn-opcion`
+- Buttons: `.btn` (primary, ≥ 64px), `.btn-secundario`, `.btn-acierto`, `.btn-opcion`
   (multiple choice answer; states `.correcta` / `.animo`), `.back-link`.
 - Game: `.card`, `.progress-bar` + `.progress-fill` + `.progress-text`, `.stars`,
   `.feedback` (aria-live zone; states `.acierto` / `.animo`), `.celebration`
@@ -668,7 +667,7 @@ When creating new activities, follow these **13 mandatory rules**:
 1. **Easy Reading**: short sentences, one idea per sentence
 2. **Buttons ≥ 64×64 px**, spacing ≥ 16 px
 3. **High contrast** (WCAG AA minimum)
-4. **Audio only when gamification or the activity design requires it** (e.g. hearing what is typed on the keyboard, listening to a sequence): use the 🔊 button with `App.tts.speak()` only where the activity calls for it. It is not a blanket rule for every important text.
+4. **No audio for reading texts**: no 🔊 buttons and no `App.tts.speak()` calls for text. Text-to-speech is parked suite-wide (`App.tts.enabled = false`).
 5. **No pressure**: no timers, negative scoring or "game over"
 6. **Positive reinforcement** when correct: `App.feedback.acierto()`
 7. **Respect `prefers-reduced-motion`**

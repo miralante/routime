@@ -38,18 +38,15 @@
   var exampleText = $('#exampleText');
   var categoryDisplay = $('#categoryDisplay');
   var tierDisplay = $('#tierDisplay');
-  var cardListenBtn = $('#cardListenBtn');
   var nextCardBtn = $('#nextCardBtn');
 
   var quizProgressFill = $('#quizProgressFill');
   var quizProgressText = $('#quizProgressText');
   var quizWordDisplay = $('#quizWordDisplay');
-  var quizListenBtn = $('#quizListenBtn');
   var quizOptions = $('#quizOptions');
   var quizFeedback = $('#quizFeedback');
   var quizExplanationWrap = $('#quizExplanationWrap');
   var quizExplanation = $('#quizExplanation');
-  var quizExplanationListenBtn = $('#quizExplanationListenBtn');
   var quizNextBtn = $('#quizNextBtn');
 
   /* Persistent progress */
@@ -424,17 +421,8 @@
 
   /* ---------- Wire events ---------- */
 
-  if (cardListenBtn) cardListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(items[idx].word + '. ' + items[idx].definition);
-  });
   nextCardBtn.addEventListener('click', nextCard);
-  if (quizListenBtn) quizListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(items[idx].word);
-  });
   quizNextBtn.addEventListener('click', nextQuiz);
-  if (quizExplanationListenBtn) quizExplanationListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(quizExplanation.textContent);
-  });
   $('#replayBtn').addEventListener('click', function () {
     if (currentRound) startRound(currentRound);
   });

@@ -179,8 +179,6 @@
       chip.type = 'button';
       chip.className = 'chip' + (w.found ? ' found' : '');
       chip.textContent = w.textContent;
-      chip.setAttribute('aria-label', t('listenWord').replace('{word}', w.textContent));
-      chip.addEventListener('click', function () { if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(w.textContent); });
       wordListEl.appendChild(chip);
     });
   }

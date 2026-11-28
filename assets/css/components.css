@@ -64,19 +64,6 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   }
 }
 
-/* Audio button (CLAUDE.md rule 4) */
-.btn-audio {
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  border: 3px solid var(--color-borde);
-}
-
-.btn-audio[aria-pressed="true"],
-.btn-audio.hablando {
-  border-color: var(--mod-coordinacion);
-  background: var(--mod-coordinacion-suave);
-}
-
 /* Answer options (multiple choice) */
 .btn-opcion {
   width: 100%;

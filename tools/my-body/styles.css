@@ -3,7 +3,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-emocional); }
 
-.btn:not(.btn-secundario):not(.btn-audio) {
+.btn:not(.btn-secundario) {
   background: var(--mod-emocional);
 }
 

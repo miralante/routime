@@ -102,15 +102,7 @@
       btn.textContent = categoria;
       btn.addEventListener('click', function () { answerSections(btn, categoria === item.categoria, item); });
 
-      var btnAudio = document.createElement('button');
-      btnAudio.type = 'button';
-      btnAudio.className = 'btn btn-audio';
-      btnAudio.textContent = '🔊';
-      btnAudio.setAttribute('aria-label', App.i18n.t('escucharCategoria').replace('{categoria}', categoria));
-      btnAudio.addEventListener('click', function () { if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(categoria); });
-
       row.appendChild(btn);
-      row.appendChild(btnAudio);
       boxesSEl.appendChild(row);
     });
 
@@ -214,17 +206,9 @@
         answerList(btnBox, timeOfDay === itemsL[idxL].timeOfDay, itemsL[idxL]);
       });
 
-      var btnAudio = document.createElement('button');
-      btnAudio.type = 'button';
-      btnAudio.className = 'btn btn-audio';
-      btnAudio.textContent = '🔊';
-      btnAudio.setAttribute('aria-label', App.i18n.t('escucharMomento').replace('{timeOfDay}', timeOfDay));
-      btnAudio.addEventListener('click', function () { if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(timeOfDay); });
-
       var row = document.createElement('div');
       row.className = 'row-caja';
       row.appendChild(btnBox);
-      row.appendChild(btnAudio);
 
       var list = document.createElement('ul');
       list.className = 'tasks-list';

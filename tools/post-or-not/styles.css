@@ -1,6 +1,6 @@
 /* ¿Lo publico? — activity-specific layout. */
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
-.btn:not(.btn-secundario):not(.btn-audio) { background: var(--mod-secuencia); }
+.btn:not(.btn-secundario) { background: var(--mod-secuencia); }
 .centered, .centered-row { text-align: center; justify-content: center; }
 .instruccion { font-size: var(--texto-base); }
 .progress-bar { margin-top: var(--espacio); }

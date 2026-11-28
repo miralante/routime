@@ -171,7 +171,7 @@ Operational summary (full source: [`technical.md` §5](technical.md)):
 | 1 | Easy Reading | Short sentences; one idea per sentence; no jargon. |
 | 2 | Buttons ≥ 64×64 px, gap ≥ 16 px | Measure the `.btn` in the activity with DevTools. |
 | 3 | High contrast WCAG AA | Check the module colour against `--color-superficie`. |
-| 4 | Audio only when gamification or the activity design requires it | 🔊 button with `App.tts.speak()` **only** where the activity calls for it (e.g. hearing what is typed on the keyboard, listening to a sequence). Not applied to every `data-i18n`. |
+| 4 | No audio for reading texts | No 🔊 buttons and no `App.tts.speak()` calls for text. Text-to-speech is parked suite-wide (`App.tts.enabled = false`). |
 | 5 | No pressure | Zero timers; zero "game over". |
 | 6 | Positive reinforcement | `App.feedback.success()` on a correct answer. |
 | 7 | `prefers-reduced-motion` | Animations are reduced or removed in that mode. |
@@ -276,37 +276,12 @@ correct answer on the first mistake.
 
 ### Step 8 · Audio and feedback
 
-- Use `App.tts.speak(...)` **only** when gamification or the
-  activity design requires it (e.g. hearing what is typed on the
-  keyboard, listening to a sequence). Do **not** add it to every
-  screen by default.
-  - **Use audio for** content the user can't otherwise perceive:
-    new words the activity is teaching to pronounce
-    (`vocabulary`, `dictionary`, `spelling`, `colored-spelling`),
-    an audio prompt the user must act on (a sequence to
-    remember, the case to decide on, what was just typed or
-    played), and non-visible spoken cues (breathing rhythm in
-    `calm` / `emotions`, an octave label in `piano-keys`).
-  - **Don't auto-play audio for** text that is already visible on
-    screen: success / encouragement feedback, the explanation
-    shown after an exercise, the solution text of a routine,
-    the on-screen game status. If the user wants that text read
-    out, expose a 🔊 button next to the specific block — never
-    trigger it by default, because simultaneous reading +
-    listening tires the user and slows the activity down.
+- Do **not** add audio to activities: no 🔊 buttons and no `App.tts.speak()` calls for reading text. Text-to-speech is parked suite-wide (`App.tts.enabled = false`, `assets/js/tts.js`).
 - `App.feedback.success(el)` on a correct answer.
 - `App.feedback.encourage(el)` on a mistake (an **encouragement**
   message, not an error one).
 
-> **Canonical exceptions** — activities whose design justifies a 🔊
-> button on the instructions / cases screen. New activities should
-> **not** add a generic "listen to instructions" 🔊; only join this
-> list with a justified PR (open an issue with the `UX` label):
->
-> - `piano-keys` — hears what the user plays
->
-> `routines` does **not** have a 🔊 on the step screen (the step
-> text on screen is enough) nor on the menu screen.
+
 
 ### Step 9 · Persistence and registration
 
@@ -639,8 +614,7 @@ Use this template whenever the activity is built as a daily-life
 simulation (per [`SPEC.md` §3.6](SPEC.md) and §2.3 of this guide):
 
 ```js
-// 1) Context (i18n keys: contexto, instruccion)
-App.tts.speak(App.i18n.t('contexto') + ' ' + App.i18n.t('instruccion'));
+// 1) Context (i18n keys: contexto, instruccion), shown on screen
 
 // 2) Decision: 3–6 options rendered as .btn-opcion
 opciones.forEach(function (op) { /* render button */ });
@@ -687,7 +661,6 @@ Good examples in the catalogue: `tools/situations/`, `tools/emergencies/`,
 | Visible timer | Breaks `SPEC.md` §3.2 | No clock on screen. |
 | Clinical text in UI | Breaks `SPEC.md` §3.3 | Only in `doc/`. |
 | Compromising `localStorage` with personal data | Breaks `SPEC.md` §3.4 | Only `estrellas` and `completados`. |
-| Forgetting TTS on `instruccion` | Breaks rule 4 | `App.tts.speak()` on entry. |
 | Forgetting `data-i18n` and hardcoding in HTML | Breaks language parity | Every string in `strings.<locale>.js`. |
 
 ---
@@ -731,7 +704,6 @@ guide):
       not from pressure.
 - [ ] Each wrong option has a non-empty `pistas[i]`, and `explicacion`
       exists, in `data.js` for `es` **and** `en`, with the same number of entries.
-- [ ] `App.tts.speak()` is called when entering each game screen.
 - [ ] `App.feedback.success()` and `App.feedback.encourage()` are
       wired.
 - [ ] First mistake → `mostrarPista()`; second →

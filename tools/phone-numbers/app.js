@@ -30,23 +30,19 @@
   var cardName = $('#cardName');
   var cardSituation = $('#cardSituation');
   var cardNumber = $('#cardNumber');
-  var cardListenBtn = $('#cardListenBtn');
   var nextCardBtn = $('#nextCardBtn');
 
   var summaryCard = $('#summaryCard');
-  var summaryListenBtn = $('#summaryListenBtn');
   var startQuizBtn = $('#startQuizBtn');
 
   var quizProgressFill = $('#quizProgressFill');
   var quizProgressText = $('#quizProgressText');
   var quizPicto = $('#quizPicto');
   var quizSituation = $('#quizSituation');
-  var quizListenBtn = $('#quizListenBtn');
   var quizOptions = $('#quizOptions');
   var quizFeedback = $('#quizFeedback');
   var quizExplanationWrap = $('#quizExplanationWrap');
   var quizExplanation = $('#quizExplanation');
-  var quizExplanationListenBtn = $('#quizExplanationListenBtn');
   var quizNextBtn = $('#quizNextBtn');
 
   /* Persistent progress */
@@ -304,19 +300,7 @@ $('#transferencia').textContent = '';
 
   /* ---------- Eventos ---------- */
   nextCardBtn.addEventListener('click', nextCard);
-  if (cardListenBtn) cardListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(cardSpeech(DATA.cards[cardIdx]));
-  });
-  if (summaryListenBtn) summaryListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(summarySpeech());
-  });
   startQuizBtn.addEventListener('click', startQuiz);
-  if (quizListenBtn) quizListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(quizItems[quizIdx].situacion);
-  });
-  if (quizExplanationListenBtn) quizExplanationListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(quizExplanation.textContent);
-  });
   quizNextBtn.addEventListener('click', nextQuiz);
 
   $('#replayBtn').addEventListener('click', startCards);

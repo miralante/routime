@@ -19,18 +19,6 @@
   line-height: 1.6;
 }
 
-.btn-audio { border: 2px solid var(--mod-emocional); color: var(--mod-emocional); padding: var(--espacio); border-radius: var(--radio); cursor: pointer; font-size: var(--texto-pequeno); min-width: var(--boton-min); min-height: var(--boton-min); transition: all 0.2s ease; }
-
-.btn-audio:hover,
-.btn-audio:focus {
-  background: var(--mod-emocional);
-  color: var(--texto-sobre-acento);
-}
-
-.btn-audio.hablando {
-  animation: pulse 0.8s ease-in-out infinite;
-}
-
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.7; }
@@ -90,11 +78,6 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-audio.hablando {
-    animation: none;
-    opacity: 0.8;
-  }
-  
   * {
     animation: none !important;
     transition: none !important;

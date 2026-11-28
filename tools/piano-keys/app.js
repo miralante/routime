@@ -295,10 +295,6 @@
     reproducirMelodia(seq);
   });
 
-  $('#btnExplicarLibre').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(App.i18n.t('explicarLibreTTS'));
-  });
-
   /* ---------- Simon says ---------- */
   var simon = { secuencia: [], nivel: 1, puntos: 0, turnoJugador: false, idxJugador: 0 };
 
@@ -711,17 +707,12 @@
     var v = $('#inputNombre').value.trim().slice(0, 15);
     state.name = v;
     save();
-    /* Audio only plays if the user taps the "Listen" button (btnLeerNombre) */
     irMenu();
   }
 
   $('#btnGuardarNombre').addEventListener('click', saveName);
   $('#inputNombre').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') saveName();
-  });
-
-  $('#btnLeerNombre').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(App.i18n.t('escribeNombreTTS'));
   });
 
   /* ---------- Menu ---------- */
@@ -737,10 +728,6 @@
     else if (m === 'simon') irSimon();
     else if (m === 'canciones') irCanciones();
     else if (m === 'compositor') irCompositor();
-  });
-
-  $('#btnLeerSaludo').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak($('#saludo').textContent + App.i18n.t('elegirModoTTS'));
   });
 
   $('#btnCambiarNombre').addEventListener('click', irNombre);

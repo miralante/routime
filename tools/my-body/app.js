@@ -23,7 +23,6 @@
   var questionTextEl = $('#questionText');
   var optionsEl = $('#options');
   var levelEl = $('#level');
-  var btnListen = $('#listenBtn');
   var lastScreen = gameScreen;
 
   /* The round in play: where it starts in the run, how many items it has, its level. */
@@ -157,9 +156,6 @@
   }
 
   /* Events */
-  if (btnListen) btnListen.addEventListener('click', function () {
-    if (App.tts && App.tts.speak && currentItem) App.tts.speak(signalText(currentItem));
-  });
   $('#btnVerTodas').addEventListener('click', showList);
   $('#btnVerTodasFin').addEventListener('click', showList);
   $('#btnVolverJugar').addEventListener('click', hideList);

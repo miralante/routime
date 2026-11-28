@@ -26,7 +26,6 @@
   var progressText = $('#progressText');
   var wordPicto = $('#wordPicto');
   var wordTiles = $('#wordTiles');
-  var listenBtn = $('#listenBtn');
   var optionsEl = $('#options');
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
@@ -245,13 +244,6 @@
 
   /* ---------- Eventos ---------- */
 
-  if (listenBtn) listenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(items[idx].word);
-  });
-  var explanationListenBtn = $('#explanationListenBtn');
-  if (explanationListenBtn) explanationListenBtn.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(explanationEl.textContent);
-  });
   nextBtn.addEventListener('click', next);
   $('#btnRepeat').addEventListener('click', function () { startGame(); });
 

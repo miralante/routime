@@ -172,7 +172,7 @@ Resumen operativo (fuente completa: [`tecnico.md` §5](tecnico.md)):
 | 1 | Lectura Fácil | Frases cortas; una idea por frase; sin tecnicismos. |
 | 2 | Botones ≥ 64×64 px, separación ≥ 16 px | Medir con DevTools el `.btn` de la actividad. |
 | 3 | Alto contraste WCAG AA | Comprobar el color del módulo sobre `--color-superficie`. |
-| 4 | Audio solo cuando la gamificación o el diseño de la actividad lo requiera | Botón 🔊 con `App.tts.speak()` **solo** donde la actividad lo pida (p. ej. escuchar lo escrito con el teclado, lectura de secuencias). No se aplica a cada `data-i18n`. |
+| 4 | Sin audio para leer textos | No hay botones 🔊 ni llamadas a `App.tts.speak()` para texto. La síntesis de voz está aparcada en toda la suite (`App.tts.enabled = false`). |
 | 5 | Sin presión | Cero cronómetros; cero "game over". |
 | 6 | Refuerzo positivo | `App.feedback.success()` al acertar. |
 | 7 | `prefers-reduced-motion` | Animaciones se reducen o eliminan en ese modo. |
@@ -276,38 +276,11 @@ correcta en el primer fallo.
 
 ### Paso 8 · Audio y feedback
 
-- Usa `App.tts.speak(...)` **solo** cuando la gamificación o el
-  diseño de la actividad lo requieran (p. ej. escuchar lo escrito
-  con el teclado, lectura de secuencias). **No** lo añadas en cada
-  pantalla por defecto.
-  - **Usa audio para** contenido que el usuario no puede percibir
-    de otro modo: palabras nuevas que la actividad enseña a
-    pronunciar (`vocabulary`, `dictionary`, `spelling`,
-    `colored-spelling`), un estímulo sonoro al que debe reaccionar
-    (una secuencia a recordar, el caso sobre el que decidir, lo
-    que acaba de escribir o tocar), y guías habladas no visibles
-    (el ritmo de respiración en `calm` / `emotions`, la etiqueta
-    de octava en `piano-keys`).
-  - **No reproduzcas audio automáticamente** para textos ya
-    visibles en pantalla: feedback de acierto/ánimo, la
-    explicación tras un ejercicio, el texto de la solución de
-    una rutina, el estado del juego en pantalla. Si la persona
-    quiere oír ese texto, expone un botón 🔊 junto al bloque
-    concreto, **nunca** disparado por defecto, porque leer y
-    escuchar a la vez cansa y ralentiza la actividad.
+- No añadas audio a las actividades: ni botones 🔊 ni llamadas a `App.tts.speak()` para leer texto. La síntesis de voz está aparcada en toda la suite (`App.tts.enabled = false`, `assets/js/tts.js`).
 - `App.feedback.success(el)` al acertar.
 - `App.feedback.encourage(el)` al fallar (mensaje de **ánimo**, no de error).
 
-> **Excepciones canónicas** — actividades cuyo diseño justifica un
-> botón 🔊 en la pantalla de instrucciones o de casos. Las nuevas
-> actividades **no** deben añadir un 🔊 genérico de "escuchar
-> instrucciones"; solo se añade a esta lista con un PR justificado
-> (abre un issue con la etiqueta `UX`):
->
-> - `piano-keys` — escucha lo tocado en el piano
->
-> `routines` **no** tiene 🔊 en la pantalla de pasos (el texto en
-> pantalla es suficiente) ni en la pantalla del menú.
+
 
 ### Paso 9 · Persistencia y registro
 
@@ -640,8 +613,7 @@ Usa esta plantilla cuando la actividad se construya como simulación de
 la vida diaria (según [`SPEC.md` §3.6](SPEC.md) y §2.3 de esta guía):
 
 ```js
-// 1) Contexto (claves i18n: contexto, instruccion)
-App.tts.speak(App.i18n.t('contexto') + ' ' + App.i18n.t('instruccion'));
+// 1) Contexto (claves i18n: contexto, instruccion), mostrado en pantalla
 
 // 2) Decisión: 3–6 opciones renderizadas como .btn-opcion
 opciones.forEach(function (op) { /* render del botón */ });
@@ -688,7 +660,6 @@ Buenos ejemplos en el catálogo: `tools/situations/`, `tools/emergencies/`,
 | Cronómetro visible | Rompe `SPEC.md` §3.2 | Sin reloj en pantalla. |
 | Texto clínico en UI | Rompe `SPEC.md` §3.3 | Solo en `doc/`. |
 | Comprometer `localStorage` con datos personales | Rompe `SPEC.md` §3.4 | Solo `estrellas` y `completados`. |
-| Olvidar TTS en la `instruccion` | Rompe la regla 4 | `App.tts.speak()` al entrar. |
 | Olvidar `data-i18n` y hardcodear en HTML | Rompe la paridad de idiomas | Toda cadena va en `strings.<locale>.js`. |
 
 ---
@@ -730,7 +701,6 @@ Checklist final (combina [`tecnico.md` §9](tecnico.md) con esta guía):
       explotadora a la pérdida (lista en [`SPEC.md` §3.7](SPEC.md)).
       El enganche nace del diseño, no de la presión.
 - [ ] Cada opción incorrecta tiene su `pistas[i]` no vacía, y `explicacion` existe, en `data.js` de `es` **y** de `en`, con el mismo número de entradas.
-- [ ] `App.tts.speak()` se llama al entrar en cada pantalla de juego.
 - [ ] `App.feedback.success()` y `App.feedback.encourage()` están conectados.
 - [ ] Primer fallo → `mostrarPista()`; segundo → `mostrarExplicacion()`.
 - [ ] Cada fallo llama a `App.feedback.lockUntilAck()` (oculta las opciones

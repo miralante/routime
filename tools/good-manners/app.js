@@ -128,15 +128,6 @@
     messageText.textContent = App.i18n.t(state.currentSituation.mensaje);
     message.appendChild(messageText);
 
-    var audioBtn = document.createElement('button');
-    audioBtn.className = 'btn-audio';
-    audioBtn.setAttribute('aria-label', App.i18n.t('core.listen'));
-    audioBtn.textContent = App.i18n.t('core.listen');
-    audioBtn.onclick = function () {
-      if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(App.i18n.t(state.currentSituation.mensaje));
-    };
-    message.appendChild(audioBtn);
-
     ctx.appendChild(message);
     app.appendChild(ctx);
 

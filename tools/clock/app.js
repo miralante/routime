@@ -30,7 +30,6 @@
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
   var explanationEl = $('#explanation');
-  var btnListen = $('#listenBtn');
   var btnNext = $('#btnNext');
   var progressFill = $('#progresoRelleno');
   var progressText = $('#progresoTexto');
@@ -266,7 +265,6 @@
     draftHour = null;
     draftMinute = null;
     textQuestionEl.textContent = '';
-    if (btnListen) btnListen.classList.add('hidden');
 
     if (!p) return;
     if (p.tipo === 'leer')            renderRead(p);
@@ -531,12 +529,6 @@
   var btnOtherModeFinal = $('#btnOtroModoFinal');
   if (btnOtherMode) btnOtherMode.addEventListener('click', backAModes);
   if (btnOtherModeFinal) btnOtherModeFinal.addEventListener('click', backAModes);
-  if (btnListen) {
-    btnListen.addEventListener('click', function () {
-      var t = textQuestionEl.textContent || '';
-      if (t) if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(t);
-    });
-  }
 
   paintModes();
   renderStars();

@@ -276,14 +276,6 @@
   $('#btnVolverSaber').addEventListener('click', irMenu);
   $('#btnVolverChecklist').addEventListener('click', irMenu);
   btnNextKnow.addEventListener('click', nextKnow);
-  var btnListenExplanationKnowledge = $('#btnEscucharExplicacionSaber');
-  if (btnListenExplanationKnowledge) btnListenExplanationKnowledge.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(explanationSEl.textContent);
-  });
-  var btnListenKnowledge = $('#btnEscucharSaber');
-  if (btnListenKnowledge) btnListenKnowledge.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(itemsKnowledge[idxS].pregunta);
-  });
   $('#btnRepeat').addEventListener('click', function () {
     if (activityCurrent === 'saber') startKnowledge();
     else startChecklist();

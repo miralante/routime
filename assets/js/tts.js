@@ -45,7 +45,9 @@
    */
   function speak(texto, onEnd) {
     var limpio = String(texto || '').replace(/<[^>]+>/g, '');
-    if (!disponible || !limpio) {
+    /* Parked suite-wide: nothing is spoken while App.tts.enabled is false,
+       even from callers that forget to check the flag. */
+    if (!disponible || !window.App.tts.enabled || !limpio) {
       if (onEnd) onEnd();
       return;
     }

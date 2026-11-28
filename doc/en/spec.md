@@ -339,21 +339,7 @@ the principles win. They are the product's compass.
 3. **Large touch targets**: buttons minimum **64×64 px**, minimum spacing 16 px.
 4. **Large typography**: 20 px base, 28–36 px titles, legible font (Atkinson Hyperlegible or Nunito).
 5. **Light theme by default** with high contrast (WCAG AA minimum, AAA whenever possible).
-6. **Audio only when it serves a purpose**: audio (🔊 button, Web Speech API, es-ES / en-US, speed 0.9) is used only for gamification or when the activity design requires it (e.g. hearing what is typed on the keyboard, listening to a sequence). It is not applied by default to every important text.
-   - **Yes, when the audio adds something the user can't get otherwise**:
-     a new word or expression the user is learning to pronounce
-     (vocabulary, spelling, dictionary, word of the day); an audio prompt
-     the user has to act on (a sequence to remember, what they just typed
-     or played, the operation to compute, the case to decide on); a
-     non-visible spoken cue (breathing rhythm in a calm exercise, an
-     octave label while exploring a piano).
-   - **No, when the audio just repeats text already on screen**: do not
-     auto-play feedback messages, "well done / try again" lines, the
-     visible explanation after an exercise, the routine's solution text,
-     or the on-screen status of a game. If a user wants the audio, they
-     can use a 🔊 button next to that specific text — but never by
-     default, because it forces the user to read **and** listen at the
-     same time, which is tiring and slows down the activity.
+6. **No audio for reading texts**: the app does not read texts aloud and has no 🔊 listen buttons. Text-to-speech (Web Speech API) is parked suite-wide (`App.tts.enabled = false`). Audio would only appear if an activity's own content is sound (for example the melodies in `piano-keys`), decided case by case.
 7. **No pressure**: no visible timers, no negative scoring, no "game over".
 8. **Immediate positive reinforcement**: visual + sound celebration on correct answer (≤ 2 s).
 9. **`prefers-reduced-motion`**: all animations are disabled if the system requests it.

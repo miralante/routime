@@ -2,7 +2,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secondary):not(.btn-audio) {
+.btn:not(.btn-secondary) {
   background: var(--mod-secuencia);
 }
 

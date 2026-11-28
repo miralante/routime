@@ -304,14 +304,9 @@ defined in [`SPEC.md`](SPEC.md) §6.
 2. Introduce a new activity
 3. Let them decide when to repeat or switch activities
 
-### Audio doesn't work in an activity that should have it
+### Sounds don't play
 
-Remember: only some activities use audio (gamification or design
-needs, e.g. hearing what is typed on the keyboard or listening to a
-sequence). If a 🔊 button is missing from an activity, that is
-expected — audio is not applied by default.
-
-When the 🔊 button is present and audio doesn't work:
+Activities do not read texts aloud and have no 🔊 button; this is intentional. The only sounds are the short success and encouragement chimes. If they do not play:
 
 1. Check the device volume
 2. Check browser permissions

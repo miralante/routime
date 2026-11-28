@@ -296,12 +296,6 @@
   $('#btnVolverQueHago').addEventListener('click', irMenu);
   $('#btnVolverOrdenar').addEventListener('click', irMenu);
   btnNextWhatToDo.addEventListener('click', nextWhatToDo);
-  if ($('#btnEscucharExplicacionQueHago')) $('#btnEscucharExplicacionQueHago').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(explanationQEl.textContent);
-  });
-  if ($('#btnEscucharQueHago')) $('#btnEscucharQueHago').addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(itemsQueHago[idxQ].situacion);
-  });
   $('#btnRepeat').addEventListener('click', function () {
     if (activityCurrent === 'queHago') iniciarQueHago();
     else startSort();

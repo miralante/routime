@@ -95,7 +95,7 @@
     soundsLabel: 'Sonidos de acierto y ánimo',
     soundsOn: '🔊 Activados',
     soundsOff: '🔇 Desactivados',
-    soundsNote: 'Esto no afecta a la voz que lee los textos (🔊 de cada pantalla), solo a los pitidos cortos de acierto y ánimo.',
+    soundsNote: 'Esto solo afecta a los pitidos cortos de acierto y ánimo.',
 
     resetPersonTitle: 'Restablecer los datos de la persona',
     resetPersonIntro1: 'Borra el ',

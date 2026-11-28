@@ -9,7 +9,7 @@
    - No console or page errors
    - Language switch ES → EN works
    - Main buttons are visible and ≥ 64×64 px (accessibility rule 2)
-   - The audio button (🔊) exists in the activity
+   - No audio button (🔊) is shown: text-to-speech is parked suite-wide
    - The "Back" button leads to the landing page
    - On mobile: fits in 360 px with no horizontal scroll
 
@@ -215,12 +215,12 @@ function probarUnaCombinacion(playwright, slug, combo) {
                 .then(function (hayVolver) {
                     var f1 = errorSiNoCumple(hayVolver, 'no se ve el botón "Volver" al menú');
                     if (f1) anotar(f1);
-                    // Audio button (.btn-audio)
+                    // Audio button (.btn-audio): must not exist, text-to-speech is parked
                     return page.locator('.btn-audio').first()
                         .isVisible({ timeout: 500 }).catch(function () { return false; });
                 })
                 .then(function (hayAudio) {
-                    if (!hayAudio) anotar('no se ve el botón de audio (.btn-audio)');
+                    if (hayAudio) anotar('se ve un botón de audio (.btn-audio)');
                     // Buttons ≥ BOTON_MIN
                     return page.locator('.btn').all();
                 })

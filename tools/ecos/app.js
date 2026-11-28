@@ -20,7 +20,6 @@
   var stageTextEl = $('#promptText');
   var padsEl = $('#options');
   var feedbackEl = $('#feedback');
-  var btnRepeatSequence = $('#listenBtn');
   var btnNext = $('#btnNext');
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
@@ -214,7 +213,6 @@
   }
 
   /* Events */
-  if (btnRepeatSequence) btnRepeatSequence.addEventListener('click', playSequence);
   if (btnNext) btnNext.addEventListener('click', next);
   if ($('#repeatBtn')) $('#repeatBtn').addEventListener('click', function () { startGame(); });
   if ($('#btnOtherLevel')) $('#btnOtherLevel').addEventListener('click', function () {

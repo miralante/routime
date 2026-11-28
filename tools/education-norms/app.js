@@ -163,17 +163,6 @@
     pMsg.textContent = App.i18n.t(state.currentSituation.message);
     message.appendChild(pMsg);
 
-    // Audio button (rule 4: only where the design requires it; here the
-    // user must hear what the other person is saying to choose well)
-    var audioBtn = document.createElement('button');
-    audioBtn.className = 'btn-audio';
-    audioBtn.setAttribute('aria-label', App.i18n.t('core.listen'));
-    audioBtn.textContent = '\uD83D\uDD0A ' + App.i18n.t('core.listen');
-    audioBtn.onclick = function () {
-      if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(App.i18n.t(state.currentSituation.message));
-    };
-    message.appendChild(audioBtn);
-
     scene.appendChild(message);
     app.appendChild(scene);
 
