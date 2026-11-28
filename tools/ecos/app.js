@@ -174,7 +174,12 @@
       App.feedback.encourage(feedbackEl);
       posicionEsperada = 0;
       stageTextEl.textContent = App.i18n.t('etapaCasi');
-      setTimeout(playSequence, 700);
+      /* The pads stay locked until «Entendido»; then the sequence plays again. */
+      reproduciendo = true;
+      App.feedback.waitAck(feedbackEl, function () {
+        reproduciendo = false;
+        playSequence();
+      });
     }
   }
 

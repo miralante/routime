@@ -344,11 +344,8 @@ $('#transferencia').textContent = '';
     save();
     renderStars();
     idxL += 1;
-    if (idxL >= listsCall.length) {
-      setTimeout(finishCall, 900);
-    } else {
-      setTimeout(renderCall, 900);
-    }
+    /* The success message stays until «Entendido», then the next list (or the end). */
+    App.feedback.waitAck(feedbackLEl, idxL >= listsCall.length ? finishCall : renderCall);
   }
 
   function finishCall() {

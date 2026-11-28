@@ -197,7 +197,8 @@
       App.feedback.success(feedbackZone);
       App.feedback.markCorrect(btnEl, optionBtns);
 
-      setTimeout(function () {
+      /* The praise stays until «Entendido», so it can be read before the next situation. */
+      App.feedback.waitAck(feedbackZone, function () {
         state.completedRounds++;
         saveProgress();
 
@@ -208,7 +209,7 @@
           state.showingFeedback = false;
           startRound();
         }
-      }, 2000);
+      });
     } else if (state.attempts === 1) {
       // First attempt: show hint (Socratic rule 12)
       btnEl.classList.add('error');

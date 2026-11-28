@@ -277,11 +277,8 @@
     save();
     renderStars();
     idxO += 1;
-    if (idxO >= listsSort.length) {
-      setTimeout(finishSort, 900);
-    } else {
-      setTimeout(renderSort, 900);
-    }
+    /* The success message stays until «Entendido», then the next list (or the end). */
+    App.feedback.waitAck(feedbackOEl, idxO >= listsSort.length ? finishSort : renderSort);
   }
 
   function finishSort() {

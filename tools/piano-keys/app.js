@@ -367,12 +367,13 @@
         showFeedback('feedbackSimon', App.i18n.t('correct'), 'acierto');
         crearParticulas();
 
-        setTimeout(function () {
+        /* The praise stays until «Entendido»; then the next sequence starts. */
+        App.feedback.waitAck($('#feedbackSimon'), function () {
           simon.secuencia.push(['C', 'E', 'G', 'B'][Math.floor(Math.random() * 4)]);
           showFeedback('feedbackSimon', App.i18n.t('observaSiguiente'), '');
           reproducirSimon();
           actualizarSimonUI();
-        }, 1500);
+        });
       }
     } else {
       simon.turnoJugador = false;

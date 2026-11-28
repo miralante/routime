@@ -256,7 +256,8 @@
     paintProgressC();
     renderStars();
     if (marcados >= itemsChecklist.length) {
-      setTimeout(finishChecklist, 700);
+      /* The praise of the last item stays until «Entendido», then the closing screen. */
+      App.feedback.waitAck(feedbackCEl, finishChecklist);
     }
   }
 

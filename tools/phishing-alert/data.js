@@ -28,11 +28,7 @@ var DATA = {
                 { text: 'Hago clic porque parece urgente.',
                   segura: false,
                   pista: '¿De verdad: la urgencia es una trampa para que actúes sin pensar?',
-                  aviso: 'La urgencia es una trampa. Los bancos no envían enlaces así. Busca el número oficial y llama.' },
-                { text: 'Como es mi banco, introduzco mis datos.',
-                  segura: false,
-                  pista: '¿De verdad: si el correo fuera de tu banco, te pedirían la contraseña por enlace?',
-                  aviso: 'Un banco verdadero nunca pide contraseñas por enlace en un correo. Es phishing.' }
+                  aviso: 'La urgencia es una trampa. Los bancos no envían enlaces así. Busca el número oficial y llama.' }
               ] },
               { tipo: 'msg', text: 'Su banco necesita verificar su identidad. Escriba su número de tarjeta y PIN.' },
               { tipo: 'eleccion', options: [
@@ -60,11 +56,7 @@ var DATA = {
                 { text: 'Hago clic para ver si es verdad.',
                   segura: false,
                   pista: '¿De verdad: bit.ly es una dirección oficial de Amazon?',
-                  aviso: 'Un enlace acortado puede llevar a cualquier sitio. Amazon no envía enlaces así.' },
-                { text: 'Como es urgente, pongo mis datos rápido.',
-                  segura: false,
-                  pista: '¿De verdad: la urgencia es para que no pienses. Amazon no envía enlaces así?',
-                  aviso: 'La urgencia es una trampa. Amazon comunica los problemas desde su app o web oficial.' }
+                  aviso: 'Un enlace acortado puede llevar a cualquier sitio. Amazon no envía enlaces así.' }
               ] },
               { tipo: 'msg', text: 'Haga clic para confirmar su identidad y evitar el cargo de 450 €.' },
               { tipo: 'eleccion', options: [
@@ -92,11 +84,7 @@ var DATA = {
                 { text: 'Son solo 2,99 euros. Pago para recibir el paquete antes.',
                   segura: false,
                   pista: '¿De verdad: 2,99 euros es una cantidad pequeña para robarte los datos de la tarjeta?',
-                  aviso: 'Cantidades pequeñas sirven para que no dudes. Los datos de la tarjeta son el objetivo.' },
-                { text: 'Como tengo un paquete en camino, pago rápido.',
-                  segura: false,
-                  pista: '¿De verdad: aunque tuvieras un paquete, DHL no cobra así. Es una trampa?',
-                  aviso: 'DHL no cobra así. Aunque tuvieras un paquete, el enlace es falso.' }
+                  aviso: 'Cantidades pequeñas sirven para que no dudes. Los datos de la tarjeta son el objetivo.' }
               ] },
               { tipo: 'msg', text: 'Introduzca los datos de su tarjeta para confirmar el pago de 2,99 €.' },
               { tipo: 'eleccion', options: [
@@ -124,11 +112,7 @@ var DATA = {
                 { text: 'Voy a renovar rápido para no perder Outlook.',
                   segura: false,
                   pista: '¿De verdad: perder Outlook por no renovar en 24 horas es una excusa para que pulses rápido?',
-                  aviso: 'Microsoft no corta el servicio en 24 horas sin aviso. Es una trampa de phishing.' },
-                { text: 'Pago la renovación desde el enlace.',
-                  segura: false,
-                  pista: '¿De verdad: microsoft-365.online no es la dirección oficial de Microsoft?',
-                  aviso: 'microsoft-365.online no es una dirección de Microsoft. Es phishing.' }
+                  aviso: 'Microsoft no corta el servicio en 24 horas sin aviso. Es una trampa de phishing.' }
               ] },
               { tipo: 'msg', text: 'Haga clic para mantener su suscripción activa y evitar la pérdida de datos.' },
               { tipo: 'eleccion', options: [
@@ -162,11 +146,7 @@ var DATA = {
                 { text: 'Hago clic para ver si hay una foto mía.',
                   segura: false,
                   pista: '¿De verdad: un enlace de un desconocido puede tener virus o robar tus datos? ¡No hagas clic!',
-                  aviso: 'Un enlace que envía un desconocido puede ser una trampa. No hagas clic y cuéntaselo a alguien de confianza.' },
-                { text: 'Como dice que salgo yo, lo abro.',
-                  segura: false,
-                  pista: '¿De verdad: que mencionen a alguien que conoces hace seguro el enlace? Es un engaño habitual. No hagas clic.',
-                  aviso: 'Probablemente es un engaño. No hagas clic en enlaces de desconocidos. Consúltalo con alguien de confianza.' }
+                  aviso: 'Un enlace que envía un desconocido puede ser una trampa. No hagas clic y cuéntaselo a alguien de confianza.' }
               ] },
               { tipo: 'msg', text: 'Ábrelo y verás la foto. ¡Mira ya!' },
               { tipo: 'eleccion', options: [
@@ -193,11 +173,7 @@ var DATA = {
                 { text: 'Lo abro para ver si de verdad hay un paquete.',
                   segura: false,
                   pista: '¿De verdad: una empresa de paquetería envía enlaces por SMS? Piénsalo antes de hacer clic.',
-                  aviso: 'Las empresas de paquetería no envían enlaces así. Es una trampa para que hagas clic.' },
-                { text: 'Solo es mirar un paquete. Lo abro.',
-                  segura: false,
-                  pista: '¿De verdad: un clic puede llevarte a un virus o a una página falsa? Nunca hagas clic en enlaces de desconocidos.',
-                  aviso: 'Este tipo de enlace suele llevar a un virus o a robar información. ¡No hagas clic!' }
+                  aviso: 'Las empresas de paquetería no envían enlaces así. Es una trampa para que hagas clic.' }
               ] },
               { tipo: 'msg', text: '¡Solo quedan 24 horas para recoger tu paquete! Haz clic aquí: tinyurl.com/paq-pending' },
               { tipo: 'eleccion', options: [
@@ -224,11 +200,7 @@ var DATA = {
                 { text: 'El enlace de un amigo seguro que no tiene problema. Lo abro directamente.',
                   segura: false,
                   pista: '¿De verdad: un amigo podría tener la cuenta robada? No bajes la guardia por ser de un amigo.',
-                  aviso: 'Los estafadores roban cuentas. Incluso los enlaces de amigos hay que confirmarlos primero.' },
-                { text: 'Votar por un amigo es poca cosa. Lo abro y voto.',
-                  segura: false,
-                  pista: '¿De verdad: una web de votaciones puede recoger tus datos o tener un virus? Hay que comprobar que es real.',
-                  aviso: 'Las webs de votación pueden recoger datos personales o tener virus. Confírmalo primero con tu amigo.' }
+                  aviso: 'Los estafadores roban cuentas. Incluso los enlaces de amigos hay que confirmarlos primero.' }
               ] },
               { tipo: 'msg', text: '¡Ábrelo ya! ¡Hoy es el último día!' },
               { tipo: 'eleccion', options: [
@@ -263,11 +235,7 @@ var DATA = {
                 { text: 'Parece una factura. La abro para ver.',
                   segura: false,
                   pista: '¿De verdad: un archivo que acaba en .exe es un PDF? No es un documento, es un programa. ¡Nunca lo abras!',
-                  aviso: 'El nombre invoice.pdf.exe indica que es un programa, no un documento. ¡No lo abras!' },
-                { text: 'Con cuidado no pasa nada. La abro.',
-                  segura: false,
-                  pista: '¿De verdad: abrir un .exe puede instalar un programa malicioso sin que lo notes? ¡Nunca lo abras!',
-                  aviso: 'Un archivo .exe puede instalar un virus sin que lo notes. Nunca abras archivos .exe de correos.' }
+                  aviso: 'El nombre invoice.pdf.exe indica que es un programa, no un documento. ¡No lo abras!' }
               ] },
               { tipo: 'msg', text: 'Su equipo ha sido escaneado. Haga clic aquí para descargar un antivirus.' },
               { tipo: 'eleccion', options: [
@@ -294,11 +262,7 @@ var DATA = {
                 { text: 'Fotos de un famoso. Lo abro a ver.',
                   segura: false,
                   pista: '¿De verdad: el gancho es la forma habitual de los estafadores de propagar virus? ¡No dejes que la curiosidad te gane!',
-                  aviso: 'El gancho de fotos de famosos es una forma habitual de propagar virus. La curiosidad se usa en tu contra.' },
-                { text: 'Un archivo comprimido no pasa nada. Lo descomprimo.',
-                  segura: false,
-                  pista: '¿De verdad: un archivo .zip puede contener un virus? El virus se ejecuta al descomprimirlo.',
-                  aviso: 'Un .zip puede contener virus. Nunca abras archivos comprimidos de correos de desconocidos.' }
+                  aviso: 'El gancho de fotos de famosos es una forma habitual de propagar virus. La curiosidad se usa en tu contra.' }
               ] },
               { tipo: 'msg', text: '¡Míralo ya! ¡Descarga por tiempo limitado! ¡Fotos privadas de famosos!' },
               { tipo: 'eleccion', options: [
@@ -325,11 +289,7 @@ var DATA = {
                 { text: 'Es una nómina, no pasa nada. La abro.',
                   segura: false,
                   pista: '¿De verdad: una nómina en formato .exe es normal? Las nóminas normales nunca son archivos ejecutables.',
-                  aviso: 'Una nómina nunca es un .exe. Es un disfraz típico de virus.' },
-                { text: 'Viene del correo de la empresa, así que no pasa nada.',
-                  segura: false,
-                  pista: '¿De verdad: un correo de la empresa siempre es de la empresa? Los estafadores pueden falsear el remitente. No bajes la guardia.',
-                  aviso: 'Los estafadores pueden falsificar direcciones de correo. Aunque parezca de la empresa, mantente alerta.' }
+                  aviso: 'Una nómina nunca es un .exe. Es un disfraz típico de virus.' }
               ] },
               { tipo: 'msg', text: 'Por favor, revise su nómina cuanto antes. Si tiene dudas, contacte con el departamento de RR. HH.' },
               { tipo: 'eleccion', options: [
@@ -363,11 +323,7 @@ var DATA = {
                 { text: 'Hago clic ya para reactivarla, o no podré ver series.',
                   segura: false,
                   pista: '¿De verdad: la prisa es un truco de los estafadores para que actúes rápido? Entra siempre desde la app o la web oficial.',
-                  aviso: 'La prisa es un truco habitual de los estafadores. Entra en Netflix desde la app oficial.' },
-                { text: 'Escribo mi correo y contraseña de Netflix en el enlace.',
-                  segura: false,
-                  pista: '¿De verdad: este enlace es la web oficial de Netflix? ¡Le estarías dando tu contraseña a estafadores!',
-                  aviso: 'netflix.com.verify-login.com no es la web de Netflix. ¡Le estarías dando los datos de tu cuenta a estafadores!' }
+                  aviso: 'La prisa es un truco habitual de los estafadores. Entra en Netflix desde la app oficial.' }
               ] },
               { tipo: 'msg', text: 'Introduzca su correo y contraseña para reactivar la cuenta.' },
               { tipo: 'eleccion', options: [
@@ -394,11 +350,7 @@ var DATA = {
                 { text: 'Que mi Apple ID esté bloqueado es grave. Hago clic ya para verificarlo.',
                   segura: false,
                   pista: '¿De verdad: los estafadores usan el miedo para que actúes rápido? Apple nunca pide verificar la contraseña por correo.',
-                  aviso: 'Los estafadores usan el miedo. Apple nunca pide contraseñas por correo.' },
-                { text: 'Escribo mi Apple ID y contraseña para verificarlo.',
-                  segura: false,
-                  pista: '¿De verdad: appleid-security.net es una web de Apple? ¡Le estarías dando tu Apple ID a estafadores!',
-                  aviso: 'Este enlace es falso. La web de Apple es apple.com. Nunca escribas tu Apple ID en webs que no sean de Apple.' }
+                  aviso: 'Los estafadores usan el miedo. Apple nunca pide contraseñas por correo.' }
               ] },
               { tipo: 'msg', text: 'Su Apple ID será desactivado de forma permanente. Haga clic para verificarlo ahora.' },
               { tipo: 'eleccion', options: [
@@ -447,11 +399,7 @@ var DATA = {
                 { text: 'I click because it looks urgent.',
                   segura: false,
                   pista: 'Urgency is a trap to make you act without thinking. Banks never send links like this.',
-                  aviso: 'Urgency is a trap. Banks do not send links like this. Find the official number and call.' },
-                { text: 'It is my bank, so I will enter my details.',
-                  segura: false,
-                  pista: 'Would your real bank ask for your password via an email link?',
-                  aviso: 'A real bank never asks for passwords via an email link. This is phishing.' }
+                  aviso: 'Urgency is a trap. Banks do not send links like this. Find the official number and call.' }
               ] },
               { tipo: 'msg', text: 'Your bank needs to verify your identity. Enter your card number and PIN.' },
               { tipo: 'eleccion', options: [
@@ -479,11 +427,7 @@ var DATA = {
                 { text: 'I click to see if it is real.',
                   segura: false,
                   pista: 'Is bit.ly really an official Amazon address?',
-                  aviso: 'A shortened link can lead anywhere. Amazon does not send links like this.' },
-                { text: 'Since it is urgent, I will enter my data quickly.',
-                  segura: false,
-                  pista: 'Fear of money loss is another trap. Amazon communicates problems only from its app or website.',
-                  aviso: 'Fear of money loss is another trap. Amazon only contacts you from its app or website.' }
+                  aviso: 'A shortened link can lead anywhere. Amazon does not send links like this.' }
               ] },
               { tipo: 'msg', text: 'Click to confirm your identity and avoid the 450 € charge.' },
               { tipo: 'eleccion', options: [
@@ -511,11 +455,7 @@ var DATA = {
                 { text: 'It is only 2.99 euros. I pay to get the package sooner.',
                   segura: false,
                   pista: 'Is 2.99 euros a small amount to steal your card details?',
-                  aviso: 'Small amounts make you hesitate less. Your card details are the target.' },
-                { text: 'Since I have a package on the way, I pay quickly.',
-                  segura: false,
-                  pista: 'Would DHL really charge like this? It is a trap.',
-                  aviso: 'DHL does not charge like this. Even if you had a package, the link is fake.' }
+                  aviso: 'Small amounts make you hesitate less. Your card details are the target.' }
               ] },
               { tipo: 'msg', text: 'Enter your card details to confirm the 2.99 € payment.' },
               { tipo: 'eleccion', options: [
@@ -543,11 +483,7 @@ var DATA = {
                 { text: 'I will renew quickly so I do not lose Outlook.',
                   segura: false,
                   pista: 'Would Microsoft really cut off your access in 24 hours without warning? It is a phishing trap.',
-                  aviso: 'Microsoft does not cut off service in 24 hours without warning. It is a phishing trap.' },
-                { text: 'I pay the renewal from the link.',
-                  segura: false,
-                  pista: 'Is microsoft-365.online really a Microsoft address?',
-                  aviso: 'microsoft-365.online is not a Microsoft address. It is phishing.' }
+                  aviso: 'Microsoft does not cut off service in 24 hours without warning. It is a phishing trap.' }
               ] },
               { tipo: 'msg', text: 'Click to keep your subscription active and avoid data loss.' },
               { tipo: 'eleccion', options: [
@@ -581,11 +517,7 @@ var DATA = {
                 { text: 'I click to see if there is a photo of me.',
                   segura: false,
                   pista: 'Links from strangers can contain viruses or steal personal information. Do not click!',
-                  aviso: 'A stranger sending you a link is a trap. Do not click. Tell a trusted person.' },
-                { text: 'Since it says it has me in it, I will click.',
-                  segura: false,
-                  pista: 'Tricking you into clicking is a common scam. Even if it mentions someone you know, do not click unknown links.',
-                  aviso: 'This is likely a trick. Do not click unknown links. Talk to someone you trust.' }
+                  aviso: 'A stranger sending you a link is a trap. Do not click. Tell a trusted person.' }
               ] },
               { tipo: 'msg', text: 'Open this link to see the photo. Come look now!' },
               { tipo: 'eleccion', options: [
@@ -612,11 +544,7 @@ var DATA = {
                 { text: 'I click to see if there really is a package.',
                   segura: false,
                   pista: 'Delivery companies do not send links via text message. Think before you click.',
-                  aviso: 'Delivery companies do not send links this way. This is a click-bait trap.' },
-                { text: 'It is just checking a package, I will click.',
-                  segura: false,
-                  pista: 'Clicking can lead to viruses or fake pages. Never click links from strangers.',
-                  aviso: 'Such links usually lead to viruses or data theft. Do not click!' }
+                  aviso: 'Delivery companies do not send links this way. This is a click-bait trap.' }
               ] },
               { tipo: 'msg', text: 'Only 24 hours left to claim your package! Click here: tinyurl.com/paq-pending' },
               { tipo: 'eleccion', options: [
@@ -643,11 +571,7 @@ var DATA = {
                 { text: 'A friend sent it, it must be safe, I will click.',
                   segura: false,
                   pista: 'Scammers can hack friends accounts. Do not let your guard down just because a friend sent it.',
-                  aviso: 'Scammers can take over friends accounts. Even friend links need verification.' },
-                { text: 'Helping a friend vote is no big deal, I will click.',
-                  segura: false,
-                  pista: 'Voting websites can collect personal information or contain viruses. Verify first.',
-                  aviso: 'Voting websites can collect information or contain viruses. Confirm with your friend first.' }
+                  aviso: 'Scammers can take over friends accounts. Even friend links need verification.' }
               ] },
               { tipo: 'msg', text: 'Click fast! Today is the last day!' },
               { tipo: 'eleccion', options: [
@@ -682,11 +606,7 @@ var DATA = {
                 { text: 'It looks like an invoice, I will open it.',
                   segura: false,
                   pista: 'A filename with .exe after .pdf is not a PDF, it is a program. Never open it!',
-                  aviso: 'The filename invoice.pdf.exe means this is a program, not a document. Do not open it!' },
-                { text: 'I will be careful, I will just take a look.',
-                  segura: false,
-                  pista: 'Opening an .exe file installs malware on your computer without you knowing. Never open email .exe files!',
-                  aviso: '.exe files can install viruses without you knowing. Never open email .exe files.' }
+                  aviso: 'The filename invoice.pdf.exe means this is a program, not a document. Do not open it!' }
               ] },
               { tipo: 'msg', text: 'Your computer has been scanned. Click here to download antivirus software.' },
               { tipo: 'eleccion', options: [
@@ -713,11 +633,7 @@ var DATA = {
                 { text: 'Celebrity photos, let me take a look.',
                   segura: false,
                   pista: 'Bait content is how scammers spread viruses. Do not let curiosity take over!',
-                  aviso: 'Celebrity photo bait is a common virus tactic. Curiosity will be used against you.' },
-                { text: 'It is a zip file, it should be fine, I will unzip it.',
-                  segura: false,
-                  pista: 'Zip files can contain virus programs. The virus runs when you unzip it.',
-                  aviso: 'Zip files can contain viruses. Never open email zip attachments from strangers.' }
+                  aviso: 'Celebrity photo bait is a common virus tactic. Curiosity will be used against you.' }
               ] },
               { tipo: 'msg', text: 'View now! Limited time download! Celebrity private photos!' },
               { tipo: 'eleccion', options: [
@@ -744,11 +660,7 @@ var DATA = {
                 { text: 'It is a payslip, it should be fine, I will open it.',
                   segura: false,
                   pista: 'A payslip file as .exe format is extremely suspicious. Normal payslips are never executable files.',
-                  aviso: 'Payslips are never .exe files. This is a typical virus disguise.' },
-                { text: 'It came from the company email, it should be fine.',
-                  segura: false,
-                  pista: 'Scammer emails can look like they are from the company. Do not lower your guard just because the sender email looks formal.',
-                  aviso: 'Scammers can forge sender emails. Even if it looks like a company email, stay vigilant.' }
+                  aviso: 'Payslips are never .exe files. This is a typical virus disguise.' }
               ] },
               { tipo: 'msg', text: 'Please check your payslip as soon as possible. Contact HR if you have questions.' },
               { tipo: 'eleccion', options: [
@@ -782,11 +694,7 @@ var DATA = {
                 { text: 'I will click quickly to reactivate it, or I cannot watch shows.',
                   segura: false,
                   pista: 'Urgency is a scammer trick to make you act fast. Always log in from the official app or website.',
-                  aviso: 'Urgency is a common scammer trick. Log in to Netflix from the official app.' },
-                { text: 'I enter my Netflix email and password in the link.',
-                  segura: false,
-                  pista: 'This link is not the official Netflix website. You are giving your password to scammers!',
-                  aviso: "netflix.com.verify-login.com is not Netflix's website. You are giving your account info to scammers!" }
+                  aviso: 'Urgency is a common scammer trick. Log in to Netflix from the official app.' }
               ] },
               { tipo: 'msg', text: 'Please enter your email and password to reactivate your account.' },
               { tipo: 'eleccion', options: [
@@ -813,11 +721,7 @@ var DATA = {
                 { text: 'Apple ID being locked is serious, I will click to verify right away.',
                   segura: false,
                   pista: 'Scammers use fear to make you act fast. Apple never asks for password verification via email.',
-                  aviso: 'Scammers use fear to manipulate. Apple never asks for password verification via email.' },
-                { text: 'I enter my Apple ID and password to verify.',
-                  segura: false,
-                  pista: 'appleid-security.net is not an Apple website. You are giving your Apple ID to scammers!',
-                  aviso: "This link is fake. Apple's website is apple.com. Never enter your Apple ID on a non-Apple website." }
+                  aviso: 'Scammers use fear to manipulate. Apple never asks for password verification via email.' }
               ] },
               { tipo: 'msg', text: 'Your Apple ID will be permanently deactivated. Click to verify immediately.' },
               { tipo: 'eleccion', options: [

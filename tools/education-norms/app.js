@@ -229,7 +229,8 @@
       feedbackZone.textContent = App.i18n.t('feedback.correct');
       App.feedback.markCorrect(btn, optionBtns);
 
-      setTimeout(function () {
+      /* The praise stays until «Entendido», so it can be read before the next situation. */
+      App.feedback.waitAck(feedbackZone, function () {
         state.completedRounds++;
         saveProgress();
 
@@ -242,7 +243,7 @@
           state.showingFeedback = false;
           startRound();
         }
-      }, 2000);
+      });
       return;
     }
 

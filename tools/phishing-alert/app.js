@@ -182,10 +182,11 @@
         $('#consejoSeguroTexto').textContent = op.avisoSeguro;
         $('#consejoSeguro').classList.remove('hidden');
       }
-      setTimeout(function () {
+      /* The praise and the safety advice stay until «Entendido», so they can be read. */
+      App.feedback.waitAck(op.avisoSeguro ? $('#consejoSeguro') : $('#feedback'), function () {
         clearZoneAnswer();
         nextStep();
-      }, DELAY + 2600);
+      });
     } else {
       attempts += 1;
       btn.classList.add('animo');
@@ -210,10 +211,10 @@
       btn.disabled = true;
       burbuja('sistema', step.confirmacion);
       App.feedback.success($('#feedback'));
-      setTimeout(function () {
+      App.feedback.waitAck($('#feedback'), function () {
         clearZoneAnswer();
         nextStep();
-      }, DELAY + 500);
+      });
     });
     $('#chatOpciones').appendChild(btn);
     btn.focus();

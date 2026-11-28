@@ -321,6 +321,40 @@
   window.App.feedback.markCorrect = markCorrect;
   /* suite:answer-round:end */
 
+  /* Routime: a message that the activity used to clear by itself (a timer after a right
+     answer or a finished item) now waits for «Entendido», so the person reads it first.
+     The message stays in its zone until the next step writes over it. */
+  /**
+   * Shows «Entendido» in `zona` and calls `alConfirmar` when the person taps it.
+   * The zone is not hidden: the next step clears it, so the message stays readable.
+   * @param {Element} zona - zone holding the message; the button is added there
+   * @param {function} alConfirmar - the next step, run after the tap
+   */
+  function waitAck(zona, alConfirmar) {
+    if (!zona) {
+      if (alConfirmar) alConfirmar();
+      return;
+    }
+    var boton = zona.querySelector('.btn-entendido');
+    if (!boton) {
+      boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'btn btn-entendido';
+      zona.appendChild(boton);
+    }
+    boton.textContent = textoEntendido();
+    boton.classList.remove('hidden');
+    zona.classList.remove('hidden');
+    boton.onclick = function () {
+      boton.onclick = null;
+      boton.classList.add('hidden');
+      if (alConfirmar) alConfirmar();
+    };
+    boton.focus();
+  }
+
+  window.App.feedback.waitAck = waitAck;
+
   /* suite:reward-screen:begin
      Apptonomia closing screen of an activity. ONE definition for every suite app.
      Canonical source: apptonomia/scripts/suite/reward-screen.js. The block between

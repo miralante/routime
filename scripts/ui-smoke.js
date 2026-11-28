@@ -1689,8 +1689,10 @@ async function exerciseRoutimeSafeChat(page) {
   let validatedSocraticPause = false;
 
   for (let round = 0; round < 16; round += 1) {
-    if (await page.locator('#reglaFinal:not(.hidden)').isVisible().catch(() => false)) {
-      assert.match(await page.locator('#reglaTexto').innerText(), /\S/,
+    /* The closing rule sits under the achievement layer, which hides the activity while it shows:
+       it is checked by its class and text, not by its visibility. */
+    if (await page.evaluate(() => !!document.querySelector('#reglaFinal:not(.hidden)'))) {
+      assert.match(await page.locator('#reglaTexto').textContent(), /\S/,
         'Chat Seguro termina sin mostrar la regla de cierre');
       assert.match(await page.locator('#stars').innerText(), /[1-9]/,
         'Completar un chat debe sumar una estrella');
@@ -1740,14 +1742,18 @@ async function exerciseRoutimeSafeChat(page) {
       }
       await page.locator('#chatOpciones .btn-opcion:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
-      await page.waitForTimeout(3600);
+      /* The praise and the advice wait for «Entendido» before the chat moves on. */
+      await page.locator('#consejoSeguro .btn-entendido:visible, #feedback .btn-entendido:visible').first()
+        .click({ timeout: NAV_TIMEOUT });
+      await page.waitForTimeout(300);
       continue;
     }
 
     const action = page.locator('#chatOpciones button:visible').first();
     if (await action.count() && await action.isVisible().catch(() => false)) {
       await action.click({ timeout: 3000 });
-      await page.waitForTimeout(1400);
+      await page.locator('#feedback .btn-entendido:visible').first().click({ timeout: NAV_TIMEOUT });
+      await page.waitForTimeout(300);
       continue;
     }
     /* La última acción del chat puede abrir directamente la regla de cierre:
@@ -2016,11 +2022,15 @@ async function exerciseEcos(page) {
   await page.addInitScript(ECOS_RECORDER);
   await page.reload({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
   await waitForApp(page);
-  const END = '#endScreen:not(.hidden)';
+  /* The game starts from its start screen («Empezar»): the pads exist only after it. */
+  if (await page.locator('#btnPlay').isVisible().catch(() => false)) await clickFirstEnabled(page, '#btnPlay');
+  /* The closing screen is judged by its class, the same test the game uses: its box can still be
+     animating in when the class is already off, so Playwright's visibility check lags behind. */
+  const endShown = () => page.evaluate(() => !!document.querySelector('#endScreen:not(.hidden)'));
   let seen = 0;
   let rounds = 0;
   for (let guard = 0; guard < 80; guard += 1) {
-    if (await page.locator(END).isVisible().catch(() => false)) break;
+    if (await endShown()) break;
     let waited = 0;
     while (waited < 20000) {
       const ready = await page.evaluate(n => window.__ecosPlaybacks > n ||
@@ -2031,11 +2041,13 @@ async function exerciseEcos(page) {
     }
     assert.ok(waited < 20000, 'Ecos no vuelve a reproducir la secuencia');
     const played = await page.evaluate(() => ({ count: window.__ecosPlaybacks, seq: window.__ecosLastSeq }));
-    if (await page.locator(END).isVisible().catch(() => false)) break;
+    if (await endShown()) break;
     seen = played.count;
     assert.ok(played.seq.length, 'Ecos no reproduce ninguna secuencia');
     for (const index of played.seq) {
-      await page.locator('.pad').nth(index).click({ timeout: 3000 });
+      /* The round can end before the recorded order runs out: then the pads are gone (the closing screen shows). */
+      if (await endShown()) break;
+      await page.locator('#options .pad').nth(index).click({ timeout: 3000 });
       await page.waitForTimeout(160);
     }
     /* The game then waits for «Siguiente» before the next playback. */
@@ -2043,8 +2055,7 @@ async function exerciseEcos(page) {
     await clickFirstEnabled(page, '#btnNext');
     rounds += 1;
   }
-  assert.ok(await page.locator(END).isVisible().catch(() => false),
-    'Ecos no llega a su pantalla final');
+  assert.ok(await endShown(), 'Ecos no llega a su pantalla final');
   return rounds ? 1 : 0;
 }
 

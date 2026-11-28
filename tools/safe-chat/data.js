@@ -47,11 +47,7 @@ const DATA = {
                 { text: 'Vale, ahora te la mando.',
 segura: false,
 pista: 'Cuidado. ¿Sabes quién es esta persona de verdad?',
-aviso: 'Cuidado. No sabes quién es esta persona de verdad. Tus fotos son tuyas. No las envíes.' },
-                { text: 'Bueno… solo una foto.',
-segura: false,
-pista: 'Aunque sea solo una, no. Una foto tuya dice mucho de ti y, una vez enviada, ¿la puedes recuperar?',
-aviso: 'Aunque sea solo una, no. Una foto tuya dice mucho de ti y ya no la puedes recuperar.' }
+aviso: 'Cuidado. No sabes quién es esta persona de verdad. Tus fotos son tuyas. No las envíes.' }
               ] },
               { tipo: 'msg', text: 'Venga, porfa. Pensaba que éramos amigos. Los amigos se mandan fotos.' },
               { tipo: 'eleccion', options: [
@@ -219,11 +215,7 @@ aviso: 'Tu nombre completo es un dato personal. En internet, mejor no darlo a de
                 { text: 'Te digo mi calle y mi número.',
 segura: false,
 pista: '¿De verdad: nunca digas dónde vives a alguien de internet?',
-aviso: 'Nunca digas dónde vives a alguien de internet. Con ese dato pueden encontrarte.' },
-                { text: 'Te digo mi ciudad y mi colegio.',
-segura: false,
-pista: '¿De verdad: tu colegio también es un dato personal. Con él pueden saber dónde estás cada día?',
-aviso: 'Tu colegio también es un dato personal. Con él pueden saber dónde estás cada día.' }
+aviso: 'Nunca digas dónde vives a alguien de internet. Con ese dato pueden encontrarte.' }
               ] },
               { tipo: 'msg', text: '¿Y tu teléfono? Así hablamos mejor.' },
               { tipo: 'eleccion', options: [
@@ -569,11 +561,7 @@ aviso: 'No hay mentiras "pequeñas" sobre con quién hablas. Es la puerta a ment
                 { text: 'Vale, mañana voy.',
 segura: false,
 pista: '¿De verdad: no sabes quién es de verdad. Puede mentir sobre su nombre o su edad?',
-aviso: 'No sabes quién es de verdad. Puede mentir sobre su nombre o su edad. No vayas.' },
-                { text: 'Voy, pero solo un ratito.',
-segura: false,
-pista: 'Aunque sea un ratito, es peligroso. ¿Vas a ir a algún sitio sin tu familia?',
-aviso: 'Aunque sea un ratito, es peligroso. No vayas a ningún sitio sin tu familia.' }
+aviso: 'No sabes quién es de verdad. Puede mentir sobre su nombre o su edad. No vayas.' }
               ] },
               { tipo: 'msg', text: '¿Por qué no? Tengo un regalo para ti.' },
               { tipo: 'eleccion', options: [
@@ -882,10 +870,7 @@ aviso: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos d
                   avisoSeguro: "You don't really know this person. Saying no keeps your photos safe." },
                 { text: "Okay, I'll send it now.", segura: false,
                   pista: 'Do you really know who this person is?',
-                  aviso: "Careful. You don't really know who this person is. Your photos are yours. Don't send them." },
-                { text: 'Well… just one photo.', segura: false,
-                  pista: 'Even just one? A photo says a lot about you, and once it is sent, can you take it back?',
-                  aviso: "Even just one, no. A photo of you says a lot, and once you send it you can't take it back." }
+                  aviso: "Careful. You don't really know who this person is. Your photos are yours. Don't send them." }
               ] },
               { tipo: 'msg', text: "Come on, please. I thought we were friends. Friends send each other photos." },
               { tipo: 'eleccion', options: [
@@ -1051,11 +1036,7 @@ aviso: 'Staying quiet does not protect you, it only protects the person blackmai
                 { text: "I'll tell you my street and house number.",
 segura: false,
 pista: 'Should you ever tell someone online where you live?',
-aviso: 'Never say where you live to someone online. With that, they could find you.' },
-                { text: "I'll tell you my city and my school.",
-segura: false,
-pista: 'Your school is personal information too. With it, could someone find out where you are every day?',
-aviso: 'Your school is personal information too. With it, someone could find out where you are every day.' }
+aviso: 'Never say where you live to someone online. With that, they could find you.' }
               ] },
               { tipo: 'msg', text: "What's your phone number? We could talk better that way." },
               { tipo: 'eleccion', options: [
@@ -1401,11 +1382,7 @@ aviso: 'There are no "tiny" lies about who you talk to. It is the door to bigger
                 { text: "Okay, I'll go tomorrow.",
 segura: false,
 pista: 'Do you really know who this is?',
-aviso: 'You do not really know who this is. They could lie about their name or age. Do not go.' },
-                { text: "I'll go, but just for a little while.",
-segura: false,
-pista: 'Is it dangerous even for a little while? Will you go somewhere without your family?',
-aviso: 'Even for a little while, it is dangerous. Do not go anywhere without your family.' }
+aviso: 'You do not really know who this is. They could lie about their name or age. Do not go.' }
               ] },
               { tipo: 'msg', text: 'Why not? I have a gift for you.' },
               { tipo: 'eleccion', options: [
