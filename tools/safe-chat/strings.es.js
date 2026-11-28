@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🛡️ Chat Seguro",
-    "instruccion": "Estos chats son de mentira. Sirven para practicar. Elige un chat y responde con cuidado.",
+    "instruccion": "Estos chats son simulaciones. Sirven para practicar. Elige un chat y responde con cuidado.",
     "btnNormas": "📜 Mis normas",
     "volverChats": "← Chats",
     "normasTitulo": "Mis normas",

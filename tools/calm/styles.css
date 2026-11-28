@@ -10,9 +10,10 @@
 
 .dificultad { color: var(--color-texto-suave, #666); }
 
-/* Breathing circle: app.js sets .crecer (inhale, 4 s) and .encoger (exhale, 4 s).
-   The shape is a pseudo-element so it can scale without scaling the text inside. */
-.breathing-circle {
+/* Breathing circle: app.js sets className to .crecer (inhale, 4 s) or .encoger (exhale, 4 s),
+   which replaces every class on the element. So the rules target the id, which stays. The shape
+   is a pseudo-element so it can scale without scaling the text inside. */
+#breathingCircle {
   position: relative;
   display: flex;
   align-items: center;
@@ -22,7 +23,7 @@
   margin: 64px auto;
 }
 
-.breathing-circle::before {
+#breathingCircle::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -34,8 +35,8 @@
   z-index: 0;
 }
 
-.breathing-circle.crecer::before { transform: scale(1.5); }
-.breathing-circle.encoger::before { transform: scale(1); }
+#breathingCircle.crecer::before { transform: scale(1.5); }
+#breathingCircle.encoger::before { transform: scale(1); }
 
 .breathing-text {
   position: relative;
@@ -48,7 +49,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .breathing-circle::before { transition: none; }
+  #breathingCircle::before { transition: none; }
 }
 
 .emoji-grande { font-size: 96px; }

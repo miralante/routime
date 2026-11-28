@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🧭 Chat Acoso",
-    "instruccion": "Estos chats son de mentira. Sirven para practicar. Elige un chat y responde con cuidado.",
+    "instruccion": "Estos chats son simulaciones. Sirven para practicar. Elige un chat y responde con cuidado.",
     "volverChats": "← Chats",
     "normasTitulo": "Mis normas",
     "instruccionNormas": "Estas normas te ayudan a reconocer el acoso y a saber qué hacer.",
@@ -26,7 +26,7 @@
     "etiquetaContexto": "ℹ️ Contexto",
     "escribiendo": "Escribiendo…",
   "contexto": "Estás en un chat con alguien del colegio o de tu clase. Esta persona te insulta, te deja de lado o te hace sentir mal.",
-  "pista": "🤔 Vuelve a leer el mensaje. ¿Cómo te sentirías tú si te lo dijeran a ti?",
+  "pista": "🤔 Vuelve a leer el mensaje y piensa cómo te sentirías si te lo dijeran a ti.",
   "explicacion": "✅ Eso no es cosa tuya: contárselo a una persona de confianza es siempre la mejor opción.",
   "transferencia": "Esto te servirá para saber qué hacer si alguien te hace sentir mal por chat, en el cole o en cualquier sitio.",
   }, 'es');

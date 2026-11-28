@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🛡️ Safe Chat",
-    "instruccion": "These chats are pretend. They are for practice. Choose a chat and answer with care.",
+    "instruccion": "These chats are simulations. They are for practice. Choose a chat and answer with care.",
     "btnNormas": "📜 My rules",
     "volverChats": "← Chats",
     "normasTitulo": "My rules",

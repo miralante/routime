@@ -44,12 +44,13 @@ Routime has **68 activities** organized into **7 modules** according to the type
 | Activity | Description |
 |----------|-------------|
 | **How do I feel?** | Learn to identify and name basic emotions |
-| **Calm** | Breathing and guided relaxation exercises |
+| **Good Manners** | Practice courtesy phrases: thank you, please, good morning, goodbye, giving way |
+| **When It's Hard** | Tolerate frustration and learn to ask for help without shame |
+| **This Is Me** | Accept who you are and respond to disability, discrimination and insensitive people |
+| **Circle of Trust** | A friend, classmate or acquaintance, and how to spot manipulation |
 | **Among Friends** | Solve social situations with friends |
 | **My Body Tells Me** | Learn to notice your body's signals when you feel something |
-| **Good Manners** | Practice courtesy phrases: thank you, please, good morning, goodbye, giving way |
-| **This Is Me** | Accept who you are and respond to disability, discrimination and insensitive people |
-| **When It's Hard** | Tolerate frustration and learn to ask for help without shame |
+| **Calm** | Breathing and guided relaxation exercises |
 | **Circle of Trust** | Tell friend, companion and acquaintance apart, and recognize manipulation (including requests for money) |
 
 ---
@@ -205,7 +206,7 @@ From easier to harder:
 → **Module 1**: Routines, The House, My Schedule, Emergencies, Important Phone Numbers, My Details, The Shopping, The Shop, Healthy Food, I Tell the Doctor, My First-Aid Kit
 
 ### If you want to better understand emotions
-→ **Module 2**: How do I feel?, Calm, Among Friends, My Body Tells Me, This Is Me, When It's Hard, Circle of Trust
+→ **Module 2**: How do I feel?, Good Manners, When It's Hard, This Is Me, Circle of Trust, Among Friends, My Body Tells Me, Calm
 
 ### If you want to improve memory
 → **Module 3**: Pairs, What's missing?, Echoes, The Blocks

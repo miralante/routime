@@ -51,9 +51,9 @@ body { transition: background 0.5s ease; }
 #circuloRespiracion {
   position: absolute;
   left: 50%;
-  /* Centre the circle's vertical midpoint at ~40% from the top so it
-     expands upward and stays visually centred — never covers the text. */
-  top: 40%;
+  /* Centre the circle in the 220px band above the text (#pantallaRespiracion padding-top).
+     At full growth (1.8x, 216px) it stays inside that band and never covers the text. */
+  top: 110px;
   transform: translateX(-50%) translateY(-50%);
   width: 120px;
   height: 120px;

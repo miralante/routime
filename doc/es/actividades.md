@@ -43,12 +43,13 @@ Routime tiene **68 actividades** organizadas en **7 módulos** según el tipo de
 | Actividad | Descripción |
 |-----------|-------------|
 | **¿Cómo me siento?** | Aprende a identificar y nombrar las emociones básicas |
-| **Calma** | Ejercicios de respiración y relajación guiada |
+| **Buenos Modales** | Practica fórmulas de cortesía: gracias, por favor, buenos días, adiós, ceder el paso |
+| **Cuando Algo Me Cuesta** | Tolera la frustración y aprende a pedir ayuda sin vergüenza |
+| **Así Soy Yo** | Acepta cómo eres y responde ante la discapacidad, la discriminación y la gente insensible |
+| **Círculo de Confianza** | Amigo, compañero o conocido, y cómo reconocer la manipulación |
 | **Entre Amigos** | Resuelve situaciones sociales con amigos |
 | **Mi Cuerpo Me Avisa** | Aprende a notar las señales de tu cuerpo cuando sientes algo |
-| **Buenos Modales** | Practica fórmulas de cortesía: gracias, por favor, buenos días, adiós, ceder el paso |
-| **Así Soy Yo** | Acepta cómo eres y responde ante la discapacidad, la discriminación y la gente insensible |
-| **Cuando Algo Me Cuesta** | Tolera la frustración y aprende a pedir ayuda sin vergüenza |
+| **Calma** | Ejercicios de respiración y relajación guiada |
 | **Círculo de Confianza** | Distingue amigo, compañero y conocido, y reconoce la manipulación (incluida la petición de dinero) |
 
 ---
@@ -202,7 +203,7 @@ De más sencillas a más difíciles:
 → **Módulo 1**: Rutinas, La Casa, Mi agenda, Emergencias, Teléfonos Importantes, Mis Datos, La Compra, La Tienda, Comida Sana, Se lo Cuento al Médico, Mi Botiquín
 
 ### Si quieres entender mejor las emociones
-→ **Módulo 2**: ¿Cómo me siento?, Calma, Entre Amigos, Mi Cuerpo Me Avisa, Así Soy Yo, Cuando Algo Me Cuesta, Círculo de Confianza
+→ **Módulo 2**: ¿Cómo me siento?, Buenos Modales, Cuando Algo Me Cuesta, Así Soy Yo, Círculo de Confianza, Entre Amigos, Mi Cuerpo Me Avisa, Calma
 
 ### Si quieres mejorar la memoria
 → **Módulo 3**: Parejas, ¿Qué falta?, Ecos, Los Bloques
