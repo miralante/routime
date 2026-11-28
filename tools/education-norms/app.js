@@ -118,7 +118,7 @@
     backLink.href = '../../';
     backLink.className = 'back-link';
     backLink.setAttribute('data-i18n', 'core.back');
-    backLink.textContent = '\u2190 ' + App.i18n.t('core.back');
+    backLink.textContent = App.i18n.t('core.back');
     app.appendChild(backLink);
 
     var heading = document.createElement('h2');
