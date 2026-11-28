@@ -133,9 +133,13 @@
     button.classList.add('correcta');
     App.feedback.markCorrect(button, App.utils.$$('#options .btn-opcion'));
     App.feedback.success($('#feedback'));
+    /* The explanation stays until «Understood» (no timer); «Next» appears after it. */
     showExplanation(item.explicacion);
-    $('#nextButton').classList.remove('hidden');
-    $('#nextButton').focus();
+    App.feedback.waitAck($('#explanationWrap'), function () {
+      $('#explanationWrap').classList.add('hidden');
+      $('#nextButton').classList.remove('hidden');
+      $('#nextButton').focus();
+    });
   }
 
   function next() {

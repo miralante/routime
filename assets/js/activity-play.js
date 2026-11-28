@@ -187,6 +187,13 @@
       if (el.explanationWrap) el.explanationWrap.classList.remove('hidden');
     }
 
+    /* «Next» of a solved item; it is focused so the keyboard can carry on. */
+    function showNext() {
+      if (!el.btnNext) return;
+      el.btnNext.classList.remove('hidden');
+      el.btnNext.focus();
+    }
+
     function attempt(correct, info) {
       info = info || {};
       if (solved) return;
@@ -202,8 +209,17 @@
         roundHits += 1;
         save();
         paintStars();
-        showExplanation(info.explanation || '');
-        if (el.btnNext) { el.btnNext.classList.remove('hidden'); el.btnNext.focus(); }
+        /* The explanation of a right try stays on screen until «Understood» (no timer), so it can be read.
+           «Next» appears once it is acknowledged. Without an explanation «Next» shows at once. */
+        if (info.explanation && el.explanationWrap) {
+          showExplanation(info.explanation);
+          App.feedback.waitAck(el.explanationWrap, function () {
+            el.explanationWrap.classList.add('hidden');
+            showNext();
+          });
+        } else {
+          showNext();
+        }
         return;
       }
       /* A wrong try: encouragement, the hint, and the other answers wait for «Understood». */

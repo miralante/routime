@@ -188,9 +188,9 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 }
 
 .feedback.acierto { color: var(--color-acierto); }
-.feedback.a12px var(--espacio);
-  background: var(--color-superficie);
-  border: 2lanation of why an answer is right/wrong (quiz) ---- */
+.feedback.animo { color: var(--color-animo); }
+
+/* ---- Explanation of why an answer is right/wrong (quiz) ---- */
 .explicacion {
   max-width: 640px;
   margin: 0 auto;

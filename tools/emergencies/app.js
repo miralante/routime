@@ -367,7 +367,6 @@ $('#transferencia').textContent = '';
      dejar volver a intentar. */
   var stepsElevator = [];
   var idxA = 0;
-  var DELAY_A = App.utils.reducedMotion() ? 0 : 800;
 
   var elevatorTitleEl = $('#ascensorTitulo');
   var ascHistoriaEl = $('#ascensorHistoria');
@@ -420,6 +419,7 @@ $('#transferencia').textContent = '';
     row.appendChild(texto);
     ascHistoriaEl.appendChild(row);
     ascHistoriaEl.scrollTop = ascHistoriaEl.scrollHeight;
+    return row;
   }
 
   function nextStepA() {
@@ -436,10 +436,16 @@ $('#transferencia').textContent = '';
     var step = stepsElevator[idxA];
     idxA += 1;
     if (step.tipo === 'narracion') {
-      narracionA(step);
-      setTimeout(function () {
-        if (activityCurrent === 'ascensor') nextStepA();
-      }, DELAY_A);
+      var linea = narracionA(step);
+      /* No timer: the story lines of a run appear at once in the history. The last line of a run
+         waits for «Understood» before the next question. */
+      if (stepsElevator[idxA] && stepsElevator[idxA].tipo === 'narracion') {
+        nextStepA();
+      } else {
+        App.feedback.waitAck(linea, function () {
+          if (activityCurrent === 'ascensor') nextStepA();
+        });
+      }
     } else {
       paintQuestionA(step);
     }
