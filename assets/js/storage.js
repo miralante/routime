@@ -49,6 +49,33 @@
     return localStorage.getItem(PREFIJO + id);
   }
 
+  /* Eager sweep, once per page load: moves every activity's 'apptonomia:<id>'
+     to 'routime:<id>' (a value already there wins) and removes the legacy key.
+     Without it, a legacy key that nothing has read yet survives the settings
+     reset, because the reset only clears 'routime:*', and it comes back the
+     first time its activity is opened. The keys in CLAVES_NO_HERRAMIENTA are
+     not activity progress and are left alone. A legacy key is removed only
+     when its value is confirmed under the new key. */
+  function sweepLegacy() {
+    try {
+      var legacy = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf(PREFIJO_LEGACY) === 0) legacy.push(key);
+      }
+      legacy.forEach(function (key) {
+        var id = key.slice(PREFIJO_LEGACY.length);
+        if (!id || CLAVES_NO_HERRAMIENTA.indexOf(id) !== -1) return;
+        try {
+          var value = localStorage.getItem(key);
+          if (localStorage.getItem(PREFIJO + id) == null) localStorage.setItem(PREFIJO + id, value);
+          if (localStorage.getItem(PREFIJO + id) === value) localStorage.removeItem(key);
+        } catch (e) { /* tolerated: the legacy key stays readable */ }
+      });
+    } catch (e) { /* tolerated */ }
+  }
+  sweepLegacy();
+
   /* Applies right away the font-size preference saved in /preferencias/
      (rule: only once in the shared core, never per tool — storage.js
      is loaded in the landing and in every activity before anything is

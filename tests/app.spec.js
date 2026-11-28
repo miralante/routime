@@ -85,6 +85,25 @@ test('the settings drawer applies the font size and keeps it after a reload',
     expect(errors).toEqual([]);
   });
 
+test('the full reset also removes progress saved under the legacy prefix',
+  async ({ page }) => {
+    // A key saved before the rename, never read since: the reset must not bring it back.
+    await page.goto('./');
+    await page.evaluate(() => localStorage.setItem('apptonomia:atrapa', JSON.stringify({ stars: 3 })));
+    await page.reload();
+
+    await page.locator('.locale-settings-trigger').click();
+    await page.locator('[data-settings-reset]').click();
+    await Promise.all([page.waitForEvent('load'), page.locator('[data-settings-reset-yes]').click()]);
+
+    const left = await page.evaluate(() => ({
+      legacy: localStorage.getItem('apptonomia:atrapa'),
+      current: localStorage.getItem('routime:atrapa'),
+    }));
+    expect(left.legacy).toBeNull();
+    expect(left.current).toBeNull();
+  });
+
 test('resetting the person keeps the progress and clears the personal data',
   async ({ page }) => {
     // The saved state is planted before the page boots, the way a person who
