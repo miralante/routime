@@ -11,6 +11,8 @@
     desconocido: 'Remitente desconocido',
     tipoCorreo: 'Correo electrónico',
     tipoMensaje: 'Mensaje de texto',
+    correoDe: 'De:',
+    correoAsunto: 'Asunto:',
     chatPregunta: '¿Qué respondes?',
     reglaFinalTitulo: '⭐ Para recordar',
     volverAChats: 'Volver a los chats',

@@ -341,9 +341,10 @@ var DATA = {
           },
           {
             contacto: 'Desconocido',
-            tipo: 'mensaje',
+            tipo: 'correo',
             steps: [
-              { tipo: 'msg', text: 'Correo recibido: "Su Apple ID ha sido bloqueado. Haga clic en el enlace para verificar su identidad: appleid-security.net/verify"' },
+              { tipo: 'msg', text: 'Asunto: Su Apple ID ha sido bloqueado.' },
+              { tipo: 'msg', text: 'Haga clic en el enlace para verificar su identidad: appleid-security.net/verify' },
               { tipo: 'eleccion', options: [
                 { text: 'No introduzco la contraseña de mi Apple ID en un enlace de correo. Lo compruebo en la web oficial de Apple.', segura: true,
                   avisoSeguro: 'Apple no te pide verificar la contraseña por correo. Compruébalo en la web de Apple o en los ajustes de tu Apple ID en el móvil.' },
@@ -712,9 +713,10 @@ var DATA = {
           },
           {
             contacto: 'Unknown',
-            tipo: 'mensaje',
+            tipo: 'correo',
             steps: [
-              { tipo: 'msg', text: 'Email received: "Your Apple ID has been locked. Click to verify your identity: appleid-security.net/verify"' },
+              { tipo: 'msg', text: 'Subject: Your Apple ID has been locked.' },
+              { tipo: 'msg', text: 'Click to verify your identity: appleid-security.net/verify' },
               { tipo: 'eleccion', options: [
                 { text: 'I do not enter my Apple ID password in an email link. I check on the Apple website.', segura: true,
                   avisoSeguro: 'Apple does not ask you to verify passwords via email. Check on the Apple website or in your phone settings.' },

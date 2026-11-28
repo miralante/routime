@@ -33,6 +33,7 @@
   var attempts = 0;
   var despuesDeRespuesta = false; /* the next message follows a chosen answer */
   var ultimoRemitente = null;     /* who sent the last bubble (group chats show names) */
+  var correoActual = null;        /* email card being read; null when none is open */
   var NOMBRES_GRUPO = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
   /* A group has several people writing; a chat with one person does not. */
   function esGrupo(contacto) { return /(^|\s)(grupo|compañeros|chat de|amigos|equipo)\b/i.test(contacto); }
@@ -100,6 +101,24 @@
     });
   }
 
+  /* Text with web addresses: each address looks like a link (blue, underlined).
+     It opens nothing: the whole activity is a simulation. */
+  function escribirTexto(el, text) {
+    /* Not inside an email address (name@domain): those are not links. */
+    var re = /(?<![@\w.-])(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|net|org|online|ly|gl|io|es|uk)\b(?:\/[^\s.,;:!?)]*)?/gi;
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var enlace = document.createElement('span');
+      enlace.className = 'enlace';
+      enlace.textContent = m[0];
+      el.appendChild(enlace);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   /* ---------- Chat: burbujas ---------- */
   /* Chat bubble. In a group, the name and avatar show at the start of each run of messages from one person. */
   function burbuja(quien, text, remitente) {
@@ -123,7 +142,7 @@
     }
     var b = document.createElement('div');
     b.className = 'burbuja ' + quien;
-    b.textContent = text;
+    escribirTexto(b, text);
     columna.appendChild(b);
     row.appendChild(columna);
     if (quien === 'yo') {
@@ -191,6 +210,7 @@
     }
     partesMensaje(step.text).forEach(function (p) {
       if (p.tipo === 'contexto') contexto(p.text);
+      else if (scenario.tipo === 'correo') correoMensaje(p.text);
       else burbuja('ellos', p.text, siguienteRemitente());
     });
   }
@@ -198,22 +218,83 @@
   /* Context note: labelled and boxed, so it never reads as a message. */
   function contexto(text) {
     ultimoRemitente = null;
+    correoActual = null;
     var row = document.createElement('div');
     row.className = 'nota-contexto';
     var etiqueta = document.createElement('span');
     etiqueta.className = 'nota-etiqueta';
     etiqueta.textContent = App.i18n.t('etiquetaContexto');
     var cuerpo = document.createElement('span');
-    cuerpo.textContent = text;
+    escribirTexto(cuerpo, text);
     row.appendChild(etiqueta);
     row.appendChild(cuerpo);
     $('#chatMensajes').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });
   }
 
+  /* ---------- Correo: una tarjeta por correo ---------- */
+  /* In an email, each message is part of one card: the sender and the subject
+     fill its header; any other text is a paragraph of the body. */
+  var RE_DE = /^(De|From):\s*/i;
+  var RE_ASUNTO = /^(Asunto|Subject):\s*/i;
+
+  function correoPon(fila, valor) {
+    fila.lastChild.textContent = '';
+    escribirTexto(fila.lastChild, valor);
+    fila.hidden = false;
+  }
+
+  function correoFila(clase, etiqueta, valor) {
+    var f = document.createElement('p');
+    f.className = 'correo-fila ' + clase;
+    var e = document.createElement('span');
+    e.className = 'correo-etiqueta';
+    e.textContent = etiqueta;
+    f.appendChild(e);
+    f.appendChild(document.createElement('span'));
+    f.hidden = true;
+    if (valor) correoPon(f, valor);
+    return f;
+  }
+
+  /* Opens the card of the email being read, or returns the one already open. */
+  function correoAbrir() {
+    if (correoActual) return correoActual;
+    var card = document.createElement('article');
+    card.className = 'correo';
+    var cabecera = document.createElement('div');
+    cabecera.className = 'correo-cabecera';
+    var de = correoFila('de', App.i18n.t('correoDe'), scenario.contacto);
+    var asunto = correoFila('asunto', App.i18n.t('correoAsunto'), '');
+    var cuerpo = document.createElement('div');
+    cuerpo.className = 'correo-cuerpo';
+    cabecera.appendChild(de);
+    cabecera.appendChild(asunto);
+    card.appendChild(cabecera);
+    card.appendChild(cuerpo);
+    $('#chatMensajes').appendChild(card);
+    correoActual = { card: card, de: de, asunto: asunto, cuerpo: cuerpo };
+    return correoActual;
+  }
+
+  function correoMensaje(text) {
+    var c = correoAbrir();
+    if (RE_DE.test(text)) {
+      correoPon(c.de, text.replace(RE_DE, ''));
+    } else if (RE_ASUNTO.test(text)) {
+      correoPon(c.asunto, text.replace(RE_ASUNTO, ''));
+    } else {
+      var p = document.createElement('p');
+      escribirTexto(p, text);
+      c.cuerpo.appendChild(p);
+    }
+    c.card.scrollIntoView({ block: 'nearest' });
+  }
+
   /* Context separator: a dashed rule with a label, not a bubble. */
   function separador(text) {
     ultimoRemitente = null;
+    correoActual = null;
     var row = document.createElement('div');
     row.className = 'separador-contexto';
     var label = document.createElement('span');
@@ -246,6 +327,7 @@
     scenario.grupo = esGrupo(v.contacto);
     scenario.nombres = App.utils.shuffle(NOMBRES_GRUPO).slice(0, 3);
     scenario.emisor = 0;
+    correoActual = null;
     ultimoRemitente = null;
     $('#chatAlias').textContent = v.contacto;
     var tipo = types[v.tipo] || types.mensaje;
@@ -267,7 +349,8 @@
     var step = scenario.steps[idx];
     idx += 1;
     if (step.tipo === 'msg' || step.tipo === 'contexto') {
-      var escribe = step.tipo === 'msg' ? indicadorEscribiendo() : null;
+      /* An email arrives whole: no typing indicator, which is a chat thing. */
+      var escribe = step.tipo === 'msg' && scenario.tipo !== 'correo' ? indicadorEscribiendo() : null;
       setTimeout(function () {
         if (escribe) escribe.remove();
         if (!scenario) return;
@@ -305,8 +388,13 @@
       App.feedback.markCorrect(btn, $$('#chatOpciones .btn-opcion'));
       btn.classList.add('correcta');
       App.feedback.success($('#feedback'));
-      separador(App.i18n.t('separadorElegiste'));
-      burbuja('yo', op.text);
+      if (scenario.tipo === 'correo') {
+        /* An email has no reply bubble: the chosen answer goes in a rule. */
+        separador(App.i18n.t('separadorElegiste') + ': ' + op.text);
+      } else {
+        separador(App.i18n.t('separadorElegiste'));
+        burbuja('yo', op.text);
+      }
       despuesDeRespuesta = true;
       if (op.avisoSeguro) {
         $('#consejoSeguroTexto').textContent = op.avisoSeguro;

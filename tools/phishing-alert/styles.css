@@ -21,4 +21,15 @@
 .nota-segura { font-weight: 700; }
 .regla-final p { font-size: var(--texto-grande); font-weight: 700; }
 .norma p { flex: 1; font-weight: 700; }
+/* Enlaces: look like links (blue, underlined). They open nothing: it is a simulation. */
+.enlace { color: var(--mod-coordinacion); text-decoration: underline; overflow-wrap: anywhere; }
+/* Correo: one card per email (sender, subject, body), not chat bubbles. */
+.correo { background: var(--color-fondo); border: 2px solid var(--color-borde); border-radius: var(--radio); overflow: hidden; }
+.correo-cabecera { display: flex; flex-direction: column; gap: 4px; padding: var(--espacio-medio) var(--espacio); border-bottom: 2px solid var(--color-borde); }
+.correo-fila { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--texto-base); overflow-wrap: anywhere; }
+.correo-fila[hidden] { display: none; }
+.correo-etiqueta { font-weight: 800; color: var(--color-texto-secundario); }
+.correo-fila.asunto .correo-valor { font-weight: 800; }
+.correo-cuerpo { padding: var(--espacio); display: flex; flex-direction: column; gap: var(--espacio-medio); }
+.correo-cuerpo p { margin: 0; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .burbuja { max-width: 94%; } .chat-marco { min-height: 160px; } }

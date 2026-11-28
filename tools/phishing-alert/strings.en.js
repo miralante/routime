@@ -11,6 +11,8 @@
     desconocido: 'Unknown sender',
     tipoCorreo: 'Email',
     tipoMensaje: 'Text message',
+    correoDe: 'From:',
+    correoAsunto: 'Subject:',
     chatPregunta: 'What do you reply?',
     reglaFinalTitulo: '⭐ To remember',
     volverAChats: 'Back to chats',
