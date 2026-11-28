@@ -235,6 +235,18 @@
     nextStep();
   }
 
+  /* A message or context note stays on screen until «Entendido», so the person can read
+     it before the next one arrives. The button sits in its own zone at the end of the log. */
+  function esperarEntendido() {
+    var zona = document.createElement('div');
+    zona.className = 'chat-entendido';
+    $('#chatMensajes').appendChild(zona);
+    App.feedback.waitAck(zona, function () {
+      zona.remove();
+      nextStep();
+    });
+  }
+
   function nextStep() {
     if (!scenario) return;
     if (idx >= scenario.steps.length) {
@@ -253,7 +265,7 @@
           despuesDeRespuesta = false;
         }
         mostrarMensaje(step);
-        nextStep();
+        esperarEntendido();
       }, DELAY);
     } else if (step.tipo === 'eleccion') {
       paintChoice(step);

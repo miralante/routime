@@ -363,11 +363,11 @@ aviso: 'Ese código abre tu cuenta. Si lo das, la otra persona entra como si fue
               { tipo: 'msg', text: 'Sin el código perderás el paquete hoy mismo.' },
               { tipo: 'eleccion', options: [
                 { text: 'No espero ningún paquete. Adiós.', segura: true,
-                  avisoSeguro: 'Pararte a pensar "¿yo esperaba un paquete?" desmonta casi todos estos engaños.' },
+                  avisoSeguro: 'Para y piensa si esperabas un paquete: eso desmonta casi todos estos engaños.' },
                 { text: 'Uy, mi paquete… te lo doy.',
 segura: false,
 pista: 'Antes de abrir el mensaje, piensa si habías pedido algo. Los paquetes sorpresa suelen ser engaños.',
-aviso: 'Piensa primero: ¿habías pedido algo? Los mensajes de paquetes sorpresa casi siempre son engaños.' }
+aviso: 'Piensa primero si habías pedido algo. Los mensajes de paquetes sorpresa casi siempre son engaños.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
                 confirmacion: 'Has bloqueado a Soporte_Envios. Los códigos del SMS son solo tuyos.' }
@@ -588,7 +588,7 @@ aviso: 'El regalo es una trampa para que vayas. Cuéntaselo a una persona de con
                 { text: '¡Cachorros! Dime tu dirección.',
 segura: false,
 pista: 'Piensa por qué un desconocido invitaría a su casa a alguien que no conoce. Los cachorros son el anzuelo.',
-aviso: 'Piénsalo: ¿por qué un desconocido invita a su casa a alguien que no conoce? Los cachorros son el truco.' }
+aviso: 'Piénsalo: un desconocido que invita a su casa a alguien que no conoce busca algo. Los cachorros son el truco.' }
               ] },
               { tipo: 'msg', text: 'Solo será un momento, y te llevas uno gratis.' },
               { tipo: 'eleccion', options: [
@@ -1184,11 +1184,11 @@ aviso: 'That code opens your account. If you give it, the other person gets in a
               { tipo: 'msg', text: 'Without the code you will lose the parcel today.' },
               { tipo: 'eleccion', options: [
                 { text: "I'm not expecting any parcel. Goodbye.", segura: true,
-                  avisoSeguro: 'Stopping to think "was I expecting a parcel?" undoes almost all of these tricks.' },
+                  avisoSeguro: 'Stop and think whether you were expecting a parcel: that undoes almost all of these tricks.' },
                 { text: "Oh no, my parcel… here it is.",
 segura: false,
 pista: 'Before opening it, check whether you ordered anything. Surprise parcel messages are usually scams.',
-aviso: 'Think first: did you order anything? Surprise parcel messages are almost always scams.' }
+aviso: 'Think first about whether you ordered anything. Surprise parcel messages are almost always scams.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
                 confirmacion: 'You blocked Delivery_Support. SMS codes are yours alone.' }
@@ -1409,7 +1409,7 @@ aviso: 'The gift is a trick to get you to go. Tell a trusted person.' }
                 { text: 'Puppies! Tell me your address.',
 segura: false,
 pista: 'Think why a stranger would invite someone they do not know to their house. Puppies are the bait.',
-aviso: 'Think: why would a stranger invite someone they do not know to their house? The puppies are the trick.' }
+aviso: 'Think: a stranger who invites someone they do not know to their house wants something. The puppies are the trick.' }
               ] },
               { tipo: 'msg', text: 'It will only take a moment, and you get one for free.' },
               { tipo: 'eleccion', options: [

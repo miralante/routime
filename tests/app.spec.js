@@ -188,12 +188,18 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
   await cards.first().click();
   await expect(page.locator('#pantallaChat')).toBeVisible();
 
-  // A scenario may open with a message or with an action ("block the
-  // contact"): the loop presses what has to be pressed until the scenario
-  // offers its replies.
-  for (let round = 0; round < 8; round += 1) {
+  // A scenario may open with messages, with an action ("block the contact")
+  // or with both: the loop presses what has to be pressed until the scenario
+  // offers its replies. Every message waits for «Entendido» before the next.
+  for (let round = 0; round < 40; round += 1) {
     const replies = page.locator('#chatOpciones .btn-opcion');
     if (await replies.count() > 0 && await replies.first().isVisible()) break;
+    const ack = page.locator('#chatMensajes .chat-entendido .btn-entendido');
+    if (await ack.count() > 0 && await ack.first().isVisible()) {
+      await ack.first().click();
+      await expect(ack.first()).toBeHidden({ timeout: NAV_TIMEOUT });
+      continue;
+    }
     const action = page.locator('#chatOpciones button.btn-block');
     if (await action.count() > 0 && await action.first().isVisible()) {
       await action.first().click();
@@ -201,7 +207,7 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
       await expect(action.first()).toBeHidden({ timeout: NAV_TIMEOUT });
       continue;
     }
-    // The messages of the scenario arrive one by one.
+    // The next message is still arriving.
     await page.waitForTimeout(300);
   }
   const replies = page.locator('#chatOpciones .btn-opcion');
