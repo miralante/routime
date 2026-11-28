@@ -857,6 +857,24 @@ main.is-celebrating > :not(.celebration) {
 .tarjeta-chat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 140px; padding: var(--espacio); background: var(--color-superficie); border: 3px solid var(--color-borde); border-radius: var(--radio); box-shadow: var(--sombra); font-family: inherit; color: var(--color-texto); }
 .burbuja-row { display: flex; align-items: flex-end; width: 100%; animation: aparecer 0.3s ease; }
 .burbuja { max-width: 82%; padding: 12px 18px; border-radius: 18px; font-size: var(--texto-base); line-height: 1.4; }
+/* Context separator between messages: a dashed rule with a label, never a bubble. */
+.separador-contexto { display: flex; align-items: center; gap: 12px; width: 100%; font-size: var(--texto-pequeno); }
+.separador-contexto::before, .separador-contexto::after { content: ''; flex: 1; border-top: 2px dashed var(--color-borde); }
+.separador-texto { padding: 4px 14px; border: 2px solid var(--color-borde); border-radius: 999px; background: var(--color-fondo); color: var(--color-texto); font-weight: 700; text-align: center; }
+/* Context note: a labelled box that is not a message (no avatar, no tail, full width). */
+.nota-contexto { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; width: 100%; box-sizing: border-box; padding: 10px 14px; border: 2px dashed var(--color-borde); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); font-size: var(--texto-pequeno); line-height: 1.4; }
+.nota-etiqueta { font-weight: 800; white-space: nowrap; }
+/* Typing indicator shown before a message arrives. */
+.burbuja.escribiendo { font-weight: 800; letter-spacing: 0.2em; color: var(--color-texto); }
+/* Real-chat details: group sender name and avatar, and read ticks on the user's messages. */
+.burbuja-row.ellos { gap: 8px; }
+.burbuja-columna { display: flex; flex-direction: column; gap: 2px; max-width: 82%; min-width: 0; }
+.burbuja-columna .burbuja { max-width: 100%; }
+.burbuja-row.yo .burbuja-columna { align-items: flex-end; }
+.remitente { padding-left: 4px; font-size: var(--texto-pequeno); font-weight: 800; color: var(--color-texto); }
+.avatar-remitente { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-superficie); border: 2px solid var(--color-borde); font-weight: 800; color: var(--color-texto); }
+.avatar-remitente.vacio { visibility: hidden; }
+.estado { font-size: var(--texto-pequeno); font-weight: 800; color: var(--color-texto); padding-right: 4px; }
 .consejo { padding: var(--espacio); background: var(--color-animo-suave); border-radius: var(--radio); }
 .norma { display: flex; align-items: center; gap: var(--espacio); padding: var(--espacio); background: var(--color-superficie); border: 3px solid var(--color-borde); border-radius: var(--radio); }
 .row-caja { display: flex; align-items: center; gap: var(--espacio); }

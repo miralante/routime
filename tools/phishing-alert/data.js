@@ -148,7 +148,7 @@ var DATA = {
                   pista: '¿De verdad: un enlace de un desconocido puede tener virus o robar tus datos? ¡No hagas clic!',
                   aviso: 'Un enlace que envía un desconocido puede ser una trampa. No hagas clic y cuéntaselo a alguien de confianza.' }
               ] },
-              { tipo: 'msg', text: 'Ábrelo y verás la foto. ¡Mira ya!' },
+              { tipo: 'msg', text: 'Ábrelo y verás la foto 👀. ¡Mira ya!' },
               { tipo: 'eleccion', options: [
                 { text: 'No lo abro. Se lo cuento a mi familia o a alguien de confianza.', segura: true,
                   avisoSeguro: 'No abrirlo es lo correcto. Los enlaces de desconocidos pueden tener virus o llevar a webs falsas.' },
@@ -202,7 +202,7 @@ var DATA = {
                   pista: '¿De verdad: un amigo podría tener la cuenta robada? No bajes la guardia por ser de un amigo.',
                   aviso: 'Los estafadores roban cuentas. Incluso los enlaces de amigos hay que confirmarlos primero.' }
               ] },
-              { tipo: 'msg', text: '¡Ábrelo ya! ¡Hoy es el último día!' },
+              { tipo: 'msg', text: '¡Ábrelo ya! ⏳ ¡Hoy es el último día!' },
               { tipo: 'eleccion', options: [
                 { text: 'Llamo a mi amigo para confirmar que es verdad.', segura: true,
                   avisoSeguro: 'Llamar para confirmar es el método más seguro. Si tu amigo dice que no lo envió, no hagas clic.' },
@@ -264,7 +264,7 @@ var DATA = {
                   pista: '¿De verdad: el gancho es la forma habitual de los estafadores de propagar virus? ¡No dejes que la curiosidad te gane!',
                   aviso: 'El gancho de fotos de famosos es una forma habitual de propagar virus. La curiosidad se usa en tu contra.' }
               ] },
-              { tipo: 'msg', text: '¡Míralo ya! ¡Descarga por tiempo limitado! ¡Fotos privadas de famosos!' },
+              { tipo: 'msg', text: '¡Míralo ya! 🔥 ¡Descarga por tiempo limitado! ¡Fotos privadas de famosos!' },
               { tipo: 'eleccion', options: [
                 { text: 'Esto usa mi curiosidad para engañarme. No lo abro de ninguna manera.', segura: true,
                   avisoSeguro: 'Los títulos tentadores son la forma en que los estafadores hacen perder el juicio. Borrar el correo es lo más seguro.' },
@@ -519,7 +519,7 @@ var DATA = {
                   pista: 'Links from strangers can contain viruses or steal personal information. Do not click!',
                   aviso: 'A stranger sending you a link is a trap. Do not click. Tell a trusted person.' }
               ] },
-              { tipo: 'msg', text: 'Open this link to see the photo. Come look now!' },
+              { tipo: 'msg', text: 'Open this link to see the photo 👀. Come look now!' },
               { tipo: 'eleccion', options: [
                 { text: 'I do not open it. I tell a trusted person.', segura: true,
                   avisoSeguro: 'Not opening it is correct. Links from strangers can contain viruses or lead to fake websites.' },
@@ -546,7 +546,7 @@ var DATA = {
                   pista: 'Delivery companies do not send links via text message. Think before you click.',
                   aviso: 'Delivery companies do not send links this way. This is a click-bait trap.' }
               ] },
-              { tipo: 'msg', text: 'Only 24 hours left to claim your package! Click here: tinyurl.com/paq-pending' },
+              { tipo: 'msg', text: 'Only 24 hours left to claim your package ⏳! Click here: tinyurl.com/paq-pending' },
               { tipo: 'eleccion', options: [
                 { text: 'This is pushing me to act. It must be a scam. I tell a trusted person.', segura: true,
                   avisoSeguro: 'Creating urgency is a common scam tactic. Delivery companies do not pressure you like this.' },
@@ -573,7 +573,7 @@ var DATA = {
                   pista: 'Scammers can hack friends accounts. Do not let your guard down just because a friend sent it.',
                   aviso: 'Scammers can take over friends accounts. Even friend links need verification.' }
               ] },
-              { tipo: 'msg', text: 'Click fast! Today is the last day!' },
+              { tipo: 'msg', text: 'Click fast! ⏳ Today is the last day!' },
               { tipo: 'eleccion', options: [
                 { text: 'I call my friend to confirm it is really them.', segura: true,
                   avisoSeguro: 'Calling to confirm is the safest method. If your friend did not send it, do not click.' },
@@ -635,7 +635,7 @@ var DATA = {
                   pista: 'Bait content is how scammers spread viruses. Do not let curiosity take over!',
                   aviso: 'Celebrity photo bait is a common virus tactic. Curiosity will be used against you.' }
               ] },
-              { tipo: 'msg', text: 'View now! Limited time download! Celebrity private photos!' },
+              { tipo: 'msg', text: 'View now! 🔥 Limited time download! Celebrity private photos!' },
               { tipo: 'eleccion', options: [
                 { text: 'This is using my curiosity against me. I definitely do not open it.', segura: true,
                   avisoSeguro: 'Tempting titles are how scammers make people lose judgment. Deleting the email is the safest move.' },

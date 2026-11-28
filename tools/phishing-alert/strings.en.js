@@ -14,6 +14,10 @@
     chatPregunta: 'What do you reply?',
     reglaFinalTitulo: '⭐ To remember',
     volverAChats: 'Back to chats',
-    chatSuperado: 'Well done! You identified the trap.'
+    chatSuperado: 'Well done! You identified the trap.',
+    separadorElegiste: 'You chose this answer',
+    separadorDespues: 'After your answer',
+    etiquetaContexto: 'ℹ️ Context',
+    escribiendo: 'Typing…'
   }, 'en');
 })();

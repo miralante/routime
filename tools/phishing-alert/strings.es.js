@@ -14,6 +14,10 @@
     chatPregunta: '¿Qué respondes?',
     reglaFinalTitulo: '⭐ Para recordar',
     volverAChats: 'Volver a los chats',
-    chatSuperado: '¡Bien hecho! Has identificado la trampa.'
+    chatSuperado: '¡Bien hecho! Has identificado la trampa.',
+    separadorElegiste: 'Elegiste esta respuesta',
+    separadorDespues: 'Después de tu respuesta',
+    etiquetaContexto: 'ℹ️ Contexto',
+    escribiendo: 'Escribiendo…'
   }, 'es');
 })();

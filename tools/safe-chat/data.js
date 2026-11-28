@@ -39,8 +39,8 @@ const DATA = {
           {
             contacto: 'Leo_23',
             steps: [
-              { tipo: 'msg', text: 'Hola. Jugamos ayer al juego de coches. ¿Te acuerdas de mí?' },
-              { tipo: 'msg', text: 'Me caes muy bien. ¿Me mandas una foto tuya?' },
+              { tipo: 'msg', text: 'Hola 👋. Jugamos ayer al juego de coches. ¿Te acuerdas de mí?' },
+              { tipo: 'msg', text: 'Me caes muy bien 😊. ¿Me mandas una foto tuya?' },
               { tipo: 'eleccion', options: [
                 { text: 'No. No te conozco.', segura: true,
                   avisoSeguro: 'No conoces a esta persona de verdad. Decir que no protege tus fotos.' },
@@ -49,7 +49,7 @@ segura: false,
 pista: 'Cuidado. ¿Sabes quién es esta persona de verdad?',
 aviso: 'Cuidado. No sabes quién es esta persona de verdad. Tus fotos son tuyas. No las envíes.' }
               ] },
-              { tipo: 'msg', text: 'Venga, porfa. Pensaba que éramos amigos. Los amigos se mandan fotos.' },
+              { tipo: 'msg', text: 'Venga, porfa 🥺. Pensaba que éramos amigos. Los amigos se mandan fotos.' },
               { tipo: 'eleccion', options: [
                 { text: 'Los amigos de verdad no piden fotos así. No.', segura: true,
                   avisoSeguro: 'Un amigo de verdad no te pide fotos con excusas ni te presiona así.' },
@@ -58,7 +58,7 @@ segura: false,
 pista: '¿De verdad: esta persona quiere que te sientas mal para conseguir tu foto?',
 aviso: 'Esta persona quiere que te sientas mal para conseguir tu foto. Eso es una trampa.' }
               ] },
-              { tipo: 'msg', text: 'Pues si no me la mandas, dejo de hablarte.' },
+              { tipo: 'msg', text: 'Pues si no me la mandas, dejo de hablarte 😒.' },
               { tipo: 'eleccion', options: [
                 { text: 'Adiós. Se lo voy a contar a una persona de confianza y pedir ayuda.', segura: true,
                   avisoSeguro: 'Que alguien deje de hablarte por no mandar una foto no es un problema tuyo. Contarlo ayuda.' },
@@ -103,7 +103,7 @@ aviso: 'No tienes que demostrar nada mandando fotos. Quien te presiona así no e
             contacto: 'Vera_Directo',
             steps: [
               { tipo: 'msg', text: '¡Hola! ¿Hacemos una videollamada ahora mismo?' },
-              { tipo: 'msg', text: 'Enciende la cámara, quiero verte.' },
+              { tipo: 'msg', text: 'Enciende la cámara 📹, quiero verte.' },
               { tipo: 'eleccion', options: [
                 { text: 'No enciendo la cámara con gente que no conozco.', segura: true,
                   avisoSeguro: 'La cámara enseña tu cara y tu casa. Con desconocidos, siempre apagada.' },
@@ -112,7 +112,7 @@ segura: false,
 pista: '¿De verdad: un momento basta para grabar tu imagen. Con desconocidos, la cámara siempre apagada?',
 aviso: 'Un momento basta para grabar tu imagen. Con desconocidos, la cámara siempre apagada.' }
               ] },
-              { tipo: 'msg', text: 'Solo será un segundo. Nadie se va a enterar.' },
+              { tipo: 'msg', text: 'Solo será un segundo 🤫. Nadie se va a enterar.' },
               { tipo: 'eleccion', options: [
                 { text: 'He dicho que no. Se lo voy a contar a una persona de confianza.', segura: true,
                   avisoSeguro: '"Nadie se va a enterar" es justo lo que dice quien quiere que hagas algo malo. Contarlo protege.' },
@@ -199,7 +199,7 @@ aviso: 'Callar no te protege, solo protege a quien chantajea. Una persona de con
           {
             contacto: 'Marta_Fan',
             steps: [
-              { tipo: 'msg', text: '¡Hola! Me encanta tu foto de perfil. ¿Cómo te llamas de verdad?' },
+              { tipo: 'msg', text: '¡Hola! Me encanta tu foto de perfil 😍. ¿Cómo te llamas de verdad?' },
               { tipo: 'eleccion', options: [
                 { text: 'Prefiero no decirlo.', segura: true,
                   avisoSeguro: 'No hace falta decir tu nombre completo a alguien que no conoces.' },
@@ -333,7 +333,7 @@ segura: false,
 pista: '¿De verdad: nadie regala nada a cambio de los números de una tarjeta?',
 aviso: 'Nadie regala nada a cambio de los números de una tarjeta. Es un engaño para quitar dinero.' }
               ] },
-              { tipo: 'msg', text: '¡Date prisa! El premio se acaba en 5 minutos.' },
+              { tipo: 'msg', text: '¡Date prisa! ⏰ El premio se acaba en 5 minutos.' },
               { tipo: 'eleccion', options: [
                 { text: 'No me des prisa. No te voy a dar nada.', segura: true,
                   avisoSeguro: 'Meter prisa es una técnica para que no pienses. Parar y no darte prisa es lo seguro.' },
@@ -758,7 +758,7 @@ aviso: 'Cuando alguien no quiere que preguntes, es porque preguntando se descubr
           {
             contacto: 'Numero_Nuevo',
             steps: [
-              { tipo: 'msg', text: '¡Hola! Soy tu primo. Este es mi número nuevo, el otro se me rompió.' },
+              { tipo: 'msg', text: '¡Hola! Soy tu primo 👋. Este es mi número nuevo 📱, el otro se me rompió.' },
               { tipo: 'msg', text: 'Necesito que me pases dinero urgente. Luego te explico.' },
               { tipo: 'eleccion', options: [
                 { text: 'Voy a llamar a mi primo a su número de siempre para comprobarlo.', segura: true,
@@ -863,8 +863,8 @@ aviso: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos d
           {
             contacto: 'Jamie_23',
             steps: [
-              { tipo: 'msg', text: 'Hi. We played the car game yesterday. Do you remember me?' },
-              { tipo: 'msg', text: 'I like you a lot. Can you send me a photo of yourself?' },
+              { tipo: 'msg', text: 'Hi 👋. We played the car game yesterday. Do you remember me?' },
+              { tipo: 'msg', text: 'I like you a lot 😊. Can you send me a photo of yourself?' },
               { tipo: 'eleccion', options: [
                 { text: "No. I don't know you.", segura: true,
                   avisoSeguro: "You don't really know this person. Saying no keeps your photos safe." },
@@ -925,7 +925,7 @@ aviso: 'You do not have to prove anything by sending photos. Someone who pressur
             contacto: 'Vera_Live',
             steps: [
               { tipo: 'msg', text: 'Hi! Shall we do a video call right now?' },
-              { tipo: 'msg', text: 'Turn on your camera, I want to see you.' },
+              { tipo: 'msg', text: 'Turn on your camera 📹, I want to see you.' },
               { tipo: 'eleccion', options: [
                 { text: "I don't turn on my camera with people I don't know.", segura: true,
                   avisoSeguro: 'The camera shows your face and your home. With strangers, always off.' },
@@ -1154,7 +1154,7 @@ segura: false,
 pista: 'Does anyone give away a prize in exchange for card numbers?',
 aviso: 'Nobody gives away a prize in exchange for card numbers. It is a trick to take money.' }
               ] },
-              { tipo: 'msg', text: 'Hurry! The prize ends in 5 minutes.' },
+              { tipo: 'msg', text: 'Hurry! ⏰ The prize ends in 5 minutes.' },
               { tipo: 'eleccion', options: [
                 { text: "Don't rush me. I'm not giving you anything.", segura: true,
                   avisoSeguro: 'Rushing you is a trick to stop you thinking. Stopping and not rushing is the safe choice.' },
@@ -1579,7 +1579,7 @@ aviso: 'When someone does not want you to ask, it is because asking uncovers the
           {
             contacto: 'New_Number',
             steps: [
-              { tipo: 'msg', text: 'Hi! It is your cousin. This is my new number, the old one broke.' },
+              { tipo: 'msg', text: 'Hi! 👋 It is your cousin. This is my new number 📱, the old one broke.' },
               { tipo: 'msg', text: 'I need you to send me money urgently. I will explain later.' },
               { tipo: 'eleccion', options: [
                 { text: "I'll call my cousin on their usual number to check.", segura: true,

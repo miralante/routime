@@ -7,6 +7,8 @@ App.i18n.register({
   "explicacionCorrecta": "✅ Muy bien. Esa es la opción más segura.",
   "explicacionIncorrectaA": "La opción más segura es: ",
   "pista": "🤔 Vuelve a leer la situación y piensa qué puede pasar.",
+  "postCuenta": "Tu cuenta",
+  "postAhora": "ahora · 🌐",
   "roundComplete": "¡Ronda completada!",
   "roundSummary": "Has acertado {hits} de {total} situaciones.",
 }, 'es');

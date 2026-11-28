@@ -46,8 +46,8 @@ const DATA = {
             contacto: 'Grupo 5ºB',
             relacion: 'Grupo de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Alguien del grupo escribe: "Eres tonto, no sabes hacer nada bien."' },
-              { tipo: 'msg', text: 'Otro compañero se ríe y escribe: "Jajaja, es verdad."' },
+              { tipo: 'msg', text: 'Alguien del grupo escribe: "Eres tonto 🙄, no sabes hacer nada bien."' },
+              { tipo: 'msg', text: 'Otro compañero se ríe y escribe: "Jajaja 😂 es verdad."' },
               { tipo: 'eleccion', options: [
                 { text: 'No contesto. Se lo voy a contar a una persona de confianza y pedir ayuda.', segura: true,
                   avisoSeguro: 'Contárselo a una persona de confianza es lo mejor. Los insultos repetidos son acoso, no es tu culpa.' },
@@ -56,7 +56,7 @@ segura: false,
 pista: '¿Devolver el insulto hará que pare, y puede empeorar las cosas?',
 aviso: 'Devolver el insulto no hace que pare, y puede empeorar las cosas. Mejor cuéntaselo a una persona de confianza.' }
               ] },
-              { tipo: 'msg', text: 'El grupo sigue escribiendo cosas feas sobre ti, día tras día.' },
+              { tipo: 'contexto', text: 'El grupo sigue escribiendo cosas feas sobre ti, día tras día.' },
               { tipo: 'eleccion', options: [
                 { text: 'Guardo los mensajes (una captura de pantalla) y se los enseño a una persona de confianza.', segura: true,
                   avisoSeguro: 'Guardar las pruebas ayuda a que la persona de confianza entienda lo que pasa y pueda ayudarte mejor.' },
@@ -74,7 +74,7 @@ aviso: 'Borrarlo no hace que pare. Es mejor guardarlo y contarlo, para que una p
             contacto: 'Compañeros del taller',
             relacion: 'Compañeros de tu taller',
             steps: [
-              { tipo: 'msg', text: 'En el grupo del taller alguien escribe: "Ya llegó el lento. ¿Hoy también vas a tardar mil horas?"' },
+              { tipo: 'msg', text: 'En el grupo del taller alguien escribe: "Ya llegó el lento 🐢. ¿Hoy también vas a tardar mil horas?"' },
               { tipo: 'eleccion', options: [
                 { text: 'No respondo al mote. Se lo voy a contar a una persona de confianza y pedir ayuda.', segura: true,
                   avisoSeguro: 'Un mote que hace daño y se repite no es una broma: es acoso. Contarlo es lo correcto.' },
@@ -83,7 +83,7 @@ segura: false,
 pista: '¿Responder con otro mote alarga la pelea y no arregla nada?',
 aviso: 'Responder con otro mote alarga la pelea y no arregla nada. Mejor cuéntaselo a alguien de confianza.' }
               ] },
-              { tipo: 'msg', text: 'Cada día te llaman por ese mote, aunque ya has pedido que paren.' },
+              { tipo: 'contexto', text: 'Cada día te llaman por ese mote, aunque ya has pedido que paren.' },
               { tipo: 'eleccion', options: [
                 { text: 'Guardo los mensajes y se los enseño al encargado o a una persona de confianza.', segura: true,
                   avisoSeguro: 'Cuando pides que paren y no paran, toca contarlo con pruebas. El encargado está para ayudarte.' },
@@ -101,8 +101,8 @@ aviso: 'Dejar de mirar el grupo te aísla del trabajo, y la burla sigue. Contarl
             contacto: 'Chat de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Escribes un mensaje en el grupo y alguien contesta: "Jajaja mirad cómo escribe, no sabe ni hacer una frase."' },
-              { tipo: 'msg', text: 'Copian tu mensaje y lo repiten varias veces con risas.' },
+              { tipo: 'msg', text: 'Escribes un mensaje en el grupo y alguien contesta: "Jajaja mirad cómo escribe 😂, no sabe ni hacer una frase."' },
+              { tipo: 'contexto', text: 'Copian tu mensaje y lo repiten varias veces con risas.' },
               { tipo: 'eleccion', options: [
                 { text: 'No contesto a la burla y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Reírse de cómo escribe alguien es acoso. Cada persona aprende a su ritmo, y eso está bien.' },
@@ -111,7 +111,7 @@ segura: false,
 pista: '¿De verdad: dejar de hablar por miedo a la burla te quita tu sitio?',
 aviso: 'Dejar de hablar por miedo a la burla te quita tu sitio. El problema es de quien se burla, no tuyo.' }
               ] },
-              { tipo: 'msg', text: 'Al día siguiente siguen con lo mismo cada vez que escribes.' },
+              { tipo: 'contexto', text: 'Al día siguiente siguen con lo mismo cada vez que escribes.' },
               { tipo: 'eleccion', options: [
                 { text: 'Escribo con calma que no está bien reírse, y lo cuento con capturas.', segura: true,
                   avisoSeguro: 'Decirlo con calma y contarlo con pruebas es la mejor combinación. No estás solo con esto.' },
@@ -173,7 +173,7 @@ segura: false,
 pista: '¿Excluir a otra persona arregla que te hayan excluido a ti?',
 aviso: 'Excluir a otra persona no arregla que te hayan excluido a ti. Mejor cuéntaselo a una persona de confianza.' }
               ] },
-              { tipo: 'msg', text: 'Un compañero te escribe directamente: "Nadie te quiere en el grupo, mejor no insistas."' },
+              { tipo: 'msg', text: 'Un compañero te escribe directamente: "Nadie te quiere en el grupo, mejor no insistas 😒."' },
               { tipo: 'eleccion', options: [
                 { text: 'Le respondo con calma que eso no está bien, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Puedes responder con calma y también contarlo. Las dos cosas ayudan a que la situación mejore.' },
@@ -191,7 +191,7 @@ aviso: 'No tienes que rogar para que te traten bien. Cuéntaselo a alguien de co
             contacto: 'Grupo Cumple',
             relacion: 'Amigas de tu clase',
             steps: [
-              { tipo: 'msg', text: 'En el grupo hablan de un cumpleaños: "Vamos todas el sábado. Bueno, todas menos una… ya sabéis quién. 😏"' },
+              { tipo: 'msg', text: 'En el grupo hablan de un cumpleaños: "Vamos todas el sábado a la fiesta de Sara 🎂. Bueno, todas menos una… ya sabéis quién 😏"' },
               { tipo: 'eleccion', options: [
                 { text: 'Me duele. Se lo voy a contar a una persona de confianza y pedir ayuda.', segura: true,
                   avisoSeguro: 'Dejarte fuera a propósito y con burla no es un despiste: es exclusión. Contarlo ayuda.' },
@@ -218,7 +218,7 @@ aviso: 'Responder con desprecio alarga la pelea. Contarlo a una persona de confi
             contacto: 'Compañeros del taller',
             relacion: 'Compañeros de tu taller',
             steps: [
-              { tipo: 'msg', text: 'Descubres que hay un grupo del taller donde avisan de los descansos y los planes… y nunca te han metido.' },
+              { tipo: 'contexto', text: 'Descubres que hay un grupo del taller donde avisan de los descansos y los planes… y nunca te han metido.' },
               { tipo: 'eleccion', options: [
                 { text: 'Pregunto con calma por qué no estoy, y se lo cuento al encargado.', segura: true,
                   avisoSeguro: 'Preguntar con calma está bien, y el encargado debe saber que te dejan fuera de los avisos del trabajo.' },
@@ -254,7 +254,7 @@ segura: false,
 pista: 'Si te echan a propósito, ¿insistir en silencio lo arregla?',
 aviso: 'Si te echan a propósito, insistir en silencio no lo arregla. Cuéntaselo a alguien.' }
               ] },
-              { tipo: 'msg', text: 'En clase se ríen: "¿Qué pasa, que no sabes ni entrar a la partida?"' },
+              { tipo: 'msg', text: 'En clase se ríen: "¿Qué pasa, que no sabes ni entrar a la partida? 😂"' },
               { tipo: 'eleccion', options: [
                 { text: 'Respondo con calma que sé lo que hacen, y lo cuento.', segura: true,
                   avisoSeguro: 'Nombrar lo que hacen, con calma y sin pelear, les quita el juego. Y contarlo lo para.' },
@@ -280,8 +280,8 @@ aviso: 'Aguantar en silencio no hace que pare. Mereces jugar como todos los dem�
             contacto: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Una compañera escribe: "He oído que hizo algo horrible, ¿os lo cuento?"' },
-              { tipo: 'msg', text: 'Varios compañeros responden: "¡Cuéntalo! ¡Cuéntalo!"' },
+              { tipo: 'msg', text: 'Una compañera escribe: "He oído que hizo algo horrible 😱. ¿Os lo cuento?"' },
+              { tipo: 'msg', text: 'Varios compañeros responden: "¡Cuéntalo! ¡Cuéntalo! 👀"' },
               { tipo: 'eleccion', options: [
                 { text: 'Escribo con calma que eso no es verdad, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Está bien aclarar la verdad con calma. Y contarlo a una persona de confianza ayuda a que pare.' },
@@ -290,7 +290,7 @@ segura: false,
 pista: 'Contar mentiras de otra persona, ¿soluciona algo o hace más daño?',
 aviso: 'Contar mentiras de otra persona no soluciona nada, y hace más daño. Mejor cuéntaselo a una persona de confianza.' }
               ] },
-              { tipo: 'msg', text: 'El rumor sigue circulando y algunos compañeros te miran raro.' },
+              { tipo: 'contexto', text: 'El rumor sigue circulando y algunos compañeros te miran raro.' },
               { tipo: 'eleccion', options: [
                 { text: 'Se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Un rumor que se extiende necesita la ayuda de una persona de confianza para pararlo bien.' },
@@ -308,7 +308,7 @@ aviso: 'Evitar ir a clase no resuelve el problema. Una persona de confianza pued
             contacto: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Alguien escribe en el grupo: "¿Sabéis a quién le gusta? ¡Voy a decirlo para que se ría todo el mundo!"' },
+              { tipo: 'msg', text: 'Alguien escribe en el grupo: "Chicos, ¿sabéis quién está colado por alguien de clase? 👀 ¡Lo digo yo para que se rían todos! 😂"' },
               { tipo: 'eleccion', options: [
                 { text: 'Escribo que eso es privado, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Tus sentimientos son tuyos. Airearlos para reírse es una forma de acoso.' },
@@ -317,7 +317,7 @@ segura: false,
 pista: '¿De verdad: pasarle el foco a otro le hace a él el mismo daño?',
 aviso: 'Pasarle el foco a otro le hace a él el mismo daño. Mejor contarlo a una persona de confianza.' }
               ] },
-              { tipo: 'msg', text: 'Empiezan a escribir tu nombre con corazones y risas por todo el grupo.' },
+              { tipo: 'contexto', text: 'Empiezan a escribir tu nombre con corazones y risas por todo el grupo.' },
               { tipo: 'eleccion', options: [
                 { text: 'No respondo a las risas y lo cuento con capturas.', segura: true,
                   avisoSeguro: 'Sin tu reacción, la "gracia" se les acaba antes. Y las capturas ayudan a la persona de confianza a actuar.' },
@@ -335,7 +335,7 @@ aviso: 'Salir sin contarlo te deja fuera de tu grupo y el problema sigue. Contar
             contacto: 'Antiguo amigo',
             relacion: 'Un amigo de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Le contaste un secreto a un amigo. Hoy ves que lo ha contado en el grupo grande, con risas.' },
+              { tipo: 'contexto', text: 'Le contaste un secreto a un amigo. Hoy ves que lo ha contado en el grupo grande, con risas.' },
               { tipo: 'eleccion', options: [
                 { text: 'Le digo con calma que eso me ha dolido, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Decir cómo te sientes está bien, y una persona de confianza puede ayudar a que el secreto deje de circular.' },
@@ -362,8 +362,8 @@ aviso: 'Proteger a quien te ha hecho daño no te protege a ti. Cuéntaselo a una
             contacto: 'Grupo 6ºA',
             relacion: 'Compañeros de otra clase',
             steps: [
-              { tipo: 'msg', text: 'En un grupo escriben: "Fue él quien rompió la ventana del gimnasio. Mañana se lo decimos al profe."' },
-              { tipo: 'msg', text: 'Tú ni siquiera estabas allí ese día.' },
+              { tipo: 'msg', text: 'En un grupo escriben: "Fue él quien rompió la ventana del gimnasio 🪟. Mañana se lo decimos al profe."' },
+              { tipo: 'contexto', text: 'Tú ni siquiera estabas allí ese día.' },
               { tipo: 'eleccion', options: [
                 { text: 'Me adelanto: se lo cuento yo primero a una persona de confianza, con la verdad.', segura: true,
                   avisoSeguro: 'Adelantarte a contar la verdad es la mejor defensa contra una acusación falsa.' },
@@ -398,8 +398,8 @@ aviso: 'Aceptar una culpa que no es tuya no te dará paz: pedirán más. La verd
             contacto: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Alguien comparte una foto tuya en la que sales mal, y escribe: "Mirad qué cara jajaja."' },
-              { tipo: 'msg', text: 'Varios compañeros ponen emoticonos de risa.' },
+              { tipo: 'msg', text: 'Alguien comparte una foto tuya en la que sales mal, y escribe: "Mirad qué cara 😂😂"' },
+              { tipo: 'contexto', text: 'Varios compañeros ponen emoticonos de risa.' },
               { tipo: 'eleccion', options: [
                 { text: 'Pido que la borren, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Puedes pedir que la borren y también contarlo a una persona de confianza. Reírse así de una foto tuya no está bien.' },
@@ -408,7 +408,7 @@ segura: false,
 pista: '¿Hacer lo mismo soluciona algo o hace más daño?',
 aviso: 'Hacer lo mismo no soluciona nada y hace más daño. Mejor cuéntaselo a una persona de confianza.' }
               ] },
-              { tipo: 'msg', text: 'La foto se sigue compartiendo con más gente.' },
+              { tipo: 'contexto', text: 'La foto se sigue compartiendo con más gente.' },
               { tipo: 'eleccion', options: [
                 { text: 'Guardo el mensaje y se lo enseño a una persona de confianza.', segura: true,
                   avisoSeguro: 'Guardar lo que ha pasado ayuda a que la persona de confianza pueda actuar mejor.' },
@@ -426,7 +426,7 @@ aviso: 'No tienes que desaparecer tú. Una persona de confianza puede ayudar a q
             contacto: 'Grupo del comedor',
             relacion: 'Compañeros de tu cole',
             steps: [
-              { tipo: 'msg', text: 'Alguien te hizo una foto en el comedor sin que te dieras cuenta, comiendo con la boca llena.' },
+              { tipo: 'contexto', text: 'Alguien te hizo una foto en el comedor sin que te dieras cuenta, comiendo con la boca llena.' },
               { tipo: 'msg', text: 'La ha mandado al grupo: "Mirad el hambre que tenía. 😂"' },
               { tipo: 'eleccion', options: [
                 { text: 'Escribo que no di permiso para esa foto, y lo cuento.', segura: true,
@@ -436,7 +436,7 @@ segura: false,
 pista: '¿De verdad: hacer lo mismo multiplica el problema. Mejor pedir que la borren y contarlo?',
 aviso: 'Hacer lo mismo multiplica el problema. Mejor pedir que la borren y contarlo.' }
               ] },
-              { tipo: 'msg', text: 'Alguien la convierte en un montaje y la vuelve a mandar.' },
+              { tipo: 'contexto', text: 'Alguien la convierte en un montaje y la vuelve a mandar.' },
               { tipo: 'eleccion', options: [
                 { text: 'Guardo el montaje como prueba y se lo enseño a una persona de confianza hoy.', segura: true,
                   avisoSeguro: 'Cada reenvío es una prueba más. Una persona de confianza puede pedir que se borre todo y hablar con quien lo hizo.' },
@@ -454,7 +454,7 @@ aviso: 'Pedirlo tú solo a cada uno es agotador y no suele funcionar. Una person
             contacto: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Han hecho un sticker con tu cara y lo usan en el grupo para burlarse cada día.' },
+              { tipo: 'contexto', text: 'Han hecho un sticker con tu cara y lo usan en el grupo para burlarse cada día.' },
               { tipo: 'eleccion', options: [
                 { text: 'Pido que dejen de usarlo, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Un montaje con tu cara para burlarse es acoso, aunque parezca "solo un sticker". Contarlo ayuda.' },
@@ -508,7 +508,7 @@ aviso: 'Ceder a la insistencia hace daño a otra persona. Decir que no ya es ayu
             contacto: 'Grupo del cole',
             relacion: 'Compañeros de tu cole',
             steps: [
-              { tipo: 'msg', text: '"Mándanos una foto tuya poniendo caras raras, es para un meme del grupo. Todos lo han hecho."' },
+              { tipo: 'msg', text: '"Mándanos una foto tuya con caras raras 📸, es para un meme del grupo. Todos lo han hecho."' },
               { tipo: 'eleccion', options: [
                 { text: 'No mando fotos para memes. Luego no se pueden recuperar.', segura: true,
                   avisoSeguro: 'Una foto "graciosa" tuya puede acabar donde no imaginas. Una vez enviada, ya no la controlas tú.' },
@@ -543,7 +543,7 @@ aviso: 'Esa "una tonta" puede reaparecer dentro de años. Las fotos enviadas no 
             contacto: 'Compañero de clase',
             relacion: 'Un compañero de tu clase',
             steps: [
-              { tipo: 'msg', text: '"Mañana en el patio vas a ver lo que te espera."' },
+              { tipo: 'msg', text: '"Mañana en el patio vas a ver lo que te espera 😠."' },
               { tipo: 'eleccion', options: [
                 { text: 'Se lo cuento enseguida a una persona de confianza.', segura: true,
                   avisoSeguro: 'Una amenaza hay que contarla siempre y cuanto antes, a una persona de confianza.' },
@@ -659,7 +659,7 @@ aviso: 'No tienes que tragar con nada. Hay personas cuyo trabajo es exactamente 
             contacto: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
-              { tipo: 'msg', text: 'Un compañero escribe en el grupo: "Vamos a meternos todos con él, escribidle algo feo."' },
+              { tipo: 'msg', text: 'Un compañero escribe en el grupo: "Vamos a meternos todos con él 😈. Escribidle algo feo."' },
               { tipo: 'eleccion', options: [
                 { text: 'No participo, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'No unirte y contarlo ayuda a proteger a tu compañero. Eso es ser un buen amigo.' },
@@ -668,7 +668,7 @@ segura: false,
 pista: '¿Unirte para no quedar mal hace daño a otra persona?',
 aviso: 'Unirte para no quedar mal hace daño a otra persona. Mejor no participar, y contarlo.' }
               ] },
-              { tipo: 'msg', text: 'Varios compañeros ya han escrito cosas feas y esperan que tú también lo hagas.' },
+              { tipo: 'contexto', text: 'Varios compañeros ya han escrito cosas feas y esperan que tú también lo hagas.' },
               { tipo: 'eleccion', options: [
                 { text: 'Le escribo en privado para decirle que no está solo, y se lo cuento a una persona de confianza y pido ayuda.', segura: true,
                   avisoSeguro: 'Apoyar a quien lo está pasando mal, y contarlo a una persona de confianza, es la mejor forma de ayudar.' },
@@ -789,8 +789,8 @@ aviso: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo 
             contacto: 'Class Group 5B',
             relacion: 'Your class group chat',
             steps: [
-              { tipo: 'msg', text: 'Someone in the group writes: "You\'re stupid, you can\'t do anything right."' },
-              { tipo: 'msg', text: 'Another classmate laughs and writes: "Haha, it\'s true."' },
+              { tipo: 'msg', text: 'Someone in the group writes: "You\'re stupid 🙄, you can\'t do anything right."' },
+              { tipo: 'msg', text: 'Another classmate laughs and writes: "Haha 😂, it\'s true."' },
               { tipo: 'eleccion', options: [
                 { text: "I don't reply. I'm going to tell a trusted person.", segura: true,
                   avisoSeguro: "Telling a trusted person is the best thing to do. Being insulted again and again is bullying, and it is not your fault." },
@@ -798,7 +798,7 @@ aviso: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo 
                   pista: 'Does insulting them back make it stop, or could it make things worse?',
                   aviso: "Insulting them back doesn't make it stop, and can make things worse. It's better to tell a trusted person." }
               ] },
-              { tipo: 'msg', text: 'The group keeps writing mean things about you, day after day.' },
+              { tipo: 'contexto', text: 'The group keeps writing mean things about you, day after day.' },
               { tipo: 'eleccion', options: [
                 { text: 'I save the messages (a screenshot) and show them to a trusted person.', segura: true,
                   avisoSeguro: 'Saving the evidence helps the trusted person understand what is happening and help you better.' },
@@ -815,7 +815,7 @@ aviso: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo 
             contacto: 'Workshop mates',
             relacion: 'Colleagues from your workshop',
             steps: [
-              { tipo: 'msg', text: 'In the workshop group someone writes: "Here comes the slow one. Going to take a thousand hours again today?"' },
+              { tipo: 'msg', text: 'In the workshop group someone writes: "Here comes the slow one 🐢. Going to take a thousand hours again today?"' },
               { tipo: 'eleccion', options: [
                 { text: "I don't answer the nickname. I'm going to tell someone I trust.", segura: true,
                   avisoSeguro: 'A nickname that hurts and gets repeated is not a joke: it is bullying. Telling someone is the right move.' },
@@ -824,7 +824,7 @@ segura: false,
 pista: 'Does answering with another nickname stretch the fight and fix nothing?',
 aviso: 'Answering with another nickname stretches the fight and fixes nothing. Better tell someone you trust.' }
               ] },
-              { tipo: 'msg', text: 'Every day they call you that nickname, even though you asked them to stop.' },
+              { tipo: 'contexto', text: 'Every day they call you that nickname, even though you asked them to stop.' },
               { tipo: 'eleccion', options: [
                 { text: 'I save the messages and show them to the supervisor or a trusted person.', segura: true,
                   avisoSeguro: 'When you ask them to stop and they do not, it is time to tell with proof. The supervisor is there to help you.' },
@@ -842,8 +842,8 @@ aviso: 'Not looking at the group cuts you off from work, and the mocking continu
             contacto: 'Class chat',
             relacion: 'Classmates from your class',
             steps: [
-              { tipo: 'msg', text: 'You write a message in the group and someone replies: "Haha look how he writes, he can\'t even make a sentence."' },
-              { tipo: 'msg', text: 'They copy your message and repeat it several times with laughter.' },
+              { tipo: 'msg', text: 'You write a message in the group and someone replies: "Haha look how he writes 😂, he can\'t even make a sentence."' },
+              { tipo: 'contexto', text: 'They copy your message and repeat it several times with laughter.' },
               { tipo: 'eleccion', options: [
                 { text: "I don't answer the mocking and I tell a trusted person.", segura: true,
                   avisoSeguro: 'Laughing at how someone writes is bullying. Everyone learns at their own pace, and that is okay.' },
@@ -852,7 +852,7 @@ segura: false,
 pista: 'Does going quiet out of fear take away your place?',
 aviso: 'Going quiet out of fear takes away your place. The problem belongs to whoever mocks, not to you.' }
               ] },
-              { tipo: 'msg', text: 'The next day they do the same every time you write.' },
+              { tipo: 'contexto', text: 'The next day they do the same every time you write.' },
               { tipo: 'eleccion', options: [
                 { text: 'I calmly write that mocking is not okay, and I report it with screenshots.', segura: true,
                   avisoSeguro: 'Saying it calmly and reporting it with proof is the best combination. You are not alone with this.' },
@@ -958,7 +958,7 @@ aviso: 'Replying with scorn stretches the fight. Telling a trusted person can ac
             contacto: 'Workshop mates',
             relacion: 'Colleagues from your workshop',
             steps: [
-              { tipo: 'msg', text: 'You discover there is a workshop group where they announce breaks and plans… and you were never added.' },
+              { tipo: 'contexto', text: 'You discover there is a workshop group where they announce breaks and plans… and you were never added.' },
               { tipo: 'eleccion', options: [
                 { text: 'I calmly ask why I am not in it, and I tell the supervisor.', segura: true,
                   avisoSeguro: 'Asking calmly is fine, and the supervisor should know you are being left out of work announcements.' },
@@ -1020,8 +1020,8 @@ aviso: 'Holding it in silence does not make it stop. You deserve to play like ev
             contacto: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
-              { tipo: 'msg', text: 'A classmate writes: "I heard they did something awful, should I tell everyone?"' },
-              { tipo: 'msg', text: 'Several classmates reply: "Tell us! Tell us!"' },
+              { tipo: 'msg', text: 'A classmate writes: "I heard they did something awful 😱. Should I tell everyone?"' },
+              { tipo: 'msg', text: 'Several classmates reply: "Tell us! Tell us! 👀"' },
               { tipo: 'eleccion', options: [
                 { text: "I calmly write that it isn't true, and I tell a trusted person.", segura: true,
                   avisoSeguro: "It's okay to calmly set the record straight. And telling a trusted person helps it stop." },
@@ -1029,7 +1029,7 @@ aviso: 'Holding it in silence does not make it stop. You deserve to play like ev
                   pista: 'Does spreading lies about someone else fix anything, or does it cause more harm?',
                   aviso: "Spreading lies about someone else doesn't fix anything, and causes more harm. It's better to tell a trusted person." }
               ] },
-              { tipo: 'msg', text: 'The rumor keeps spreading and some classmates give you strange looks.' },
+              { tipo: 'contexto', text: 'The rumor keeps spreading and some classmates give you strange looks.' },
               { tipo: 'eleccion', options: [
                 { text: 'I tell a trusted person so they can help me.', segura: true,
                   avisoSeguro: 'A rumor that keeps spreading needs a trusted person\'s help to stop it properly.' },
@@ -1046,7 +1046,7 @@ aviso: 'Holding it in silence does not make it stop. You deserve to play like ev
             contacto: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
-              { tipo: 'msg', text: 'Someone writes in the group: "Do you know who they have a crush on? I\'ll say it so everyone can laugh!"' },
+              { tipo: 'msg', text: 'Someone writes in the group: "Guys, do you know who has a crush on someone in class? 👀 I\'m going to say it so everyone can laugh! 😂"' },
               { tipo: 'eleccion', options: [
                 { text: 'I write that this is private, and I tell a trusted person.', segura: true,
                   avisoSeguro: 'Your feelings are yours. Airing them for laughs is a form of bullying.' },
@@ -1055,7 +1055,7 @@ segura: false,
 pista: 'Does passing the spotlight to someone else hurt that person in the same way?',
 aviso: 'Moving the spotlight hurts that person the same way. Better tell a trusted person.' }
               ] },
-              { tipo: 'msg', text: 'They start writing your name with hearts and laughter all over the group.' },
+              { tipo: 'contexto', text: 'They start writing your name with hearts and laughter all over the group.' },
               { tipo: 'eleccion', options: [
                 { text: "I don't react to the laughter and I report it with screenshots.", segura: true,
                   avisoSeguro: 'Without your reaction, the "fun" runs out sooner. And screenshots help the trusted person act.' },
@@ -1073,7 +1073,7 @@ aviso: 'Leaving without telling puts you out of your own group and the problem c
             contacto: 'Former friend',
             relacion: 'A friend from your class',
             steps: [
-              { tipo: 'msg', text: 'You told a friend a secret. Today you see he shared it in the big group, with laughter.' },
+              { tipo: 'contexto', text: 'You told a friend a secret. Today you see he shared it in the big group, with laughter.' },
               { tipo: 'eleccion', options: [
                 { text: 'I calmly tell him that hurt me, and I tell a trusted person.', segura: true,
                   avisoSeguro: 'Saying how you feel is right, and a trusted person can help stop the secret from spreading.' },
@@ -1100,8 +1100,8 @@ aviso: 'Protecting the person who hurt you does not protect you. Tell a trusted 
             contacto: 'Group 6A',
             relacion: 'Students from another class',
             steps: [
-              { tipo: 'msg', text: 'In a group they write: "He\'s the one who broke the gym window. Tomorrow we\'re telling the teacher."' },
-              { tipo: 'msg', text: 'You were not even there that day.' },
+              { tipo: 'msg', text: 'In a group they write: "He\'s the one who broke the gym window 🪟. Tomorrow we\'re telling the teacher."' },
+              { tipo: 'contexto', text: 'You were not even there that day.' },
               { tipo: 'eleccion', options: [
                 { text: 'I get ahead of it: I tell a trusted person first, with the truth.', segura: true,
                   avisoSeguro: 'Getting ahead with the truth is the best defence against a false accusation.' },
@@ -1136,8 +1136,8 @@ aviso: 'Accepting blame that is not yours will not bring peace: they will ask fo
             contacto: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
-              { tipo: 'msg', text: 'Someone shares an unflattering photo of you and writes: "Look at this face, haha."' },
-              { tipo: 'msg', text: 'Several classmates add laughing emojis.' },
+              { tipo: 'msg', text: 'Someone shares an unflattering photo of you and writes: "Look at this face 😂😂"' },
+              { tipo: 'contexto', text: 'Several classmates add laughing emojis.' },
               { tipo: 'eleccion', options: [
                 { text: 'I ask them to delete it, and I tell a trusted person.', segura: true,
                   avisoSeguro: "You can ask them to delete it and also tell a trusted person. Laughing at a photo of you like that isn't okay." },
@@ -1145,7 +1145,7 @@ aviso: 'Accepting blame that is not yours will not bring peace: they will ask fo
                   pista: 'Does doing the same thing fix anything, or does it cause more harm?',
                   aviso: "Doing the same thing doesn't fix anything and causes more harm. It's better to tell a trusted person." }
               ] },
-              { tipo: 'msg', text: 'The photo keeps getting shared with more people.' },
+              { tipo: 'contexto', text: 'The photo keeps getting shared with more people.' },
               { tipo: 'eleccion', options: [
                 { text: 'I save the message and show it to a trusted person.', segura: true,
                   avisoSeguro: 'Saving what happened helps the trusted person act on it better.' },
@@ -1163,7 +1163,7 @@ aviso: 'You do not have to disappear. A trusted person can help get the photo ta
             contacto: 'Lunchroom group',
             relacion: 'Schoolmates of yours',
             steps: [
-              { tipo: 'msg', text: 'Someone took a photo of you in the lunchroom without you noticing, eating with your mouth full.' },
+              { tipo: 'contexto', text: 'Someone took a photo of you in the lunchroom without you noticing, eating with your mouth full.' },
               { tipo: 'msg', text: 'They sent it to the group: "Look how hungry he was. 😂"' },
               { tipo: 'eleccion', options: [
                 { text: "I write that I didn't give permission for that photo, and I tell someone.", segura: true,
@@ -1173,7 +1173,7 @@ segura: false,
 pista: 'Does doing the same multiply the problem? Would asking them to delete it and telling someone be better?',
 aviso: 'Doing the same multiplies the problem. Better ask them to delete it and tell someone.' }
               ] },
-              { tipo: 'msg', text: 'Someone turns it into a meme and sends it again.' },
+              { tipo: 'contexto', text: 'Someone turns it into a meme and sends it again.' },
               { tipo: 'eleccion', options: [
                 { text: 'I save the meme as proof and show a trusted person today.', segura: true,
                   avisoSeguro: 'Every re-send is one more proof. A trusted person can get it all deleted and talk to whoever did it.' },
@@ -1191,7 +1191,7 @@ aviso: 'Asking each one alone is exhausting and rarely works. A trusted person h
             contacto: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
-              { tipo: 'msg', text: 'They made a sticker with your face and use it in the group to mock you every day.' },
+              { tipo: 'contexto', text: 'They made a sticker with your face and use it in the group to mock you every day.' },
               { tipo: 'eleccion', options: [
                 { text: 'I ask them to stop using it, and I tell a trusted person.', segura: true,
                   avisoSeguro: 'A montage of your face made for mocking is bullying, even if it seems like "just a sticker". Telling helps.' },
@@ -1245,7 +1245,7 @@ aviso: 'Giving in to insistence hurts another person. Saying no already helps he
             contacto: 'School group',
             relacion: 'Schoolmates of yours',
             steps: [
-              { tipo: 'msg', text: '"Send us a photo of yourself making silly faces, it\'s for a group meme. Everyone has done it."' },
+              { tipo: 'msg', text: '"Send us a photo of yourself making silly faces 📸, it\'s for a group meme. Everyone has done it."' },
               { tipo: 'eleccion', options: [
                 { text: "I don't send photos for memes. You can never take them back.", segura: true,
                   avisoSeguro: 'A "funny" photo of you can end up where you least imagine. Once sent, you no longer control it.' },
@@ -1280,7 +1280,7 @@ aviso: 'That "one silly one" can reappear years later. Sent photos can never tru
             contacto: 'Classmate',
             relacion: 'A classmate of yours',
             steps: [
-              { tipo: 'msg', text: '"Tomorrow at break you\'ll see what\'s coming to you."' },
+              { tipo: 'msg', text: '"Tomorrow at break you\'ll see what\'s coming to you 😠."' },
               { tipo: 'eleccion', options: [
                 { text: 'I tell a trusted person right away.', segura: true,
                   avisoSeguro: 'A threat should always be reported right away to a trusted person.' },
@@ -1395,7 +1395,7 @@ aviso: 'You do not have to swallow anything. There are trusted people whose exac
             contacto: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
-              { tipo: 'msg', text: 'A classmate writes in the group: "Let\'s all pick on him, write something mean."' },
+              { tipo: 'msg', text: 'A classmate writes in the group: "Let\'s all pick on him 😈. Write something mean."' },
               { tipo: 'eleccion', options: [
                 { text: "I don't join in, and I tell a trusted person.", segura: true,
                   avisoSeguro: 'Not joining in and telling someone helps protect your classmate. That is being a good friend.' },
@@ -1404,7 +1404,7 @@ segura: false,
 pista: 'Does joining in so you do not look bad still hurt another person?',
 aviso: 'Joining in so you don\'t look bad still hurts another person. Better not to join in, and tell someone.' }
               ] },
-              { tipo: 'msg', text: 'Several classmates have already written mean things and expect you to as well.' },
+              { tipo: 'contexto', text: 'Several classmates have already written mean things and expect you to as well.' },
               { tipo: 'eleccion', options: [
                 { text: "I message him privately to say he's not alone, and I tell a trusted person.", segura: true,
                   avisoSeguro: 'Supporting someone who is struggling, and telling a trusted person, is the best way to help.' },
