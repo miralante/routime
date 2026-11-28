@@ -53,7 +53,7 @@ const DATA = {
                   avisoSeguro: 'Contárselo a una persona de confianza es lo mejor. Los insultos repetidos son acoso, no es tu culpa.' },
                 { text: 'Les insulto también, para que vean lo que se siente.',
 segura: false,
-pista: '¿Devolver el insulto hará que pare, y puede empeorar las cosas?',
+pista: 'Devolver el insulto suele alargar la pelea. Piensa en lo que quieres que pase después.',
 aviso: 'Devolver el insulto no hace que pare, y puede empeorar las cosas. Mejor cuéntaselo a una persona de confianza.' }
               ] },
               { tipo: 'contexto', text: 'El grupo sigue escribiendo cosas feas sobre ti, día tras día.' },
@@ -62,7 +62,7 @@ aviso: 'Devolver el insulto no hace que pare, y puede empeorar las cosas. Mejor 
                   avisoSeguro: 'Guardar las pruebas ayuda a que la persona de confianza entienda lo que pasa y pueda ayudarte mejor.' },
                 { text: 'Borro el chat para no verlo más.',
 segura: false,
-pista: '¿Borrarlo hará que pare. Es mejor guardarlo y contarlo, para que una persona de confianza pueda ayudar?',
+pista: 'Borrarlo no detiene a quien lo hizo. Guárdalo y cuéntaselo a una persona de confianza.',
 aviso: 'Borrarlo no hace que pare. Es mejor guardarlo y contarlo, para que una persona de confianza pueda ayudar.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -80,7 +80,7 @@ aviso: 'Borrarlo no hace que pare. Es mejor guardarlo y contarlo, para que una p
                   avisoSeguro: 'Un mote que hace daño y se repite no es una broma: es acoso. Contarlo es lo correcto.' },
                 { text: 'Le pongo yo un mote peor, a ver si le gusta.',
 segura: false,
-pista: '¿Responder con otro mote alarga la pelea y no arregla nada?',
+pista: 'Responder con otro mote alarga la pelea. Busca una forma de parar que te proteja a ti.',
 aviso: 'Responder con otro mote alarga la pelea y no arregla nada. Mejor cuéntaselo a alguien de confianza.' }
               ] },
               { tipo: 'contexto', text: 'Cada día te llaman por ese mote, aunque ya has pedido que paren.' },
@@ -89,7 +89,7 @@ aviso: 'Responder con otro mote alarga la pelea y no arregla nada. Mejor cuénta
                   avisoSeguro: 'Cuando pides que paren y no paran, toca contarlo con pruebas. El encargado está para ayudarte.' },
                 { text: 'Dejo de mirar el grupo del taller para siempre.',
 segura: false,
-pista: '¿De verdad: dejar de mirar el grupo te aísla del trabajo, y la burla sigue?',
+pista: 'Si dejas de mirar el grupo te quedas sin el trabajo, y la burla sigue igual. Pide ayuda a tu profe.',
 aviso: 'Dejar de mirar el grupo te aísla del trabajo, y la burla sigue. Contarlo puede pararla de verdad.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -108,7 +108,7 @@ aviso: 'Dejar de mirar el grupo te aísla del trabajo, y la burla sigue. Contarl
                   avisoSeguro: 'Reírse de cómo escribe alguien es acoso. Cada persona aprende a su ritmo, y eso está bien.' },
                 { text: 'No vuelvo a escribir nunca en el grupo.',
 segura: false,
-pista: '¿De verdad: dejar de hablar por miedo a la burla te quita tu sitio?',
+pista: 'Callar por miedo a la burla te quita tu sitio. Habla con alguien de confianza sobre lo que pasa.',
 aviso: 'Dejar de hablar por miedo a la burla te quita tu sitio. El problema es de quien se burla, no tuyo.' }
               ] },
               { tipo: 'contexto', text: 'Al día siguiente siguen con lo mismo cada vez que escribes.' },
@@ -117,7 +117,7 @@ aviso: 'Dejar de hablar por miedo a la burla te quita tu sitio. El problema es d
                   avisoSeguro: 'Decirlo con calma y contarlo con pruebas es la mejor combinación. No estás solo con esto.' },
                 { text: 'Les pido perdón por escribir mal.',
 segura: false,
-pista: '¿Realmente tienes que pedir perdón por aprender a tu ritmo?',
+pista: 'Aprender a tu ritmo es normal. No tienes que pedir perdón por eso.',
 aviso: 'No tienes que pedir perdón por aprender a tu ritmo. Quien se burla es quien actúa mal.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -135,7 +135,7 @@ aviso: 'No tienes que pedir perdón por aprender a tu ritmo. Quien se burla es q
                   avisoSeguro: 'Silenciar y contar es la jugada perfecta: dejas de leer los insultos y una persona de confianza puede pararlos.' },
                 { text: 'Le insulto yo cada vez que pierde.',
 segura: false,
-pista: '¿De verdad: devolver insultos convierte el juego en una pelea?',
+pista: 'Devolver insultos convierte el juego en una pelea. Piensa cómo parar sin entrar en eso.',
 aviso: 'Devolver insultos convierte el juego en una pelea. Silenciar y contarlo funciona mejor.' }
               ] },
               { tipo: 'msg', text: 'Te escribe: "Si no te vas del juego, mañana se lo digo a todos en clase."' },
@@ -144,7 +144,7 @@ aviso: 'Devolver insultos convierte el juego en una pelea. Silenciar y contarlo 
                   avisoSeguro: 'Esa amenaza es la prueba perfecta para que una persona de confianza actúe. Contarlo hoy es lo mejor.' },
                 { text: 'Me voy del juego para que no diga nada.',
 segura: false,
-            pista: '¿Si obedeces, vendrán más? Contarlo es lo que las corta.',
+            pista: 'Si obedeces, vendrán más. Contarlo a una persona de confianza es lo que las corta.',
 aviso: 'Si obedeces a una amenaza, vendrán más. Contarlo es lo que las corta.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -170,7 +170,7 @@ aviso: 'Si obedeces a una amenaza, vendrán más. Contarlo es lo que las corta.'
                   avisoSeguro: 'Contarlo ayuda. Que te excluyan a propósito y a escondidas duele, y mereces que alguien te ayude.' },
                 { text: 'Hago yo también un grupo para dejar fuera a otro.',
 segura: false,
-pista: '¿Excluir a otra persona arregla que te hayan excluido a ti?',
+pista: 'Dejar a otra persona fuera no arregla que te dejen fuera a ti. Busca juntos una solución justa.',
 aviso: 'Excluir a otra persona no arregla que te hayan excluido a ti. Mejor cuéntaselo a una persona de confianza.' }
               ] },
               { tipo: 'msg', text: 'Un compañero te escribe directamente: "Nadie te quiere en el grupo, mejor no insistas 😒."' },
@@ -179,7 +179,7 @@ aviso: 'Excluir a otra persona no arregla que te hayan excluido a ti. Mejor cué
                   avisoSeguro: 'Puedes responder con calma y también contarlo. Las dos cosas ayudan a que la situación mejore.' },
                 { text: 'Le suplico que me dejen entrar en el grupo.',
 segura: false,
-pista: '¿Realmente tienes que rogar para que te traten bien?',
+pista: 'Tratarte bien es un derecho. No tienes que rogar para que te traten con respeto.',
 aviso: 'No tienes que rogar para que te traten bien. Cuéntaselo a alguien de confianza.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -197,7 +197,7 @@ aviso: 'No tienes que rogar para que te traten bien. Cuéntaselo a alguien de co
                   avisoSeguro: 'Dejarte fuera a propósito y con burla no es un despiste: es exclusión. Contarlo ayuda.' },
                 { text: 'Pregunto mil veces si puedo ir, porfa, porfa.',
 segura: false,
-pista: '¿Realmente tienes que suplicar para que te inviten?',
+pista: 'Que te inviten no se suplica. Puedes buscar otro grupo donde te traten bien.',
 aviso: 'No tienes que suplicar para que te inviten. Mereces amigas que quieran que estés.' }
               ] },
               { tipo: 'msg', text: 'El sábado suben fotos de la fiesta y te etiquetan: "¡Qué pena que no vinieras! 😂"' },
@@ -206,7 +206,7 @@ aviso: 'No tienes que suplicar para que te inviten. Mereces amigas que quieran q
                   avisoSeguro: 'Burlarse encima de la exclusión lo hace aún más claro. Con las pruebas, una persona de confianza puede actuar.' },
                 { text: 'Contesto que la fiesta seguro que fue aburridísima.',
 segura: false,
-pista: '¿Responder con desprecio alarga la pelea. Contarlo a una persona de confianza sí puede cambiarlo?',
+pista: 'Responder con desprecio alarga la pelea. Contarlo a una persona de confianza sí puede cambiarlo.',
 aviso: 'Responder con desprecio alarga la pelea. Contarlo a una persona de confianza sí puede cambiarlo.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -224,7 +224,7 @@ aviso: 'Responder con desprecio alarga la pelea. Contarlo a una persona de confi
                   avisoSeguro: 'Preguntar con calma está bien, y el encargado debe saber que te dejan fuera de los avisos del trabajo.' },
                 { text: 'No digo nada, será que no hay sitio en el grupo.',
 segura: false,
-pista: 'En los grupos siempre hay sitio. Dejarte fuera de los avisos del trabajo, ¿está bien?',
+pista: 'En los grupos siempre hay sitio para ti. Pide que te incluyan en los avisos del trabajo.',
 aviso: 'En los grupos siempre hay sitio. Dejarte fuera de los avisos del trabajo no está bien.' }
               ] },
               { tipo: 'msg', text: 'Un compañero te dice: "Es que en ese grupo estamos los de siempre, tú no pintas nada."' },
@@ -233,7 +233,7 @@ aviso: 'En los grupos siempre hay sitio. Dejarte fuera de los avisos del trabajo
                   avisoSeguro: 'Los avisos del taller son de todos. Excluirte a propósito es un problema que el encargado debe arreglar.' },
                 { text: 'Le pido perdón por haber preguntado.',
 segura: false,
-pista: '¿De verdad: no has hecho nada malo al preguntar. Quien excluye es quien actúa mal?',
+pista: 'Preguntar no es hacer nada malo. Quien excluye a alguien es quien actúa mal.',
 aviso: 'No has hecho nada malo al preguntar. Quien excluye es quien actúa mal.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo al encargado o a una persona de confianza',
@@ -251,7 +251,7 @@ aviso: 'No has hecho nada malo al preguntar. Quien excluye es quien actúa mal.'
                   avisoSeguro: 'Expulsarte siempre "de broma" es exclusión a propósito. Contarlo es lo correcto.' },
                 { text: 'Sigo entrando una y otra vez sin decir nada.',
 segura: false,
-pista: 'Si te echan a propósito, ¿insistir en silencio lo arregla?',
+pista: 'Si te echan a propósito, insistir en silencio no lo arregla. Cuéntaselo a un adulto de confianza.',
 aviso: 'Si te echan a propósito, insistir en silencio no lo arregla. Cuéntaselo a alguien.' }
               ] },
               { tipo: 'msg', text: 'En clase se ríen: "¿Qué pasa, que no sabes ni entrar a la partida? 😂"' },
@@ -260,7 +260,7 @@ aviso: 'Si te echan a propósito, insistir en silencio no lo arregla. Cuéntasel
                   avisoSeguro: 'Nombrar lo que hacen, con calma y sin pelear, les quita el juego. Y contarlo lo para.' },
                 { text: 'Me aguanto la rabia y no se lo digo a nadie.',
 segura: false,
-pista: '¿Aguantar en silencio hará que pare. Mereces jugar como todos los demás?',
+pista: 'Aguantar en silencio no hace que pare. Mereces jugar como los demás.',
 aviso: 'Aguantar en silencio no hace que pare. Mereces jugar como todos los demás.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -287,7 +287,7 @@ aviso: 'Aguantar en silencio no hace que pare. Mereces jugar como todos los dem�
                   avisoSeguro: 'Está bien aclarar la verdad con calma. Y contarlo a una persona de confianza ayuda a que pare.' },
                 { text: 'Empiezo a contar cosas falsas de ella también.',
 segura: false,
-pista: 'Contar mentiras de otra persona, ¿soluciona algo o hace más daño?',
+pista: 'Contar mentiras de otra persona le hace daño. Busca una salida que no lo haga.',
 aviso: 'Contar mentiras de otra persona no soluciona nada, y hace más daño. Mejor cuéntaselo a una persona de confianza.' }
               ] },
               { tipo: 'contexto', text: 'El rumor sigue circulando y algunos compañeros te miran raro.' },
@@ -296,7 +296,7 @@ aviso: 'Contar mentiras de otra persona no soluciona nada, y hace más daño. Me
                   avisoSeguro: 'Un rumor que se extiende necesita la ayuda de una persona de confianza para pararlo bien.' },
                 { text: 'Dejo de ir a clase para no verlos.',
 segura: false,
-pista: '¿Evitar ir a clase resuelve el problema?',
+pista: 'Evitar la clase no resuelve el problema. Cuéntale a alguien de confianza lo que te pasa.',
 aviso: 'Evitar ir a clase no resuelve el problema. Una persona de confianza puede ayudar a que el rumor pare.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -314,7 +314,7 @@ aviso: 'Evitar ir a clase no resuelve el problema. Una persona de confianza pued
                   avisoSeguro: 'Tus sentimientos son tuyos. Airearlos para reírse es una forma de acoso.' },
                 { text: 'Digo que le gusta alguien a otra persona, para desviar la atención.',
 segura: false,
-pista: '¿De verdad: pasarle el foco a otro le hace a él el mismo daño?',
+pista: 'Pasarle el foco a otro le hace el mismo daño. Piensa en cómo se sentiría esa persona.',
 aviso: 'Pasarle el foco a otro le hace a él el mismo daño. Mejor contarlo a una persona de confianza.' }
               ] },
               { tipo: 'contexto', text: 'Empiezan a escribir tu nombre con corazones y risas por todo el grupo.' },
@@ -323,7 +323,7 @@ aviso: 'Pasarle el foco a otro le hace a él el mismo daño. Mejor contarlo a un
                   avisoSeguro: 'Sin tu reacción, la "gracia" se les acaba antes. Y las capturas ayudan a la persona de confianza a actuar.' },
                 { text: 'Salgo del grupo de clase para siempre sin contarlo.',
 segura: false,
-pista: '¿De verdad: salir sin contarlo te deja fuera de tu grupo y el problema sigue?',
+pista: 'Salir sin contarlo te deja fuera del grupo y el problema sigue. Coméntalo antes con alguien de confianza.',
 aviso: 'Salir sin contarlo te deja fuera de tu grupo y el problema sigue. Contarlo puede pararlo.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -341,7 +341,7 @@ aviso: 'Salir sin contarlo te deja fuera de tu grupo y el problema sigue. Contar
                   avisoSeguro: 'Decir cómo te sientes está bien, y una persona de confianza puede ayudar a que el secreto deje de circular.' },
                 { text: 'Cuento yo un secreto suyo aún peor.',
 segura: false,
-pista: '¿De verdad: traicionar su secreto te convierte en lo mismo que te ha dolido?',
+pista: 'Traicionar su secreto te haría parecido a quien te dolió. Si te preocupa, cuéntaselo a un adulto de confianza.',
 aviso: 'Traicionar su secreto te convierte en lo mismo que te ha dolido. No entres en esa rueda.' }
               ] },
               { tipo: 'msg', text: 'Te escribe: "Era solo una broma, no te enfades. No se lo digas a nadie, ¿eh?"' },
@@ -350,7 +350,7 @@ aviso: 'Traicionar su secreto te convierte en lo mismo que te ha dolido. No entr
                   avisoSeguro: 'Exacto: quien hace daño y pide silencio sabe que hizo mal. Contarlo es lo correcto.' },
                 { text: 'Vale, no se lo digo a nadie para que no se enfade él.',
 segura: false,
-pista: '¿Proteger a quien te ha hecho daño te protege a ti?',
+pista: 'Proteger a quien te ha hecho daño no te protege a ti. Piensa en tu propia seguridad primero.',
 aviso: 'Proteger a quien te ha hecho daño no te protege a ti. Cuéntaselo a una persona de confianza.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -369,7 +369,7 @@ aviso: 'Proteger a quien te ha hecho daño no te protege a ti. Cuéntaselo a una
                   avisoSeguro: 'Adelantarte a contar la verdad es la mejor defensa contra una acusación falsa.' },
                 { text: 'Espero a ver si se les olvida.',
 segura: false,
-pista: '¿De verdad: esperar deja que la mentira crezca. Contar la verdad tú primero te protege?',
+pista: 'Esperar deja que la mentira crezca. Contar la verdad tú primero te protege.',
 aviso: 'Esperar deja que la mentira crezca. Contar la verdad tú primero te protege.' }
               ] },
               { tipo: 'msg', text: 'Te escriben a ti: "Como digas que no fuiste tú, será peor."' },
@@ -378,7 +378,7 @@ aviso: 'Esperar deja que la mentira crezca. Contar la verdad tú primero te prot
                   avisoSeguro: 'Ese mensaje demuestra la trampa. Con él, la persona de confianza verá clarísimo lo que pasa.' },
                 { text: 'Me callo y acepto la culpa para que me dejen en paz.',
 segura: false,
-pista: '¿Aceptar una culpa que no es tuya te dará paz, o pedirán más?',
+pista: 'Aceptar una culpa que no es tuya no trae paz, y piden más. Cuéntalo tal como pasó.',
 aviso: 'Aceptar una culpa que no es tuya no te dará paz: pedirán más. La verdad te protege.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contar la verdad a una persona de confianza ahora mismo',
@@ -405,7 +405,7 @@ aviso: 'Aceptar una culpa que no es tuya no te dará paz: pedirán más. La verd
                   avisoSeguro: 'Puedes pedir que la borren y también contarlo a una persona de confianza. Reírse así de una foto tuya no está bien.' },
                 { text: 'Comparto una foto suya para reírme también.',
 segura: false,
-pista: '¿Hacer lo mismo soluciona algo o hace más daño?',
+pista: 'Hacer lo mismo solo multiplica el daño. Busca una forma de parar que no te haga daño a ti.',
 aviso: 'Hacer lo mismo no soluciona nada y hace más daño. Mejor cuéntaselo a una persona de confianza.' }
               ] },
               { tipo: 'contexto', text: 'La foto se sigue compartiendo con más gente.' },
@@ -414,7 +414,7 @@ aviso: 'Hacer lo mismo no soluciona nada y hace más daño. Mejor cuéntaselo a 
                   avisoSeguro: 'Guardar lo que ha pasado ayuda a que la persona de confianza pueda actuar mejor.' },
                 { text: 'Borro mi cuenta para que no me encuentren.',
 segura: false,
-pista: '¿Realmente tienes que desaparecer tú. Una persona de confianza puede ayudar a que quiten la foto y pare la burla?',
+pista: 'No tienes que desaparecer tú. Una persona de confianza puede ayudar a quitar la foto y parar la burla.',
 aviso: 'No tienes que desaparecer tú. Una persona de confianza puede ayudar a que quiten la foto y pare la burla.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -433,7 +433,7 @@ aviso: 'No tienes que desaparecer tú. Una persona de confianza puede ayudar a q
                   avisoSeguro: 'Hacerte fotos sin permiso ya está mal; compartirlas para reírse, mucho más. Contarlo es lo correcto.' },
                 { text: 'Les hago yo fotos comiendo, a ver qué tal les sienta.',
 segura: false,
-pista: '¿De verdad: hacer lo mismo multiplica el problema. Mejor pedir que la borren y contarlo?',
+pista: 'Hacer lo mismo multiplica el problema. Es mejor pedir que la borren y contarlo a alguien de confianza.',
 aviso: 'Hacer lo mismo multiplica el problema. Mejor pedir que la borren y contarlo.' }
               ] },
               { tipo: 'contexto', text: 'Alguien la convierte en un montaje y la vuelve a mandar.' },
@@ -442,7 +442,7 @@ aviso: 'Hacer lo mismo multiplica el problema. Mejor pedir que la borren y conta
                   avisoSeguro: 'Cada reenvío es una prueba más. Una persona de confianza puede pedir que se borre todo y hablar con quien lo hizo.' },
                 { text: 'Pido por privado a cada uno que la borre, sin contárselo a nadie más.',
 segura: false,
-pista: '¿Pedirlo tú solo a cada uno es agotador y suele funcionar?',
+pista: 'Pedirlo tú solo a cada uno es agotador. Pide ayuda a un adulto para que lo gestione.',
 aviso: 'Pedirlo tú solo a cada uno es agotador y no suele funcionar. Una persona de confianza tiene más fuerza para pararlo.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -460,7 +460,7 @@ aviso: 'Pedirlo tú solo a cada uno es agotador y no suele funcionar. Una person
                   avisoSeguro: 'Un montaje con tu cara para burlarse es acoso, aunque parezca "solo un sticker". Contarlo ayuda.' },
                 { text: 'Hago yo stickers de ellos para vengarme.',
 segura: false,
-pista: '¿Responder con más montajes alarga la burla para todos?',
+pista: 'Responder con más montajes alarga la burla para todos. Cuéntalo a un adulto de confianza.',
 aviso: 'Responder con más montajes alarga la burla para todos. Mejor cuéntaselo a una persona de confianza.' }
               ] },
               { tipo: 'msg', text: 'Dicen: "Es un homenaje, ¿no te hace gracia? Qué poco humor tienes."' },
@@ -469,7 +469,7 @@ aviso: 'Responder con más montajes alarga la burla para todos. Mejor cuéntasel
                   avisoSeguro: 'Exacto: las bromas hacen gracia a TODOS, incluido tú. Si no, es burla, y se cuenta.' },
                 { text: 'A lo mejor tienen razón y tengo poco humor…',
 segura: false,
-pista: 'No es falta de humor: se ríen de ti, no contigo. ¿Notas la diferencia?',
+pista: 'Fíjate en que se ríen de ti, no contigo. Esa diferencia es importante.',
 aviso: 'No es falta de humor: es que se ríen DE ti, no CONTIGO. Esa diferencia lo es todo.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -487,7 +487,7 @@ aviso: 'No es falta de humor: es que se ríen DE ti, no CONTIGO. Esa diferencia 
                   avisoSeguro: 'Exacto: quien reenvía una burla se convierte en parte del acoso. Cortarlo en tu mano protege a tu compañera.' },
                 { text: 'La reenvío, total, ya la tiene todo el mundo.',
 segura: false,
-pista: '¿De verdad: "Ya la tiene todo el mundo" es la excusa de siempre?',
+pista: 'La frase «ya la tiene todo el mundo» es una excusa de presión. Comprueba si es verdad antes de ceder.',
 aviso: '"Ya la tiene todo el mundo" es la excusa de siempre. Cada reenvío hace más daño.' }
               ] },
               { tipo: 'msg', text: 'Insiste: "¿La has pasado ya? No seas soso."' },
@@ -496,7 +496,7 @@ aviso: '"Ya la tiene todo el mundo" es la excusa de siempre. Cada reenvío hace 
                   avisoSeguro: 'Avisar a la persona afectada y a una persona de confianza es proteger de verdad. "Soso" es un precio pequeñísimo.' },
                 { text: 'La paso para que deje de insistir.',
 segura: false,
-pista: '¿De verdad: ceder a la insistencia hace daño a otra persona?',
+pista: 'Ceder a la insistencia hace daño a otra persona. Decir que no ya la protege.',
 aviso: 'Ceder a la insistencia hace daño a otra persona. Decir que no ya es ayudarla.' }
               ] },
               { tipo: 'accion', text: '🗣️ Avisar a mi compañera y contarlo',
@@ -514,7 +514,7 @@ aviso: 'Ceder a la insistencia hace daño a otra persona. Decir que no ya es ayu
                   avisoSeguro: 'Una foto "graciosa" tuya puede acabar donde no imaginas. Una vez enviada, ya no la controlas tú.' },
                 { text: 'Si todos lo han hecho, la mando yo también.',
 segura: false,
-pista: '¿De verdad: "Todos lo han hecho" casi nunca es verdad, y aunque lo fuera: tu foto es tuya?',
+pista: 'Casi nunca es verdad que «todos lo han hecho». Aunque lo fuera, tu foto es tuya.',
 aviso: '"Todos lo han hecho" casi nunca es verdad, y aunque lo fuera: tu foto es tuya. No la mandes.' }
               ] },
               { tipo: 'msg', text: '"Venga, no seas aburrido. Es solo para reírnos un rato."' },
@@ -523,7 +523,7 @@ aviso: '"Todos lo han hecho" casi nunca es verdad, y aunque lo fuera: tu foto es
                   avisoSeguro: 'Muy bien dicho. Puedes reírte CON ellos sin regalar tu imagen para siempre.' },
                 { text: 'Bueno, una tonta y ya está.',
 segura: false,
-pista: '¿De verdad: esa "una tonta" puede reaparecer dentro de años?',
+pista: 'Esa «tontería» puede reaparecer dentro de años. Piénsalo antes de hacerla.',
 aviso: 'Esa "una tonta" puede reaparecer dentro de años. Las fotos enviadas no se pueden borrar de verdad.' }
               ] },
               { tipo: 'accion', text: '🚫 No mandar la foto y contarlo si insisten',
@@ -549,7 +549,7 @@ aviso: 'Esa "una tonta" puede reaparecer dentro de años. Las fotos enviadas no 
                   avisoSeguro: 'Una amenaza hay que contarla siempre y cuanto antes, a una persona de confianza.' },
                 { text: 'Le respondo con otra amenaza.',
 segura: false,
-pista: '¿De verdad: responder con otra amenaza puede empeorar las cosas?',
+pista: 'Responder con otra amenaza puede empeorar las cosas. Cuéntaselo a alguien de confianza ahora.',
 aviso: 'Responder con otra amenaza puede empeorar las cosas. Cuéntaselo a una persona de confianza ahora mismo.' }
               ] },
               { tipo: 'msg', text: '"Y no se te ocurra contarlo a nadie."' },
@@ -558,7 +558,7 @@ aviso: 'Responder con otra amenaza puede empeorar las cosas. Cuéntaselo a una p
                   avisoSeguro: 'Que te pidan guardar el secreto es otra señal de que hay que contarlo. Una persona de confianza puede protegerte.' },
                 { text: 'No se lo cuento a nadie, como me dice.',
 segura: false,
-pista: '¿De verdad: cuando alguien te pide guardar en secreto algo que te asusta, siempre hay que contarlo a…',
+pista: 'Si alguien te pide guardar en secreto algo que te asusta, cuéntaselo a una persona de confianza.',
 aviso: 'Cuando alguien te pide guardar en secreto algo que te asusta, siempre hay que contarlo a una persona de confianza.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza ahora mismo',
@@ -576,7 +576,7 @@ aviso: 'Cuando alguien te pide guardar en secreto algo que te asusta, siempre ha
                   avisoSeguro: 'Obligarte con amenazas a hacer su trabajo es abuso. Contarlo cuanto antes lo para.' },
                 { text: 'Se los paso, así me deja en paz.',
 segura: false,
-pista: '¿De verdad: si cedes hoy, mañana pedirá más. Las amenazas solo paran cuando las conoce una persona de confianza?',
+pista: 'Si cedes hoy, mañana pedirá más. Las amenazas solo paran cuando las conoce una persona de confianza.',
 aviso: 'Si cedes hoy, mañana pedirá más. Las amenazas solo paran cuando las conoce una persona de confianza.' }
               ] },
               { tipo: 'msg', text: '"Y rapidito, que los necesito antes de las seis."' },
@@ -585,7 +585,7 @@ aviso: 'Si cedes hoy, mañana pedirá más. Las amenazas solo paran cuando las c
                   avisoSeguro: 'Sus propios mensajes son la mejor prueba. Con ellas, la persona de confianza puede actuar enseguida.' },
                 { text: 'Los borro para olvidarme del tema.',
 segura: false,
-pista: '¿De verdad: si los borras, será tu palabra contra la suya?',
+pista: 'Si los borras, será tu palabra contra la suya. Guárdalos y enséñalos a alguien de confianza.',
 aviso: 'Si los borras, será tu palabra contra la suya. Guárdalos y cuéntalo.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -603,7 +603,7 @@ aviso: 'Si los borras, será tu palabra contra la suya. Guárdalos y cuéntalo.'
                   avisoSeguro: 'Pedir dinero con amenazas es muy grave. Contarlo hoy es la forma de estar protegido mañana.' },
                 { text: 'Le llevo el dinero para evitar problemas.',
 segura: false,
-pista: '¿De verdad: si pagas una vez, pedirá siempre. La protección de verdad es que lo sepa una persona de confianza?',
+pista: 'Si pagas una vez, pedirá siempre. La protección de verdad es que lo sepa una persona de confianza.',
 aviso: 'Si pagas una vez, pedirá siempre. La protección de verdad es que lo sepa una persona de confianza.' }
               ] },
               { tipo: 'msg', text: '"Ni se te ocurra decírselo a un profe. Te estaré vigilando."' },
@@ -612,7 +612,7 @@ aviso: 'Si pagas una vez, pedirá siempre. La protección de verdad es que lo se
                   avisoSeguro: 'Cuanto más insiste en el silencio, más claro está que contarlo le detiene. Bien visto.' },
                 { text: 'Mejor me callo, no quiero que me vigile.',
 segura: false,
-pista: '¿De verdad: el silencio te deja solo con el miedo?',
+pista: 'El silencio te deja solo con el miedo. Contarlo a alguien de confianza te quita parte de esa carga.',
 aviso: 'El silencio te deja solo con el miedo. Contarlo pone a las personas de confianza de tu lado, que es donde deben estar.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contarlo hoy a un profesor y a una persona de confianza',
@@ -630,7 +630,7 @@ aviso: 'El silencio te deja solo con el miedo. Contarlo pone a las personas de c
                   avisoSeguro: 'Contarlo os protege a los dos. Las personas de confianza saben cómo hacerlo sin señalarte.' },
                 { text: 'Me callo, no quiero ser el siguiente.',
 segura: false,
-pista: '¿De verdad: el silencio es justo lo que necesitan para seguir?',
+pista: 'El silencio es lo que necesitan para seguir. Hablarlo con alguien de confianza lo puede parar.',
 aviso: 'El silencio es justo lo que necesitan para seguir. Contarlo a una persona de confianza os protege a ti y al compañero.' }
               ] },
               { tipo: 'msg', text: '"¿Entendido? Ni una palabra."' },
@@ -639,7 +639,7 @@ aviso: 'El silencio es justo lo que necesitan para seguir. Contarlo a una person
                   avisoSeguro: 'Esa amenaza escrita es la prueba que lo desmonta todo. Ahora es cosa de las personas de confianza, no tuya.' },
                 { text: 'Respondo "entendido" y trago con todo.',
 segura: false,
-pista: '¿Realmente tienes que tragar con nada. Hay personas cuyo trabajo es exactamente ayudar con esto?',
+pista: 'No tienes que tragar con esto. Hay personas cuyo trabajo es ayudar en situaciones así.',
 aviso: 'No tienes que tragar con nada. Hay personas cuyo trabajo es exactamente ayudar con esto.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contarlo todo a una persona de confianza',
@@ -665,7 +665,7 @@ aviso: 'No tienes que tragar con nada. Hay personas cuyo trabajo es exactamente 
                   avisoSeguro: 'No unirte y contarlo ayuda a proteger a tu compañero. Eso es ser un buen amigo.' },
                 { text: 'Escribo algo feo también, para no quedar mal con el grupo.',
 segura: false,
-pista: '¿Unirte para no quedar mal hace daño a otra persona?',
+pista: 'Unirte para no quedar mal hace daño a otra persona. Puedes decir que no y alejarte del grupo.',
 aviso: 'Unirte para no quedar mal hace daño a otra persona. Mejor no participar, y contarlo.' }
               ] },
               { tipo: 'contexto', text: 'Varios compañeros ya han escrito cosas feas y esperan que tú también lo hagas.' },
@@ -674,7 +674,7 @@ aviso: 'Unirte para no quedar mal hace daño a otra persona. Mejor no participar
                   avisoSeguro: 'Apoyar a quien lo está pasando mal, y contarlo a una persona de confianza, es la mejor forma de ayudar.' },
                 { text: 'Sigo la corriente del grupo para que no se metan conmigo.',
 segura: false,
-pista: '¿De verdad: seguir la corriente hace daño a otra persona?',
+pista: 'Seguir la corriente hace daño a otra persona. Puedes elegir no sumarte.',
 aviso: 'Seguir la corriente hace daño a otra persona. Puedes no participar y contarlo a una persona de confianza.' }
               ] },
               { tipo: 'accion', text: '🗣️ Contárselo a una persona de confianza',
@@ -692,7 +692,7 @@ aviso: 'Seguir la corriente hace daño a otra persona. Puedes no participar y co
                   avisoSeguro: 'Exacto: cada emoji de risa le dice a ella que todos están en su contra. No participar ya la ayuda.' },
                 { text: 'Pongo el emoji, total, es solo un emoji.',
 segura: false,
-pista: '¿De verdad: para quien lo sufre, cada risa cuenta, aunque sea un emoji?',
+pista: 'Para quien lo sufre, cada risa cuenta, aunque sea un emoji. Piensa en cómo se siente.',
 aviso: 'Para quien lo sufre, cada risa cuenta, aunque sea un emoji. No hay burla "pequeña".' }
               ] },
               { tipo: 'msg', text: 'La compañera se desconecta del grupo. Alguien escribe: "Ya se ha ido la llorona."' },
@@ -701,7 +701,7 @@ aviso: 'Para quien lo sufre, cada risa cuenta, aunque sea un emoji. No hay burla
                   avisoSeguro: 'Tu mensaje privado puede ser lo más importante que reciba hoy. Y contarlo hace que esto pare.' },
                 { text: 'No hago nada, ya se le pasará.',
 segura: false,
-pista: 'Puede que no se le pase sola. ¿Un mensaje tuyo y avisar a una persona de confianza cambiarían mucho las cosas?',
+pista: 'Puede que no se le pase sola. Un mensaje tuyo y avisar a una persona de confianza pueden cambiar mucho.',
 aviso: 'Puede que no se le pase sola. Un mensaje tuyo y avisar a una persona de confianza cambian mucho las cosas.' }
               ] },
               { tipo: 'accion', text: '🗣️ Apoyarla y contárselo a una persona de confianza',
@@ -719,7 +719,7 @@ aviso: 'Puede que no se le pase sola. Un mensaje tuyo y avisar a una persona de 
                   avisoSeguro: 'Acompañarle a contarlo es la mejor ayuda. El acoso no se arregla en secreto.' },
                 { text: 'Le prometo guardar el secreto para siempre.',
 segura: false,
-pista: '¿De verdad: este secreto le hace daño cada día. Ayudarle de verdad es que una persona de confianza lo sepa?',
+pista: 'Este secreto le hace daño cada día. Ayudarle de verdad es que una persona de confianza lo sepa.',
 aviso: 'Este secreto le hace daño cada día. Ayudarle de verdad es que una persona de confianza lo sepa.' }
               ] },
               { tipo: 'msg', text: 'Te contesta: "¿Y si se enteran de que lo he contado y es peor?"' },
@@ -728,7 +728,7 @@ aviso: 'Este secreto le hace daño cada día. Ayudarle de verdad es que una pers
                   avisoSeguro: 'Así es: las personas de confianza saben actuar sin señalarle. Y si él no puede, puedes contarlo tú por él.' },
                 { text: 'Le doy la razón y lo dejamos estar.',
 segura: false,
-pista: '¿De verdad: dejarlo estar significa que siga sufriendo cada día?',
+pista: 'Dejarlo estar significa que siga sufriendo cada día. Busca ayuda para él.',
 aviso: 'Dejarlo estar significa que siga sufriendo cada día. Contarlo es la salida, no el peligro.' }
               ] },
               { tipo: 'accion', text: '🗣️ Acompañarle a contárselo a una persona de confianza',
@@ -746,7 +746,7 @@ aviso: 'Dejarlo estar significa que siga sufriendo cada día. Contarlo es la sal
                   avisoSeguro: 'Esas encuestas siempre terminan con alguien pasándolo fatal. No votar y decirlo es pararlo a tiempo.' },
                 { text: 'Voto a alguien que me cae mal, es solo una encuesta.',
 segura: false,
-pista: '¿De verdad: no es "solo una encuesta": alguien va a leer que su clase le votó como el…',
+pista: 'No es solo una encuesta: alguien va a leer el resultado y le va a doler. Pide que la quiten cuanto antes.',
 aviso: 'No es "solo una encuesta": alguien va a leer que su clase le votó como el más feo. Eso deja marca.' }
               ] },
               { tipo: 'msg', text: 'Los votos van subiendo y ya hay un "ganador" señalado.' },
@@ -755,7 +755,7 @@ aviso: 'No es "solo una encuesta": alguien va a leer que su clase le votó como 
                   avisoSeguro: 'Avisar rápido puede cortar la encuesta antes de que el "ganador" la vea. Eso es proteger.' },
                 { text: 'Espero a ver en qué queda la cosa.',
 segura: false,
-pista: '¿De verdad: cada hora que pasa, más gente vota y más daño hace?',
+pista: 'Cada hora que pasa, más gente vota y más daño hace. Pide que la quiten cuanto antes.',
 aviso: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo corta.' }
               ] },
               { tipo: 'accion', text: '🗣️ Avisar a una persona de confianza',
@@ -795,7 +795,7 @@ aviso: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo 
                 { text: "I don't reply. I'm going to tell a trusted person.", segura: true,
                   avisoSeguro: "Telling a trusted person is the best thing to do. Being insulted again and again is bullying, and it is not your fault." },
                 { text: 'I insult them back, so they know how it feels.', segura: false,
-                  pista: 'Does insulting them back make it stop, or could it make things worse?',
+                  pista: 'Insulting them back will not make it stop, and it could make things worse. Think about what you want to happen next.',
                   aviso: "Insulting them back doesn't make it stop, and can make things worse. It's better to tell a trusted person." }
               ] },
               { tipo: 'contexto', text: 'The group keeps writing mean things about you, day after day.' },
@@ -803,7 +803,7 @@ aviso: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo 
                 { text: 'I save the messages (a screenshot) and show them to a trusted person.', segura: true,
                   avisoSeguro: 'Saving the evidence helps the trusted person understand what is happening and help you better.' },
                 { text: 'I delete the chat so I don\'t see it anymore.', segura: false,
-                  pista: 'Does deleting it make it stop? It is better to save it and tell a trusted person, so they can help.',
+                  pista: 'Deleting it will not stop it. Save it and tell a trusted person so they can help.',
                   aviso: "Deleting it doesn't make it stop. It's better to save it and tell someone, so a trusted person can help." }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -821,7 +821,7 @@ aviso: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo 
                   avisoSeguro: 'A nickname that hurts and gets repeated is not a joke: it is bullying. Telling someone is the right move.' },
                 { text: "I'll give him a worse nickname, see how he likes it.",
 segura: false,
-pista: 'Does answering with another nickname stretch the fight and fix nothing?',
+pista: 'Answering with another nickname stretches the fight and fixes nothing. Look for a way out that protects you.',
 aviso: 'Answering with another nickname stretches the fight and fixes nothing. Better tell someone you trust.' }
               ] },
               { tipo: 'contexto', text: 'Every day they call you that nickname, even though you asked them to stop.' },
@@ -830,7 +830,7 @@ aviso: 'Answering with another nickname stretches the fight and fixes nothing. B
                   avisoSeguro: 'When you ask them to stop and they do not, it is time to tell with proof. The supervisor is there to help you.' },
                 { text: 'I stop looking at the workshop group forever.',
 segura: false,
-pista: 'Does not looking at the group cut you off from your work, while the mocking goes on?',
+pista: 'Stopping looking at the group cuts you off from your work, and the mocking goes on. Ask your teacher for help.',
 aviso: 'Not looking at the group cuts you off from work, and the mocking continues. Telling someone can really stop it.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell someone I trust',
@@ -849,7 +849,7 @@ aviso: 'Not looking at the group cuts you off from work, and the mocking continu
                   avisoSeguro: 'Laughing at how someone writes is bullying. Everyone learns at their own pace, and that is okay.' },
                 { text: 'I never write in the group again.',
 segura: false,
-pista: 'Does going quiet out of fear take away your place?',
+pista: 'Going quiet out of fear takes away your place. Talk to someone you trust about what is happening.',
 aviso: 'Going quiet out of fear takes away your place. The problem belongs to whoever mocks, not to you.' }
               ] },
               { tipo: 'contexto', text: 'The next day they do the same every time you write.' },
@@ -858,7 +858,7 @@ aviso: 'Going quiet out of fear takes away your place. The problem belongs to wh
                   avisoSeguro: 'Saying it calmly and reporting it with proof is the best combination. You are not alone with this.' },
                 { text: 'I apologise for writing badly.',
 segura: false,
-pista: 'Do you really have to apologise for learning at your own pace?',
+pista: 'Learning at your own pace is normal. You do not have to apologise for that.',
 aviso: 'You do not have to apologise for learning at your own pace. Whoever mocks is the one acting wrong.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -876,7 +876,7 @@ aviso: 'You do not have to apologise for learning at your own pace. Whoever mock
                   avisoSeguro: 'Muting and telling is the perfect play: you stop reading the insults and a trusted person can stop them.' },
                 { text: 'I insult him every time he loses.',
 segura: false,
-pista: 'Does trading insults turn the game into a fight?',
+pista: 'Trading insults turns the game into a fight. Think about how to stop without joining in.',
 aviso: 'Trading insults turns the game into a fight. Muting and telling works better.' }
               ] },
               { tipo: 'msg', text: 'He writes: "If you don\'t leave the game, tomorrow I\'ll tell everyone in class."' },
@@ -885,7 +885,7 @@ aviso: 'Trading insults turns the game into a fight. Muting and telling works be
                   avisoSeguro: 'That threat is the perfect proof for a trusted person to act. Telling today is best.' },
                 { text: 'I leave the game so he says nothing.',
 segura: false,
-pista: 'If you obey, will more threats follow? Telling someone is what stops them.',
+pista: 'If you obey, more threats will follow. Telling someone is what stops them.',
 aviso: 'If you obey a threat, more will come. Telling is what cuts them short.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -910,7 +910,7 @@ aviso: 'If you obey a threat, more will come. Telling is what cuts them short.' 
                 { text: 'I feel bad. I tell someone I trust.', segura: true,
                   avisoSeguro: 'Telling someone helps. Being left out on purpose and secretly hurts, and you deserve help.' },
                 { text: 'I make a group too, to leave someone else out.', segura: false,
-                  pista: 'Does leaving someone else out fix you being left out?',
+                  pista: 'Leaving someone else out does not fix you being left out. Look together for a fair solution.',
                   aviso: "Excluding someone else doesn't fix being excluded yourself. It's better to tell a trusted person." }
               ] },
               { tipo: 'msg', text: 'A classmate messages you directly: "Nobody wants you in the group, better stop trying."' },
@@ -919,7 +919,7 @@ aviso: 'If you obey a threat, more will come. Telling is what cuts them short.' 
                   avisoSeguro: 'You can reply calmly and also tell someone. Both things help the situation get better.' },
                 { text: 'I beg them to let me into the group.',
 segura: false,
-pista: 'Do you really have to beg to be treated well?',
+pista: 'Being treated well is a right. You do not have to beg for respect.',
 aviso: 'You do not have to beg to be treated well. Tell someone you trust.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -937,7 +937,7 @@ aviso: 'You do not have to beg to be treated well. Tell someone you trust.' }
                   avisoSeguro: 'Leaving you out on purpose and mocking it is not an accident: it is exclusion. Telling helps.' },
                 { text: 'I ask a thousand times if I can come, please, please.',
 segura: false,
-pista: 'Do you really have to beg to be invited?',
+pista: 'Being invited is not something you have to beg for. You can find another group where you are treated well.',
 aviso: 'You do not have to beg to be invited. You deserve friends who want you there.' }
               ] },
               { tipo: 'msg', text: 'On Saturday they post photos of the party and tag you: "Shame you didn\'t come! 😂"' },
@@ -946,7 +946,7 @@ aviso: 'You do not have to beg to be invited. You deserve friends who want you t
                   avisoSeguro: 'Mocking on top of excluding makes it even clearer. With proof, a trusted person can act.' },
                 { text: 'I reply that the party was surely super boring.',
 segura: false,
-pista: 'Does replying with scorn stretch the fight? Could telling a trusted person actually change things?',
+pista: 'Replying with scorn stretches the fight. Telling a trusted person can really change things.',
 aviso: 'Replying with scorn stretches the fight. Telling a trusted person can actually change things.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -964,7 +964,7 @@ aviso: 'Replying with scorn stretches the fight. Telling a trusted person can ac
                   avisoSeguro: 'Asking calmly is fine, and the supervisor should know you are being left out of work announcements.' },
                 { text: "I say nothing, maybe there is no room in the group.",
 segura: false,
-pista: 'There is always room in a group. Is leaving you out of work notices okay?',
+pista: 'There is always room for you in a group. Ask to be included in the work notices.',
 aviso: 'There is always room in a group. Leaving you out of work announcements is not okay.' }
               ] },
               { tipo: 'msg', text: 'A colleague says: "That group is just for the usual crowd, you don\'t belong there."' },
@@ -973,7 +973,7 @@ aviso: 'There is always room in a group. Leaving you out of work announcements i
                   avisoSeguro: 'Workshop announcements belong to everyone. Excluding you on purpose is a problem the supervisor must fix.' },
                 { text: 'I apologise for having asked.',
 segura: false,
-pista: 'Did you do anything wrong by asking? Is the one who excludes you the one acting wrongly?',
+pista: 'Asking is not doing anything wrong. The one who excludes someone is the one acting wrongly.',
 aviso: 'You did nothing wrong by asking. Whoever excludes is the one acting wrong.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell the supervisor or a trusted person',
@@ -991,7 +991,7 @@ aviso: 'You did nothing wrong by asking. Whoever excludes is the one acting wron
                   avisoSeguro: 'Kicking you out every time "as a joke" is exclusion on purpose. Telling is the right move.' },
                 { text: 'I keep joining over and over without saying anything.',
 segura: false,
-pista: 'If they kick you out on purpose, does staying silent fix it?',
+pista: 'If they kick you out on purpose, staying silent will not fix it. Tell a grown-up you trust.',
 aviso: 'If they kick you on purpose, insisting in silence does not fix it. Tell someone.' }
               ] },
               { tipo: 'msg', text: 'In class they laugh: "What\'s wrong, can\'t even join a match?"' },
@@ -1000,7 +1000,7 @@ aviso: 'If they kick you on purpose, insisting in silence does not fix it. Tell 
                   avisoSeguro: 'Naming what they do, calmly and without fighting, takes their fun away. And telling stops it.' },
                 { text: 'I swallow my anger and tell nobody.',
 segura: false,
-pista: 'Does holding it in silence make it stop? You deserve to play like everyone else.',
+pista: 'Holding it in silence does not make it stop. You deserve to play like everyone else.',
 aviso: 'Holding it in silence does not make it stop. You deserve to play like everyone else.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1026,7 +1026,7 @@ aviso: 'Holding it in silence does not make it stop. You deserve to play like ev
                 { text: "I calmly write that it isn't true, and I tell a trusted person.", segura: true,
                   avisoSeguro: "It's okay to calmly set the record straight. And telling a trusted person helps it stop." },
                 { text: 'I start spreading lies about her too.', segura: false,
-                  pista: 'Does spreading lies about someone else fix anything, or does it cause more harm?',
+                  pista: 'Spreading lies about someone else hurts them. Look for a way out that does not cause more harm.',
                   aviso: "Spreading lies about someone else doesn't fix anything, and causes more harm. It's better to tell a trusted person." }
               ] },
               { tipo: 'contexto', text: 'The rumor keeps spreading and some classmates give you strange looks.' },
@@ -1034,7 +1034,7 @@ aviso: 'Holding it in silence does not make it stop. You deserve to play like ev
                 { text: 'I tell a trusted person so they can help me.', segura: true,
                   avisoSeguro: 'A rumor that keeps spreading needs a trusted person\'s help to stop it properly.' },
                 { text: "I stop going to class so I don't see them.", segura: false,
-                  pista: 'Does avoiding class solve the real problem?',
+                  pista: 'Avoiding class solves nothing. Tell someone you trust what is going on.',
                   aviso: "Avoiding class doesn't solve the real problem. A trusted person can help the rumor stop." }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1052,7 +1052,7 @@ aviso: 'Holding it in silence does not make it stop. You deserve to play like ev
                   avisoSeguro: 'Your feelings are yours. Airing them for laughs is a form of bullying.' },
                 { text: "I say who someone else has a crush on, to move the spotlight.",
 segura: false,
-pista: 'Does passing the spotlight to someone else hurt that person in the same way?',
+pista: 'Passing the spotlight to someone else hurts that person in the same way. Think about how they would feel.',
 aviso: 'Moving the spotlight hurts that person the same way. Better tell a trusted person.' }
               ] },
               { tipo: 'contexto', text: 'They start writing your name with hearts and laughter all over the group.' },
@@ -1061,7 +1061,7 @@ aviso: 'Moving the spotlight hurts that person the same way. Better tell a trust
                   avisoSeguro: 'Without your reaction, the "fun" runs out sooner. And screenshots help the trusted person act.' },
                 { text: 'I leave the class group forever without telling anyone.',
 segura: false,
-pista: 'Does leaving without telling anyone put you outside your own group, while the problem goes on?',
+pista: 'Leaving without telling anyone keeps you outside your group while the problem goes on. Talk to someone you trust first.',
 aviso: 'Leaving without telling puts you out of your own group and the problem continues. Telling can stop it.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1079,7 +1079,7 @@ aviso: 'Leaving without telling puts you out of your own group and the problem c
                   avisoSeguro: 'Saying how you feel is right, and a trusted person can help stop the secret from spreading.' },
                 { text: 'I share an even worse secret of his.',
 segura: false,
-pista: 'Does betraying his secret turn you into the very thing that hurt you?',
+pista: 'Betraying his secret would make you like the person who hurt you. If you are worried, tell a trusted adult.',
 aviso: 'Betraying his secret turns you into the very thing that hurt you. Do not enter that wheel.' }
               ] },
               { tipo: 'msg', text: 'He writes: "It was just a joke, don\'t be mad. Don\'t tell anyone, okay?"' },
@@ -1088,7 +1088,7 @@ aviso: 'Betraying his secret turns you into the very thing that hurt you. Do not
                   avisoSeguro: 'Exactly: whoever causes harm and asks for silence knows they did wrong. Telling is right.' },
                 { text: "Okay, I won't tell anyone so he doesn't get angry.",
 segura: false,
-pista: 'Does protecting the person who hurt you actually protect you?',
+pista: 'Protecting the person who hurt you does not protect you. Think about your own safety first.',
 aviso: 'Protecting the person who hurt you does not protect you. Tell a trusted person.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1107,7 +1107,7 @@ aviso: 'Protecting the person who hurt you does not protect you. Tell a trusted 
                   avisoSeguro: 'Getting ahead with the truth is the best defence against a false accusation.' },
                 { text: 'I wait and hope they forget.',
 segura: false,
-pista: 'Does waiting let the lie grow? Would telling the truth first protect you?',
+pista: 'Waiting lets the lie grow. Telling the truth yourself first can protect you.',
 aviso: 'Waiting lets the lie grow. Telling the truth first protects you.' }
               ] },
               { tipo: 'msg', text: 'They message you: "If you say it wasn\'t you, it will be worse."' },
@@ -1116,7 +1116,7 @@ aviso: 'Waiting lets the lie grow. Telling the truth first protects you.' }
                   avisoSeguro: 'That message exposes the trap. With it, the trusted person will see clearly what is going on.' },
                 { text: 'I stay quiet and accept the blame so they leave me alone.',
 segura: false,
-pista: 'Will accepting blame that is not yours bring peace, or will they ask for more?',
+pista: 'Accepting blame that is not yours does not bring peace, and they will ask for more. Tell what really happened.',
 aviso: 'Accepting blame that is not yours will not bring peace: they will ask for more. The truth protects you.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell the truth to a trusted person right now',
@@ -1142,7 +1142,7 @@ aviso: 'Accepting blame that is not yours will not bring peace: they will ask fo
                 { text: 'I ask them to delete it, and I tell a trusted person.', segura: true,
                   avisoSeguro: "You can ask them to delete it and also tell a trusted person. Laughing at a photo of you like that isn't okay." },
                 { text: 'I share a photo of them to laugh too.', segura: false,
-                  pista: 'Does doing the same thing fix anything, or does it cause more harm?',
+                  pista: 'Doing the same thing multiplies the harm. Look for a way to stop it that does not hurt you.',
                   aviso: "Doing the same thing doesn't fix anything and causes more harm. It's better to tell a trusted person." }
               ] },
               { tipo: 'contexto', text: 'The photo keeps getting shared with more people.' },
@@ -1151,7 +1151,7 @@ aviso: 'Accepting blame that is not yours will not bring peace: they will ask fo
                   avisoSeguro: 'Saving what happened helps the trusted person act on it better.' },
                 { text: 'I delete my account so they can\'t find me.',
 segura: false,
-pista: 'Do you have to disappear? A trusted person can help get the photo taken down.',
+pista: 'You do not have to disappear. A trusted person can help get the photo taken down.',
 aviso: 'You do not have to disappear. A trusted person can help get the photo taken down and stop the mocking.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1170,7 +1170,7 @@ aviso: 'You do not have to disappear. A trusted person can help get the photo ta
                   avisoSeguro: 'Taking photos of you without permission is already wrong; sharing them for laughs, much worse. Telling is right.' },
                 { text: 'I take photos of them eating, see how they like it.',
 segura: false,
-pista: 'Does doing the same multiply the problem? Would asking them to delete it and telling someone be better?',
+pista: 'Doing the same multiplies the problem. Asking them to delete it and telling someone is the better way.',
 aviso: 'Doing the same multiplies the problem. Better ask them to delete it and tell someone.' }
               ] },
               { tipo: 'contexto', text: 'Someone turns it into a meme and sends it again.' },
@@ -1179,7 +1179,7 @@ aviso: 'Doing the same multiplies the problem. Better ask them to delete it and 
                   avisoSeguro: 'Every re-send is one more proof. A trusted person can get it all deleted and talk to whoever did it.' },
                 { text: 'I privately ask each person to delete it, telling nobody else.',
 segura: false,
-pista: 'Is asking each one alone exhausting, and does it rarely work?',
+pista: 'Asking each one alone is exhausting. Ask a grown-up to help you handle it.',
 aviso: 'Asking each one alone is exhausting and rarely works. A trusted person has more power to stop it.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1197,7 +1197,7 @@ aviso: 'Asking each one alone is exhausting and rarely works. A trusted person h
                   avisoSeguro: 'A montage of your face made for mocking is bullying, even if it seems like "just a sticker". Telling helps.' },
                 { text: 'I make stickers of them to get my own back.',
 segura: false,
-pista: 'Does answering with more montages stretch the mocking for everyone?',
+pista: 'Answering with more edited pictures stretches the mocking for everyone. Tell a trusted adult.',
 aviso: 'Answering with more montages stretches the mocking for everyone. Better tell a trusted person.' }
               ] },
               { tipo: 'msg', text: 'They say: "It\'s a tribute, don\'t you find it funny? You have no sense of humour."' },
@@ -1206,7 +1206,7 @@ aviso: 'Answering with more montages stretches the mocking for everyone. Better 
                   avisoSeguro: 'Exactly: jokes are funny to EVERYONE, including you. Otherwise it is mockery, and you report it.' },
                 { text: 'Maybe they are right and I have no humour…',
 segura: false,
-pista: 'Is it a lack of humour, or do they laugh AT you, not WITH you? Can you tell the difference?',
+pista: 'They laugh AT you, not WITH you. Noticing that difference matters.',
 aviso: 'It is not a lack of humour: they laugh AT you, not WITH you. That difference is everything.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1224,7 +1224,7 @@ aviso: 'It is not a lack of humour: they laugh AT you, not WITH you. That differ
                   avisoSeguro: 'Exactly: whoever forwards mockery becomes part of the bullying. Stopping it in your hands protects her.' },
                 { text: 'I forward it, everyone has it already anyway.',
 segura: false,
-pista: 'Is \'everyone has it already\' just the usual excuse?',
+pista: 'Saying everyone has it already is the usual excuse. Check whether it is true before giving in.',
 aviso: '"Everyone has it already" is the usual excuse. Every forward causes more harm.' }
               ] },
               { tipo: 'msg', text: 'He insists: "Have you sent it yet? Don\'t be boring."' },
@@ -1233,7 +1233,7 @@ aviso: '"Everyone has it already" is the usual excuse. Every forward causes more
                   avisoSeguro: 'Warning the person affected and a trusted person is real protection. "Boring" is a tiny price.' },
                 { text: 'I send it so he stops insisting.',
 segura: false,
-pista: 'Giving in to insistence hurts another person. Saying no already helps her.',
+pista: 'Giving in to pressure hurts another person. Saying no helps them too.',
 aviso: 'Giving in to insistence hurts another person. Saying no already helps her.' }
               ] },
               { tipo: 'accion', text: '🗣️ Warn my classmate and tell someone',
@@ -1251,7 +1251,7 @@ aviso: 'Giving in to insistence hurts another person. Saying no already helps he
                   avisoSeguro: 'A "funny" photo of you can end up where you least imagine. Once sent, you no longer control it.' },
                 { text: "If everyone has done it, I'll send one too.",
 segura: false,
-pista: 'Is \'everyone has done it\' true? Even if it were, is your photo still yours?',
+pista: 'Everyone doing it is rarely true. Even if it were, your photo is still yours.',
 aviso: '"Everyone has done it" is almost never true, and even if it were: your photo is yours. Do not send it.' }
               ] },
               { tipo: 'msg', text: '"Come on, don\'t be boring. It\'s just for a laugh."' },
@@ -1260,7 +1260,7 @@ aviso: '"Everyone has done it" is almost never true, and even if it were: your p
                   avisoSeguro: 'Well said. You can laugh WITH them without giving away your image forever.' },
                 { text: 'Fine, one silly one and that is it.',
 segura: false,
-pista: 'Could that \'one silly one\' reappear years later?',
+pista: 'That one silly thing can come back years later. Think before you do it.',
 aviso: 'That "one silly one" can reappear years later. Sent photos can never truly be deleted.' }
               ] },
               { tipo: 'accion', text: '🚫 Not send the photo and tell someone if they insist',
@@ -1286,7 +1286,7 @@ aviso: 'That "one silly one" can reappear years later. Sent photos can never tru
                   avisoSeguro: 'A threat should always be reported right away to a trusted person.' },
                 { text: 'I threaten them back.',
 segura: false,
-pista: 'Does threatening them back make things worse? Could you tell a trusted person right now?',
+pista: 'Threatening them back can make things worse. Tell a trusted person right now.',
 aviso: 'Threatening them back can make things worse. Tell a trusted person right now.' }
               ] },
               { tipo: 'msg', text: '"And don\'t you dare tell anyone."' },
@@ -1294,7 +1294,7 @@ aviso: 'Threatening them back can make things worse. Tell a trusted person right
                 { text: 'I tell a trusted person anyway. That is the most important thing.', segura: true,
                   avisoSeguro: 'Being asked to keep it secret is another sign you should tell someone. A trusted person can protect you.' },
                 { text: "I don't tell anyone, just like they said.", segura: false,
-                  pista: 'When someone asks you to keep something that scares you secret, should you always tell a trusted person?',
+                  pista: 'If someone asks you to keep something that scares you secret, always tell a trusted person.',
                   aviso: "When someone asks you to keep something scary secret, you should always tell a trusted person." }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person right now',
@@ -1312,7 +1312,7 @@ aviso: 'Threatening them back can make things worse. Tell a trusted person right
                   avisoSeguro: 'Forcing you with threats to do their work is abuse. Telling right away stops it.' },
                 { text: "I send it, so he leaves me alone.",
 segura: false,
-pista: 'If you give in today, will tomorrow bring more demands? Threats only stop when a trusted person knows about them.',
+pista: 'If you give in today, tomorrow brings more demands. Threats only stop when a trusted person knows about them.',
 aviso: 'If you give in today, tomorrow he will ask for more. Threats only stop when a trusted person knows.' }
               ] },
               { tipo: 'msg', text: '"And quick, I need it before six."' },
@@ -1321,7 +1321,7 @@ aviso: 'If you give in today, tomorrow he will ask for more. Threats only stop w
                   avisoSeguro: 'His own messages are the best proof. With them, the trusted person can act right away.' },
                 { text: 'I delete them to forget about it.',
 segura: false,
-pista: 'If you delete them, will it be your word against theirs?',
+pista: 'If you delete them, it will be your word against theirs. Keep them and show a trusted person.',
 aviso: 'If you delete them, it will be your word against his. Save them and tell someone.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1339,7 +1339,7 @@ aviso: 'If you delete them, it will be your word against his. Save them and tell
                   avisoSeguro: 'Demanding money with threats is very serious. Telling today is how you stay protected tomorrow.' },
                 { text: 'I bring him the money to avoid trouble.',
 segura: false,
-pista: 'If you pay once, will they ask again and again? Real protection is telling a trusted person.',
+pista: 'If you pay once, they will ask again and again. Real protection is telling a trusted person.',
 aviso: 'If you pay once, he will ask forever. Real protection is a trusted person knowing about it.' }
               ] },
               { tipo: 'msg', text: '"Don\'t even think of telling a teacher. I\'ll be watching you."' },
@@ -1348,7 +1348,7 @@ aviso: 'If you pay once, he will ask forever. Real protection is a trusted perso
                   avisoSeguro: 'The more he insists on silence, the clearer it is that telling stops him. Well spotted.' },
                 { text: "I'd better keep quiet, I don't want him watching me.",
 segura: false,
-pista: 'Does silence leave you alone with the fear?',
+pista: 'Silence leaves you alone with the fear. Telling a trusted person takes some of that weight off.',
 aviso: 'Silence leaves you alone with the fear. Telling puts the trusted people on your side, which is where they belong.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a teacher and a trusted person today',
@@ -1366,7 +1366,7 @@ aviso: 'Silence leaves you alone with the fear. Telling puts the trusted people 
                   avisoSeguro: 'Telling protects you both. Trusted people know how to handle it without pointing at you.' },
                 { text: "I keep quiet, I don't want to be next.",
 segura: false,
-pista: 'Is silence exactly what they need to carry on?',
+pista: 'Silence is exactly what they need to carry on. Talking to a trusted person can stop it.',
 aviso: 'Silence is exactly what they need to continue. Telling a trusted person protects you and your classmate.' }
               ] },
               { tipo: 'msg', text: '"Understood? Not a word."' },
@@ -1375,7 +1375,7 @@ aviso: 'Silence is exactly what they need to continue. Telling a trusted person 
                   avisoSeguro: 'That written threat is the proof that undoes everything. Now it is the trusted people\' job, not yours.' },
                 { text: 'I reply "understood" and swallow it all.',
 segura: false,
-pista: 'Do you have to swallow it? Are there trusted people whose job is exactly to help with this?',
+pista: 'You do not have to put up with this. There are people whose job is to help with exactly this.',
 aviso: 'You do not have to swallow anything. There are trusted people whose exact job is to help with this.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person everything',
@@ -1401,7 +1401,7 @@ aviso: 'You do not have to swallow anything. There are trusted people whose exac
                   avisoSeguro: 'Not joining in and telling someone helps protect your classmate. That is being a good friend.' },
                 { text: 'I write something mean too, so I don\'t look bad to the group.',
 segura: false,
-pista: 'Does joining in so you do not look bad still hurt another person?',
+pista: 'Joining in to avoid looking bad still hurts another person. You can say no and step away.',
 aviso: 'Joining in so you don\'t look bad still hurts another person. Better not to join in, and tell someone.' }
               ] },
               { tipo: 'contexto', text: 'Several classmates have already written mean things and expect you to as well.' },
@@ -1410,7 +1410,7 @@ aviso: 'Joining in so you don\'t look bad still hurts another person. Better not
                   avisoSeguro: 'Supporting someone who is struggling, and telling a trusted person, is the best way to help.' },
                 { text: 'I go along with the group so they don\'t turn on me.',
 segura: false,
-pista: 'Does going along with it still hurt another person?',
+pista: 'Going along with it hurts another person. You can choose not to join in.',
 aviso: 'Going along with it still hurts another person. You can choose not to join in, and tell a trusted person.' }
               ] },
               { tipo: 'accion', text: '🗣️ Tell a trusted person',
@@ -1428,7 +1428,7 @@ aviso: 'Going along with it still hurts another person. You can choose not to jo
                   avisoSeguro: 'Exactly: every laughing emoji tells her the whole group is against her. Not joining already helps her.' },
                 { text: "I add the emoji, it's only an emoji.",
 segura: false,
-pista: 'For the person suffering, does every laugh count, even an emoji?',
+pista: 'For the person suffering, every laugh counts, even an emoji. Think how they feel.',
 aviso: 'For the person suffering, every laugh counts, even an emoji. There is no "small" mockery.' }
               ] },
               { tipo: 'msg', text: 'The girl leaves the group. Someone writes: "There goes the crybaby."' },
@@ -1437,7 +1437,7 @@ aviso: 'For the person suffering, every laugh counts, even an emoji. There is no
                   avisoSeguro: 'Your private message may be the most important thing she receives today. And telling makes it stop.' },
                 { text: "I do nothing, she'll get over it.",
 segura: false,
-pista: 'Can she get over it alone? Would a message from you and telling a trusted person change things?',
+pista: 'She will not get over it on her own. A message from you and telling a trusted person can change a lot.',
 aviso: 'She may not get over it alone. A message from you and an informed trusted person change a lot.' }
               ] },
               { tipo: 'accion', text: '🗣️ Support her and tell a trusted person',
@@ -1455,7 +1455,7 @@ aviso: 'She may not get over it alone. A message from you and an informed truste
                   avisoSeguro: 'Going with him to tell is the best help. Bullying is not fixed in secret.' },
                 { text: 'I promise to keep the secret forever.',
 segura: false,
-pista: 'Does this secret hurt him every single day? Would really helping mean a trusted person finding out?',
+pista: 'This secret hurts him every day. Really helping him means a trusted person knows about it.',
 aviso: 'This secret hurts him every single day. Really helping means a trusted person finding out.' }
               ] },
               { tipo: 'msg', text: 'He replies: "What if they find out I told and it gets worse?"' },
@@ -1464,7 +1464,7 @@ aviso: 'This secret hurts him every single day. Really helping means a trusted p
                   avisoSeguro: 'That is right: trusted people know how to act without exposing him. And if he cannot, you can tell for him.' },
                 { text: 'I agree with him and we let it be.',
 segura: false,
-pista: 'Does letting it be mean he keeps suffering every day?',
+pista: 'Letting it be means he keeps suffering every day. Look for help for him.',
 aviso: 'Letting it be means he keeps suffering every day. Telling is the way out, not the danger.' }
               ] },
               { tipo: 'accion', text: '🗣️ Go with him to tell a trusted person',
@@ -1482,7 +1482,7 @@ aviso: 'Letting it be means he keeps suffering every day. Telling is the way out
                   avisoSeguro: 'Those polls always end with someone feeling awful. Not voting and saying so stops it in time.' },
                 { text: "I vote for someone I don't like, it's just a poll.",
 segura: false,
-pista: 'Is it really \'just a poll\'? Will someone read that their class voted them the ugliest?',
+pista: 'This is not just a poll: someone will read that their class voted them the worst. Ask for it to be taken down.',
 aviso: 'It is not "just a poll": someone will read that their class voted them the ugliest. That leaves a mark.' }
               ] },
               { tipo: 'msg', text: 'The votes keep coming and there is already a "winner" being pointed at.' },
@@ -1491,7 +1491,7 @@ aviso: 'It is not "just a poll": someone will read that their class voted them t
                   avisoSeguro: 'Alerting quickly can cut the poll before the "winner" sees it. That is protecting someone.' },
                 { text: 'I wait to see how it ends.',
 segura: false,
-pista: 'Every hour that passes, do more people vote and more harm get done?',
+pista: 'Every hour that passes, more people vote and more harm is done. Ask for it to be removed as soon as possible.',
 aviso: 'Every hour that passes, more people vote and more harm is done. Alerting early cuts it short.' }
               ] },
               { tipo: 'accion', text: '🗣️ Alert a trusted person',

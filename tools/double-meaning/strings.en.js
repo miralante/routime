@@ -21,7 +21,7 @@
     "hint": "🤔 Try again. Listen to the phrase carefully.",
     "finalSummary": "You earned stars. Now you have {total} stars.",
     "contexto": "You are listening to a sentence. Some words have two meanings: pay attention to the rest of the sentence to know which one it is.",
-    "pista": "🤔 Read the whole sentence. Which meaning fits here?",
+    "pista": "🤔 Read the whole sentence and think which meaning the word has here.",
     "explicacion": "✅ That word has two meanings: now you know both and when to use each one.",
     "transferencia": "This will help you understand jokes and conversations better and avoid confusion with words that sound the same.",
   }, 'en');

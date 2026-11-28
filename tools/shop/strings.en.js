@@ -90,7 +90,7 @@
     "explicacionFiarMal": "{name} normally costs about {ref}. For {mostrado} that is far too cheap: it is suspicious, it could be a scam.",
     "resumenFiar": "You correctly spotted {n} of {t} deals.",
   "contexto": "You are in a shop with money in your hand. You will decide if you can afford it, pay and check the change.",
-  "pista": "🤔 Count the money slowly. Can you afford it or not?",
+  "pista": "🤔 Count the money slowly and check whether it is enough.",
   "explicacion": "✅ That is how to use real money. Next time you pay, do it calmly and check the change.",
   "transferencia": "This will help you with real shopping: knowing if you can afford it, paying the right amount and checking the change.",
   }, 'en');

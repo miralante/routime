@@ -326,14 +326,15 @@ The Socratic method in Routime has three levels:
 
 | Moment | What the app shows | Implicit message |
 |---|---|---|
-| First mistake | `pistas[i]` of the option chosen (a question that re-orients thinking) | "You can do it; think again". |
+| First mistake | `pistas[i]` of the option chosen (help: a clue that points to what to look at or do, without giving the answer) | "You can do it; think again". |
 | Second mistake | `explicacion` with the answer and why | "Now you see it; next time you'll do it alone". |
 | Correct answer | `explicacionCorrecta` celebrating | "You thought well; that is what matters". |
 
-> Teaching tip: in `pista` **do not** use the word "no" or
-> "incorrect". Phrase positively what the person has to look for
-> ("Look at the picture; which group does it belong to?" instead
-> of "That is not the right box").
+> Teaching tip: `pista` is **help, not a question**. Do not phrase it as a
+> quiz question ("Is bit.ly really Amazon's address?"), and do not give the
+> answer. Say, in a positive sentence, what to look at or what to do
+> ("Look at the web address: bit.ly is a shortened link, not an Amazon
+> address."). The `explicacion` or `aviso` gives the reason.
 
 > Mandatory mechanic: any mistake hides the round's options while the hint
 > shows, through `App.feedback.lockUntilAck(buttons, zone)`, until the person
@@ -551,7 +552,7 @@ honour these four **meaningful-learning anchors**:
 ### 7.1 `pistas` template (1 positive sentence per wrong option)
 
 ```
-🤔 Look at the picture. Which group does {word} belong to?
+🤔 Look at the picture: check which group {word} really belongs to.
 ```
 
 ### 7.2 `explicacionCorrecta` template

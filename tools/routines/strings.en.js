@@ -49,7 +49,7 @@
     "ariaSlotEmpty": "Empty slot {n}. Tap a step on the right to place it here.",
     "ariaStepAvailable": "Available step: {text}. Tap it to place it in the first empty slot.",
   "contexto": "You are following an everyday routine step by step. Ticking each step helps you not skip anything.",
-  "pista": "🤔 Look at the name of the routine. Where do you always start?",
+  "pista": "🤔 Look at the name of the routine and notice where you always start.",
   "explicacion": "✅ If you do it every day, you will soon do it on your own without needing the list.",
   "transferencia": "This will help you do chores and self-care on your own: you will not need to be reminded any more.",
     "freeListsSection": "📝 Create your lists",

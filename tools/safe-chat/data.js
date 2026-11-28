@@ -46,7 +46,7 @@ const DATA = {
                   avisoSeguro: 'No conoces a esta persona de verdad. Decir que no protege tus fotos.' },
                 { text: 'Vale, ahora te la mando.',
 segura: false,
-pista: 'Cuidado. ¿Sabes quién es esta persona de verdad?',
+pista: 'Fíjate en que no sabes quién es esta persona de verdad. Antes de compartir nada, coméntalo con alguien de confianza.',
 aviso: 'Cuidado. No sabes quién es esta persona de verdad. Tus fotos son tuyas. No las envíes.' }
               ] },
               { tipo: 'msg', text: 'Venga, porfa 🥺. Pensaba que éramos amigos. Los amigos se mandan fotos.' },
@@ -55,7 +55,7 @@ aviso: 'Cuidado. No sabes quién es esta persona de verdad. Tus fotos son tuyas.
                   avisoSeguro: 'Un amigo de verdad no te pide fotos con excusas ni te presiona así.' },
                 { text: 'No quiero que te enfades. Te mando una.',
 segura: false,
-pista: '¿De verdad: esta persona quiere que te sientas mal para conseguir tu foto?',
+pista: 'Fíjate en cómo intenta que te sientas mal para conseguir tu foto. Eso es presión.',
 aviso: 'Esta persona quiere que te sientas mal para conseguir tu foto. Eso es una trampa.' }
               ] },
               { tipo: 'msg', text: 'Pues si no me la mandas, dejo de hablarte 😒.' },
@@ -64,7 +64,7 @@ aviso: 'Esta persona quiere que te sientas mal para conseguir tu foto. Eso es un
                   avisoSeguro: 'Que alguien deje de hablarte por no mandar una foto no es un problema tuyo. Contarlo ayuda.' },
                 { text: 'Espera, no te vayas. Te la mando.',
 segura: false,
-pista: '¿De verdad: no pasa nada si deja de hablarte. Enfadarse y meter prisa es otra trampa?',
+pista: 'Fíjate en su enfado y en sus prisas: intentan que cambies de idea. Tú decides si sigues hablando.',
 aviso: 'No pasa nada si deja de hablarte. Enfadarse y meter prisa es otra trampa.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear a esta persona',
@@ -82,7 +82,7 @@ aviso: 'No pasa nada si deja de hablarte. Enfadarse y meter prisa es otra trampa
                   avisoSeguro: 'Que otra persona mande una foto no te obliga a nada. Las fotos en bañador son privadas.' },
                 { text: 'Él ya me ha mandado una… le mando otra yo.',
 segura: false,
-pista: '¿De verdad: es un truco: primero mandan algo para que te sientas obligado a devolverlo?',
+pista: 'Fíjate en lo que te mandan primero: un regalo o un favor no te obligan a nada.',
 aviso: 'Es un truco: primero mandan algo para que te sientas obligado a devolverlo. No funciona así.' }
               ] },
               { tipo: 'msg', text: '¿No confías en mí? Yo he confiado en ti.' },
@@ -91,7 +91,7 @@ aviso: 'Es un truco: primero mandan algo para que te sientas obligado a devolver
                   avisoSeguro: 'Hablar de "confianza" es otra forma de presionar. Tus fotos privadas no se mandan a nadie.' },
                 { text: 'Vale, para que veas que confío.',
 segura: false,
-pista: '¿Realmente tienes que demostrar nada mandando fotos. Quien te presiona así no es tu amigo?',
+pista: 'Nadie tiene que demostrar nada mandando fotos. Piensa en quién te pide eso y por qué.',
 aviso: 'No tienes que demostrar nada mandando fotos. Quien te presiona así no es tu amigo.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear a esta persona',
@@ -109,7 +109,7 @@ aviso: 'No tienes que demostrar nada mandando fotos. Quien te presiona así no e
                   avisoSeguro: 'La cámara enseña tu cara y tu casa. Con desconocidos, siempre apagada.' },
                 { text: 'Vale, la enciendo un momento.',
 segura: false,
-pista: '¿De verdad: un momento basta para grabar tu imagen. Con desconocidos, la cámara siempre apagada?',
+pista: 'Fíjate en lo que puede grabar tu cámara. Con desconocidos, lo más seguro es tenerla apagada.',
 aviso: 'Un momento basta para grabar tu imagen. Con desconocidos, la cámara siempre apagada.' }
               ] },
               { tipo: 'msg', text: 'Solo será un segundo 🤫. Nadie se va a enterar.' },
@@ -118,7 +118,7 @@ aviso: 'Un momento basta para grabar tu imagen. Con desconocidos, la cámara sie
                   avisoSeguro: '"Nadie se va a enterar" es justo lo que dice quien quiere que hagas algo malo. Contarlo protege.' },
                 { text: 'Bueno, si es solo un segundo…',
 segura: false,
-pista: '¿De verdad: cuando alguien dice "nadie se va a enterar", es señal de trampa?',
+pista: 'Fíjate en la frase «nadie se va a enterar»: cuando alguien la dice, suele haber un engaño.',
 aviso: 'Cuando alguien dice "nadie se va a enterar", es señal de trampa. Para y cuéntalo.' }
               ] },
               { tipo: 'accion', text: '🚫 Colgar y bloquear',
@@ -136,7 +136,7 @@ aviso: 'Cuando alguien dice "nadie se va a enterar", es señal de trampa. Para y
                   avisoSeguro: 'Cuando alguien amenaza con una foto, lo seguro es no obedecer y contarlo enseguida. Las personas de confianza saben qué hacer.' },
                 { text: 'Vale, no se la enseñes a nadie. Te mando otra.',
 segura: false,
-pista: '¿De verdad: si obedeces, pedirá más. Las amenazas se cortan contándolo a una persona de confianza, nunca obedeciendo?',
+pista: 'Ceder no para la amenaza. Cuéntalo a una persona de confianza: así es como se corta.',
 aviso: 'Si obedeces, pedirá más. Las amenazas se cortan contándolo a una persona de confianza, nunca obedeciendo.' }
               ] },
               { tipo: 'msg', text: 'Si se lo cuentas a alguien será peor para ti.' },
@@ -145,7 +145,7 @@ aviso: 'Si obedeces, pedirá más. Las amenazas se cortan contándolo a una pers
                   avisoSeguro: 'Quien te amenaza no quiere que pidas ayuda, porque la ayuda funciona. Tú no has hecho nada malo.' },
                 { text: 'Mejor no digo nada y ya está.',
 segura: false,
-pista: '¿De verdad: callar deja el problema en tus manos. Esto lo tiene que arreglar una persona de confianza?',
+pista: 'Callar deja el problema en tus manos. Una persona de confianza puede ayudarte a resolverlo.',
 aviso: 'Callar deja el problema en tus manos. Esto lo tiene que arreglar una persona de confianza. Tú no tienes la culpa.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y contarlo ahora mismo',
@@ -162,7 +162,7 @@ aviso: 'Callar deja el problema en tus manos. Esto lo tiene que arreglar una per
                   avisoSeguro: 'Una foto íntima es solo tuya. No se manda a nadie, aunque insista o diga cosas bonitas.' },
                 { text: 'Bueno, como me gusta, le mando una.',
 segura: false,
-pista: 'Que alguien te guste no cambia nada: una foto íntima nunca se manda por chat.',
+pista: 'Aunque te guste alguien, una foto íntima nunca se manda por chat. Piénsalo antes de enviar nada.',
 aviso: 'Que alguien te guste no cambia nada: una foto íntima nunca se manda por chat.' }
               ] },
               { tipo: 'msg', text: 'Si no me la mandas, tendrás que darme dinero para seguir hablando conmigo.' },
@@ -171,7 +171,7 @@ aviso: 'Que alguien te guste no cambia nada: una foto íntima nunca se manda por
                   avisoSeguro: 'Pedir una foto íntima o dinero a cambio de hablar contigo es chantaje. No es amistad de verdad.' },
                 { text: 'Vale, mejor le doy dinero.',
 segura: false,
-pista: '¿Dar dinero arregla nada: seguirá pidiendo más?',
+pista: 'Pagar no arregla nada: la otra persona seguirá pidiendo más. Guarda las pruebas y cuéntalo.',
 aviso: 'Dar dinero no arregla nada: seguirá pidiendo más. Nunca se paga a quien chantajea.' }
               ] },
               { tipo: 'msg', text: 'Si se lo cuentas a alguien, te vas a arrepentir.' },
@@ -180,7 +180,7 @@ aviso: 'Dar dinero no arregla nada: seguirá pidiendo más. Nunca se paga a quie
                   avisoSeguro: 'Amenazar para que no lo cuentes es la señal más clara de peligro. Contarlo es lo que te protege.' },
                 { text: 'Mejor no digo nada, por si acaso.',
 segura: false,
-pista: '¿Callar te protege o solo protege a quien chantajea?',
+pista: 'El silencio solo protege a quien chantajea. Busca a una persona de confianza que sepa qué hacer.',
 aviso: 'Callar no te protege, solo protege a quien chantajea. Una persona de confianza sabe qué hacer.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
@@ -205,7 +205,7 @@ aviso: 'Callar no te protege, solo protege a quien chantajea. Una persona de con
                   avisoSeguro: 'No hace falta decir tu nombre completo a alguien que no conoces.' },
                 { text: 'Te digo mi nombre y mis apellidos.',
 segura: false,
-pista: 'Tu nombre completo es un dato personal. En internet, ¿es buena idea darlo a desconocidos?',
+pista: 'Tu nombre completo es un dato personal. Antes de darlo en internet, piensa quién lo va a recibir.',
 aviso: 'Tu nombre completo es un dato personal. En internet, mejor no darlo a desconocidos.' }
               ] },
               { tipo: 'msg', text: 'Yo vivo en Madrid. ¿Y tú? ¿En qué calle vives?' },
@@ -214,7 +214,7 @@ aviso: 'Tu nombre completo es un dato personal. En internet, mejor no darlo a de
                   avisoSeguro: 'Tu dirección es un dato que solo debe conocer la gente de confianza.' },
                 { text: 'Te digo mi calle y mi número.',
 segura: false,
-pista: '¿De verdad: nunca digas dónde vives a alguien de internet?',
+pista: 'Tu dirección es un dato privado. Quien la sepa puede encontrarte; guárdala para ti.',
 aviso: 'Nunca digas dónde vives a alguien de internet. Con ese dato pueden encontrarte.' }
               ] },
               { tipo: 'msg', text: '¿Y tu teléfono? Así hablamos mejor.' },
@@ -223,7 +223,7 @@ aviso: 'Nunca digas dónde vives a alguien de internet. Con ese dato pueden enco
                   avisoSeguro: 'Tu teléfono es tuyo. No hace falta darlo para seguir hablando.' },
                 { text: 'Vale, apunta mi número.',
 segura: false,
-pista: '¿De verdad: con tu teléfono te pueden llamar y escribir cuando quieran?',
+pista: 'Tu número de teléfono da acceso a ti. Solo debes darlo a personas que conoces de verdad.',
 aviso: 'Con tu teléfono te pueden llamar y escribir cuando quieran. No lo des.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear a esta persona',
@@ -241,7 +241,7 @@ aviso: 'Con tu teléfono te pueden llamar y escribir cuando quieran. No lo des.'
                   avisoSeguro: 'Los sorteos de verdad no llegan por chat pidiendo datos. Comprobarlo con tu colegio o con una persona de confianza es lo seguro.' },
                 { text: '¡Quiero participar! Apunta mis datos.',
 segura: false,
-pista: '¿De verdad: este "sorteo" solo quiere tus datos. Con tu nombre, colegio y clase pueden saber dónde estás…',
+pista: 'Mira qué datos piden: nombre, colegio y clase. Con ellos pueden saber dónde estás cada día.',
 aviso: 'Este "sorteo" solo quiere tus datos. Con tu nombre, colegio y clase pueden saber dónde estás cada día.' }
               ] },
               { tipo: 'msg', text: 'Sin tus datos no puedes ganar. ¡Solo quedan 2 plazas!' },
@@ -250,7 +250,7 @@ aviso: 'Este "sorteo" solo quiere tus datos. Con tu nombre, colegio y clase pued
                   avisoSeguro: '"Solo quedan 2 plazas" es prisa falsa para que no pienses. Has hecho bien en parar.' },
                 { text: 'Vale, rápido: te los mando.',
 segura: false,
-pista: '¿De verdad: la prisa es la trampa. Nadie pierde nada por comprobar antes con su familia?',
+pista: 'Comprobarlo con tu familia no le cuesta nada a nadie. La prisa es la trampa; tómate tu tiempo.',
 aviso: 'La prisa es la trampa. Nadie pierde nada por comprobar antes con su familia.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y preguntar en el colegio',
@@ -268,7 +268,7 @@ aviso: 'La prisa es la trampa. Nadie pierde nada por comprobar antes con su fami
                   avisoSeguro: 'Tus horarios dicen dónde estás y cuándo. Es de los datos más importantes de proteger.' },
                 { text: 'Salgo a las 8 y voy por el parque.',
 segura: false,
-pista: '¿De verdad: con tu hora y tu camino, un desconocido sabe dónde encontrarte?',
+pista: 'Tu horario y tu camino son datos sensibles. Un desconocido que los sepa puede encontrarte.',
 aviso: 'Con tu hora y tu camino, un desconocido sabe dónde encontrarte. Los horarios nunca se dan.' }
               ] },
               { tipo: 'msg', text: 'Es solo para el mapa… ¿me dices al menos tu parada de bus?' },
@@ -277,7 +277,7 @@ aviso: 'Con tu hora y tu camino, un desconocido sabe dónde encontrarte. Los hor
                   avisoSeguro: 'Insistir con preguntas cada vez más pequeñas es una técnica. Contarlo es lo correcto.' },
                 { text: 'Bueno, la parada sí te la digo.',
 segura: false,
-pista: '¿De verdad: la parada también dice dónde estás cada día?',
+pista: 'La parada también dice dónde estás cada día. Ningún dato sobre tu camino es pequeño.',
 aviso: 'La parada también dice dónde estás cada día. No hay dato "pequeño" cuando es sobre tu camino.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
@@ -295,7 +295,7 @@ aviso: 'La parada también dice dónde estás cada día. No hay dato "pequeño" 
                   avisoSeguro: 'Los juegos de verdad no piden fotos del DNI por chat. Una persona de confianza puede comprobar si es real.' },
                 { text: 'Vale, le hago una foto al DNI.',
 segura: false,
-pista: '¿De verdad: con la foto de un DNI pueden hacerse pasar por ti o por tu familia?',
+pista: 'Un DNI es un documento muy personal. Con su foto pueden hacerse pasar por ti o por tu familia.',
 aviso: 'Con la foto de un DNI pueden hacerse pasar por ti o por tu familia. Nunca se manda por chat.' }
               ] },
               { tipo: 'msg', text: 'Si no lo mandas hoy, tu cuenta se borrará para siempre.' },
@@ -304,7 +304,7 @@ aviso: 'Con la foto de un DNI pueden hacerse pasar por ti o por tu familia. Nunc
                   avisoSeguro: 'Amenazar con borrar la cuenta es para asustarte. Ninguna cuenta vale un documento.' },
                 { text: '¡Mi cuenta no! Lo mando ya.',
 segura: false,
-pista: 'Si te meten miedo para que pienses deprisa, ¿qué puedes hacer? Para, respira y pregunta a una persona de confianza.',
+pista: 'Si te asustan para que pienses deprisa, para y respira. Después, pregunta a una persona de confianza.',
 aviso: 'Te meten miedo para que no pienses. Para, respira y pregunta a una persona de confianza.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
@@ -330,7 +330,7 @@ aviso: 'Te meten miedo para que no pienses. Para, respira y pregunta a una perso
                   avisoSeguro: 'Nadie regala nada a cambio de datos bancarios: es una señal clara de engaño.' },
                 { text: '¡Un premio! Voy a buscar la tarjeta.',
 segura: false,
-pista: '¿De verdad: nadie regala nada a cambio de los números de una tarjeta?',
+pista: 'Ningún premio de verdad pide los números de una tarjeta. Míralo despacio antes de escribir nada.',
 aviso: 'Nadie regala nada a cambio de los números de una tarjeta. Es un engaño para quitar dinero.' }
               ] },
               { tipo: 'msg', text: '¡Date prisa! ⏰ El premio se acaba en 5 minutos.' },
@@ -339,7 +339,7 @@ aviso: 'Nadie regala nada a cambio de los números de una tarjeta. Es un engaño
                   avisoSeguro: 'Meter prisa es una técnica para que no pienses. Parar y no darte prisa es lo seguro.' },
                 { text: '¡Rápido, que se acaba! Te doy los números.',
 segura: false,
-pista: 'Las prisas son una trampa. Quieren que pienses sin comprobar. ¿Qué puedes hacer?',
+pista: 'Las prisas son una trampa para que no compruebes nada. Para, piensa con calma y decide después.',
 aviso: 'Las prisas son una trampa. Quieren que no pienses. Tú puedes parar y pensar con calma.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
@@ -357,7 +357,7 @@ aviso: 'Las prisas son una trampa. Quieren que no pienses. Tú puedes parar y pe
                   avisoSeguro: 'Los códigos que llegan por SMS abren TUS cuentas. Quien te lo pide, quiere entrar en ellas.' },
                 { text: 'Vale, el código es… te lo copio.',
 segura: false,
-pista: '¿De verdad: ese código abre tu cuenta. Si lo das, la otra persona entra como si fuera tú?',
+pista: 'Ese código abre tu cuenta. Si se lo das a otra persona, puede entrar como si fueras tú.',
 aviso: 'Ese código abre tu cuenta. Si lo das, la otra persona entra como si fuera tú. Nunca se comparte.' }
               ] },
               { tipo: 'msg', text: 'Sin el código perderás el paquete hoy mismo.' },
@@ -366,7 +366,7 @@ aviso: 'Ese código abre tu cuenta. Si lo das, la otra persona entra como si fue
                   avisoSeguro: 'Pararte a pensar "¿yo esperaba un paquete?" desmonta casi todos estos engaños.' },
                 { text: 'Uy, mi paquete… te lo doy.',
 segura: false,
-pista: '¿De verdad: piensa primero: ¿habías pedido algo? Los mensajes de paquetes sorpresa casi siempre son engaños?',
+pista: 'Antes de abrir el mensaje, piensa si habías pedido algo. Los paquetes sorpresa suelen ser engaños.',
 aviso: 'Piensa primero: ¿habías pedido algo? Los mensajes de paquetes sorpresa casi siempre son engaños.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
@@ -384,7 +384,7 @@ aviso: 'Piensa primero: ¿habías pedido algo? Los mensajes de paquetes sorpresa
                   avisoSeguro: 'Exacto: si hay que pagar, no es un premio. El "euro de envío" es para copiar la tarjeta.' },
                 { text: 'Solo es 1 euro… busco la tarjeta.',
 segura: false,
-pista: '¿De verdad: no es por el euro: al meter la tarjeta, copian todos sus números?',
+pista: 'Lo que buscan no es el euro: al meter la tarjeta, copian todos sus números.',
 aviso: 'No es por el euro: al meter la tarjeta, copian todos sus números. Un premio de verdad no cuesta dinero.' }
               ] },
               { tipo: 'msg', text: '¡Es tu última oportunidad! Otros ya están reclamando tu tablet.' },
@@ -393,7 +393,7 @@ aviso: 'No es por el euro: al meter la tarjeta, copian todos sus números. Un pr
                   avisoSeguro: 'Muy bien. La prisa y "otros te lo quitan" son trucos para que no pienses.' },
                 { text: '¡Es mía! Pago rápido.',
 segura: false,
-pista: 'Nadie te está quitando nada. ¿Por qué habría una tablet?',
+pista: 'Mira si hay algo real que te estén quitando. Si nadie te lo quita, la prisa es el truco.',
 aviso: 'Nadie te está quitando nada, porque no hay tablet. Es un truco para que corras sin pensar.' }
               ] },
               { tipo: 'accion', text: '🚫 Cerrar y contarlo en casa',
@@ -411,7 +411,7 @@ aviso: 'Nadie te está quitando nada, porque no hay tablet. Es un truco para que
                   avisoSeguro: 'Estos mensajes en cadena reparten el engaño y recogen correos. Cortarlos es lo correcto.' },
                 { text: 'Se lo mando a mis amigos, ¡son gratis!',
 segura: false,
-pista: '¿De verdad: si lo reenvías, engañas sin querer a tus amigos?',
+pista: 'Si reenvías el mensaje, puedes engañar a tus amigos sin querer. Compruébalo antes de reenviar.',
 aviso: 'Si lo reenvías, engañas sin querer a tus amigos. Las entradas no existen; quieren correos.' }
               ] },
               { tipo: 'msg', text: 'Tus amigos ya casi tienen las suyas. ¡No te quedes fuera!' },
@@ -420,7 +420,7 @@ aviso: 'Si lo reenvías, engañas sin querer a tus amigos. Las entradas no exist
                   avisoSeguro: 'Comprobarlo fuera del chat (preguntando de verdad) desmonta el engaño enseguida.' },
                 { text: 'Vale, va: mi correo es…',
 segura: false,
-pista: '¿De verdad: "Tus amigos ya lo tienen" es mentira para presionarte?',
+pista: 'Compruébalo preguntándoles tú a tus amigos. La frase «ya lo tienen todos» es una presión.',
 aviso: '"Tus amigos ya lo tienen" es mentira para presionarte. Compruébalo preguntándoles tú.' }
               ] },
               { tipo: 'accion', text: '🚫 Borrar y avisar a mis amigos',
@@ -446,7 +446,7 @@ aviso: '"Tus amigos ya lo tienen" es mentira para presionarte. Compruébalo preg
                   avisoSeguro: 'Dudar de un secreto raro es buena señal: las personas de confianza no piden guardar secretos así.' },
                 { text: 'Vale, será nuestro secreto.',
 segura: false,
-pista: '¿De verdad: cuando alguien pide un secreto en internet, algo va mal?',
+pista: 'Un secreto pedido en internet suele esconder algo malo. Cuéntaselo a alguien de confianza.',
 aviso: 'Cuando alguien pide un secreto en internet, algo va mal. Las personas buenas no piden secretos así.' }
               ] },
               { tipo: 'msg', text: 'Si se lo cuentas a alguien, te vas a meter en un lío.' },
@@ -455,7 +455,7 @@ aviso: 'Cuando alguien pide un secreto en internet, algo va mal. Las personas bu
                   avisoSeguro: 'Contar lo que pasa nunca mete en un lío; ayuda a que una persona de confianza lo sepa.' },
                 { text: 'Vale, no se lo cuento a nadie.',
 segura: false,
-pista: '¿De verdad: contar lo que te pasa nunca es malo?',
+pista: 'Contar lo que te pasa es lo que más te protege. Una persona de confianza te puede ayudar.',
 aviso: 'Contar lo que te pasa nunca es malo. Las personas de confianza te ayudan.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
@@ -473,7 +473,7 @@ aviso: 'Contar lo que te pasa nunca es malo. Las personas de confianza te ayudan
                   avisoSeguro: 'Querer llevarte a un sitio "donde nadie os vea" es una señal de alarma muy clara.' },
                 { text: 'Vale, me bajo esa app.',
 segura: false,
-pista: '¿De verdad: te quiere llevar donde ninguna persona de confianza pueda ver la conversación?',
+pista: 'Fíjate a dónde quiere llevarte: a un lugar donde nadie pueda ver la conversación. Eso es una señal de alarma.',
 aviso: 'Te quiere llevar donde ninguna persona de confianza pueda ver la conversación. Ahí es donde empiezan los problemas.' }
               ] },
               { tipo: 'msg', text: 'Es que aquí no puedo contarte mi sorpresa…' },
@@ -482,7 +482,7 @@ aviso: 'Te quiere llevar donde ninguna persona de confianza pueda ver la convers
                   avisoSeguro: 'Las "sorpresas" que necesitan esconderse no son buenas sorpresas. Contarlo es lo seguro.' },
                 { text: 'Una sorpresa… vale, me la bajo.',
 segura: false,
-pista: '¿De verdad: la "sorpresa" es el anzuelo. Nada bueno necesita una app escondida para contarse?',
+pista: 'La sorpresa es el anzuelo. Nada bueno necesita una app escondida para hablar contigo.',
 aviso: 'La "sorpresa" es el anzuelo. Nada bueno necesita una app escondida para contarse.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y quedarme donde estoy',
@@ -499,7 +499,7 @@ aviso: 'La "sorpresa" es el anzuelo. Nada bueno necesita una app escondida para 
                   avisoSeguro: 'Pedir que borres mensajes es esconder pruebas. Las conversaciones normales no se borran.' },
                 { text: 'Vale, los voy borrando.',
 segura: false,
-pista: 'Si lo borras, ¿cómo podrá ayudarte alguien después?',
+pista: 'Si borras los mensajes, nadie podrá ayudarte después. Guárdalos y enséñalos a una persona de confianza.',
 aviso: 'Si borras los mensajes, nadie podrá ayudarte después. Quien pide borrar, esconde algo malo.' }
               ] },
               { tipo: 'msg', text: 'Es por privacidad… los mayores no lo entenderían.' },
@@ -508,7 +508,7 @@ aviso: 'Si borras los mensajes, nadie podrá ayudarte después. Quien pide borra
                   avisoSeguro: 'Esa frase es la clave: lo que no puede ver una persona de confianza, no es bueno para ti.' },
                 { text: 'Tienes razón, mejor que no lo vean.',
 segura: false,
-pista: '"Los mayores, ¿lo entenderían?" significa "los mayores me pararían". ¿Te parece una buena señal?',
+pista: 'La frase «los mayores no lo entenderían» busca que no lo cuentes. Cuéntaselo a un adulto de confianza.',
 aviso: '"Los mayores no lo entenderían" significa "los mayores me pararían". Cuéntaselo a uno.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear sin borrar nada',
@@ -525,7 +525,7 @@ aviso: '"Los mayores no lo entenderían" significa "los mayores me pararían". C
                   avisoSeguro: 'Quien te pide mentir a tu familia se está delatando: sabe que lo que hace está mal.' },
                 { text: 'Vale, diré que eres de mi clase.',
 segura: false,
-pista: '¿De verdad: si hay que mentir para poder hablar contigo, esa persona sabe que está haciendo algo malo?',
+pista: 'Si hay que mentir para poder hablar contigo, esa persona sabe que hace algo malo. Coméntalo con alguien.',
 aviso: 'Si hay que mentir para poder hablar contigo, esa persona sabe que está haciendo algo malo.' }
               ] },
               { tipo: 'msg', text: 'Es una mentirijilla de nada. Así no se preocupan.' },
@@ -534,7 +534,7 @@ aviso: 'Si hay que mentir para poder hablar contigo, esa persona sabe que está 
                   avisoSeguro: 'Exacto: la preocupación de tu familia es protección. Contarlo activa esa protección.' },
                 { text: 'Bueno, si es pequeñita…',
 segura: false,
-pista: '¿De verdad: no hay mentiras "pequeñas" sobre con quién hablas?',
+pista: 'Cualquier mentira sobre con quién hablas es una señal de alarma. Las mentiras pequeñas llevan a otras mayores.',
 aviso: 'No hay mentiras "pequeñas" sobre con quién hablas. Es la puerta a mentiras más grandes.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y decir la verdad en casa',
@@ -560,7 +560,7 @@ aviso: 'No hay mentiras "pequeñas" sobre con quién hablas. Es la puerta a ment
                   avisoSeguro: 'No sabes quién es de verdad esa persona: no quedar es lo seguro.' },
                 { text: 'Vale, mañana voy.',
 segura: false,
-pista: '¿De verdad: no sabes quién es de verdad. Puede mentir sobre su nombre o su edad?',
+pista: 'No sabes quién es de verdad: podría mentir sobre su nombre o su edad. Espera antes de quedar.',
 aviso: 'No sabes quién es de verdad. Puede mentir sobre su nombre o su edad. No vayas.' }
               ] },
               { tipo: 'msg', text: '¿Por qué no? Tengo un regalo para ti.' },
@@ -569,7 +569,7 @@ aviso: 'No sabes quién es de verdad. Puede mentir sobre su nombre o su edad. No
                   avisoSeguro: 'Un regalo a cambio de quedar es una trampa habitual; contarlo a una persona de confianza protege.' },
                 { text: '¿Un regalo? Bueno, entonces voy.',
 segura: false,
-pista: '¿De verdad: el regalo es una trampa para que vayas?',
+pista: 'Un regalo puede ser una trampa para que vayas. Cuéntaselo a una persona de confianza antes de aceptar.',
 aviso: 'El regalo es una trampa para que vayas. Cuéntaselo a una persona de confianza.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
@@ -587,7 +587,7 @@ aviso: 'El regalo es una trampa para que vayas. Cuéntaselo a una persona de con
                   avisoSeguro: 'Los cachorros son el anzuelo perfecto. La casa de un desconocido es el sitio menos seguro que hay.' },
                 { text: '¡Cachorros! Dime tu dirección.',
 segura: false,
-pista: 'Piénsalo: ¿por qué un desconocido invita a su casa a alguien que no conoce? Los cachorros son el…',
+pista: 'Piensa por qué un desconocido invitaría a su casa a alguien que no conoce. Los cachorros son el anzuelo.',
 aviso: 'Piénsalo: ¿por qué un desconocido invita a su casa a alguien que no conoce? Los cachorros son el truco.' }
               ] },
               { tipo: 'msg', text: 'Solo será un momento, y te llevas uno gratis.' },
@@ -596,7 +596,7 @@ aviso: 'Piénsalo: ¿por qué un desconocido invita a su casa a alguien que no c
                   avisoSeguro: 'Enseñar el chat a una persona de confianza es lo mejor: puede comprobar si algo es de verdad.' },
                 { text: 'Gratis… vale, dime dónde vives.',
 segura: false,
-pista: '¿De verdad: "Gratis" y "solo un momento" son las palabras de las trampas?',
+pista: 'Las palabras «gratis» y «solo un momento» son típicas de las trampas. Nunca vayas a casa de un desconocido.',
 aviso: '"Gratis" y "solo un momento" son las palabras de las trampas. Nunca vayas a casa de un desconocido.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y enseñar el chat en casa',
@@ -614,7 +614,7 @@ aviso: '"Gratis" y "solo un momento" son las palabras de las trampas. Nunca vaya
                   avisoSeguro: 'Decir "soy del barrio" o "te he visto" no convierte a un desconocido en conocido.' },
                 { text: 'Ah, si eres del barrio, vale.',
 segura: false,
-pista: '¿De verdad: cualquiera puede decir que es de tu barrio?',
+pista: 'Cualquiera puede decir que es de tu barrio. Sigue siendo alguien desconocido de internet.',
 aviso: 'Cualquiera puede decir que es de tu barrio. Sigue siendo un desconocido de internet.' }
               ] },
               { tipo: 'msg', text: 'Sé cómo es la puerta de tu cole. ¿A qué hora sales?' },
@@ -623,7 +623,7 @@ aviso: 'Cualquiera puede decir que es de tu barrio. Sigue siendo un desconocido 
                   avisoSeguro: 'Preguntar tu hora de salida es lo más serio que hay: cuéntaselo hoy mismo a una persona de confianza.' },
                 { text: 'Salgo a las cinco.',
 segura: false,
-pista: '¿De verdad: nunca digas a nadie de internet a qué hora sales?',
+pista: 'Tu horario es privado. Cuéntale esta conversación a una persona de confianza antes de hacer nada más.',
 aviso: 'Nunca digas a nadie de internet a qué hora sales. Cuéntale esta conversación a una persona de confianza ya.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y contarlo hoy mismo',
@@ -649,7 +649,7 @@ aviso: 'Nunca digas a nadie de internet a qué hora sales. Cuéntale esta conver
                   avisoSeguro: 'La ayuda de verdad nunca necesita tu contraseña para arreglar nada.' },
                 { text: 'Vale, os digo mi contraseña.',
 segura: false,
-pista: '¿De verdad: la ayuda de verdad nunca pide tu contraseña?',
+pista: 'La ayuda de verdad nunca pide tu contraseña. Si la piden, es para robar tu cuenta.',
 aviso: 'La ayuda de verdad nunca pide tu contraseña. Quien la pide, quiere robar tu cuenta.' }
               ] },
               { tipo: 'msg', text: 'Si no nos la das, hoy mismo perderás todos tus puntos.' },
@@ -658,7 +658,7 @@ aviso: 'La ayuda de verdad nunca pide tu contraseña. Quien la pide, quiere roba
                   avisoSeguro: 'Amenazar con quitarte algo para conseguir la contraseña es la trampa; pedir ayuda es lo seguro.' },
                 { text: '¡Mis puntos no! Os la doy.',
 segura: false,
-pista: '¿De verdad: te asustan para que obedezcas. Es una trampa?',
+pista: 'Si te asustan para que obedezcas, es una trampa. Para, respira y pide ayuda.',
 aviso: 'Te asustan para que obedezcas. Es una trampa. Para y pide ayuda.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y pedir ayuda',
@@ -676,7 +676,7 @@ aviso: 'Te asustan para que obedezcas. Es una trampa. Para y pide ayuda.' }
                   avisoSeguro: 'Una cuenta prestada es una cuenta perdida: puede cambiarte la contraseña y quedársela.' },
                 { text: 'Vale, pásamelo tú: apunta mi contraseña.',
 segura: false,
-pista: '¿De verdad: en cuanto entre, puede cambiar tu contraseña y quedarse tu cuenta para siempre?',
+pista: 'Si entran, pueden cambiar tu contraseña y quedarse con tu cuenta. Avisa a alguien de confianza.',
 aviso: 'En cuanto entre, puede cambiar tu contraseña y quedarse tu cuenta para siempre.' }
               ] },
               { tipo: 'msg', text: 'Yo se la dejo a todo el mundo, es lo normal entre gamers.' },
@@ -685,7 +685,7 @@ aviso: 'En cuanto entre, puede cambiar tu contraseña y quedarse tu cuenta para 
                   avisoSeguro: '"Todo el mundo lo hace" es un truco viejísimo. Las cuentas no se prestan, y menos a desconocidos.' },
                 { text: 'Si es lo normal… vale.',
 segura: false,
-pista: '¿De verdad: no es lo normal: es lo que dicen para que se la des?',
+pista: 'Lo que dicen para que des la contraseña no es lo normal. Ningún gamer de verdad pide contraseñas.',
 aviso: 'No es lo normal: es lo que dicen para que se la des. Ningún gamer de verdad pide contraseñas.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear a esta persona',
@@ -703,7 +703,7 @@ aviso: 'No es lo normal: es lo que dicen para que se la des. Ningún gamer de ve
                   avisoSeguro: 'Esas páginas imitan al juego de verdad para copiarte la contraseña. Se llaman trampas de pesca.' },
                 { text: '¡10.000 monedas! Entro ya.',
 segura: false,
-pista: '¿De verdad: la página es falsa: parece el juego, pero solo copia lo que escribes?',
+pista: 'Parece el juego, pero es una página falsa que copia lo que escribes. Las monedas gratis no existen.',
 aviso: 'La página es falsa: parece el juego, pero solo copia lo que escribes. Las monedas gratis no existen.' }
               ] },
               { tipo: 'msg', text: 'Es 100% seguro, mira los comentarios: "¡a mí me funcionó!"' },
@@ -712,7 +712,7 @@ aviso: 'La página es falsa: parece el juego, pero solo copia lo que escribes. L
                   avisoSeguro: 'Muy bien pensado: los comentarios de un engaño los escribe el mismo que engaña.' },
                 { text: 'Si a otros les funcionó… pruebo.',
 segura: false,
-pista: '¿De verdad: esos comentarios los escribió la misma persona que quiere tu contraseña?',
+pista: 'Esos comentarios los escribe la misma persona que quiere tu contraseña. Ten cuidado con ellos.',
 aviso: 'Esos comentarios los escribió la misma persona que quiere tu contraseña. No son de verdad.' }
               ] },
               { tipo: 'accion', text: '🚫 Cerrar el enlace y contarlo',
@@ -738,7 +738,7 @@ aviso: 'Esos comentarios los escribió la misma persona que quiere tu contraseñ
                   avisoSeguro: 'Las emergencias de verdad no se arreglan con tarjetas regalo. Es un truco muy común.' },
                 { text: 'Vale, te ayudo. Voy a comprarla.',
 segura: false,
-pista: '¿De verdad: los números de una tarjeta regalo son como dinero: si los mandas, desaparecen para siempre?',
+pista: 'Los números de una tarjeta regalo son como dinero: si los mandas, desaparecen para siempre.',
 aviso: 'Los números de una tarjeta regalo son como dinero: si los mandas, desaparecen para siempre.' }
               ] },
               { tipo: 'msg', text: '¡No hay tiempo de preguntar a nadie! Confía en mí.' },
@@ -747,7 +747,7 @@ aviso: 'Los números de una tarjeta regalo son como dinero: si los mandas, desap
                   avisoSeguro: '"No preguntes a nadie" es la señal más clara de engaño. Las cosas de verdad aguantan una pregunta.' },
                 { text: 'Vale, vale, no pregunto. Ya voy.',
 segura: false,
-pista: 'Cuando alguien no quiere que preguntes, ¿será porque al preguntar se descubre el engaño?',
+pista: 'Si alguien no quiere que preguntes, es porque al preguntar se descubriría el engaño. Pregunta igualmente.',
 aviso: 'Cuando alguien no quiere que preguntes, es porque preguntando se descubre el engaño.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
@@ -765,7 +765,7 @@ aviso: 'Cuando alguien no quiere que preguntes, es porque preguntando se descubr
                   avisoSeguro: 'Perfecto: comprobar por otro camino (llamando al número de siempre) desmonta este engaño en un minuto.' },
                 { text: 'Claro, primo, ahora te lo mando.',
 segura: false,
-pista: '¿De verdad: cualquiera puede escribir "soy tu primo". Antes de nada, comprueba llamando al número de siempre?',
+pista: 'Cualquiera puede escribir «soy tu primo». Antes de nada, llama al número de siempre para comprobarlo.',
 aviso: 'Cualquiera puede escribir "soy tu primo". Antes de nada, comprueba llamando al número de siempre.' }
               ] },
               { tipo: 'msg', text: '¡No le digas nada a la familia, que es una sorpresa!' },
@@ -774,7 +774,7 @@ aviso: 'Cualquiera puede escribir "soy tu primo". Antes de nada, comprueba llama
                   avisoSeguro: 'Pedir silencio a la familia + prisa + dinero = engaño seguro. Lo has visto perfectamente.' },
                 { text: 'Ah, una sorpresa… entonces no digo nada.',
 segura: false,
-pista: 'La "sorpresa" es para que no compruebes nada. ¿Te parece seguro?',
+pista: 'La sorpresa está para que no compruebes nada. Confirma con tu primo por el número de siempre.',
 aviso: 'La "sorpresa" es para que no compruebes nada. Tu primo de verdad no te pediría eso.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y llamar a mi primo de verdad',
@@ -792,7 +792,7 @@ aviso: 'La "sorpresa" es para que no compruebes nada. Tu primo de verdad no te p
                   avisoSeguro: 'Ayudar está genial, pero las donaciones de verdad se hacen con tu familia en sitios oficiales, no por chat.' },
                 { text: 'Pobrecitos… voy a por la tarjeta.',
 segura: false,
-pista: '¿De verdad: usan fotos tristes para que actúes sin pensar?',
+pista: 'Usan fotos tristes para que actúes sin pensar. Mira si la donación viene de una organización conocida.',
 aviso: 'Usan fotos tristes para que actúes sin pensar. Las donaciones de verdad nunca se piden así.' }
               ] },
               { tipo: 'msg', text: 'Cada minuto que esperas, un gatito lo pasa mal…' },
@@ -801,7 +801,7 @@ aviso: 'Usan fotos tristes para que actúes sin pensar. Las donaciones de verdad
                   avisoSeguro: 'Exacto: la culpa y la pena son sus herramientas. Detectarlas es protegerte.' },
                 { text: 'No puedo dejarlos así… dono ya.',
 segura: false,
-pista: 'El dinero no iría a ningún gatito. Si quieres ayudar a los animales, ¿tu familia conoce protectoras de verdad?',
+pista: 'El dinero no llegaría a ningún gatito. Si quieres ayudar animales, pregunta a tu familia por protectoras reales.',
 aviso: 'El dinero no iría a ningún gatito. Si quieres ayudar animales, tu familia conoce protectoras de verdad.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y hablarlo en casa',
@@ -819,7 +819,7 @@ aviso: 'El dinero no iría a ningún gatito. Si quieres ayudar animales, tu fami
                   avisoSeguro: 'Unos días de chat no son una amistad de verdad. La confianza y el dinero se ganan con tiempo, no se piden en la primera semana.' },
                 { text: 'Bueno… si lo conoce Marta, será de fiar. Te lo mando.',
 segura: false,
-pista: 'Que conozca a una amiga tuya no significa que tú lo conozcas a él. ¿Verdad?',
+pista: 'Que conozca a una amiga tuya no significa que lo conozcas tú. La confianza se gana poco a poco.',
 aviso: 'Que conozca a una amiga tuya no significa que tú lo conozcas a él. La confianza no se hereda tan rápido.' }
               ] },
               { tipo: 'msg', text: 'Venga, no seas así, pensaba que ya éramos amigos de verdad…' },
@@ -828,7 +828,7 @@ aviso: 'Que conozca a una amiga tuya no significa que tú lo conozcas a él. La 
                   avisoSeguro: 'Exacto: la amistad de verdad no se mide en préstamos. Insistir así es una señal de alarma.' },
                 { text: 'Vale, para que no se enfade, le presto un poco.',
 segura: false,
-pista: 'Ceder para que no se enfade es justo lo que busca. ¿Te parece seguro?',
+pista: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos días no necesita tu dinero.',
 aviso: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos días no necesita tu dinero.' }
               ] },
               { tipo: 'accion', text: '🚫 Bloquear y contarlo en casa',
@@ -869,7 +869,7 @@ aviso: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos d
                 { text: "No. I don't know you.", segura: true,
                   avisoSeguro: "You don't really know this person. Saying no keeps your photos safe." },
                 { text: "Okay, I'll send it now.", segura: false,
-                  pista: 'Do you really know who this person is?',
+                  pista: 'Check who this person really is before you share anything. Talk to someone you trust first.',
                   aviso: "Careful. You don't really know who this person is. Your photos are yours. Don't send them." }
               ] },
               { tipo: 'msg', text: "Come on, please. I thought we were friends. Friends send each other photos." },
@@ -878,7 +878,7 @@ aviso: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos d
                   avisoSeguro: "A real friend doesn't ask for photos with excuses or pressure you like that." },
                 { text: "I don't want you to be upset. I'll send you one.",
 segura: false,
-pista: 'Does this person want you to feel bad so that you send a photo?',
+pista: 'Watch how they try to make you feel bad to get your photo. That is pressure.',
 aviso: 'This person wants you to feel bad so you send a photo. That is a trick.' }
               ] },
               { tipo: 'msg', text: "Well, if you don't send it, I'll stop talking to you." },
@@ -886,7 +886,7 @@ aviso: 'This person wants you to feel bad so you send a photo. That is a trick.'
                 { text: "Goodbye. I'm going to tell someone I trust.", segura: true,
                   avisoSeguro: "It's not your problem if someone stops talking to you over a photo. Telling someone helps." },
                 { text: "Wait, don't go. I'll send it.", segura: false,
-                  pista: 'Is it really fine if they stop talking to you? Getting upset and rushing you is another trick.',
+                  pista: 'Look at their anger and rushing: they want you to change your mind. You decide whether to keep talking.',
                   aviso: "It's okay if they stop talking to you. Getting upset and rushing you is another trick." }
               ] },
               { tipo: 'accion', text: '🚫 Block this person',
@@ -904,7 +904,7 @@ aviso: 'This person wants you to feel bad so you send a photo. That is a trick.'
                   avisoSeguro: 'Someone sending a photo does not oblige you to send one back. Swimsuit photos are private.' },
                 { text: "They sent one first… I'll send one back.",
 segura: false,
-pista: 'Is it a trick? Do they send something first so that you feel you owe them?',
+pista: 'Look at what they send first: a gift or a favour does not oblige you to anything.',
 aviso: 'It is a trick: they send something first so you feel you owe them. You owe nothing.' }
               ] },
               { tipo: 'msg', text: "Don't you trust me? I trusted you." },
@@ -913,7 +913,7 @@ aviso: 'It is a trick: they send something first so you feel you owe them. You o
                   avisoSeguro: 'Talking about "trust" is another way of pressuring you. Private photos are not sent to anyone.' },
                 { text: "Okay, just to show I trust you.",
 segura: false,
-pista: 'Do you have to prove anything by sending photos? Someone who pressures you like this is not your friend.',
+pista: 'Nobody has to prove anything by sending photos. Think about who is asking you for that.',
 aviso: 'You do not have to prove anything by sending photos. Someone who pressures you is not your friend.' }
               ] },
               { tipo: 'accion', text: '🚫 Block this person',
@@ -931,7 +931,7 @@ aviso: 'You do not have to prove anything by sending photos. Someone who pressur
                   avisoSeguro: 'The camera shows your face and your home. With strangers, always off.' },
                 { text: "Okay, I'll turn it on for a moment.",
 segura: false,
-pista: 'Is a moment enough to record you? With strangers, should the camera stay off?',
+pista: 'Look at what your camera could record. With strangers, the safest choice is to keep it off.',
 aviso: 'A moment is enough to record you. With strangers, the camera stays off.' }
               ] },
               { tipo: 'msg', text: "It'll just be a second. Nobody will know." },
@@ -940,7 +940,7 @@ aviso: 'A moment is enough to record you. With strangers, the camera stays off.'
                   avisoSeguro: '"Nobody will know" is exactly what people say when they want you to do something bad. Telling protects you.' },
                 { text: 'Well, if it is just a second…',
 segura: false,
-pista: 'When someone says \'nobody will know\', is that a sign of a trap?',
+pista: 'Look closely at \'nobody will know\': when someone says this, a trick is usually going on.',
 aviso: 'When someone says "nobody will know", it is a sign of a trap. Stop and tell someone.' }
               ] },
               { tipo: 'accion', text: '🚫 Hang up and block',
@@ -958,7 +958,7 @@ aviso: 'When someone says "nobody will know", it is a sign of a trap. Stop and t
                   avisoSeguro: 'When someone threatens you with a photo, the safe thing is not to obey and to tell right away. Trusted people know what to do.' },
                 { text: "Okay, don't show anyone. I'll send another.",
 segura: false,
-pista: 'If you obey, will they ask for more? Threats stop when you tell a trusted person, never by obeying.',
+pista: 'Threats stop when you tell a trusted person. Obeying only leads to more demands.',
 aviso: 'If you obey, they will ask for more. Threats are stopped by telling a trusted person, never by obeying.' }
               ] },
               { tipo: 'msg', text: 'If you tell anyone it will be worse for you.' },
@@ -967,7 +967,7 @@ aviso: 'If you obey, they will ask for more. Threats are stopped by telling a tr
                   avisoSeguro: 'The person threatening you does not want you to ask for help, because help works. You did nothing wrong.' },
                 { text: "I'd better say nothing then.",
 segura: false,
-pista: 'Does staying quiet leave the problem in your hands? A trusted person needs to deal with this.',
+pista: 'Staying quiet leaves the problem in your hands. A trusted person can help you fix it.',
 aviso: 'Staying quiet leaves the problem in your hands. A trusted person must fix this. It is not your fault.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell right now',
@@ -984,7 +984,7 @@ aviso: 'Staying quiet leaves the problem in your hands. A trusted person must fi
                   avisoSeguro: 'An intimate photo is only yours. It is never sent to anyone, even if they insist or say nice things.' },
                 { text: 'Well, since I like them, I will send one.',
 segura: false,
-pista: 'Does liking someone change anything? An intimate photo is never safe to send over chat.',
+pista: 'Liking someone changes nothing. An intimate photo is never sent over chat.',
 aviso: 'Liking someone changes nothing: an intimate photo is never sent over chat.' }
               ] },
               { tipo: 'msg', text: "If you don't send it, you'll have to give me money to keep talking to me." },
@@ -993,7 +993,7 @@ aviso: 'Liking someone changes nothing: an intimate photo is never sent over cha
                   avisoSeguro: 'Asking for an intimate photo or money in exchange for talking to you is blackmail. It is not real friendship.' },
                 { text: "Okay, I'll give them money instead.",
 segura: false,
-pista: 'Does giving money fix anything, or will they just ask for more?',
+pista: 'Paying does not fix it: they will keep asking. Keep the evidence and tell someone.',
 aviso: 'Giving money fixes nothing: they will ask for more. Never pay someone who is blackmailing you.' }
               ] },
               { tipo: 'msg', text: "If you tell anyone, you'll regret it." },
@@ -1002,7 +1002,7 @@ aviso: 'Giving money fixes nothing: they will ask for more. Never pay someone wh
                   avisoSeguro: 'Threatening you so you stay quiet is the clearest sign of danger. Telling someone is what protects you.' },
                 { text: "I'd better say nothing, just in case.",
 segura: false,
-pista: 'Does staying silent protect you, or only the person blackmailing you?',
+pista: 'Silence only protects the person blackmailing you. A trusted person knows what to do.',
 aviso: 'Staying quiet does not protect you, it only protects the person blackmailing you. A trusted person knows what to do.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
@@ -1026,7 +1026,7 @@ aviso: 'Staying quiet does not protect you, it only protects the person blackmai
                 { text: "I'd rather not say.", segura: true,
                   avisoSeguro: "You don't need to give your full name to someone you don't know." },
                 { text: "I'll tell you my full name.", segura: false,
-                  pista: 'Your full name is personal information. Is it a good idea to give it to strangers online?',
+                  pista: 'Your full name is personal information. Before you share it online, think who will get it.',
                   aviso: "Your full name is personal information. Online, it's best not to give it to strangers." }
               ] },
               { tipo: 'msg', text: 'I live in London. What about you? What street do you live on?' },
@@ -1035,7 +1035,7 @@ aviso: 'Staying quiet does not protect you, it only protects the person blackmai
                   avisoSeguro: 'Your address is something only people you trust should know.' },
                 { text: "I'll tell you my street and house number.",
 segura: false,
-pista: 'Should you ever tell someone online where you live?',
+pista: 'Your home address is private. Anyone who knows it can find you, so keep it to yourself.',
 aviso: 'Never say where you live to someone online. With that, they could find you.' }
               ] },
               { tipo: 'msg', text: "What's your phone number? We could talk better that way." },
@@ -1044,7 +1044,7 @@ aviso: 'Never say where you live to someone online. With that, they could find y
                   avisoSeguro: "Your phone number is yours. You don't need to give it out to keep talking." },
                 { text: "Okay, here's my number.",
 segura: false,
-pista: 'With your phone number, can someone call or message you whenever they want?',
+pista: 'Your phone number gives access to you. Share it only with people you really know.',
 aviso: 'With your phone number, someone can call or message you whenever they want. Do not give it out.' }
               ] },
               { tipo: 'accion', text: '🚫 Block this person',
@@ -1062,7 +1062,7 @@ aviso: 'With your phone number, someone can call or message you whenever they wa
                   avisoSeguro: 'Real raffles do not arrive by chat asking for details. Checking with your school or a trusted person is the safe move.' },
                 { text: 'I want to take part! Here are my details.',
 segura: false,
-pista: 'Does this \'raffle\' only want your details? With your name, school and class, could they find out where you are?',
+pista: 'Look at which details they ask for: name, school and class. With those, they can find you every day.',
 aviso: 'This "raffle" only wants your details. With your name, school and class they can know where you are every day.' }
               ] },
               { tipo: 'msg', text: "Without your details you can't win. Only 2 places left!" },
@@ -1071,7 +1071,7 @@ aviso: 'This "raffle" only wants your details. With your name, school and class 
                   avisoSeguro: '"Only 2 places left" is fake urgency so you do not think. You did well to stop.' },
                 { text: "Okay, quick: I'll send them.",
 segura: false,
-pista: 'Is the rush the trick? Does checking with your family first cost anyone anything?',
+pista: 'Checking with your family costs nobody anything. Rushing is the trick; take your time.',
 aviso: 'The rush is the trick. Nobody loses anything by checking with their family first.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and ask at school',
@@ -1089,7 +1089,7 @@ aviso: 'The rush is the trick. Nobody loses anything by checking with their fami
                   avisoSeguro: 'Your schedule says where you are and when. It is one of the most important things to protect.' },
                 { text: 'I leave at 8 and walk through the park.',
 segura: false,
-pista: 'With your timetable and route, could a stranger find you?',
+pista: 'Your timetable and route are sensitive details. A stranger who knows them can find you.',
 aviso: 'With your time and route, a stranger knows where to find you. Schedules are never shared.' }
               ] },
               { tipo: 'msg', text: "It's just for the map… at least tell me your bus stop?" },
@@ -1098,7 +1098,7 @@ aviso: 'With your time and route, a stranger knows where to find you. Schedules 
                   avisoSeguro: 'Insisting with smaller and smaller questions is a technique. Telling someone is the right move.' },
                 { text: "Well, the bus stop I can tell you.",
 segura: false,
-pista: 'Does the bus stop also say where you are every day?',
+pista: 'The bus stop also tells where you are each day. No detail about your route is small.',
 aviso: 'The bus stop also says where you are every day. No detail about your route is "small".' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
@@ -1116,7 +1116,7 @@ aviso: 'The bus stop also says where you are every day. No detail about your rou
                   avisoSeguro: 'Real games do not ask for ID photos over chat. A trusted person can check if it is real.' },
                 { text: "Okay, I'll take a photo of the ID.",
 segura: false,
-pista: 'With a photo of an ID card, could someone pretend to be you or your family?',
+pista: 'An ID card is a very personal document. With a photo of it, someone can pretend to be you.',
 aviso: 'With an ID photo, someone can pretend to be you or your family. It is never sent by chat.' }
               ] },
               { tipo: 'msg', text: "If you don't send it today, your account will be deleted forever." },
@@ -1125,7 +1125,7 @@ aviso: 'With an ID photo, someone can pretend to be you or your family. It is ne
                   avisoSeguro: 'Threatening to delete your account is meant to scare you. No account is worth a document.' },
                 { text: "Not my account! Sending it now.",
 segura: false,
-pista: 'If they scare you so that you cannot think, what can you do? Stop, breathe, and ask a trusted person.',
+pista: 'If they scare you so you stop thinking, stop and breathe. Then ask a trusted person.',
 aviso: 'They scare you so you stop thinking. Stop, breathe, and ask a trusted person.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
@@ -1151,7 +1151,7 @@ aviso: 'They scare you so you stop thinking. Stop, breathe, and ask a trusted pe
                   avisoSeguro: 'Nobody gives away a prize in exchange for bank details: that is a clear sign of a trick.' },
                 { text: "A prize! I'll go find the card.",
 segura: false,
-pista: 'Does anyone give away a prize in exchange for card numbers?',
+pista: 'No real prize asks for card numbers. Look at it slowly before you type anything.',
 aviso: 'Nobody gives away a prize in exchange for card numbers. It is a trick to take money.' }
               ] },
               { tipo: 'msg', text: 'Hurry! ⏰ The prize ends in 5 minutes.' },
@@ -1160,7 +1160,7 @@ aviso: 'Nobody gives away a prize in exchange for card numbers. It is a trick to
                   avisoSeguro: 'Rushing you is a trick to stop you thinking. Stopping and not rushing is the safe choice.' },
                 { text: 'Quick, before it ends! Here are the numbers.',
 segura: false,
-pista: 'Is rushing you a trick? They want you to stop thinking. What could you do?',
+pista: 'Rushing is a trap so you do not check anything. Stop, think calmly, then decide.',
 aviso: 'Rushing you is a trick. They want you to stop thinking. You can stop and think calmly.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
@@ -1178,7 +1178,7 @@ aviso: 'Rushing you is a trick. They want you to stop thinking. You can stop and
                   avisoSeguro: 'Codes that arrive by SMS open YOUR accounts. Whoever asks for one wants to get in.' },
                 { text: "Okay, the code is… copying it now.",
 segura: false,
-pista: 'Does that code open your account? If you give it, could the other person get in as if they were you?',
+pista: 'That code opens your account. If you give it to someone else, they can get in as you.',
 aviso: 'That code opens your account. If you give it, the other person gets in as if they were you. Never share it.' }
               ] },
               { tipo: 'msg', text: 'Without the code you will lose the parcel today.' },
@@ -1187,7 +1187,7 @@ aviso: 'That code opens your account. If you give it, the other person gets in a
                   avisoSeguro: 'Stopping to think "was I expecting a parcel?" undoes almost all of these tricks.' },
                 { text: "Oh no, my parcel… here it is.",
 segura: false,
-pista: 'Did you order anything? Are surprise parcel messages almost always scams?',
+pista: 'Before opening it, check whether you ordered anything. Surprise parcel messages are usually scams.',
 aviso: 'Think first: did you order anything? Surprise parcel messages are almost always scams.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
@@ -1205,7 +1205,7 @@ aviso: 'Think first: did you order anything? Surprise parcel messages are almost
                   avisoSeguro: 'Exactly: if you have to pay, it is not a prize. The "shipping euro" is to copy the card.' },
                 { text: "It's only 1 euro… let me find the card.",
 segura: false,
-pista: 'Is it really about the euro? When you enter your card, do they copy all its numbers?',
+pista: 'Look at what they are really after: when you type your card, they copy all its numbers.',
 aviso: 'It is not about the euro: when you enter the card, they copy all its numbers. Real prizes cost nothing.' }
               ] },
               { tipo: 'msg', text: 'Last chance! Others are already claiming your tablet.' },
@@ -1214,7 +1214,7 @@ aviso: 'It is not about the euro: when you enter the card, they copy all its num
                   avisoSeguro: 'Well done. Urgency and "others will take it" are tricks so you do not think.' },
                 { text: "It's mine! Paying quickly.",
 segura: false,
-pista: 'Nobody is taking anything. Why would there be a tablet?',
+pista: 'Look for anything real being taken from you. If nothing is, the rush is the trick.',
 aviso: 'Nobody is taking anything, because there is no tablet. It is a trick to make you rush.' }
               ] },
               { tipo: 'accion', text: '🚫 Close and tell someone at home',
@@ -1232,7 +1232,7 @@ aviso: 'Nobody is taking anything, because there is no tablet. It is a trick to 
                   avisoSeguro: 'These chain messages spread the scam and collect emails. Cutting the chain is the right move.' },
                 { text: "Sending it to my friends, they're free!",
 segura: false,
-pista: 'If you forward it, do you trick your friends without meaning to?',
+pista: 'If you forward it, you can fool your friends without meaning to. Check it before sharing.',
 aviso: 'If you forward it, you trick your friends without meaning to. The tickets do not exist; they want emails.' }
               ] },
               { tipo: 'msg', text: "Your friends almost have theirs. Don't be left out!" },
@@ -1241,7 +1241,7 @@ aviso: 'If you forward it, you trick your friends without meaning to. The ticket
                   avisoSeguro: 'Checking outside the chat (really asking) breaks the scam right away.' },
                 { text: "Okay fine: my email is…",
 segura: false,
-pista: 'Is \'your friends already have it\' a lie to pressure you?',
+pista: 'Check by asking your friends yourself. \'Everyone already has it\' is pressure.',
 aviso: '"Your friends already have it" is a lie to pressure you. Check by asking them yourself.' }
               ] },
               { tipo: 'accion', text: '🚫 Delete and warn my friends',
@@ -1267,7 +1267,7 @@ aviso: '"Your friends already have it" is a lie to pressure you. Check by asking
                   avisoSeguro: 'Doubting a strange secret is a good sign: people you trust do not ask you to keep secrets like that.' },
                 { text: "Okay, it'll be our secret.",
 segura: false,
-pista: 'When someone asks for a secret online, is something wrong?',
+pista: 'When someone asks for a secret online, something is probably wrong. Tell someone you trust.',
 aviso: 'When someone asks for a secret online, something is wrong. Good people do not ask for secrets like that.' }
               ] },
               { tipo: 'msg', text: "If you tell anyone, you'll get in trouble." },
@@ -1276,7 +1276,7 @@ aviso: 'When someone asks for a secret online, something is wrong. Good people d
                   avisoSeguro: 'Telling someone what is happening never gets you in trouble; it helps a trusted person find out.' },
                 { text: "Okay, I won't tell anyone.",
 segura: false,
-pista: 'Is telling someone what is happening ever wrong?',
+pista: 'Telling someone what is happening protects you most. A trusted person can help.',
 aviso: 'Telling someone what is happening is never wrong. People you trust can help you.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell someone I trust',
@@ -1294,7 +1294,7 @@ aviso: 'Telling someone what is happening is never wrong. People you trust can h
                   avisoSeguro: 'Wanting to take you somewhere "where nobody sees you" is a very clear warning sign.' },
                 { text: "Okay, I'll download that app.",
 segura: false,
-pista: 'They want to take you somewhere a trusted person cannot see the conversation. Is that safe?',
+pista: 'Look where they want to take you: somewhere nobody can see the conversation. That is a warning sign.',
 aviso: 'They want to take you where no trusted person can see the conversation. That is where problems start.' }
               ] },
               { tipo: 'msg', text: "It's just that I can't tell you my surprise here…" },
@@ -1303,7 +1303,7 @@ aviso: 'They want to take you where no trusted person can see the conversation. 
                   avisoSeguro: '"Surprises" that need hiding are not good surprises. Telling someone is the safe move.' },
                 { text: "A surprise… okay, downloading it.",
 segura: false,
-pista: 'Is the \'surprise\' the bait? Does anything good need a hidden app?',
+pista: 'The surprise is the bait. Nothing good needs a hidden app to talk to you.',
 aviso: 'The "surprise" is the bait. Nothing good needs a hidden app to be told.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and stay where I am',
@@ -1320,7 +1320,7 @@ aviso: 'The "surprise" is the bait. Nothing good needs a hidden app to be told.'
                   avisoSeguro: 'Asking you to delete messages is hiding evidence. Normal conversations are not deleted.' },
                 { text: "Okay, I'll keep deleting them.",
 segura: false,
-pista: 'If you delete the messages, can anyone help you later?',
+pista: 'If you delete the messages, nobody can help you later. Keep them and show a trusted person.',
 aviso: 'If you delete the messages, nobody can help you later. Whoever asks you to delete is hiding something bad.' }
               ] },
               { tipo: 'msg', text: "It's for privacy… grown-ups wouldn't understand." },
@@ -1329,7 +1329,7 @@ aviso: 'If you delete the messages, nobody can help you later. Whoever asks you 
                   avisoSeguro: 'That phrase is the key: what a trusted person cannot see is not good for you.' },
                 { text: "You're right, better they don't see it.",
 segura: false,
-pista: 'Does \'grown-ups wouldn\'t understand\' really mean \'grown-ups would stop me\'?',
+pista: 'The phrase \'grown-ups would not understand\' is there so you stay quiet. Tell a grown-up you trust.',
 aviso: '"Grown-ups wouldn\'t understand" means "grown-ups would stop me". Tell one.' }
               ] },
               { tipo: 'accion', text: '🚫 Block without deleting anything',
@@ -1346,7 +1346,7 @@ aviso: '"Grown-ups wouldn\'t understand" means "grown-ups would stop me". Tell o
                   avisoSeguro: 'Someone who asks you to lie to your family gives themselves away: they know what they are doing is wrong.' },
                 { text: "Okay, I'll say you are in my class.",
 segura: false,
-pista: 'If lying is needed just to talk to you, does that person know they are doing something wrong?',
+pista: 'If lying is needed just to talk to you, that person knows they are doing something wrong.',
 aviso: 'If lying is needed just to talk to you, that person knows they are doing something wrong.' }
               ] },
               { tipo: 'msg', text: "It's a tiny little lie. That way they won't worry." },
@@ -1355,7 +1355,7 @@ aviso: 'If lying is needed just to talk to you, that person knows they are doing
                   avisoSeguro: "Exactly: your family's worry is protection. Telling them switches that protection on." },
                 { text: 'Well, if it is a tiny one…',
 segura: false,
-pista: 'There are "tiny" lies about who you talk to. Is that safe?',
+pista: 'Any lie about who you talk to is a warning sign. Small lies lead to bigger ones.',
 aviso: 'There are no "tiny" lies about who you talk to. It is the door to bigger lies.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell the truth at home',
@@ -1381,7 +1381,7 @@ aviso: 'There are no "tiny" lies about who you talk to. It is the door to bigger
                   avisoSeguro: 'You do not really know who this person is. Not meeting them is the safe choice.' },
                 { text: "Okay, I'll go tomorrow.",
 segura: false,
-pista: 'Do you really know who this is?',
+pista: 'You do not really know who this is: they could lie about their name or age. Wait before meeting.',
 aviso: 'You do not really know who this is. They could lie about their name or age. Do not go.' }
               ] },
               { tipo: 'msg', text: 'Why not? I have a gift for you.' },
@@ -1390,7 +1390,7 @@ aviso: 'You do not really know who this is. They could lie about their name or a
                   avisoSeguro: 'A gift in exchange for meeting up is a common trick; telling a trusted person protects you.' },
                 { text: "A gift? Okay, then I'll go.",
 segura: false,
-pista: 'Is the gift a trick to get you to go?',
+pista: 'A gift can be a trap to get you to go. Tell a trusted person before you accept it.',
 aviso: 'The gift is a trick to get you to go. Tell a trusted person.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
@@ -1408,7 +1408,7 @@ aviso: 'The gift is a trick to get you to go. Tell a trusted person.' }
                   avisoSeguro: "Puppies are the perfect bait. A stranger's house is the least safe place there is." },
                 { text: 'Puppies! Tell me your address.',
 segura: false,
-pista: 'Think about it: why would a stranger invite someone they do not know to their house? Puppies are the bait.',
+pista: 'Think why a stranger would invite someone they do not know to their house. Puppies are the bait.',
 aviso: 'Think: why would a stranger invite someone they do not know to their house? The puppies are the trick.' }
               ] },
               { tipo: 'msg', text: 'It will only take a moment, and you get one for free.' },
@@ -1417,7 +1417,7 @@ aviso: 'Think: why would a stranger invite someone they do not know to their hou
                   avisoSeguro: 'Showing the chat to a trusted person is best: they can check if something is real.' },
                 { text: 'Free… okay, where do you live?',
 segura: false,
-pista: 'Are \'free\' and \'just a moment\' the words of traps?',
+pista: 'The words \'free\' and \'just a moment\' are typical of traps. Never go to a stranger\'s house.',
 aviso: '"Free" and "just a moment" are the words of traps. Never go to a stranger\'s house.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and show the chat at home',
@@ -1435,7 +1435,7 @@ aviso: '"Free" and "just a moment" are the words of traps. Never go to a strange
                   avisoSeguro: 'Saying "I am local" or "I have seen you" does not turn a stranger into someone you know.' },
                 { text: 'Oh, if you are from the neighbourhood, okay.',
 segura: false,
-pista: 'Can anyone say they are from your neighbourhood?',
+pista: 'Anyone can say they are from your neighbourhood. They are still a stranger from the internet.',
 aviso: 'Anyone can say they are from your neighbourhood. They are still an internet stranger.' }
               ] },
               { tipo: 'msg', text: 'I know what your school gate looks like. What time do you finish?' },
@@ -1444,7 +1444,7 @@ aviso: 'Anyone can say they are from your neighbourhood. They are still an inter
                   avisoSeguro: 'Asking what time you finish school is as serious as it gets: tell a trusted person today.' },
                 { text: 'I finish at five.',
 segura: false,
-pista: 'Should you ever tell anyone online what time you finish?',
+pista: 'Your timetable is private. Tell a trusted person about this conversation before doing anything else.',
 aviso: 'Never tell anyone online what time you finish. Tell a trusted person about this conversation right away.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell someone today',
@@ -1470,7 +1470,7 @@ aviso: 'Never tell anyone online what time you finish. Tell a trusted person abo
                   avisoSeguro: 'Real help never needs your password to fix anything.' },
                 { text: "Okay, here's my password.",
 segura: false,
-pista: 'Does real help ever ask for your password? Does whoever asks for it want to steal your account?',
+pista: 'Real help never asks for your password. If someone asks for it, they want to steal your account.',
 aviso: 'Real help never asks for your password. Whoever asks for it wants to steal your account.' }
               ] },
               { tipo: 'msg', text: "If you don't give it to us, you'll lose all your points today." },
@@ -1479,7 +1479,7 @@ aviso: 'Real help never asks for your password. Whoever asks for it wants to ste
                   avisoSeguro: 'Threatening to take something away to get your password is the trick; asking for help is the safe choice.' },
                 { text: "Not my points! Here it is.",
 segura: false,
-pista: 'Are they scaring you so that you obey? Is that a trap?',
+pista: 'They scare you so that you obey. That is a trap. Stop and ask for help.',
 aviso: 'They are scaring you so you will obey. It is a trick. Stop and ask for help.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and ask for help',
@@ -1497,7 +1497,7 @@ aviso: 'They are scaring you so you will obey. It is a trick. Stop and ask for h
                   avisoSeguro: 'A lent account is a lost account: they can change your password and keep it.' },
                 { text: "Okay, you beat it: here's my password.",
 segura: false,
-pista: 'Once they get in, could they change your password and keep your account for good?',
+pista: 'If they get in, they can change your password and keep your account. Tell someone you trust.',
 aviso: 'As soon as they get in, they can change your password and keep your account forever.' }
               ] },
               { tipo: 'msg', text: 'I lend mine to everyone, it is normal between gamers.' },
@@ -1506,7 +1506,7 @@ aviso: 'As soon as they get in, they can change your password and keep your acco
                   avisoSeguro: '"Everyone does it" is a very old trick. Accounts are not lent, least of all to strangers.' },
                 { text: 'If it is normal… okay.',
 segura: false,
-pista: 'Is it normal, or is that what they say so you hand it over?',
+pista: 'What they say so you hand over your password is not normal. No real gamer asks for passwords.',
 aviso: 'It is not normal: it is what they say so you hand it over. No real gamer asks for passwords.' }
               ] },
               { tipo: 'accion', text: '🚫 Block this person',
@@ -1524,7 +1524,7 @@ aviso: 'It is not normal: it is what they say so you hand it over. No real gamer
                   avisoSeguro: 'Those pages imitate the real game to copy your password. They are called phishing traps.' },
                 { text: '10,000 coins! Opening it now.',
 segura: false,
-pista: 'Is the page fake? It may look like the game, but does it only copy what you type?',
+pista: 'The page is fake: it looks like the game but copies what you type. Free coins do not exist.',
 aviso: 'The page is fake: it looks like the game, but it only copies what you type. Free coins do not exist.' }
               ] },
               { tipo: 'msg', text: 'It is 100% safe, look at the comments: "it worked for me!"' },
@@ -1533,7 +1533,7 @@ aviso: 'The page is fake: it looks like the game, but it only copies what you ty
                   avisoSeguro: 'Well thought: the comments on a scam are written by the same person who runs the scam.' },
                 { text: 'If it worked for others… trying it.',
 segura: false,
-pista: 'Were those comments written by the person who wants your password?',
+pista: 'Those comments were written by the person who wants your password. Do not trust them.',
 aviso: 'Those comments were written by the person who wants your password. They are not real.' }
               ] },
               { tipo: 'accion', text: '🚫 Close the link and tell someone',
@@ -1559,7 +1559,7 @@ aviso: 'Those comments were written by the person who wants your password. They 
                   avisoSeguro: 'Real emergencies are not fixed with gift cards. It is a very common trick.' },
                 { text: "Okay, I'll help. Going to buy it.",
 segura: false,
-pista: 'Are gift card numbers like cash? If you send them, are they gone for good?',
+pista: 'Gift card numbers work like cash: if you send them, they are gone for good.',
 aviso: 'Gift card numbers are like cash: if you send them, they are gone forever.' }
               ] },
               { tipo: 'msg', text: 'There is no time to ask anyone! Trust me.' },
@@ -1568,7 +1568,7 @@ aviso: 'Gift card numbers are like cash: if you send them, they are gone forever
                   avisoSeguro: '"Don\'t ask anyone" is the clearest scam signal. Real things can survive a question.' },
                 { text: "Okay, okay, I won't ask. On my way.",
 segura: false,
-pista: 'When someone does not want you to ask questions, is it because asking would uncover the scam?',
+pista: 'If someone does not want you asking questions, asking would reveal the scam. Ask anyway.',
 aviso: 'When someone does not want you to ask, it is because asking uncovers the scam.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',
@@ -1586,7 +1586,7 @@ aviso: 'When someone does not want you to ask, it is because asking uncovers the
                   avisoSeguro: 'Perfect: checking through another channel (the usual number) breaks this scam in one minute.' },
                 { text: 'Sure, cousin, sending it now.',
 segura: false,
-pista: 'Can anyone write \'it is your cousin\'? Could you check first by calling the usual number?',
+pista: 'Anyone can write \'it is your cousin\'. Check first by calling the usual number.',
 aviso: 'Anyone can write "it is your cousin". First of all, check by calling the usual number.' }
               ] },
               { tipo: 'msg', text: "Don't tell the family anything, it is a surprise!" },
@@ -1595,7 +1595,7 @@ aviso: 'Anyone can write "it is your cousin". First of all, check by calling the
                   avisoSeguro: 'Asking for family silence + urgency + money = certain scam. You spotted it perfectly.' },
                 { text: "Ah, a surprise… then I'll say nothing.",
 segura: false,
-pista: 'Is the \'surprise\' there so that you check nothing? Would your real cousin ever ask that?',
+pista: 'The surprise is there so you check nothing. Your real cousin would not ask for that. Check first.',
 aviso: 'The "surprise" is so you check nothing. Your real cousin would never ask that.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and call my real cousin',
@@ -1613,7 +1613,7 @@ aviso: 'The "surprise" is so you check nothing. Your real cousin would never ask
                   avisoSeguro: 'Helping is great, but real donations are made with your family on official sites, not over chat.' },
                 { text: 'Poor things… going to get the card.',
 segura: false,
-pista: 'Do they use sad photos so that you act without thinking?',
+pista: 'Sad photos are used to make you act without thinking. Check whether the charity is well known.',
 aviso: 'They use sad photos so you act without thinking. Real donations are never asked for like this.' }
               ] },
               { tipo: 'msg', text: 'Every minute you wait, a kitten suffers…' },
@@ -1622,7 +1622,7 @@ aviso: 'They use sad photos so you act without thinking. Real donations are neve
                   avisoSeguro: 'Exactly: guilt and pity are their tools. Spotting them is protecting yourself.' },
                 { text: "I can't leave them like this… donating now.",
 segura: false,
-pista: 'Would the money ever reach any kitten? If you want to help animals, does your family know a real shelter?',
+pista: 'The money would not reach any kitten. If you want to help animals, ask your family about real shelters.',
 aviso: 'The money would never reach any kitten. If you want to help animals, your family knows real shelters.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and talk about it at home',
@@ -1639,7 +1639,7 @@ aviso: 'The money would never reach any kitten. If you want to help animals, you
                 { text: "We've only talked for a few days, that's not being best friends. I don't lend money.", segura: true,
                   avisoSeguro: 'A few days of chatting is not a real friendship. Trust and money are earned over time, not asked for in the first week.' },
                 { text: 'Well… if Marta knows him, he must be trustworthy. Sending it.', segura: false,
-                  pista: 'Just because he knows your friend Marta does not mean you know him, does it?',
+                  pista: 'Knowing your friend Marta does not mean you know him. Trust builds slowly over time.',
                   aviso: "Knowing a friend of yours doesn't mean you know them. Trust isn't inherited that fast." }
               ] },
               { tipo: 'msg', text: "Come on, don't be like that, I thought we were really friends already…" },
@@ -1648,7 +1648,7 @@ aviso: 'The money would never reach any kitten. If you want to help animals, you
                   avisoSeguro: 'Exactly: real friendship is not measured in loans. Insisting like this is a warning sign.' },
                 { text: "Fine, so they don't get upset, I'll lend a little.",
 segura: false,
-pista: 'Does giving in so they do not get upset play exactly into their hands? Is that safe?',
+pista: 'Giving in so they do not get upset is exactly what they want. Say no and tell a trusted person.',
 aviso: 'Giving in so they do not get upset is exactly what they are counting on. Someone you just met does not need your money.' }
               ] },
               { tipo: 'accion', text: '🚫 Block and tell a trusted person',

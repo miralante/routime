@@ -114,7 +114,7 @@ const DATA = {
           { tipo: 'pregunta', picto: '❓', text: '¿Qué haces primero?', opciones: [
             { texto: 'Pulsar el botón de alarma del ascensor', correcta: true, explicacion: 'El botón de alarma avisa al edificio. Es la forma más rápida de pedir ayuda.', pista: '' },
             { texto: 'Empujar la puerta para salir', correcta: false, explicacion: '', pista: 'Si empujas la puerta, puedes salir pero te puedes hacer mucho daño. Mira la cabina: hay un botón de alarma.' },
-            { texto: 'Quedarte callado hasta que el ascensor se mueva solo', correcta: false, explicacion: '', pista: 'Tener calma está bien, pero solo no vas a salir. ¿Hay algún botón en la cabina para pedir ayuda?' }
+            { texto: 'Quedarte callado hasta que el ascensor se mueva solo', correcta: false, explicacion: '', pista: 'Tener calma está bien, pero solo no vas a salir. Mira si hay un botón de alarma o un teléfono para pedir ayuda.' }
           ] },
           { tipo: 'narracion', picto: '🔔', text: 'Suena la alarma. En la cabina hay un botón de alarma, un interfono y un teléfono.' },
           { tipo: 'pregunta', picto: '❓', text: 'El botón de alarma no suena. ¿Qué haces?', opciones: [
@@ -235,7 +235,7 @@ const DATA = {
           { tipo: 'pregunta', picto: '❓', text: 'What do you do first?', opciones: [
             { texto: 'Press the alarm button in the lift', correcta: true, explicacion: 'The alarm button tells the building. It is the quickest way to get help.', pista: '' },
             { texto: 'Push the doors to get out', correcta: false, explicacion: '', pista: 'If you push the doors you may get out, but you can hurt yourself a lot. Look in the cabin: there is an alarm button.' },
-            { texto: 'Stay quiet until the lift moves again on its own', correcta: false, explicacion: '', pista: 'Staying calm is good, but you will not get out on your own. Is there a button in the cabin to ask for help?' }
+            { texto: 'Stay quiet until the lift moves again on its own', correcta: false, explicacion: '', pista: 'Staying calm is good, but you will not get out on your own. Look for an alarm button or a phone to ask for help.' }
           ] },
           { tipo: 'narracion', picto: '🔔', text: 'The alarm rings. In the cabin there is an alarm button, an intercom and a phone.' },
           { tipo: 'pregunta', picto: '❓', text: 'The alarm button does not ring. What do you do?', opciones: [

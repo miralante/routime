@@ -325,14 +325,15 @@ El método socrático en Routime tiene tres niveles:
 
 | Momento | Lo que muestra la app | Mensaje implícito |
 |---|---|---|
-| Primer fallo | `pistas[i]` de la opción elegida (pregunta que reorienta el pensamiento) | "Tú puedes; vuelve a pensarlo". |
+| Primer fallo | `pistas[i]` de la opción elegida (ayuda: una pista que indica qué mirar o qué hacer, sin dar la respuesta) | "Tú puedes; vuelve a pensarlo". |
 | Segundo fallo | `explicacion` con la respuesta y por qué | "Ahora ya lo ves; a la próxima lo harás solo/a". |
 | Acierto | `explicacionCorrecta` celebrando | "Has pensado bien; eso es lo que importa". |
 
-> Truco pedagógico: en la `pista` **no** uses la palabra "no" ni
-> "incorrecto". Formula en positivo lo que la persona tiene que buscar
-> ("Mira el dibujo; ¿a qué grupo pertenece?" en vez de "Esa no es la
-> caja correcta").
+> Truco pedagógico: la `pista` es **ayuda, no una pregunta**. No la
+> formules como pregunta de examen ("¿De verdad es la dirección oficial de
+> Amazon?") ni des la respuesta. Di en una frase positiva qué mirar o qué
+> hacer ("Mira la dirección de la web: bit.ly es un enlace acortado, no la
+> dirección de Amazon."). La `explicacion` o el `aviso` dan el motivo.
 
 > Mecánica obligatoria: cualquier fallo oculta las opciones de la ronda mientras
 > se ve la pista, con `App.feedback.lockUntilAck(botones, zona)`, hasta que la persona pulse
@@ -550,7 +551,7 @@ estos cuatro **anclajes del aprendizaje significativo**:
 ### 7.1 Plantilla de `pistas` (1 frase por opción incorrecta, positiva)
 
 ```
-🤔 Mira el dibujo. ¿A qué grupo pertenece {palabra}?
+🤔 Mira el dibujo: fíjate en qué grupo pertenece de verdad {palabra}.
 ```
 
 ### 7.2 Plantilla de `explicacionCorrecta`

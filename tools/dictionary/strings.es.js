@@ -26,7 +26,7 @@
     "matchRight": "✅ ¡Muy bien! Esa pareja es correcta.",
     "finalSummary": "Has ganado estrellas. Ahora tienes {total} estrellas.",
     "contexto": "Estás aprendiendo palabras nuevas. Primero las ves con su significado y un ejemplo, después las pones a prueba.",
-    "pista": "🤔 Mira otra vez el ejemplo del significado. ¿Cuál encaja con la palabra?",
+    "pista": "🤔 Mira otra vez el ejemplo del significado y fíjate en cuál encaja con la palabra.",
     "explicacion": "✅ Ahora ya sabes esa palabra para usarla en una conversación real.",
     "transferencia": "Esto te servirá para entender mejor las palabras nuevas que salen en conversaciones, en libros o en el cole.",
   }, 'es');

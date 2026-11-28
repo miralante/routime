@@ -24,7 +24,7 @@
     newCompletion: 'Has completado este nivel y has ganado una estrella.',
     repeatCompletion: 'Has vuelto a completar el nivel. Tu progreso se conserva.',
     contexto: "Tienes una cita o tarea y necesitas prepararte: qué llevar, a qué hora salir y qué hacer primero.",
-    pista: "🤔 Lee el plan entero. ¿Qué necesitas antes de salir?",
+    pista: "🤔 Lee el plan entero y fíjate en lo que necesitas antes de salir.",
     explicacion: "✅ Ese es el orden correcto. Prepararse con tiempo siempre ayuda a no llegar tarde.",
     transferencia: "Esto te servirá para preparar planes de verdad: una cita con el médico, una salida o una tarea de casa.",
   }, 'es');

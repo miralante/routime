@@ -90,7 +90,7 @@
     "explicacionFiarMal": "{name} cuesta normalmente unos {ref}. Por {mostrado} es demasiado barato: es sospechoso, puede ser una estafa.",
     "resumenFiar": "Has detectado bien {n} de {t} gangas.",
   "contexto": "Estás en una tienda con dinero en la mano. Vas a decidir si algo te llega, a pagar y a comprobar el cambio.",
-  "pista": "🤔 Cuenta el dinero despacio. ¿Te llega o no te llega?",
+  "pista": "🤔 Cuenta el dinero despacio y comprueba si te llega.",
   "explicacion": "✅ Así se usa el dinero de verdad. La próxima vez que pagues, hazlo con calma y comprueba el cambio.",
   "transferencia": "Esto te servirá para hacer compras reales: saber si te llega, pagar justo y comprobar que el cambio está bien.",
   }, 'es');

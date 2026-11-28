@@ -27,7 +27,7 @@ var DATA = {
                   avisoSeguro: 'Los bancos nunca piden datos por enlace en un correo. El número oficial está en la tarjeta o en la web oficial.' },
                 { text: 'Hago clic porque parece urgente.',
                   segura: false,
-                  pista: '¿De verdad: la urgencia es una trampa para que actúes sin pensar?',
+                  pista: 'Fíjate en la prisa: está para que actúes sin pensar. Respira y busca el número oficial de tu banco.',
                   aviso: 'La urgencia es una trampa. Los bancos no envían enlaces así. Busca el número oficial y llama.' }
               ] },
               { tipo: 'msg', text: 'Su banco necesita verificar su identidad. Escriba su número de tarjeta y PIN.' },
@@ -36,7 +36,7 @@ var DATA = {
                   avisoSeguro: 'Correcto. Nadie debe pediros datos así, ni siquiera por teléfono si no habéis llamado vosotros antes.' },
                 { text: 'Como ya estoy dentro, pongo los datos.',
                   segura: false,
-                  pista: '¿De verdad: si ya es phishing, poner más datos solo da más información a los ladrones?',
+                  pista: 'Si ya es phishing, cada dato que pongas llega a los ladrones. Cierra la página.',
                   aviso: 'Es phishing. Poner más datos entrega más información a los ladrones.' }
               ] },
               { tipo: 'accion', text: '🚫 Eliminar correo y bloquear remitente',
@@ -55,7 +55,7 @@ var DATA = {
                   avisoSeguro: 'Los enlaces largos o acortados de correos pueden llevar a cualquier sitio. Entra siempre desde la app o escribe la dirección tú.' },
                 { text: 'Hago clic para ver si es verdad.',
                   segura: false,
-                  pista: '¿De verdad: bit.ly es una dirección oficial de Amazon?',
+                  pista: 'Mira la dirección del enlace: bit.ly es un enlace acortado, no la dirección de Amazon.',
                   aviso: 'Un enlace acortado puede llevar a cualquier sitio. Amazon no envía enlaces así.' }
               ] },
               { tipo: 'msg', text: 'Haga clic para confirmar su identidad y evitar el cargo de 450 €.' },
@@ -64,7 +64,7 @@ var DATA = {
                   avisoSeguro: 'Los ladrones copian el estilo de Amazon para engañar. La app oficial es el camino seguro.' },
                 { text: '450 euros es mucho. Voy a verificar los datos.',
                   segura: false,
-                  pista: '¿De verdad: el miedo al dinero es otra trampa. Entra en Amazon desde la app?',
+                  pista: 'El miedo a perder dinero es otra trampa. Entra en Amazon desde la app para ver tu pedido.',
                   aviso: 'El miedo al dinero es otra trampa. No entres por el enlace; usa la app.' }
               ] },
               { tipo: 'accion', text: '🚫 Eliminar correo y denunciar como phishing',
@@ -83,7 +83,7 @@ var DATA = {
                   avisoSeguro: 'DHL no cobra gastos por reenganchar un envío por enlace. Si hay un paquete real, puedes gestionarlo en un punto oficial.' },
                 { text: 'Son solo 2,99 euros. Pago para recibir el paquete antes.',
                   segura: false,
-                  pista: '¿De verdad: 2,99 euros es una cantidad pequeña para robarte los datos de la tarjeta?',
+                  pista: 'Fíjate en lo que pide: los datos de la tarjeta. Esa es la parte que buscan.',
                   aviso: 'Cantidades pequeñas sirven para que no dudes. Los datos de la tarjeta son el objetivo.' }
               ] },
               { tipo: 'msg', text: 'Introduzca los datos de su tarjeta para confirmar el pago de 2,99 €.' },
@@ -92,7 +92,7 @@ var DATA = {
                   avisoSeguro: 'Si tienes un paquete real, DHL te deja reprogramar sin pagar por un enlace. Este correo es falso.' },
                 { text: 'Pago con PayPal porque es más seguro.',
                   segura: false,
-                  pista: '¿De verdad: PayPal también necesita tus datos. El problema es el enlace, no el método?',
+                  pista: 'El problema está en el enlace, no en el método de pago. Mira la dirección de la web.',
                   aviso: 'El problema es el enlace, no el método de pago. Todo esto es una trampa.' }
               ] },
               { tipo: 'accion', text: '🚫 Eliminar correo y verificar desde la web oficial',
@@ -111,7 +111,7 @@ var DATA = {
                   avisoSeguro: 'Microsoft comunica las renovaciones desde la configuración de tu cuenta, no por enlaces en correos.' },
                 { text: 'Voy a renovar rápido para no perder Outlook.',
                   segura: false,
-                  pista: '¿De verdad: perder Outlook por no renovar en 24 horas es una excusa para que pulses rápido?',
+                  pista: 'El plazo de 24 horas es una prisa falsa. Revisa tu suscripción en los ajustes de tu cuenta.',
                   aviso: 'Microsoft no corta el servicio en 24 horas sin aviso. Es una trampa de phishing.' }
               ] },
               { tipo: 'msg', text: 'Haga clic para mantener su suscripción activa y evitar la pérdida de datos.' },
@@ -120,7 +120,7 @@ var DATA = {
                   avisoSeguro: 'microsoft.com es la dirección oficial. Entra siempre desde ahí, no desde enlaces de correos.' },
                 { text: 'Como tengo datos guardados, voy a renovar.',
                   segura: false,
-                  pista: '¿De verdad: la amenaza de perder datos es para que pulses sin pensar. Entra desde la web oficial?',
+                  pista: 'La amenaza de perder datos busca que pulses sin pensar. Escribe tú la dirección oficial.',
                   aviso: 'La amenaza de perder datos es para asustarte. Entra desde la dirección oficial.' }
               ] },
               { tipo: 'accion', text: '🚫 Eliminar correo y renovar desde microsoft.com',
@@ -145,7 +145,7 @@ var DATA = {
                   avisoSeguro: 'Los enlaces de personas desconocidas pueden ser peligrosos. No hagas clic y coméntalo con alguien de confianza.' },
                 { text: 'Hago clic para ver si hay una foto mía.',
                   segura: false,
-                  pista: '¿De verdad: un enlace de un desconocido puede tener virus o robar tus datos? ¡No hagas clic!',
+                  pista: 'Fíjate en quién envía el mensaje: alguien que no conoces. Avisa a una persona de confianza antes de hacer nada.',
                   aviso: 'Un enlace que envía un desconocido puede ser una trampa. No hagas clic y cuéntaselo a alguien de confianza.' }
               ] },
               { tipo: 'msg', text: 'Ábrelo y verás la foto 👀. ¡Mira ya!' },
@@ -154,7 +154,7 @@ var DATA = {
                   avisoSeguro: 'No abrirlo es lo correcto. Los enlaces de desconocidos pueden tener virus o llevar a webs falsas.' },
                 { text: 'Lo abro y lo cierro enseguida.',
                   segura: false,
-                  pista: '¿De verdad: abrir el enlace puede infectar tu dispositivo en ese mismo instante? ¡Nunca lo abras!',
+                  pista: 'Abrir un enlace puede hacer daño en ese mismo momento. Pide ayuda a alguien de confianza antes de abrir nada.',
                   aviso: 'Al abrir el enlace, tu dispositivo puede infectarse en ese momento. Borra este mensaje.' }
               ] },
               { tipo: 'accion', text: '🚫 No abrir el enlace y avisar a alguien de confianza',
@@ -172,7 +172,7 @@ var DATA = {
                   avisoSeguro: 'Las empresas de paquetería no te envían enlaces desde números desconocidos. Consulta el envío en su web o en su app.' },
                 { text: 'Lo abro para ver si de verdad hay un paquete.',
                   segura: false,
-                  pista: '¿De verdad: una empresa de paquetería envía enlaces por SMS? Piénsalo antes de hacer clic.',
+                  pista: 'Las empresas de paquetería no envían enlaces por SMS. Revisa el envío en su web o en su app.',
                   aviso: 'Las empresas de paquetería no envían enlaces así. Es una trampa para que hagas clic.' }
               ] },
               { tipo: 'msg', text: '¡Solo quedan 24 horas para recoger tu paquete! Haz clic aquí: tinyurl.com/paq-pending' },
@@ -181,7 +181,7 @@ var DATA = {
                   avisoSeguro: 'Meter prisa es un truco habitual de los estafadores. Las empresas de paquetería no presionan así.' },
                 { text: '¡Solo queda un día! ¡Hago clic ya!',
                   segura: false,
-                  pista: '¿De verdad: la prisa es para que no pienses? Respira y piensa antes de actuar.',
+                  pista: 'La prisa es una trampa para que actúes sin pensar. Espera un momento y piensa antes de decidir.',
                   aviso: 'La prisa es una trampa para que actúes sin pensar. ¡No hagas clic!' }
               ] },
               { tipo: 'accion', text: '🚫 No hacer clic y mirar el envío en la web oficial',
@@ -199,7 +199,7 @@ var DATA = {
                   avisoSeguro: 'Incluso los enlaces de un amigo pueden venir de un estafador que ha robado su cuenta. Confírmalo primero.' },
                 { text: 'El enlace de un amigo seguro que no tiene problema. Lo abro directamente.',
                   segura: false,
-                  pista: '¿De verdad: un amigo podría tener la cuenta robada? No bajes la guardia por ser de un amigo.',
+                  pista: 'Un amigo puede tener la cuenta robada. Confírmalo llamándole o preguntándole en persona.',
                   aviso: 'Los estafadores roban cuentas. Incluso los enlaces de amigos hay que confirmarlos primero.' }
               ] },
               { tipo: 'msg', text: '¡Ábrelo ya! ⏳ ¡Hoy es el último día!' },
@@ -208,7 +208,7 @@ var DATA = {
                   avisoSeguro: 'Llamar para confirmar es el método más seguro. Si tu amigo dice que no lo envió, no hagas clic.' },
                 { text: 'Mi amigo me presiona, así que lo abro y voto ya.',
                   segura: false,
-                  pista: '¿De verdad: la prisa de tu amigo es para que no pienses? Espera y confirma antes de decidir.',
+                  pista: 'Tu amigo puede no ser quien escribe. Espera y confírmalo por otro medio antes de votar.',
                   aviso: 'Presionarte para actuar es una trampa habitual. Confírmalo primero.' }
               ] },
               { tipo: 'accion', text: '🚫 No hacer clic y llamar primero para confirmar',
@@ -234,7 +234,7 @@ var DATA = {
                   avisoSeguro: 'invoice.pdf.exe es un archivo de virus típico. Las facturas reales nunca son .exe.' },
                 { text: 'Parece una factura. La abro para ver.',
                   segura: false,
-                  pista: '¿De verdad: un archivo que acaba en .exe es un PDF? No es un documento, es un programa. ¡Nunca lo abras!',
+                  pista: 'Mira la terminación del archivo: .exe es un programa, no un documento. Borra el correo.',
                   aviso: 'El nombre invoice.pdf.exe indica que es un programa, no un documento. ¡No lo abras!' }
               ] },
               { tipo: 'msg', text: 'Su equipo ha sido escaneado. Haga clic aquí para descargar un antivirus.' },
@@ -243,7 +243,7 @@ var DATA = {
                   avisoSeguro: 'Los estafadores seguirán intentando engañarte. Desconectarse y pedir ayuda es lo correcto.' },
                 { text: 'Sigo las instrucciones y descargo el antivirus.',
                   segura: false,
-                  pista: '¿De verdad: el "antivirus" que te piden descargar es en realidad más virus? ¡No te fíes!',
+                  pista: 'Un antivirus que llega por correo es casi siempre un virus. Pide ayuda antes de descargar nada.',
                   aviso: 'El software que te piden descargar es en realidad más virus. ¡No lo descargues!' }
               ] },
               { tipo: 'accion', text: '🚫 Borrar el correo y ejecutar un análisis de seguridad del equipo',
@@ -261,7 +261,7 @@ var DATA = {
                   avisoSeguro: 'Las fotos de famosos como gancho son una forma habitual de propagar virus. No hagas clic ni descargues ningún adjunto.' },
                 { text: 'Fotos de un famoso. Lo abro a ver.',
                   segura: false,
-                  pista: '¿De verdad: el gancho es la forma habitual de los estafadores de propagar virus? ¡No dejes que la curiosidad te gane!',
+                  pista: 'Los títulos que prometen fotos privadas son un gancho habitual. Piensa qué busca realmente el correo.',
                   aviso: 'El gancho de fotos de famosos es una forma habitual de propagar virus. La curiosidad se usa en tu contra.' }
               ] },
               { tipo: 'msg', text: '¡Míralo ya! 🔥 ¡Descarga por tiempo limitado! ¡Fotos privadas de famosos!' },
@@ -270,7 +270,7 @@ var DATA = {
                   avisoSeguro: 'Los títulos tentadores son la forma en que los estafadores hacen perder el juicio. Borrar el correo es lo más seguro.' },
                 { text: 'La descarga por tiempo limitado es tentadora, pero la abro a ver.',
                   segura: false,
-                  pista: '¿De verdad: el "tiempo limitado" es para que actúes sin pensar? Es una táctica psicológica de los estafadores.',
+                  pista: 'El tiempo límite es una táctica de presión. Tómate tu tiempo y comprueba el correo antes de abrir nada.',
                   aviso: 'El tiempo limitado es una táctica psicológica para que pierdas el juicio. ¡No caigas!' }
               ] },
               { tipo: 'accion', text: '🚫 Borrar el correo, sin responder',
@@ -288,7 +288,7 @@ var DATA = {
                   avisoSeguro: 'Los departamentos financieros nunca envían archivos .exe. Las nóminas suelen ser PDF o documentos en papel.' },
                 { text: 'Es una nómina, no pasa nada. La abro.',
                   segura: false,
-                  pista: '¿De verdad: una nómina en formato .exe es normal? Las nóminas normales nunca son archivos ejecutables.',
+                  pista: 'Una nómina es un documento. Mira la terminación: .exe es un programa, no una nómina.',
                   aviso: 'Una nómina nunca es un .exe. Es un disfraz típico de virus.' }
               ] },
               { tipo: 'msg', text: 'Por favor, revise su nómina cuanto antes. Si tiene dudas, contacte con el departamento de RR. HH.' },
@@ -297,7 +297,7 @@ var DATA = {
                   avisoSeguro: 'Ir en persona a RR. HH. es lo más seguro. No uses los datos de contacto del correo.' },
                 { text: 'Respondo al correo para preguntar.',
                   segura: false,
-                  pista: '¿De verdad: la dirección de respuesta también puede estar controlada por estafadores? Ve en persona a la oficina de RR. HH.',
+                  pista: 'La dirección de respuesta también puede estar controlada por estafadores. Ve en persona a RR. HH. a preguntar.',
                   aviso: 'La dirección de respuesta también puede estar controlada por estafadores. Ve en persona a confirmarlo.' }
               ] },
               { tipo: 'accion', text: '🚫 No abrir el adjunto e ir a RR. HH. a confirmarlo',
@@ -322,7 +322,7 @@ var DATA = {
                   avisoSeguro: 'Netflix no te pide volver a iniciar sesión por SMS. Abre la app o la web oficial de Netflix para comprobarlo.' },
                 { text: 'Hago clic ya para reactivarla, o no podré ver series.',
                   segura: false,
-                  pista: '¿De verdad: la prisa es un truco de los estafadores para que actúes rápido? Entra siempre desde la app o la web oficial.',
+                  pista: 'La prisa es un truco de los estafadores. Entra siempre desde la app o la web oficial.',
                   aviso: 'La prisa es un truco habitual de los estafadores. Entra en Netflix desde la app oficial.' }
               ] },
               { tipo: 'msg', text: 'Introduzca su correo y contraseña para reactivar la cuenta.' },
@@ -331,7 +331,7 @@ var DATA = {
                   avisoSeguro: 'Entra siempre desde la app o la web oficial. Los estafadores pueden crear una web falsa que parezca Netflix.' },
                 { text: 'Pruebo a escribir mi correo y una contraseña de un solo uso.',
                   segura: false,
-                  pista: '¿De verdad: una contraseña temporal es segura en una web no oficial? Los estafadores pueden usarla para entrar en tu cuenta real.',
+                  pista: 'Una contraseña temporal también es tuya. Solo debes escribirla en la web oficial.',
                   aviso: 'Una contraseña de un solo uso también es una contraseña. No escribas ninguna en webs no oficiales.' }
               ] },
               { tipo: 'accion', text: '🚫 No escribir la contraseña y abrir la app de Netflix para comprobarlo',
@@ -349,7 +349,7 @@ var DATA = {
                   avisoSeguro: 'Apple no te pide verificar la contraseña por correo. Compruébalo en la web de Apple o en los ajustes de tu Apple ID en el móvil.' },
                 { text: 'Que mi Apple ID esté bloqueado es grave. Hago clic ya para verificarlo.',
                   segura: false,
-                  pista: '¿De verdad: los estafadores usan el miedo para que actúes rápido? Apple nunca pide verificar la contraseña por correo.',
+                  pista: 'Los estafadores usan el miedo para que actúes rápido. Apple nunca pide la contraseña por correo.',
                   aviso: 'Los estafadores usan el miedo. Apple nunca pide contraseñas por correo.' }
               ] },
               { tipo: 'msg', text: 'Su Apple ID será desactivado de forma permanente. Haga clic para verificarlo ahora.' },
@@ -358,7 +358,7 @@ var DATA = {
                   avisoSeguro: 'Mirar el Apple ID en los ajustes del móvil es la forma más segura de comprobar la cuenta. Los estafadores no pueden falsificarlo.' },
                 { text: '¡Desactivarlo para siempre da mucho miedo! ¡Hago clic ya!',
                   segura: false,
-                  pista: '¿De verdad: el miedo es para que pierdas el juicio? Respira y compruébalo en los ajustes.',
+                  pista: 'El miedo te quita la calma. Respira y comprueba el estado de tu Apple ID en los ajustes del móvil.',
                   aviso: 'El miedo es el arma de los estafadores. Comprueba el estado de tu Apple ID en los ajustes del móvil.' }
               ] },
               { tipo: 'accion', text: '🚫 No hacer clic y comprobar el Apple ID en los ajustes del móvil',
@@ -398,7 +398,7 @@ var DATA = {
                   avisoSeguro: 'Banks never ask for details via a link in an email. The official number is on your card or the official website.' },
                 { text: 'I click because it looks urgent.',
                   segura: false,
-                  pista: 'Urgency is a trap to make you act without thinking. Banks never send links like this.',
+                  pista: 'Urgency is a trap to make you act without thinking. Breathe, then find your bank\'s official number.',
                   aviso: 'Urgency is a trap. Banks do not send links like this. Find the official number and call.' }
               ] },
               { tipo: 'msg', text: 'Your bank needs to verify your identity. Enter your card number and PIN.' },
@@ -407,7 +407,7 @@ var DATA = {
                   avisoSeguro: 'No one should ask for your data this way, not even by phone if you did not call first.' },
                 { text: 'Since I am already here, I will enter the details.',
                   segura: false,
-                  pista: 'If it is already phishing, entering more data only gives thieves more information.',
+                  pista: 'If it is already phishing, every detail you enter goes straight to the thieves. Close the page.',
                   aviso: 'It is phishing. Entering more data gives thieves more information.' }
               ] },
               { tipo: 'accion', text: '🚫 Delete email and block sender',
@@ -426,7 +426,7 @@ var DATA = {
                   avisoSeguro: 'Shortened links in emails can lead anywhere. Always open the app or type the address yourself.' },
                 { text: 'I click to see if it is real.',
                   segura: false,
-                  pista: 'Is bit.ly really an official Amazon address?',
+                  pista: 'Look at the web address: bit.ly is a shortened link, not an Amazon address.',
                   aviso: 'A shortened link can lead anywhere. Amazon does not send links like this.' }
               ] },
               { tipo: 'msg', text: 'Click to confirm your identity and avoid the 450 € charge.' },
@@ -435,7 +435,7 @@ var DATA = {
                   avisoSeguro: 'Thieves copy Amazon style to trick you. The official app is the safe way.' },
                 { text: '450 euros is a lot. I will verify the data.',
                   segura: false,
-                  pista: 'Fear of money is a trap. Enter Amazon from the app?',
+                  pista: 'Fear of losing money is a trap. Open Amazon from the app to check your order.',
                   aviso: 'The fear of money is a trap. Do not enter through the link; use the app.' }
               ] },
               { tipo: 'accion', text: '🚫 Delete email and report as phishing',
@@ -454,7 +454,7 @@ var DATA = {
                   avisoSeguro: 'DHL does not charge fees to reschedule a delivery via an email link. If there is a real package, you can manage it at an official point.' },
                 { text: 'It is only 2.99 euros. I pay to get the package sooner.',
                   segura: false,
-                  pista: 'Is 2.99 euros a small amount to steal your card details?',
+                  pista: 'Small amounts make you hesitate. Look at what they ask for: your card details.',
                   aviso: 'Small amounts make you hesitate less. Your card details are the target.' }
               ] },
               { tipo: 'msg', text: 'Enter your card details to confirm the 2.99 € payment.' },
@@ -463,7 +463,7 @@ var DATA = {
                   avisoSeguro: 'If you had a real package, DHL lets you reschedule without paying via a link. This email is fake.' },
                 { text: 'I pay with PayPal because it is safer.',
                   segura: false,
-                  pista: 'The problem is the link, not the payment method. Everything here is a trap.',
+                  pista: 'The problem is the link, not the payment method. Look at the web address.',
                   aviso: 'The problem is the link, not the payment method. This is all a trap.' }
               ] },
               { tipo: 'accion', text: '🚫 Delete email and verify from the official website',
@@ -482,7 +482,7 @@ var DATA = {
                   avisoSeguro: 'Microsoft communicates renewals from your account settings, not via links in emails.' },
                 { text: 'I will renew quickly so I do not lose Outlook.',
                   segura: false,
-                  pista: 'Would Microsoft really cut off your access in 24 hours without warning? It is a phishing trap.',
+                  pista: 'A 24-hour deadline is a false rush. Check your subscription in your account settings.',
                   aviso: 'Microsoft does not cut off service in 24 hours without warning. It is a phishing trap.' }
               ] },
               { tipo: 'msg', text: 'Click to keep your subscription active and avoid data loss.' },
@@ -491,7 +491,7 @@ var DATA = {
                   avisoSeguro: 'microsoft.com is the official address. Always enter from there, not from email links.' },
                 { text: 'Since I have data saved, I will renew.',
                   segura: false,
-                  pista: 'The threat of losing data is to make you click without thinking. Enter from the official website.',
+                  pista: 'The threat of losing data is there to make you click fast. Type the official address yourself.',
                   aviso: 'The threat of losing data is to scare you. Enter from the official address.' }
               ] },
               { tipo: 'accion', text: '🚫 Delete email and renew from microsoft.com',
@@ -516,7 +516,7 @@ var DATA = {
                   avisoSeguro: 'Links from unknown people are likely dangerous. Do not click. Talk to someone you trust.' },
                 { text: 'I click to see if there is a photo of me.',
                   segura: false,
-                  pista: 'Links from strangers can contain viruses or steal personal information. Do not click!',
+                  pista: 'Look at who sent it: a stranger. Do nothing with the link and tell a trusted person.',
                   aviso: 'A stranger sending you a link is a trap. Do not click. Tell a trusted person.' }
               ] },
               { tipo: 'msg', text: 'Open this link to see the photo 👀. Come look now!' },
@@ -525,7 +525,7 @@ var DATA = {
                   avisoSeguro: 'Not opening it is correct. Links from strangers can contain viruses or lead to fake websites.' },
                 { text: 'I will open it and close it right away.',
                   segura: false,
-                  pista: 'Opening a link can infect your device the moment you click. Never open it!',
+                  pista: 'Opening a link can infect your device at that very moment. Ask a trusted person first.',
                   aviso: 'Opening the link can infect your device instantly. Delete this message.' }
               ] },
               { tipo: 'accion', text: '🚫 Do not open the link, tell a trusted person',
@@ -543,7 +543,7 @@ var DATA = {
                   avisoSeguro: 'Delivery companies do not send links via unknown numbers. Check the official website or app for tracking.' },
                 { text: 'I click to see if there really is a package.',
                   segura: false,
-                  pista: 'Delivery companies do not send links via text message. Think before you click.',
+                  pista: 'Delivery companies do not send links by text. Check the tracking on their website or app.',
                   aviso: 'Delivery companies do not send links this way. This is a click-bait trap.' }
               ] },
               { tipo: 'msg', text: 'Only 24 hours left to claim your package ⏳! Click here: tinyurl.com/paq-pending' },
@@ -552,7 +552,7 @@ var DATA = {
                   avisoSeguro: 'Creating urgency is a common scam tactic. Delivery companies do not pressure you like this.' },
                 { text: 'Only one day left! I will click quickly!',
                   segura: false,
-                  pista: 'Urgency is a trick to make you act without thinking. Take a breath and think first.',
+                  pista: 'Rushing you is a trick to make you act without thinking. Wait a moment and think first.',
                   aviso: 'Urgency is a trick to make you act without thinking. Do not click!' }
               ] },
               { tipo: 'accion', text: '🚫 Do not click, check tracking on the official website',
@@ -570,7 +570,7 @@ var DATA = {
                   avisoSeguro: 'Scammers can hack your friends accounts. Even links from friends need verification.' },
                 { text: 'A friend sent it, it must be safe, I will click.',
                   segura: false,
-                  pista: 'Scammers can hack friends accounts. Do not let your guard down just because a friend sent it.',
+                  pista: 'Friends can have their accounts stolen. Confirm the message by calling them or asking in person.',
                   aviso: 'Scammers can take over friends accounts. Even friend links need verification.' }
               ] },
               { tipo: 'msg', text: 'Click fast! ⏳ Today is the last day!' },
@@ -579,7 +579,7 @@ var DATA = {
                   avisoSeguro: 'Calling to confirm is the safest method. If your friend did not send it, do not click.' },
                 { text: 'My friend is pushing me, I will click to vote.',
                   segura: false,
-                  pista: 'Pushing you to act is a common trick. Wait and confirm before deciding.',
+                  pista: 'Your friend may not be the one writing. Wait and confirm by another way before voting.',
                   aviso: 'Pushing you to act is a common trick. Confirm first.' }
               ] },
               { tipo: 'accion', text: '🚫 Do not click, call to confirm first',
@@ -605,7 +605,7 @@ var DATA = {
                   avisoSeguro: 'invoice.pdf.exe is a typical virus file. Real invoices are never .exe files.' },
                 { text: 'It looks like an invoice, I will open it.',
                   segura: false,
-                  pista: 'A filename with .exe after .pdf is not a PDF, it is a program. Never open it!',
+                  pista: 'Look at the file ending: .exe is a program, not a document. Delete the email.',
                   aviso: 'The filename invoice.pdf.exe means this is a program, not a document. Do not open it!' }
               ] },
               { tipo: 'msg', text: 'Your computer has been scanned. Click here to download antivirus software.' },
@@ -614,7 +614,7 @@ var DATA = {
                   avisoSeguro: 'Scammers will keep trying to trick you. Disconnecting and asking for help is the right move.' },
                 { text: 'I download the antivirus as they say.',
                   segura: false,
-                  pista: 'The "antivirus" they want you to download is actually more viruses. Do not trust it!',
+                  pista: 'An antivirus that arrives by email is almost always a virus. Ask for help before downloading anything.',
                   aviso: 'The software they want you to download is actually more viruses. Do not download it!' }
               ] },
               { tipo: 'accion', text: '🚫 Delete email and run a computer security scan',
@@ -632,7 +632,7 @@ var DATA = {
                   avisoSeguro: 'Celebrity photo bait is a common virus spread tactic. Do not click or download any attachments from strangers.' },
                 { text: 'Celebrity photos, let me take a look.',
                   segura: false,
-                  pista: 'Bait content is how scammers spread viruses. Do not let curiosity take over!',
+                  pista: 'Headlines promising private photos are a common bait. Think about what the email really wants.',
                   aviso: 'Celebrity photo bait is a common virus tactic. Curiosity will be used against you.' }
               ] },
               { tipo: 'msg', text: 'View now! 🔥 Limited time download! Celebrity private photos!' },
@@ -641,7 +641,7 @@ var DATA = {
                   avisoSeguro: 'Tempting titles are how scammers make people lose judgment. Deleting the email is the safest move.' },
                 { text: 'Limited time download is tempting, but I will take a look.',
                   segura: false,
-                  pista: '"Limited time" is to make you act fast without thinking. This is a scammer psychological tactic.',
+                  pista: 'A time limit is a pressure tactic. Take your time and check the email before opening anything.',
                   aviso: 'Limited time is a psychological tactic to make you lose judgment. Do not be tempted!' }
               ] },
               { tipo: 'accion', text: '🚫 Delete email, do not reply',
@@ -659,7 +659,7 @@ var DATA = {
                   avisoSeguro: 'Company finance departments never send .exe files. Payslips are usually pdf or paper documents.' },
                 { text: 'It is a payslip, it should be fine, I will open it.',
                   segura: false,
-                  pista: 'A payslip file as .exe format is extremely suspicious. Normal payslips are never executable files.',
+                  pista: 'A payslip is a document. Look at the ending: .exe is a program, not a payslip.',
                   aviso: 'Payslips are never .exe files. This is a typical virus disguise.' }
               ] },
               { tipo: 'msg', text: 'Please check your payslip as soon as possible. Contact HR if you have questions.' },
@@ -668,7 +668,7 @@ var DATA = {
                   avisoSeguro: 'Going to HR in person is the safest method. Do not use the contact info in the email.' },
                 { text: 'I reply to the email to ask.',
                   segura: false,
-                  pista: 'The reply email might also be controlled by scammers. Go to HR office in person.',
+                  pista: 'The reply address can be controlled by scammers. Go in person to HR to ask.',
                   aviso: 'The reply-to address might also be controlled by scammers. Go in person to confirm.' }
               ] },
               { tipo: 'accion', text: '🚫 Do not open attachment, go to HR office to confirm',
@@ -693,7 +693,7 @@ var DATA = {
                   avisoSeguro: 'Netflix does not ask you to re-login via text messages. Open the Netflix app or official website to check.' },
                 { text: 'I will click quickly to reactivate it, or I cannot watch shows.',
                   segura: false,
-                  pista: 'Urgency is a scammer trick to make you act fast. Always log in from the official app or website.',
+                  pista: 'Rushing is a scammer trick. Always log in from the official app or website.',
                   aviso: 'Urgency is a common scammer trick. Log in to Netflix from the official app.' }
               ] },
               { tipo: 'msg', text: 'Please enter your email and password to reactivate your account.' },
@@ -702,7 +702,7 @@ var DATA = {
                   avisoSeguro: 'Always log in from the official app or website. Scammers can create a fake website that looks like Netflix.' },
                 { text: 'I enter my email and a one-time password.',
                   segura: false,
-                  pista: 'Even one-time passwords should not be entered on non-official websites. Scammers can use it to access your real account.',
+                  pista: 'A one-time password is still yours. Only type it on the official website.',
                   aviso: 'One-time passwords are still passwords. Do not enter any passwords on non-official websites.' }
               ] },
               { tipo: 'accion', text: '🚫 Do not enter password, open Netflix app to check',
@@ -720,7 +720,7 @@ var DATA = {
                   avisoSeguro: 'Apple does not ask you to verify passwords via email. Check on the Apple website or in your phone settings.' },
                 { text: 'Apple ID being locked is serious, I will click to verify right away.',
                   segura: false,
-                  pista: 'Scammers use fear to make you act fast. Apple never asks for password verification via email.',
+                  pista: 'Scammers use fear to make you act fast. Apple never asks for passwords by email.',
                   aviso: 'Scammers use fear to manipulate. Apple never asks for password verification via email.' }
               ] },
               { tipo: 'msg', text: 'Your Apple ID will be permanently deactivated. Click to verify immediately.' },
@@ -729,7 +729,7 @@ var DATA = {
                   avisoSeguro: 'Checking Apple ID status in phone settings is the safest way. Scammers cannot forge it.' },
                 { text: 'Permanent deactivation is scary, I will click now!',
                   segura: false,
-                  pista: 'Fear makes you lose judgment. Scammers use exactly this psychology. Take a breath and check your settings.',
+                  pista: 'Fear clouds your judgement. Breathe, then check your Apple ID in the phone settings.',
                   aviso: 'Fear is a scammer weapon. Check your Apple ID status in phone settings.' }
               ] },
               { tipo: 'accion', text: '🚫 Do not click, check Apple ID in phone settings',

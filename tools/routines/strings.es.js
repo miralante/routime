@@ -49,7 +49,7 @@
     "ariaSlotEmpty": "Puesto {n} vacío. Toca un paso de la derecha para colocarlo aquí.",
     "ariaStepAvailable": "Paso disponible: {text}. Tócalo para colocarlo en el primer puesto libre.",
   "contexto": "Estás siguiendo una rutina de cada día paso a paso. Marcar cada paso te ayuda a no saltarte nada.",
-  "pista": "🤔 Mira el nombre de la rutina. ¿Por dónde se empieza siempre?",
+  "pista": "🤔 Mira el nombre de la rutina y fíjate en por dónde se empieza siempre.",
   "explicacion": "✅ Si lo haces todos los días, pronto lo harás solo/a sin necesitar la lista.",
   "transferencia": "Esto te servirá para hacer las tareas de casa y de cuidado por ti mismo/a: ya no dependerás de que te lo recuerden.",
     "freeListsSection": "📝 Crea tus listas",

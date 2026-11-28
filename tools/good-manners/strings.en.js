@@ -87,7 +87,7 @@
     },
     feedback: {
       correct: 'Very good! That is the correct answer.',
-      pista: 'Think: what phrase do people use when they want to be polite?',
+      pista: 'Think about the phrase people use when they want to be polite.',
       explicacion: 'That is the right way to be polite in this situation. Great!'
     },
     respuestaCorrecta: 'The correct answer is:',
@@ -100,7 +100,7 @@
     estrellas: 'stars',
     excelente: 'Excellent!',
     contexto: 'You are in a situation with another person. You have to choose what to say or do so they feel good.',
-    pista: '🤔 Think how you would like people to talk to you. What would you say?',
+    pista: '🤔 Think how you would like people to talk to you, and what you would say.',
     explicacion: '✅ That is polite. People feel comfortable when you treat them this way.',
     transferencia: 'This will help you get along with family, friends and at school: kind words always help.'
   }, 'en');

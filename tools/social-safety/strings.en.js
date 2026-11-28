@@ -17,7 +17,7 @@
     repeat: 'Practise again',
     anotherTopic: 'Choose another topic',
     contexto: "You are in a delicate situation with someone. You have to recognise when something is wrong and what to do.",
-    pista: "🤔 Would you feel okay if that happened to you? Would you tell someone?",
+    pista: "🤔 Think how you would feel if that happened to you, and tell someone you trust.",
     explicacion: "✅ Your body and your opinion matter. If something is not right, asking for help is always the right thing to do.",
     transferencia: "This will help you recognise difficult situations and know who to ask for help: always a trusted person.",
   }, 'en');

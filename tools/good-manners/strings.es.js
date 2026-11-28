@@ -87,7 +87,7 @@
     },
     feedback: {
       correct: '¡Muy bien! Esa es la respuesta correcta.',
-      pista: 'Piensa: ¿qué frase usa la gente cuando quiere ser amable?',
+      pista: 'Piensa en la frase que usa la gente cuando quiere ser amable.',
       explicacion: 'Esa es la forma correcta de ser amable en esta situación. Bravo.'
     },
     respuestaCorrecta: 'La respuesta correcta es:',
@@ -100,7 +100,7 @@
     estrellas: 'estrellas',
     excelente: '¡Excelente!',
     contexto: 'Estás en una situación con otra persona. Tienes que elegir qué decir o hacer para que la otra se sienta bien.',
-    pista: '🤔 Piensa cómo te gustaría que te hablaran a ti. ¿Qué le dirías?',
+    pista: '🤔 Piensa cómo te gustaría que te hablaran a ti, y qué le dirías.',
     explicacion: '✅ Así se dice con educación. Las personas se sienten a gusto cuando se las trata así.',
     transferencia: 'Esto te servirá para llevarte bien con la familia, los amigos y en el cole: las palabras amables siempre ayudan.'
   }, 'es');

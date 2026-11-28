@@ -27,7 +27,7 @@
     "ariaSitioDelante": "Front spot, column {c}",
     "ariaOcupado": "{name}, column {c}",
   "contexto": "You are building a scene: place each character where it belongs so the sentence makes sense.",
-  "pista": "🤔 Read the sentence. Who is in front and who is behind?",
+  "pista": "🤔 Read the sentence and notice who is in front and who is behind.",
   "explicacion": "✅ That is how to make sense of the scene. Knowing where to put things is useful in everyday life.",
   "transferencia": "This will help you understand place instructions (in front, behind) in real life and in stories.",
   }, 'en');
