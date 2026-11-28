@@ -1689,9 +1689,10 @@ async function exerciseRoutimeSafeChat(page) {
   let validatedSocraticPause = false;
 
   for (let round = 0; round < 16; round += 1) {
-    /* The closing rule sits under the achievement layer, which hides the activity while it shows:
-       it is checked by its class and text, not by its visibility. */
+    /* The closing rule sits under the achievement layer (main.is-celebrating hides the activity's
+       own content while it shows), so it is checked by its class and text, not by its box. */
     if (await page.evaluate(() => !!document.querySelector('#reglaFinal:not(.hidden)'))) {
+      await page.locator('#app-celebration:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
       assert.match(await page.locator('#reglaTexto').textContent(), /\S/,
         'Chat Seguro termina sin mostrar la regla de cierre');
       assert.match(await page.locator('#stars').innerText(), /[1-9]/,
@@ -1763,7 +1764,7 @@ async function exerciseRoutimeSafeChat(page) {
       page.locator('#chatOpciones button:visible').first()
         .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
       page.locator('#reglaFinal:not(.hidden)')
-        .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
+        .waitFor({ state: 'attached', timeout: NAV_TIMEOUT }).catch(() => null),
     ]);
   }
 
