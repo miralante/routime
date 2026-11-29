@@ -83,7 +83,10 @@
   function success(zona) {
     var msg = alAzar('feedback.success');
     if (zona) {
-      zona.textContent = '⭐ ' + msg;
+      zona.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👏';
+      zona.appendChild(span);
       zona.classList.remove('encourage');
       zona.classList.add('success');
     }
@@ -99,7 +102,10 @@
   function encourage(zona) {
     var msg = alAzar('feedback.encourage');
     if (zona) {
-      zona.textContent = msg;
+      zona.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👀';
+      zona.appendChild(span);
       zona.classList.remove('success');
       zona.classList.add('encourage');
     }
