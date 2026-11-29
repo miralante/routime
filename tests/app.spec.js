@@ -163,7 +163,7 @@ test('an activity plays a round and saves the star it wins', async ({ page }) =>
   // explanation stays until «Entendido»; then the round offers the next word.
   await expect(page.locator('#feedback')).not.toBeEmpty();
   await expect(page.locator('#btnNext')).toBeHidden();
-  await page.locator('#explanationWrap .btn-got-it').click();
+  await page.locator('#explanationWrap .btn-entendido').click();
   await expect(page.locator('#btnNext')).toBeVisible();
 
   // The star won is kept in the browser, so the person finds it next time.
@@ -189,7 +189,7 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
   for (let round = 0; round < 40; round += 1) {
     const replies = page.locator('#chatOpciones .btn-option');
     if (await replies.count() > 0 && await replies.first().isVisible()) break;
-    const ack = page.locator('#chatMensajes .chat-got-it .btn-got-it');
+    const ack = page.locator('#chatMensajes .chat-got-it .btn-entendido');
     if (await ack.count() > 0 && await ack.first().isVisible()) {
       await ack.first().click();
       await expect(ack.first()).toBeHidden({ timeout: NAV_TIMEOUT });
@@ -237,7 +237,7 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
   // While the hint is on screen the answers are hidden: the pause is the rule.
   await expect(page.locator('#chatOpciones .btn-option:visible')).toHaveCount(0);
 
-  await page.locator('#consejo .btn-got-it').click();
+  await page.locator('#consejo .btn-entendido').click();
   await expect(page.locator('#consejo')).toBeHidden();
   expect(await page.locator('#chatOpciones .btn-option:visible').count()).toBeGreaterThan(0);
   // The reply that was already tried stays blocked, so the person does not

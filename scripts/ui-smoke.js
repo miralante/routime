@@ -1010,7 +1010,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
       /* Historias coloca una viñeta cada vez y sigue con la siguiente,
          así que acertar una no termina la pregunta. */
       if (classes.includes(SIMPLE_STARTS[path].accepted)) { accepted += 1; continue; }
-      const ack = page.locator('#explanationWrap .btn-got-it');
+      const ack = page.locator('#explanationWrap .btn-entendido');
       if (await ack.count() && await ack.first().isVisible().catch(() => false)) {
         await ack.first().click({ force: true });
       }
@@ -1688,7 +1688,13 @@ async function exerciseRoutimeSafeChat(page) {
   await page.locator('#pantallaChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
   let validatedSocraticPause = false;
 
-  for (let round = 0; round < 16; round += 1) {
+  /* After every message of the contact the chat waits for «Entendido»: the button sits in
+     its own zone at the end of the log (#chatMensajes), not in the answer area. */
+  const messageAck = page.locator('#chatMensajes .chat-got-it .btn-entendido:visible').first();
+
+  /* The chat needs one turn per message and one per answer, so the bound is wider than
+     the number of steps of a variant. */
+  for (let round = 0; round < 24; round += 1) {
     /* The closing rule sits under the achievement layer (main.is-celebrating hides the activity's
        own content while it shows), so it is checked by its class and text, not by its box. */
     if (await page.evaluate(() => !!document.querySelector('#reglaFinal:not(.hidden)'))) {
@@ -1702,6 +1708,13 @@ async function exerciseRoutimeSafeChat(page) {
       return 1;
     }
 
+    /* The message of the contact waits for «Entendido» in the log. */
+    if (await messageAck.count()) {
+      await messageAck.click({ timeout: 3000 });
+      await page.waitForTimeout(300);
+      continue;
+    }
+
     const choices = page.locator('#chatOpciones .btn-option:visible');
     if (await choices.count()) {
       const answers = await page.evaluate(() => {
@@ -1710,14 +1723,15 @@ async function exerciseRoutimeSafeChat(page) {
         const alias = document.querySelector('#chatAlias').textContent;
         const group = data.escenarios.find(item => item.variantes.some(v => v.contacto === alias));
         const variant = group && group.variantes.find(v => v.contacto === alias);
-        const incoming = document.querySelectorAll('#chatMensajes .bubble.them');
-        const lastMessage = incoming.length ? incoming[incoming.length - 1].textContent : '';
-        if (!variant) return '';
-        let messageIndex = -1;
-        variant.steps.forEach((step, index) => {
-          if (step.tipo === 'msg' && step.text === lastMessage) messageIndex = index;
-        });
-        const choice = variant.steps.slice(messageIndex + 1).find(step => step.tipo === 'eleccion');
+        if (!variant) return { safe: '', wrong: '' };
+        /* The step is found by the options that are on screen, not by the message before
+           them: a message with quotes is shown in several bubbles, so the text of the
+           last bubble is not always the text of the step. */
+        const onScreen = Array.from(document.querySelectorAll('#chatOpciones .btn-option'))
+          .map(button => button.textContent.trim());
+        const choice = variant.steps
+          .filter(step => step.tipo === 'eleccion')
+          .find(step => step.options.some(option => onScreen.includes(option.text)));
         const safe = choice && choice.options.find(option => option.segura);
         const wrong = choice && choice.options.find(option => !option.segura);
         return { safe: safe ? safe.text : '', wrong: wrong ? wrong.text : '' };
@@ -1733,7 +1747,7 @@ async function exerciseRoutimeSafeChat(page) {
           'Un fallo debe mostrar una pista socrática');
         assert.equal(await page.locator('#chatOpciones .btn-option:visible').count(), 0,
           'Mientras se ve la pista, las respuestas deben quedar ocultas');
-        await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
+        await hintZone.locator('.btn-entendido').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
         assert.equal(await safeButton.isEnabled(), true,
           '«Entendido» debe volver a mostrar y reactivar la respuesta segura');
@@ -1744,7 +1758,7 @@ async function exerciseRoutimeSafeChat(page) {
       await page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
       /* The praise and the advice wait for «Entendido» before the chat moves on. */
-      await page.locator('#consejoSeguro .btn-got-it:visible, #feedback .btn-got-it:visible').first()
+      await page.locator('#consejoSeguro .btn-entendido:visible, #feedback .btn-entendido:visible').first()
         .click({ timeout: NAV_TIMEOUT });
       await page.waitForTimeout(300);
       continue;
@@ -1753,7 +1767,7 @@ async function exerciseRoutimeSafeChat(page) {
     const action = page.locator('#chatOpciones button:visible').first();
     if (await action.count() && await action.isVisible().catch(() => false)) {
       await action.click({ timeout: 3000 });
-      await page.locator('#feedback .btn-got-it:visible').first().click({ timeout: NAV_TIMEOUT });
+      await page.locator('#feedback .btn-entendido:visible').first().click({ timeout: NAV_TIMEOUT });
       await page.waitForTimeout(300);
       continue;
     }
@@ -1765,6 +1779,7 @@ async function exerciseRoutimeSafeChat(page) {
         .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
       page.locator('#reglaFinal:not(.hidden)')
         .waitFor({ state: 'attached', timeout: NAV_TIMEOUT }).catch(() => null),
+      messageAck.waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
     ]);
   }
 
@@ -1949,7 +1964,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       return 1;
     }
     let label = '';
-    if (await safeClick('.btn-got-it')) label = 'ack';
+    if (await safeClick('.btn-entendido')) label = 'ack';
     else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
