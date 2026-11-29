@@ -5,8 +5,7 @@
    del sitio de la casa donde se guarda. Ronda de 10 objetos por nivel.
    Un único recorrido: nivel 1 y nivel 2, cada uno agrupado por sitio.
    La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja cada objeto, guarda por dónde va el recorrido y muestra
-   la lista de solo lectura.
+   página dibuja cada objeto, guarda por dónde va el recorrido.
    ============================================================ */
 (function () {
   'use strict';
@@ -18,7 +17,6 @@
   var itemWordEl = $('#itemPalabra');
   var boxesEl = $('#cajas');
   var levelEl = $('#level');
-  var lastScreen = gameScreen;
 
   /* The round in play: where it starts in the run, how many items it has, its level. */
   var roundStart = 0;
@@ -120,52 +118,4 @@
     }
   });
 
-  /* Lista de solo lectura con todos los objetos, agrupados por nivel y
-     por sitio. No cambia el progreso. */
-  function renderAll() {
-    var cont = $('#allList');
-    cont.innerHTML = '';
-    bank().niveles.forEach(function (level) {
-      var h2 = document.createElement('h2');
-      h2.textContent = level.nombre + ' · ' + level.descripcion;
-      cont.appendChild(h2);
-      level.categorias.forEach(function (categoria) {
-        var tasks = level.items.filter(function (it) { return it.categoria === categoria; });
-        var h3 = document.createElement('h3');
-        h3.textContent = categoria;
-        cont.appendChild(h3);
-        var ul = document.createElement('ul');
-        ul.className = 'list-objects';
-        tasks.forEach(function (it) {
-          var li = document.createElement('li');
-          var picto = document.createElement('span');
-          picto.className = 'list-pictogram';
-          picto.setAttribute('aria-hidden', 'true');
-          picto.textContent = it.picto;
-          li.appendChild(picto);
-          li.appendChild(document.createTextNode(it.palabra));
-          ul.appendChild(li);
-        });
-        cont.appendChild(ul);
-      });
-    });
-  }
-
-  function showAll() {
-    lastScreen = gameScreen.classList.contains('hidden') ? endScreen : gameScreen;
-    gameScreen.classList.add('hidden');
-    endScreen.classList.add('hidden');
-    renderAll();
-    $('#allScreen').classList.remove('hidden');
-    window.scrollTo(0, 0);
-  }
-
-  function hideAll() {
-    $('#allScreen').classList.add('hidden');
-    lastScreen.classList.remove('hidden');
-  }
-
-  $('#btnVerTodas').addEventListener('click', showAll);
-  $('#btnVerTodasFin').addEventListener('click', showAll);
-  $('#btnVolverTodas').addEventListener('click', hideAll);
 })();

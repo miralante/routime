@@ -9,8 +9,7 @@
    Un único recorrido por todas las señales: nivel 1, 2 y 3, cada uno
    en su orden. Las rondas continúan donde terminó la anterior.
    La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja cada señal, guarda por dónde va el recorrido, muestra la
-   lista de solo lectura y el selector de nivel.
+   página dibuja cada señal, guarda por dónde va el recorrido y el selector de nivel.
    ============================================================ */
 (function () {
   'use strict';
@@ -18,12 +17,9 @@
   var $ = App.utils.$;
   var gameScreen = $('#gameScreen');
   var endScreen = $('#endScreen');
-  var listScreen = $('#listScreen');
-  var listEl = $('#listaTodas');
   var questionTextEl = $('#questionText');
   var optionsEl = $('#options');
   var levelEl = $('#level');
-  var lastScreen = gameScreen;
 
   /* The round in play: where it starts in the run, how many items it has, its level. */
   var roundStart = 0;
@@ -122,41 +118,5 @@
     }
   });
 
-  /* Lista de solo lectura con todas las señales, agrupadas por nivel.
-     No cambia el progreso. */
-  function renderList() {
-    listEl.innerHTML = '';
-    bank().niveles.forEach(function (level) {
-      var heading = document.createElement('h2');
-      heading.textContent = level.name + ' · ' + level.descripcion;
-      listEl.appendChild(heading);
-      var ul = document.createElement('ul');
-      ul.className = 'list-situations';
-      level.items.forEach(function (item) {
-        var li = document.createElement('li');
-        li.textContent = signalText(item);
-        ul.appendChild(li);
-      });
-      listEl.appendChild(ul);
-    });
-  }
-
-  function showList() {
-    lastScreen = gameScreen.classList.contains('hidden') ? endScreen : gameScreen;
-    gameScreen.classList.add('hidden');
-    endScreen.classList.add('hidden');
-    renderList();
-    listScreen.classList.remove('hidden');
-    window.scrollTo(0, 0);
-  }
-
-  function hideList() {
-    listScreen.classList.add('hidden');
-    lastScreen.classList.remove('hidden');
-  }
-
   /* Events */
-  $('#btnVerTodas').addEventListener('click', showList);
-  $('#btnVerTodasFin').addEventListener('click', showList);
-  $('#btnVolverJugar').addEventListener('click', hideList);
 })();

@@ -32,8 +32,6 @@
 
   /* ---- DOM ---- */
   var listScreen       = $('#listScreen');
-  var allScreen        = $('#allScreen');
-  var allList          = $('#allList');
   var addScreen        = $('#addScreen');
   var gameScreen       = $('#gameScreen');
   var endScreen        = $('#endScreen');
@@ -128,43 +126,6 @@
   /* ============================================================
      LIST SCREEN — render + interactions
      ============================================================ */
-
-  /* Lista de solo lectura con todas las tareas, agrupadas por tema. */
-  function renderAll() {
-    allList.innerHTML = '';
-    Object.keys(DATOS.themes).forEach(function (topic) {
-      var tareas = catalogTasks.filter(function (t) { return t.tema === topic; });
-      if (!tareas.length) return;
-      var h = document.createElement('h3');
-      h.textContent = DATOS.themes[topic];
-      allList.appendChild(h);
-      var ul = document.createElement('ul');
-      ul.className = 'list-tasks';
-      tareas.forEach(function (t) {
-        var li = document.createElement('li');
-        var picto = document.createElement('span');
-        picto.className = 'list-pictogram';
-        picto.setAttribute('aria-hidden', 'true');
-        picto.textContent = t.picto;
-        li.appendChild(picto);
-        li.appendChild(document.createTextNode(t.name));
-        ul.appendChild(li);
-      });
-      allList.appendChild(ul);
-    });
-  }
-
-  function showAll() {
-    listScreen.classList.add('hidden');
-    renderAll();
-    allScreen.classList.remove('hidden');
-    window.scrollTo(0, 0);
-  }
-
-  function hideAll() {
-    allScreen.classList.add('hidden');
-    listScreen.classList.remove('hidden');
-  }
 
   function renderLists() {
     /* Source: every task NOT in 'order', grouped to keep determinism
@@ -552,8 +513,6 @@
   /* ============================================================
      Events + boot
      ============================================================ */
-  $('#btnVerTodas').addEventListener('click', showAll);
-  $('#btnVolverTodas').addEventListener('click', hideAll);
   btnAdd.addEventListener('click', openAddForm);
   btnAddSave.addEventListener('click', saveNewTask);
   btnAddCancel.addEventListener('click', closeAddForm);

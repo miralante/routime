@@ -8,7 +8,4 @@ App.i18n.register({
   "explicacionIncorrectaA": "La respuesta más adecuada es: ",
   "pista": "🤔 Mira otra vez la señal y piensa qué necesita tu cuerpo.",
   "roundSummary": "Has acertado {hits} de {total} señales.",
-  "verTodas": "Ver todas las señales",
-  "volverJugar": "Volver a jugar",
-  "listaTitulo": "Todas las señales",
 }, 'es');

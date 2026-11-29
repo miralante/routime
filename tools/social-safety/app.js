@@ -19,8 +19,6 @@
   var index = 0;
   var solved = false;
   var attempts = 0;
-  var visibleScreen = 'menuScreen';
-  var lastScreen = 'menuScreen';
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -31,7 +29,6 @@
   var paintStars = glue.paintStars;
 
   function showScreen(id) {
-    if (id) visibleScreen = id;
     App.utils.showOnly(['menuScreen', 'caseScreen', 'endScreen'], id);
   }
 
@@ -173,53 +170,7 @@
     App.feedback.celebrate(App.i18n.t('roundComplete'));
   }
 
-  // Lista de solo lectura con todos los casos, agrupados por tema y
-  // subactividad. No cambia el progreso.
-  function renderList() {
-    var listEl = $('#listaTodas');
-    listEl.innerHTML = '';
-    bank.niveles.forEach(function (level) {
-      var heading = document.createElement('h2');
-      heading.textContent = level.name + ' · ' + level.descripcion;
-      listEl.appendChild(heading);
-      Object.keys(level.grupos).forEach(function (group) {
-        var subheading = document.createElement('h3');
-        subheading.textContent = level.grupos[group];
-        var ul = document.createElement('ul');
-        ul.className = 'list-cases';
-        level.casos.filter(function (item) { return item.grupo === group; }).forEach(function (item) {
-          var li = document.createElement('li');
-          var picto = document.createElement('span');
-          picto.className = 'list-pictogram';
-          picto.setAttribute('aria-hidden', 'true');
-          picto.textContent = item.picto;
-          li.appendChild(picto);
-          li.appendChild(document.createTextNode(item.situacion));
-          ul.appendChild(li);
-        });
-        listEl.appendChild(subheading);
-        listEl.appendChild(ul);
-      });
-    });
-  }
-
-  function showList() {
-    lastScreen = visibleScreen;
-    showScreen('');
-    renderList();
-    $('#listScreen').classList.remove('hidden');
-    window.scrollTo(0, 0);
-  }
-
-  function hideList() {
-    $('#listScreen').classList.add('hidden');
-    showScreen(lastScreen);
-  }
-
   $('#nextButton').addEventListener('click', next);
-  $('#btnVerTodas').addEventListener('click', showList);
-  $('#btnVerTodasFin').addEventListener('click', showList);
-  $('#btnVolverJugar').addEventListener('click', hideList);
   $('#btnRepeat').addEventListener('click', function () { startTopic(topic); });
   $('#btnOtroTemaCaso').addEventListener('click', goToMenu);
   $('#btnOtroTemaFin').addEventListener('click', goToMenu);

@@ -34,8 +34,6 @@
     "ariaStep": "Paso",
     "resumenFinal": "Has ordenado {n} tareas. Ahora tienes {total} estrellas.",
     "transferencia": "Esto te servirá cuando hagas estas tareas en casa de verdad.",
-    "themeUser": "Mis tareas",
-    "verTodas": "Ver todas las tareas",
-    "listaTitulo": "Todas las tareas"
+    "themeUser": "Mis tareas"
   }, 'es');
 })();

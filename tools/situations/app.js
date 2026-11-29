@@ -21,9 +21,6 @@
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
   var starsEl = $('#stars');
-  var listScreen = $('#listScreen');
-  var listEl = $('#listaTodas');
-  var lastScreen = gameScreen;
 
   var progress = App.storage.getWithStars(TOOL_ID);
   if (!progress.completed) progress.completed = {};
@@ -56,7 +53,7 @@
   }
 
   function showScreen(screen) {
-    [menuScreen, gameScreen, endScreen, listScreen].forEach(function (s) {
+    [menuScreen, gameScreen, endScreen].forEach(function (s) {
       s.classList.toggle('hidden', s !== screen);
     });
   }
@@ -220,50 +217,7 @@
     renderStars();
   }
 
-  // Lista de solo lectura con todas las situaciones, agrupadas por
-  // nivel y subactividad. No cambia el progreso.
-  function renderList() {
-    listEl.innerHTML = '';
-    bank().niveles.forEach(function (level) {
-      var heading = document.createElement('h2');
-      heading.textContent = level.name + ' · ' + level.descripcion;
-      listEl.appendChild(heading);
-      Object.keys(level.grupos).forEach(function (group) {
-        var subheading = document.createElement('h3');
-        subheading.textContent = level.grupos[group];
-        var ul = document.createElement('ul');
-        ul.className = 'list-situations';
-        level.items.filter(function (item) { return item.grupo === group; }).forEach(function (item) {
-          var li = document.createElement('li');
-          var picto = document.createElement('span');
-          picto.className = 'list-pictogram';
-          picto.setAttribute('aria-hidden', 'true');
-          picto.textContent = item.picto;
-          li.appendChild(picto);
-          li.appendChild(document.createTextNode(item.situacion));
-          ul.appendChild(li);
-        });
-        listEl.appendChild(subheading);
-        listEl.appendChild(ul);
-      });
-    });
-  }
-
-  function showList() {
-    lastScreen = endScreen.classList.contains('hidden') ? gameScreen : endScreen;
-    renderList();
-    showScreen(listScreen);
-    window.scrollTo(0, 0);
-  }
-
-  function hideList() {
-    showScreen(lastScreen);
-  }
-
   btnNext.addEventListener('click', next);
-  $('#btnVerTodas').addEventListener('click', showList);
-  $('#btnVerTodasFin').addEventListener('click', showList);
-  $('#btnVolverJugar').addEventListener('click', hideList);
   $('#btnMenuJuego').addEventListener('click', showMenu);
   $('#btnMenuFin').addEventListener('click', showMenu);
   $('#repeatBtn').addEventListener('click', function () { startGame(current.level, current.grupo); });

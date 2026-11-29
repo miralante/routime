@@ -39,7 +39,6 @@
           <h2 class="column-title" data-i18n="tituloOrigen">Tareas disponibles</h2>
           <ul class="task-list" id="sourceList" aria-live="polite"></ul>
           <button type="button" class="btn btn-add" id="btnAdd" data-i18n="anadir">➕ Añadir tarea</button>
-          <button type="button" class="btn btn-secondary" id="btnVerTodas" data-i18n="verTodas">Ver todas las tareas</button>
         </div>
 
         <!-- Destination column: the user's planned order. -->
@@ -89,13 +88,6 @@
          activity, one task at a time). "← Back to list" lets
          the user go back to the list screen.
          ========================================================= -->
-    <section id="allScreen" class="hidden stack-list" aria-live="polite">
-      <div class="row centered-row">
-        <button type="button" class="btn btn-secondary" id="btnVolverTodas" data-i18n="volverLista">← Volver a la lista</button>
-      </div>
-      <h2 data-i18n="listaTitulo">Todas las tareas</h2>
-      <div id="allList"></div>
-    </section>
 
     <section id="gameScreen" class="hidden stack-list" aria-labelledby="taskTitle">
       <button type="button" class="btn btn-secondary btn-back-to-list" id="btnBackToList" data-i18n="volverLista">← Volver a la lista</button>
