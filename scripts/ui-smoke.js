@@ -672,13 +672,13 @@ const ANSWER_SELECTOR = [
   'button.game-option:visible', 'button.btn-option:visible',
   'button.option-btn:visible', '.course-answers button:visible',
   '#options button:visible', '#quizOptions button:visible',
-  '#chatOptions button:visible', '#opcionesSaber button:visible',
+  '#chatOptions button:visible', '#optionsKnowledge button:visible',
   '#optionsReconocer button:visible', '#choiceOptions button:visible',
   '[data-action="answer"]:visible',
 ].join(', ');
 const NEXT_SELECTOR = [
   '#btnNext:visible', '#btnNextQuiz:visible', '#btnNextPay:visible',
-  '#btnSiguienteSaber:visible', '#btnNextReconocer:visible',
+  '#btnNextKnowledge:visible', '#btnNextReconocer:visible',
   '#nextFact:visible', '#nextCardBtn:visible', '#nextBtn:visible',
   '#juego-siguiente:visible', '[data-action="next"]:visible',
 ].join(', ');
@@ -923,9 +923,9 @@ async function exerciseActivityApp(page) {
     return 1;
   }
   if (APP === 'routime' && route.includes('/tools/clock/')) {
-    assert.ok(await clickFirstVisible(page, '#modos .btn-mode:visible'),
+    assert.ok(await clickFirstVisible(page, '#modes .btn-mode:visible'),
       'Reloj no muestra los modos de práctica');
-    assert.ok(await clickFirstVisible(page, '#niveles .btn-level:visible'),
+    assert.ok(await clickFirstVisible(page, '#levels .btn-level:visible'),
       'Reloj no muestra los niveles');
     await page.locator('#questionText:visible').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     assert.ok(await page.locator('#options .btn-option:visible').count(),
@@ -937,7 +937,7 @@ async function exerciseActivityApp(page) {
     return 1;
   }
   if (APP === 'routime' && route.includes('/tools/whats-missing/')) {
-    await page.locator('#objetos .object:visible').first().waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+    await page.locator('#objects .object:visible').first().waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     await page.locator('#btnListo:visible').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     return 1;
   }
@@ -1800,17 +1800,17 @@ const ROUTIME_ROUNDS = [
   ['what-do-i-need', [[]]], ['trust-circle', [[]]], ['where-to-store', [[]]],
   ['post-or-not', [[]]], ['sentence', [[]]], ['signs', [[]]], ['times-of-day', [[]]],
   ['healthy-food', [[]]], ['idioms', [[]]], ['double-meaning', [[]]], ['where-is', [[]]],
-  ['be-prepared', [['#tarjetaSaber']]],
+  ['be-prepared', [['#cardKnowledge']]],
   ['situations', [['#menuLevels .card-tile-activity']]],
   ['emergencies', [['#cardReconocer']]],
-  ['social-safety', [['#listaTemas button']]],
+  ['social-safety', [['#topicList button']]],
   ['while-help-arrives', [['#cardQueHago']]],
   ['phone-numbers', [[]]],
   ['shop', [['[data-actividad="keep"]', '#levels button'],
     ['[data-actividad="shop"]', '#levels button']]],
-  ['shopping', [['#tarjetaSecciones']]],
+  ['shopping', [['#cardSections']]],
   ['turns-mirrors', [[]]], ['whats-missing', [[]]],
-  ['clock', [['#modos .btn-mode', '#niveles .btn-level']]],
+  ['clock', [['#modes .btn-mode', '#levels .btn-level']]],
   ['spelling', [[]]], ['dictionary', [[]]],
   ['bullying-chat', [['#listChats .chat-card:not(:first-child)']]],
   ['phishing-alert', [['#listChats .chat-card:not(:first-child)']]],
@@ -1939,15 +1939,15 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   const ANSWERS = [
     '.sign-tile', '.pair-word', '.letter-option', '.option-pictogram',
     '#options .btn-option', '#options .box', '#options .option-figure', '#options .pad',
-    '#opciones .btn-option', '#opciones .box', '#boxes .box', '#listasDia .box',
-    '#cajasSecciones .box', '#boxesReconocer .btn-option', '#optionsQueHago .btn-option', '#opcionesSaber .btn-option',
+    '#options .btn-option', '#options .box', '#boxes .box', '#listsDay .box',
+    '#boxesSections .box', '#boxesReconocer .btn-option', '#optionsQueHago .btn-option', '#optionsKnowledge .btn-option',
     '#optionsReconocer .btn-option', '#quizOptions .btn-option', '#scene .object',
     '#optionsQuiz .btn-option', '#actionsShop .btn-option', '#chatOptions .btn-option',
     '#app .btn-option', '#app .btn-option', '#chatOptions button',
   ].join(', ');
   const NEXTS = [
     '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinueShop',
-    '#btnSiguienteSecciones', '#btnSiguienteSaber', '#btnNextReconocer', '#btnNextQueHago',
+    '#btnNextSections', '#btnNextKnowledge', '#btnNextReconocer', '#btnNextQueHago',
     '#quizNextBtn', '#startQuizBtn', '#btnListo',
   ].join(', ');
   const PAY = '#actionsShop .btn:not(.btn-option)';
