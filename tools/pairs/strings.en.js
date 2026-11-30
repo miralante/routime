@@ -8,19 +8,19 @@
 
   App.i18n.register({
     "title": "🃏 Pairs",
-    "instruccion": "Find the two matching cards. Touch a card to see it.",
-    "btnJugar": "Play!",
-    "parejas": "pairs",
-    "tableroAria": "Card board",
-    "cartaTapada": "Card face down",
-    "cartaConSimbolo": "Card showing {picto}",
-    "contador": "{n} of {total} pairs",
-    "finalTitulo": "You did it!",
-    "resumenFinalUna": "You found all the pairs. You win 1 star.",
-    "resumenFinalVarias": "You found all the pairs. You win {n} stars.",
-    "proximoNivel": "Next: {n} pairs",
-    "celebrarTexto": "All the pairs!",
+    "instruction": "Find the two matching cards. Touch a card to see it.",
+    "btnPlay": "Play!",
+    "pairs": "pairs",
+    "boardAria": "Card board",
+    "cardTapada": "Card face down",
+    "cardWithSimbolo": "Card showing {picto}",
+    "counter": "{n} of {total} pairs",
+    "finalTitle": "You did it!",
+    "summaryFinalUna": "You found all the pairs. You win 1 star.",
+    "summaryFinalVarias": "You found all the pairs. You win {n} stars.",
+    "proximoLevel": "Next: {n} pairs",
+    "celebrarText": "All the pairs!",
     "btnMenu": "Back to start",
-    "transferencia": "This helps you remember where each thing is at home."
+    "transfer": "This helps you remember where each thing is at home."
 }, 'en');
 })();

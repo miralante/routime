@@ -33,7 +33,7 @@
      lista tal como está escrita en data.js. */
   function catalog() {
     var out = [];
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       level.items.forEach(function (item) { out.push({ level: level, item: item }); });
     });
     return out;
@@ -42,7 +42,7 @@
   /* Cada ronda toma los items seguidos desde donde quedó la anterior. */
   function roundEntries(all, start) {
     var out = [];
-    for (var i = 0; i < bank().porRonda; i++) {
+    for (var i = 0; i < bank().porRound; i++) {
       out.push(all[(start + i) % all.length]);
     }
     return out;
@@ -95,10 +95,10 @@
           /* The hint points back to the signal already on screen; the explanation names what was needed. */
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: App.i18n.t('pista') + '"' + signalText(item) + '"',
+            hint: App.i18n.t('hint') + '"' + signalText(item) + '"',
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.options[item.correct] + '.'
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
           });
         });
         optionsEl.appendChild(btn);
@@ -113,7 +113,7 @@
       play.progress.position = (roundStart + roundSize) % catalog().length;
       play.progress.completed[roundLevelId] = (play.progress.completed[roundLevelId] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) App.i18n.applyTo(transferEl);
     }
   });

@@ -8,7 +8,7 @@
 
   var TOOL_ID = 'rutinas';
   var $ = App.utils.$;
-  var DATOS = DATA[App.i18n.locale()] || DATA.es;
+  var bank = DATA[App.i18n.locale()] || DATA.es;
 
   var menuScreen = $('#menuScreen');
   var routineScreen = $('#routineScreen');
@@ -31,13 +31,19 @@
 
   /* Progreso persistente. Si la fecha guardada no es hoy, se reinicia. */
   var progress = App.storage.getWithStars(TOOL_ID);
-  if (progress.fecha !== App.utils.hoy() || !progress.done) {
-    progress.fecha = App.utils.hoy();
+  /* Keys were renamed to English: carry over progress saved under the
+     old names, then drop them so the stored object uses the new ones. */
+  if (progress.date === undefined && progress.fecha !== undefined) progress.date = progress.fecha;
+  if (!progress.order && progress.orden) progress.order = progress.orden;
+  delete progress.fecha;
+  delete progress.orden;
+  if (progress.date !== App.utils.hoy() || !progress.done) {
+    progress.date = App.utils.hoy();
     progress.done = {}; /* { idRutina: [true, false, ...] } */
   }
   /* Estado de la pantalla "Ordena la rutina". No se reinicia cada día:
      el progress de ordenación es aprendizaje a largo plazo. */
-  if (!progress.orden || typeof progress.orden !== 'object') progress.orden = {};
+  if (!progress.order || typeof progress.order !== 'object') progress.order = {};
   /* attempts: { idRutina: number } - contador Socrático (1ª pista, 2ª solución). */
 
   /* Listas libres creadas por la persona. Contenido propio, no del
@@ -60,15 +66,15 @@
   }
 
 
-  function doneOf(rutina) {
-    if (!progress.done[rutina.id]) {
-      progress.done[rutina.id] = rutina.steps.map(function () { return false; });
+  function doneOf(routine) {
+    if (!progress.done[routine.id]) {
+      progress.done[routine.id] = routine.steps.map(function () { return false; });
     }
-    return progress.done[rutina.id];
+    return progress.done[routine.id];
   }
 
-  function countDone(rutina) {
-    return doneOf(rutina).filter(Boolean).length;
+  function countDone(routine) {
+    return doneOf(routine).filter(Boolean).length;
   }
 
   /* ---- Routine menu ----
@@ -88,7 +94,7 @@
   ];
 
   function routinesOf(timeOfDayId) {
-    return DATOS.filter(function (r) { return r.timeOfDay === timeOfDayId; });
+    return bank.filter(function (r) { return r.timeOfDay === timeOfDayId; });
   }
 
   function renderMenu() {
@@ -103,87 +109,87 @@
        (secuenciar la rutina). Cada timeOfDay tiene su propia lista de
        rutinas en cada subsección; así separamos "make la task" de
        "ordenar la task" sin mezclarlas en la misma tarjeta. */
-    function createCard(rutina, modo) {
-      var done = countDone(rutina);
-      var total = rutina.steps.length;
-      var completada = done === total;
+    function createCard(routine, mode) {
+      var done = countDone(routine);
+      var total = routine.steps.length;
+      var completed = done === total;
 
       var card = document.createElement('article');
       card.className = 'card routine-card' +
-        (completada ? ' card-completed' : '') +
-        (modo === 'ordenar' ? ' routine-card-ordenar' : '');
+        (completed ? ' card-completed' : '') +
+        (mode === 'arrange' ? ' routine-card-arrange' : '');
 
       var media = document.createElement('div');
       media.className = 'routine-card-media';
       var picto = document.createElement('span');
       picto.className = 'pictogram';
       picto.setAttribute('aria-hidden', 'true');
-      picto.textContent = rutina.picto;
+      picto.textContent = routine.picto;
       media.appendChild(picto);
 
-      var cuerpo = document.createElement('div');
-      cuerpo.className = 'routine-card-body';
+      var cardBody = document.createElement('div');
+      cardBody.className = 'routine-card-body';
 
       var name = document.createElement('span');
       name.className = 'name';
-      name.textContent = rutina.name;
-      cuerpo.appendChild(name);
+      name.textContent = routine.name;
+      cardBody.appendChild(name);
 
       /* En la subsección "Pasos" mostramos barra + status de avance.
          En "Ordenar" no aplica el contador de steps done; dejamos
          solo el botón para entrar al puzzle de secuenciación. */
-      if (modo === 'steps') {
+      if (mode === 'steps') {
         var progress = document.createElement('div');
         progress.className = 'routine-card-progress';
-        var barra = document.createElement('div');
-        barra.className = 'routine-card-bar';
-        var barraFill = document.createElement('span');
-        barraFill.className = 'routine-card-bar-fill';
-        barraFill.style.width = ((done / total) * 100) + '%';
-        barra.appendChild(barraFill);
+        var bar = document.createElement('div');
+        bar.className = 'routine-card-bar';
+        var barFill = document.createElement('span');
+        barFill.className = 'routine-card-bar-fill';
+        barFill.style.width = ((done / total) * 100) + '%';
+        bar.appendChild(barFill);
         var status = document.createElement('span');
         status.className = 'status';
         /* Sin contador numérico "X de Y steps" en las tarjetas del menú:
            la barra visual ya muestra el avance y se evita la presión. */
-        status.textContent = completada ? App.i18n.t('completedToday') : '';
+        status.textContent = completed ? App.i18n.t('completedToday') : '';
         if (status.textContent) progress.appendChild(status);
-        cuerpo.appendChild(progress);
+        cardBody.appendChild(progress);
       }
 
-      var acciones = document.createElement('div');
-      acciones.className = 'routine-card-actions';
+      var cardActions = document.createElement('div');
+      cardActions.className = 'routine-card-actions';
 
-      var btnAccion = document.createElement('button');
-      btnAccion.type = 'button';
-      if (modo === 'steps') {
-        btnAccion.className = 'btn btn-start';
-        btnAccion.textContent = App.i18n.t(completada ? 'btnRepetir' : 'btnEmpezar');
-        btnAccion.setAttribute('aria-label',
-          (completada ? App.i18n.t('btnRepetir') : App.i18n.t('btnEmpezar'))
-          + ': ' + rutina.name);
-        btnAccion.addEventListener('click', function () { openRoutine(rutina); });
+      var btnAction = document.createElement('button');
+      btnAction.type = 'button';
+      if (mode === 'steps') {
+        btnAction.className = 'btn btn-start';
+        btnAction.textContent = App.i18n.t(completed ? 'btnRepeat' : 'btnStart');
+        btnAction.setAttribute('aria-label',
+          (completed ? App.i18n.t('btnRepeat') : App.i18n.t('btnStart'))
+          + ': ' + routine.name);
+        btnAction.addEventListener('click', function () { openRoutine(routine); });
       } else {
-        btnAccion.className = 'btn-sort-routine';
-        btnAccion.textContent = App.i18n.t('btnOrder');
-        btnAccion.setAttribute('aria-label', App.i18n.t('btnOrder') + ': ' + rutina.name);
-        btnAccion.addEventListener('click', function () { openOrder(rutina); });
+        btnAction.className = 'btn-sort-routine';
+        btnAction.textContent = App.i18n.t('btnOrder');
+        btnAction.setAttribute('aria-label', App.i18n.t('btnOrder') + ': ' + routine.name);
+        btnAction.addEventListener('click', function () { openOrder(routine); });
       }
-      acciones.appendChild(btnAccion);
+      cardActions.appendChild(btnAction);
 
-      cuerpo.appendChild(acciones);
+      cardBody.appendChild(cardActions);
       card.appendChild(media);
-      card.appendChild(cuerpo);
+      card.appendChild(cardBody);
       return card;
     }
 
-    function crearSubseccion(headingKey, nivel) {
+    function createSubsection(headingKey, level) {
       var sub = document.createElement('div');
       sub.className = 'routines-subsection';
       var h = document.createElement('h3');
       h.className = 'routines-subsection-heading';
       h.textContent = App.i18n.t(headingKey);
       sub.appendChild(h);
-      if (nivel === 1) {
+      if (level === 1) {
         var grid = document.createElement('div');
         grid.className = 'cards-grid';
         sub.appendChild(grid);
@@ -193,8 +199,8 @@
     }
 
     SECTIONS.forEach(function (sec) {
-      var rutinas = routinesOf(sec.id);
-      if (rutinas.length === 0) return;
+      var routines = routinesOf(sec.id);
+      if (routines.length === 0) return;
 
       var section = document.createElement('section');
       section.className = 'routines-section';
@@ -206,16 +212,16 @@
       heading.textContent = App.i18n.t(sec.key);
       section.appendChild(heading);
 
-      var subPasos = crearSubseccion('subsectionSteps', 1);
-      var subOrdenar = crearSubseccion('subsectionOrder', 1);
+      var subSteps = createSubsection('subsectionSteps', 1);
+      var subArrange = createSubsection('subsectionOrder', 1);
 
-      rutinas.forEach(function (rutina) {
-        subPasos.grid.appendChild(createCard(rutina, 'steps'));
-        subOrdenar.grid.appendChild(createCard(rutina, 'ordenar'));
+      routines.forEach(function (routine) {
+        subSteps.grid.appendChild(createCard(routine, 'steps'));
+        subArrange.grid.appendChild(createCard(routine, 'arrange'));
       });
 
-      section.appendChild(subPasos.sub);
-      section.appendChild(subOrdenar.sub);
+      section.appendChild(subSteps.sub);
+      section.appendChild(subArrange.sub);
       routinesList.appendChild(section);
     });
 
@@ -223,17 +229,17 @@
   }
 
   function showTab(tab) {
-    var propias = tab === 'propias';
+    var own = tab === 'propias';
     routineScreen.classList.add('hidden');
     endScreen.classList.add('hidden');
     orderScreen.classList.add('hidden');
-    menuScreen.classList.toggle('hidden', propias);
-    freeListScreen.classList.toggle('hidden', !propias);
-    predefinedTab.classList.toggle('active', !propias);
-    ownTab.classList.toggle('active', propias);
-    predefinedTab.setAttribute('aria-selected', String(!propias));
-    ownTab.setAttribute('aria-selected', String(propias));
-    if (propias) {
+    menuScreen.classList.toggle('hidden', own);
+    freeListScreen.classList.toggle('hidden', !own);
+    predefinedTab.classList.toggle('active', !own);
+    ownTab.classList.toggle('active', own);
+    predefinedTab.setAttribute('aria-selected', String(!own));
+    ownTab.setAttribute('aria-selected', String(own));
+    if (own) {
       renderCurrentList();
       renderSavedLists();
     }
@@ -241,7 +247,7 @@
 
   /* Tarjeta de entrada a "Crea tu list": no viene del catálogo DATA,
      así que se construye aparte, con el mismo estilo visual de tarjeta. */
-  function crearSeccionListasLibres() {
+  function createFreeListsSection() {
     var section = document.createElement('section');
     section.className = 'routines-section';
     section.setAttribute('aria-labelledby', 'sec-listas-libres');
@@ -252,10 +258,10 @@
     heading.textContent = App.i18n.t('freeListsSection');
     section.appendChild(heading);
 
-    var descripcion = document.createElement('p');
-    descripcion.className = 'instruction-text';
-    descripcion.textContent = App.i18n.t('freeListsDescription');
-    section.appendChild(descripcion);
+    var description = document.createElement('p');
+    description.className = 'instruction-text';
+    description.textContent = App.i18n.t('freeListsDescription');
+    section.appendChild(description);
 
     var grid = document.createElement('div');
     grid.className = 'cards-grid';
@@ -271,42 +277,42 @@
     picto.textContent = '📝';
     media.appendChild(picto);
 
-    var cuerpo = document.createElement('div');
-    cuerpo.className = 'routine-card-body';
+    var cardBody = document.createElement('div');
+    cardBody.className = 'routine-card-body';
     var name = document.createElement('span');
     name.className = 'name';
     name.textContent = App.i18n.t('freeListCardName');
-    var descripcionTarjeta = document.createElement('span');
-    descripcionTarjeta.className = 'status';
-    descripcionTarjeta.textContent = App.i18n.t('freeListCardDescription');
-    cuerpo.appendChild(name);
-    cuerpo.appendChild(descripcionTarjeta);
+    var cardDescription = document.createElement('span');
+    cardDescription.className = 'status';
+    cardDescription.textContent = App.i18n.t('freeListCardDescription');
+    cardBody.appendChild(name);
+    cardBody.appendChild(cardDescription);
 
-    var acciones = document.createElement('div');
-    acciones.className = 'routine-card-actions';
-    var btnAccion = document.createElement('button');
-    btnAccion.type = 'button';
-    btnAccion.className = 'btn btn-start';
-    btnAccion.textContent = App.i18n.t('btnEmpezar');
-    btnAccion.setAttribute('aria-label', App.i18n.t('btnEmpezar') + ': ' + App.i18n.t('freeListCardName'));
-    btnAccion.addEventListener('click', openFreeList);
-    acciones.appendChild(btnAccion);
-    cuerpo.appendChild(acciones);
+    var cardActions = document.createElement('div');
+    cardActions.className = 'routine-card-actions';
+    var btnAction = document.createElement('button');
+    btnAction.type = 'button';
+    btnAction.className = 'btn btn-start';
+    btnAction.textContent = App.i18n.t('btnStart');
+    btnAction.setAttribute('aria-label', App.i18n.t('btnStart') + ': ' + App.i18n.t('freeListCardName'));
+    btnAction.addEventListener('click', openFreeList);
+    cardActions.appendChild(btnAction);
+    cardBody.appendChild(cardActions);
 
     card.appendChild(media);
-    card.appendChild(cuerpo);
+    card.appendChild(cardBody);
     grid.appendChild(card);
     section.appendChild(grid);
     return section;
   }
 
   /* ---- Vista de una rutina ---- */
-  function openRoutine(rutina) {
-    currentRoutine = rutina;
+  function openRoutine(routine) {
+    currentRoutine = routine;
     menuScreen.classList.add('hidden');
     freeListScreen.classList.add('hidden');
     routineScreen.classList.remove('hidden');
-    routineTitle.textContent = rutina.picto + ' ' + rutina.name;
+    routineTitle.textContent = routine.picto + ' ' + routine.name;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     renderSteps();
@@ -317,21 +323,21 @@
     var current = done.indexOf(false); /* primer paso pendiente */
     stepsList.innerHTML = '';
 
-    currentRoutine.steps.forEach(function (paso, i) {
+    currentRoutine.steps.forEach(function (step, i) {
       var li = document.createElement('li');
       li.className = 'step' +
         (done[i] ? ' done' : '') +
         (i === current ? ' current' : '');
 
-      var picto = (typeof paso.picto === 'string' && /^\.{1,2}\//.test(paso.picto))
-        ? '<img class="pictogram" src="' + paso.picto + '" alt="" aria-hidden="true" loading="lazy" decoding="async">'
-        : '<span class="pictogram" aria-hidden="true">' + paso.picto + '</span>';
-      var text = '<span class="text">' + escapeHtml(paso.text) + '</span>';
-      var hechoBtn = '<button type="button" class="btn btn-done"' +
+      var picto = (typeof step.picto === 'string' && /^\.{1,2}\//.test(step.picto))
+        ? '<img class="pictogram" src="' + step.picto + '" alt="" aria-hidden="true" loading="lazy" decoding="async">'
+        : '<span class="pictogram" aria-hidden="true">' + step.picto + '</span>';
+      var text = '<span class="text">' + escapeHtml(step.text) + '</span>';
+      var doneBtn = '<button type="button" class="btn btn-done"' +
         (i === current ? '' : ' disabled') + '>' +
         App.i18n.t('btnDone') + '</button>';
 
-      li.innerHTML = picto + text + (done[i] ? '<span class="check" aria-label="' + App.i18n.t('ariaStepDone') + '">✔</span>' : hechoBtn);
+      li.innerHTML = picto + text + (done[i] ? '<span class="check" aria-label="' + App.i18n.t('ariaStepDone') + '">✔</span>' : doneBtn);
 
       var btnDone = li.querySelector('.btn-done');
       if (btnDone) {
@@ -365,8 +371,8 @@
     renderSteps();
     routineScreen.classList.add('hidden');
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = App.i18n.t('resumenFinal').replace('{name}', currentRoutine.name);
-    $('#transferencia').textContent = App.i18n.t('transferencia');
+    $('#finalSummary').textContent = App.i18n.t('finalSummary').replace('{name}', currentRoutine.name);
+    $('#transfer').textContent = App.i18n.t('transfer');
     App.feedback.celebrate(App.i18n.t('routineCompletedTitle'));
     renderStars();
   }
@@ -390,50 +396,50 @@
        seleccionadoSlot: number|null
      } */
 
-  function barajar(arr) {
+  function shuffle(arr) {
     /* Fisher-Yates, sin mutar el original. */
-    var copia = arr.slice();
-    for (var i = copia.length - 1; i > 0; i--) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copia[i]; copia[i] = copia[j]; copia[j] = tmp;
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
     }
-    return copia;
+    return copy;
   }
 
-  function openOrder(rutina) {
-    var ids = rutina.steps.map(function (_, i) { return i; });
+  function openOrder(routine) {
+    var ids = routine.steps.map(function (_, i) { return i; });
     currentOrder = {
-      rutina: rutina,
+      routine: routine,
       attempts: 0,
       hintUsed: false,
       solved: false,
       hintSlot: -1,
-      slots: new Array(rutina.steps.length).fill(null),
-      disponibles: barajar(ids),
-      seleccionadoSlot: null
+      slots: new Array(routine.steps.length).fill(null),
+      availableItems: shuffle(ids),
+      selectedSlot: null
     };
     menuScreen.classList.add('hidden');
     routineScreen.classList.add('hidden');
     endScreen.classList.add('hidden');
     freeListScreen.classList.add('hidden');
     orderScreen.classList.remove('hidden');
-    orderTitle.textContent = App.i18n.t('ordenTitulo').replace('{name}', rutina.picto + ' ' + rutina.name);
+    orderTitle.textContent = App.i18n.t('orderTitle').replace('{name}', routine.picto + ' ' + routine.name);
     orderFeedback.textContent = '';
     orderFeedback.className = 'feedback';
     renderOrder();
   }
 
   function renderOrder() {
-    var rutina = currentOrder.rutina;
-    var sel = currentOrder.seleccionadoSlot;
+    var routine = currentOrder.routine;
+    var sel = currentOrder.selectedSlot;
     var slotsEl = $('#slotsList');
-    var dispEl = $('#availableStepsList');
+    var availableEl = $('#availableStepsList');
     slotsEl.innerHTML = '';
-    dispEl.innerHTML = '';
+    availableEl.innerHTML = '';
 
-    currentOrder.slots.forEach(function (idPaso, i) {
+    currentOrder.slots.forEach(function (stepId, i) {
       var li = document.createElement('li');
-      var filled = idPaso !== null;
+      var filled = stepId !== null;
       li.className = 'slot-order' + (filled ? ' filled' : '') + (i === sel ? ' selected' : '') +
         (currentOrder.hintSlot === i ? ' pista' : '');
       li.dataset.slotIndex = i;
@@ -441,25 +447,25 @@
       li.setAttribute('tabindex', '0');
 
       var pos = document.createElement('span');
-      pos.className = 'slot-posicion';
+      pos.className = 'slot-position';
       pos.setAttribute('aria-hidden', 'true');
       pos.textContent = (i + 1);
       li.appendChild(pos);
 
       if (filled) {
-        var paso = rutina.steps[idPaso];
+        var step = routine.steps[stepId];
         li.setAttribute(
           'aria-label',
-          App.i18n.t('ariaSlotFilled').replace('{n}', i + 1).replace('{text}', paso.text)
+          App.i18n.t('ariaSlotFilled').replace('{n}', i + 1).replace('{text}', step.text)
         );
         var picto = document.createElement('span');
         picto.className = 'slot-pictogram';
         picto.setAttribute('aria-hidden', 'true');
-        picto.textContent = paso.picto;
+        picto.textContent = step.picto;
         li.appendChild(picto);
         var text = document.createElement('span');
         text.className = 'slot-text';
-        text.textContent = paso.text;
+        text.textContent = step.text;
         li.appendChild(text);
       } else {
         li.setAttribute(
@@ -476,7 +482,7 @@
         if (suppressDragClick) return;
         tapSlot(i);
       });
-      hacerArrastrableOrden(li, { tipo: 'slot', indice: i });
+      makeOrderDraggable(li, { type: 'slot', index: i });
       li.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -486,31 +492,31 @@
       slotsEl.appendChild(li);
     });
 
-    currentOrder.disponibles.forEach(function (idPaso) {
-      var paso = rutina.steps[idPaso];
+    currentOrder.availableItems.forEach(function (stepId) {
+      var step = routine.steps[stepId];
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'step-available';
-      btn.dataset.pasoId = idPaso;
+      btn.dataset.stepRef = stepId;
       btn.setAttribute(
         'aria-label',
-        App.i18n.t('ariaStepAvailable').replace('{text}', paso.text)
+        App.i18n.t('ariaStepAvailable').replace('{text}', step.text)
       );
       var p = document.createElement('span');
       p.className = 'step-available-pictogram';
       p.setAttribute('aria-hidden', 'true');
-      p.textContent = paso.picto;
+      p.textContent = step.picto;
       btn.appendChild(p);
       var t = document.createElement('span');
       t.className = 'step-available-text';
-      t.textContent = paso.text;
+      t.textContent = step.text;
       btn.appendChild(t);
       btn.addEventListener('click', function () {
         if (suppressDragClick) return;
-        placeFromAvailable(idPaso);
+        placeFromAvailable(stepId);
       });
-      hacerArrastrableOrden(btn, { tipo: 'available', pasoId: idPaso });
-      dispEl.appendChild(btn);
+      makeOrderDraggable(btn, { type: 'available', stepRef: stepId });
+      availableEl.appendChild(btn);
     });
 
     updateMoveBar();
@@ -520,33 +526,33 @@
   /* Arrastre unificado para ratón, dedo y lápiz. El clic sigue siendo la
      alternativa para teclado y para dispositivos que no soporten Pointer
      Events. */
-  function hacerArrastrableOrden(el, origen) {
+  function makeOrderDraggable(el, origin) {
     if (!window.PointerEvent) return;
     el.addEventListener('pointerdown', function (e) {
       if (e.button !== undefined && e.button !== 0) return;
-      orderDrag = { origen: origen, inicioX: e.clientX, inicioY: e.clientY,
-        activo: false, elemento: el, pointerId: e.pointerId };
+      orderDrag = { origin: origin, startX: e.clientX, startY: e.clientY,
+        active: false, element: el, pointerId: e.pointerId };
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', function (e) {
       if (!orderDrag || orderDrag.pointerId !== e.pointerId) return;
-      var dx = e.clientX - orderDrag.inicioX;
-      var dy = e.clientY - orderDrag.inicioY;
-      if (!orderDrag.activo && Math.sqrt(dx * dx + dy * dy) < 8) return;
-      orderDrag.activo = true;
+      var dx = e.clientX - orderDrag.startX;
+      var dy = e.clientY - orderDrag.startY;
+      if (!orderDrag.active && Math.sqrt(dx * dx + dy * dy) < 8) return;
+      orderDrag.active = true;
       el.classList.add('dragging');
       e.preventDefault();
     });
     el.addEventListener('pointerup', function (e) {
       if (!orderDrag || orderDrag.pointerId !== e.pointerId) return;
-      var datos = orderDrag;
+      var data = orderDrag;
       orderDrag = null;
       el.classList.remove('dragging');
-      if (!datos.activo) return;
+      if (!data.active) return;
       suppressDragClick = true;
-      var destino = document.elementFromPoint(e.clientX, e.clientY);
-      var slot = destino && destino.closest ? destino.closest('.slot-order') : null;
-      if (slot) dropStepInSlot(datos.origen, Number(slot.dataset.slotIndex));
+      var target = document.elementFromPoint(e.clientX, e.clientY);
+      var slot = target && target.closest ? target.closest('.slot-order') : null;
+      if (slot) dropStepInSlot(data.origin, Number(slot.dataset.slotIndex));
       setTimeout(function () { suppressDragClick = false; }, 0);
     });
     el.addEventListener('pointercancel', function () {
@@ -555,19 +561,19 @@
     });
   }
 
-  function dropStepInSlot(origen, destino) {
-    if (!currentOrder || destino < 0 || destino >= currentOrder.slots.length) return;
-    if (origen.tipo === 'available') {
-      var prev = currentOrder.slots[destino];
-      currentOrder.slots[destino] = origen.pasoId;
-      currentOrder.disponibles = currentOrder.disponibles.filter(function (x) { return x !== origen.pasoId; });
-      if (prev !== null) currentOrder.disponibles.push(prev);
-    } else if (origen.indice !== destino) {
-      var paso = currentOrder.slots[origen.indice];
-      currentOrder.slots[origen.indice] = currentOrder.slots[destino];
-      currentOrder.slots[destino] = paso;
+  function dropStepInSlot(origin, target) {
+    if (!currentOrder || target < 0 || target >= currentOrder.slots.length) return;
+    if (origin.type === 'available') {
+      var prev = currentOrder.slots[target];
+      currentOrder.slots[target] = origin.stepRef;
+      currentOrder.availableItems = currentOrder.availableItems.filter(function (x) { return x !== origin.stepRef; });
+      if (prev !== null) currentOrder.availableItems.push(prev);
+    } else if (origin.index !== target) {
+      var step = currentOrder.slots[origin.index];
+      currentOrder.slots[origin.index] = currentOrder.slots[target];
+      currentOrder.slots[target] = step;
     }
-    currentOrder.seleccionadoSlot = destino;
+    currentOrder.selectedSlot = target;
     currentOrder.hintSlot = -1;
     renderOrder();
   }
@@ -587,30 +593,30 @@
     btnCheck.disabled = currentOrder.solved;
   }
 
-  function placeFromAvailable(idPaso) {
+  function placeFromAvailable(stepId) {
     /* Busca el primer slot vacío y coloca ahí el paso. */
     var idx = currentOrder.slots.indexOf(null);
     if (idx === -1) return; /* No debería pasar: si no hay slots libres el paso está colocado. */
-    currentOrder.slots[idx] = idPaso;
-    currentOrder.disponibles = currentOrder.disponibles.filter(function (x) { return x !== idPaso; });
-    currentOrder.seleccionadoSlot = idx;
+    currentOrder.slots[idx] = stepId;
+    currentOrder.availableItems = currentOrder.availableItems.filter(function (x) { return x !== stepId; });
+    currentOrder.selectedSlot = idx;
     currentOrder.hintSlot = -1;
     renderOrder();
   }
 
   function tapSlot(i) {
-    var idPaso = currentOrder.slots[i];
-    if (idPaso === null) return; /* Slot vacío: no hace nada (los steps van por la column derecha). */
+    var stepId = currentOrder.slots[i];
+    if (stepId === null) return; /* Slot vacío: no hace nada (los steps van por la column derecha). */
     /* Slot ocupado: devuelve el paso a la column de disponibles. */
     currentOrder.slots[i] = null;
-    currentOrder.disponibles.push(idPaso);
-    currentOrder.seleccionadoSlot = null;
+    currentOrder.availableItems.push(stepId);
+    currentOrder.selectedSlot = null;
     currentOrder.hintSlot = -1;
     renderOrder();
   }
 
   function updateMoveBar() {
-    var sel = currentOrder.seleccionadoSlot;
+    var sel = currentOrder.selectedSlot;
     var total = currentOrder.slots.length;
     var btnMoveUp = $('#btnMoveStepUp');
     var btnMoveDown = $('#btnMoveStepDown');
@@ -618,8 +624,8 @@
     btnMoveDown.disabled = !(sel !== null && sel < total - 1 && currentOrder.slots[sel] !== null);
   }
 
-  function moverSlot(dir) {
-    var sel = currentOrder.seleccionadoSlot;
+  function moveSlot(dir) {
+    var sel = currentOrder.selectedSlot;
     if (sel === null) return;
     var j = sel + dir;
     if (j < 0 || j >= currentOrder.slots.length) return;
@@ -627,15 +633,15 @@
     var b = currentOrder.slots[j];
     currentOrder.slots[sel] = b;
     currentOrder.slots[j] = a;
-    currentOrder.seleccionadoSlot = j;
+    currentOrder.selectedSlot = j;
     currentOrder.hintSlot = -1;
     renderOrder();
   }
 
   function countCorrectlyPlaced() {
     var n = 0;
-    currentOrder.slots.forEach(function (idPaso, i) {
-      if (idPaso === i) n++;
+    currentOrder.slots.forEach(function (stepId, i) {
+      if (stepId === i) n++;
     });
     return n;
   }
@@ -648,22 +654,22 @@
       return;
     }
     /* Solo se puede comprobar cuando todos los slots están llenos. */
-    var vacios = currentOrder.slots.filter(function (s) { return s === null; }).length;
-    if (vacios > 0) {
+    var emptyOnes = currentOrder.slots.filter(function (s) { return s === null; }).length;
+    if (emptyOnes > 0) {
       App.feedback.encourage(orderFeedback);
-      orderFeedback.textContent = App.i18n.t('ordenIncompleto');
+      orderFeedback.textContent = App.i18n.t('orderIncomplete');
       return;
     }
     var total = currentOrder.slots.length;
-    var bien = countCorrectlyPlaced();
-    var todoBien = bien === total;
-    if (todoBien) {
+    var ok = countCorrectlyPlaced();
+    var allOk = ok === total;
+    if (allOk) {
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
       save();
       App.feedback.success(orderFeedback);
-      orderFeedback.textContent = App.i18n.t('ordenCorrecto');
-      App.feedback.celebrate(App.i18n.t('ordenCorrecto'));
+      orderFeedback.textContent = App.i18n.t('orderCorrect');
+      App.feedback.celebrate(App.i18n.t('orderCorrect'));
       renderStars();
     } else {
       currentOrder.attempts++;
@@ -672,7 +678,7 @@
       save();
       App.feedback.encourage(orderFeedback);
       /* Sin contador "X de Y steps inside su place": feedback cualitativo. */
-      orderFeedback.textContent = App.i18n.t('ordenIncorrecto');
+      orderFeedback.textContent = App.i18n.t('orderIncorrect');
       updateSocraticButtons();
     }
   }
@@ -682,7 +688,7 @@
        Si el slot 0 ya está bien, busca el primer índice cuyo paso
        correct NO esté ya en su sitio. Eso da una pista útil y
        evita decir "pon first X" cuando X ya está bien colocado. */
-    var steps = currentOrder.rutina.steps;
+    var steps = currentOrder.routine.steps;
     var slotToMark = -1;
     for (var i = 0; i < currentOrder.slots.length; i++) {
       if (currentOrder.slots[i] !== i) { slotToMark = i; break; }
@@ -695,8 +701,8 @@
     currentOrder.hintSlot = slotToMark;
     currentOrder.hintUsed = true;
     orderFeedback.textContent = App.i18n.t('hintOrder')
-      .replace('{posicion}', slotToMark + 1)
-      .replace('{primero}', steps[slotToMark].text);
+      .replace('{position}', slotToMark + 1)
+      .replace('{first}', steps[slotToMark].text);
     renderOrder();
     /* Quita el resaltado tras unos segundos para no condicionar el siguiente intento. */
     setTimeout(function () {
@@ -708,9 +714,9 @@
   }
 
   function resolveOrder() {
-    currentOrder.slots = currentOrder.rutina.steps.map(function (_, i) { return i; });
-    currentOrder.disponibles = [];
-    currentOrder.seleccionadoSlot = null;
+    currentOrder.slots = currentOrder.routine.steps.map(function (_, i) { return i; });
+    currentOrder.availableItems = [];
+    currentOrder.selectedSlot = null;
     currentOrder.solved = true;
     renderOrder();
     orderFeedback.textContent = App.i18n.t('resolveOrder');
@@ -727,11 +733,11 @@
      que se está modificando (null = creando una lista nueva). Guardar la
      referencia, no el índice, evita desincronizarse si otra lista se
      borra mientras se edita esta. */
-  var freeList = { items: [], editando: null, originalName: null };
+  var freeList = { items: [], editing: null, originalName: null };
 
   function openFreeList() {
     freeList.items = [];
-    freeList.editando = null;
+    freeList.editing = null;
     freeList.originalName = null;
     menuScreen.classList.add('hidden');
     freeListScreen.classList.remove('hidden');
@@ -757,8 +763,8 @@
         var li = document.createElement('li');
         li.className = 'current-list-item';
 
-        var flechas = document.createElement('div');
-        flechas.className = 'list-item-arrows';
+        var arrows = document.createElement('div');
+        arrows.className = 'list-item-arrows';
         var btnMoveUp = document.createElement('button');
         btnMoveUp.type = 'button';
         btnMoveUp.className = 'btn-arrow-item';
@@ -773,21 +779,21 @@
         btnMoveDown.disabled = i === freeList.items.length - 1;
         btnMoveDown.setAttribute('aria-label', App.i18n.t('ariaMoveDownItem').replace('{text}', text));
         btnMoveDown.addEventListener('click', function () { moveItem(i, 1); });
-        flechas.appendChild(btnMoveUp);
-        flechas.appendChild(btnMoveDown);
+        arrows.appendChild(btnMoveUp);
+        arrows.appendChild(btnMoveDown);
 
         var span = document.createElement('span');
         span.className = 'text';
         span.textContent = text;
-        var btnQuitar = document.createElement('button');
-        btnQuitar.type = 'button';
-        btnQuitar.className = 'btn-remove-item';
-        btnQuitar.textContent = '✕';
-        btnQuitar.setAttribute('aria-label', App.i18n.t('ariaRemoveItem').replace('{text}', text));
-        btnQuitar.addEventListener('click', function () { removeItem(i); });
+        var btnRemove = document.createElement('button');
+        btnRemove.type = 'button';
+        btnRemove.className = 'btn-remove-item';
+        btnRemove.textContent = '✕';
+        btnRemove.setAttribute('aria-label', App.i18n.t('ariaRemoveItem').replace('{text}', text));
+        btnRemove.addEventListener('click', function () { removeItem(i); });
         li.appendChild(span);
-        li.appendChild(flechas);
-        li.appendChild(btnQuitar);
+        li.appendChild(arrows);
+        li.appendChild(btnRemove);
         el.appendChild(li);
       });
     }
@@ -829,10 +835,10 @@
      quitar y reordenar funcionan igual. Al save se actualiza la lista
      en lugar de crear una nueva y no se concede estrella extra (evita
      "cultivar" estrellas editando una y otra vez). */
-  function editList(lista) {
-    freeList.items = lista.items.slice();
-    freeList.editando = lista;
-    freeList.originalName = lista.name;
+  function editList(savedList) {
+    freeList.items = savedList.items.slice();
+    freeList.editing = savedList;
+    freeList.originalName = savedList.name;
     $('#nameList').classList.add('hidden');
     renderCurrentList();
     renderSavedLists();
@@ -841,7 +847,7 @@
 
   function cancelEdit() {
     freeList.items = [];
-    freeList.editando = null;
+    freeList.editing = null;
     freeList.originalName = null;
     $('#nameList').classList.add('hidden');
     renderCurrentList();
@@ -849,18 +855,18 @@
   }
 
   function updateEditNotice() {
-    var editando = freeList.editando !== null;
-    $('#editingNotice').classList.toggle('hidden', !editando);
-    if (editando) {
-      $('#editingNoticeText').textContent = App.i18n.t('editandoListaAviso').replace('{name}', freeList.originalName);
+    var editing = freeList.editing !== null;
+    $('#editingNotice').classList.toggle('hidden', !editing);
+    if (editing) {
+      $('#editingNoticeText').textContent = App.i18n.t('editingListNotice').replace('{name}', freeList.originalName);
     }
-    $('#btnSaveList').textContent = App.i18n.t(editando ? 'btnGuardarCambios' : 'btnSaveList');
+    $('#btnSaveList').textContent = App.i18n.t(editing ? 'btnSaveChanges' : 'btnSaveList');
   }
 
   function showNameList() {
     if (freeList.items.length === 0) return;
     var input = $('#inputListName');
-    input.value = freeList.editando !== null ? freeList.originalName : App.i18n.t('promptListNameDefault');
+    input.value = freeList.editing !== null ? freeList.originalName : App.i18n.t('promptListNameDefault');
     $('#nameList').classList.remove('hidden');
     input.focus();
     input.select();
@@ -868,10 +874,10 @@
 
   function confirmSaveList() {
     var name = $('#inputListName').value.trim().slice(0, 30) || App.i18n.t('promptListNameDefault');
-    var editando = freeList.editando;
-    if (editando) {
-      editando.name = name;
-      editando.items = freeList.items.slice();
+    var editing = freeList.editing;
+    if (editing) {
+      editing.name = name;
+      editing.items = freeList.items.slice();
     } else {
       progress.myLists.push({ name: name, items: freeList.items.slice() });
       progress.stars += 1;
@@ -879,7 +885,7 @@
     }
     save();
     freeList.items = [];
-    freeList.editando = null;
+    freeList.editing = null;
     freeList.originalName = null;
     $('#nameList').classList.add('hidden');
     renderCurrentList();
@@ -887,7 +893,7 @@
     renderStars();
     var feedbackEl = $('#freeListFeedback');
     App.feedback.success(feedbackEl);
-    feedbackEl.textContent = App.i18n.t(editando ? 'listUpdatedFeedback' : 'listSavedFeedback');
+    feedbackEl.textContent = App.i18n.t(editing ? 'listUpdatedFeedback' : 'listSavedFeedback');
   }
 
   function renderSavedLists() {
@@ -899,11 +905,11 @@
     h3.textContent = App.i18n.t('yourLists');
     el.appendChild(h3);
 
-    progress.myLists.forEach(function (lista, i) {
-      var editandoEsta = freeList.editando === lista;
+    progress.myLists.forEach(function (savedList, i) {
+      var editingNow = freeList.editing === savedList;
 
       var wrap = document.createElement('div');
-      wrap.className = 'saved-list' + (editandoEsta ? ' saved-list-editando' : '');
+      wrap.className = 'saved-list' + (editingNow ? ' saved-list-editing' : '');
 
       var row = document.createElement('div');
       row.className = 'saved-list-row';
@@ -912,29 +918,29 @@
       info.type = 'button';
       info.className = 'saved-list-info';
       info.setAttribute('aria-expanded', 'false');
-      info.setAttribute('aria-label', App.i18n.t('ariaViewList').replace('{name}', lista.name));
+      info.setAttribute('aria-label', App.i18n.t('ariaViewList').replace('{name}', savedList.name));
       var name = document.createElement('span');
       name.className = 'name';
-      name.textContent = lista.name;
+      name.textContent = savedList.name;
       var count = document.createElement('span');
       count.className = 'count';
-      count.textContent = App.i18n.t('elementosCount').replace('{n}', lista.items.length);
+      count.textContent = App.i18n.t('itemsCount').replace('{n}', savedList.items.length);
       info.appendChild(name);
       info.appendChild(count);
 
-      var acciones = document.createElement('div');
-      acciones.className = 'saved-list-actions';
+      var cardActions = document.createElement('div');
+      cardActions.className = 'saved-list-actions';
       var btnPractice = document.createElement('button');
       btnPractice.type = 'button';
       btnPractice.className = 'btn btn-start';
-      btnPractice.textContent = App.i18n.t('btnPracticarLista');
-      btnPractice.setAttribute('aria-label', App.i18n.t('btnPracticarLista') + ': ' + lista.name);
+      btnPractice.textContent = App.i18n.t('btnPracticeList');
+      btnPractice.setAttribute('aria-label', App.i18n.t('btnPracticeList') + ': ' + savedList.name);
       btnPractice.addEventListener('click', function () {
         openRoutine({
           id: 'lista-' + i,
-          name: lista.name,
+          name: savedList.name,
           picto: '📝',
-          steps: lista.items.map(function (text) {
+          steps: savedList.items.map(function (text) {
             return { picto: '✅', text: text };
           })
         });
@@ -942,14 +948,14 @@
       var btnEdit = document.createElement('button');
       btnEdit.type = 'button';
       btnEdit.textContent = '✏️';
-      btnEdit.disabled = editandoEsta;
-      btnEdit.setAttribute('aria-label', App.i18n.t('ariaEditList').replace('{name}', lista.name));
-      btnEdit.addEventListener('click', function () { editList(lista); });
+      btnEdit.disabled = editingNow;
+      btnEdit.setAttribute('aria-label', App.i18n.t('ariaEditList').replace('{name}', savedList.name));
+      btnEdit.addEventListener('click', function () { editList(savedList); });
       var btnErase = document.createElement('button');
       btnErase.type = 'button';
       btnErase.textContent = '🗑️';
-      btnErase.disabled = editandoEsta;
-      btnErase.setAttribute('aria-label', App.i18n.t('ariaDeleteList').replace('{name}', lista.name));
+      btnErase.disabled = editingNow;
+      btnErase.setAttribute('aria-label', App.i18n.t('ariaDeleteList').replace('{name}', savedList.name));
       btnErase.addEventListener('click', function () {
         progress.myLists.splice(i, 1);
         save();
@@ -958,17 +964,17 @@
         feedbackEl.className = 'feedback';
         feedbackEl.textContent = App.i18n.t('listDeletedFeedback');
       });
-      acciones.appendChild(btnPractice);
-      acciones.appendChild(btnEdit);
-      acciones.appendChild(btnErase);
+      cardActions.appendChild(btnPractice);
+      cardActions.appendChild(btnEdit);
+      cardActions.appendChild(btnErase);
 
       row.appendChild(info);
-      row.appendChild(acciones);
+      row.appendChild(cardActions);
       wrap.appendChild(row);
 
       var itemsEl = document.createElement('ul');
       itemsEl.className = 'saved-list-items hidden';
-      lista.items.forEach(function (text) {
+      savedList.items.forEach(function (text) {
         var li = document.createElement('li');
         li.textContent = text;
         itemsEl.appendChild(li);
@@ -991,8 +997,8 @@
   ownTab.addEventListener('click', function () { showTab('propias'); });
   $('#btnCheck').addEventListener('click', checkOrder);
   $('#btnHintOrder').addEventListener('click', hintOrder);
-  $('#btnMoveStepUp').addEventListener('click', function () { moverSlot(-1); });
-  $('#btnMoveStepDown').addEventListener('click', function () { moverSlot(1); });
+  $('#btnMoveStepUp').addEventListener('click', function () { moveSlot(-1); });
+  $('#btnMoveStepDown').addEventListener('click', function () { moveSlot(1); });
   $('#btnResolveOrder').addEventListener('click', resolveOrder);
 
   $('#btnAddItem').addEventListener('click', addItem);

@@ -13,7 +13,7 @@
   'use strict';
 
   var $ = App.utils.$;
-  var textEl = $('#textoPregunta');
+  var textEl = $('#textQuestion');
   var optionsEl = $('#options');
 
   App.activityPlay({ collect: true,
@@ -24,13 +24,13 @@
       game: '#gameScreen',
       end: '#endScreen',
       feedback: '#feedback',
-      explanationWrap: '#explicacionWrap',
-      explanation: '#explicacion',
+      explanationWrap: '#explanationWrap',
+      explanation: '#explanation',
       btnNext: '#btnNext',
       progressFill: '#progressFill',
       progressText: '#progressText',
       stars: '#stars',
-      summary: '#resumenFinal',
+      summary: '#summaryFinal',
       btnRepeat: '#btnRepeat'
     },
     items: function () {
@@ -51,8 +51,8 @@
         btn.addEventListener('click', function () {
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: '🤔 ' + item.pistas[op.index],
-            explanation: item.explicacion
+            hint: '🤔 ' + item.hints[op.index],
+            explanation: item.explanation
           });
         });
         optionsEl.appendChild(btn);
@@ -61,10 +61,10 @@
       return buttons;
     },
     summary: function (hits, stars) {
-      return App.i18n.t('resumenFinal').replace('{n}', hits).replace('{total}', stars);
+      return App.i18n.t('summaryFinal').replace('{n}', hits).replace('{total}', stars);
     },
     onEnd: function () {
-      $('#transferencia').textContent = App.i18n.t('transferencia');
+      $('#transfer').textContent = App.i18n.t('transfer');
     }
   });
 })();

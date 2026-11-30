@@ -11,8 +11,8 @@
 
   var $ = App.utils.$;
   var levelEl = $('#level');
-  var fraseTextoEl = $('#fraseTexto');
-  var questionTextEl = $('#preguntaTexto');
+  var sentenceTextEl = $('#sentenceText');
+  var questionTextEl = $('#questionText');
   var optionsEl = $('#options');
   var currentLevel = null;
 
@@ -43,15 +43,15 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
-      fraseTextoEl.textContent = item.frase;
-      questionTextEl.textContent = item.pregunta;
+      sentenceTextEl.textContent = item.sentence;
+      questionTextEl.textContent = item.question;
       optionsEl.innerHTML = '';
       var buttons = [];
       App.utils.shuffle(item.options.map(function (opt, i) {
-        return { text: opt, isCorrect: i === item.correcta };
+        return { text: opt, isCorrect: i === item.correct };
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -61,10 +61,10 @@
           /* The hint points back to the sentence already on screen. */
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: App.i18n.t('pista') + '"' + item.frase + '"',
+            hint: App.i18n.t('hint') + '"' + item.sentence + '"',
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta') + '"' + item.frase + '"'
-              : App.i18n.t('explicacionIncorrectaA') + item.options[item.correcta] + '.'
+              ? App.i18n.t('explanationCorrect') + '"' + item.sentence + '"'
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
           });
         });
         optionsEl.appendChild(btn);
@@ -75,7 +75,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

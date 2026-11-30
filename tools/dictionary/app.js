@@ -24,7 +24,7 @@
   var pair = App.utils.pairStart(cardsScreen, quizScreen, $('#nextCardBtn'));
   var endScreen = $('#endScreen');
   var starsEl = $('#stars');
-  var levelEl = $('#dificultad');
+  var levelEl = $('#difficulty');
 
   var cardsProgressFill = $('#cardsProgressFill');
   var cardsProgressText = $('#cardsProgressText');
@@ -67,8 +67,8 @@
 
   function renderLevel() {
     if (levelEl) {
-      var count = bank().porRonda;
-      levelEl.textContent = count + ' ' + (count === 1 ? t('palabra') : t('palabras'));
+      var count = bank().porRound;
+      levelEl.textContent = count + ' ' + (count === 1 ? t('word') : t('words'));
     }
   }
 
@@ -265,8 +265,8 @@
     pair.leave(false);
     show(endScreen);
     $('#finalSummary').textContent = '';
-    $('#resumenFinal').textContent = App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank().length) });
-    $('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().length) });
+    $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

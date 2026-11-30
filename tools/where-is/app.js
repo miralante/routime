@@ -16,10 +16,10 @@
 
   var $ = App.utils.$;
   var consignaEl = $('#prompt');
-  var sceneEl = $('#escena');
+  var sceneEl = $('#scene');
   var levelEl = $('#level');
   var currentLevel = null;
-  var botonObjetivo = null;
+  var buttonObjective = null;
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -36,8 +36,8 @@
   function generarItem() {
     var rel = App.utils.shuffle(currentLevel.relaciones)[0];
     var eje = (rel === 'izq' || rel === 'der') ? 'fila' : 'columna';
-    var tres = App.utils.shuffle(bank().objetos).slice(0, 3);
-    return { rel: rel, eje: eje, ref: tres[0], objetivo: tres[1], distractor: tres[2] };
+    var tres = App.utils.shuffle(bank().objects).slice(0, 3);
+    return { rel: rel, eje: eje, ref: tres[0], objective: tres[1], distractor: tres[2] };
   }
 
   /* Visual order: row → left-center-right; column → top-center-bottom.
@@ -45,8 +45,8 @@
   function orderVisual(item) {
     var first = (item.rel === 'izq' || item.rel === 'enc');
     return first
-      ? [item.objetivo, item.ref, item.distractor]
-      : [item.distractor, item.ref, item.objetivo];
+      ? [item.objective, item.ref, item.distractor]
+      : [item.distractor, item.ref, item.objective];
   }
 
   App.activityPlay({
@@ -70,12 +70,12 @@
       levelEl.textContent = currentLevel.relaciones.length + ' ' +
         App.i18n.t(currentLevel.relaciones.length === 1 ? 'relacion' : 'relaciones');
       var out = [];
-      for (var i = 0; i < bank().porRonda; i++) out.push(generarItem());
+      for (var i = 0; i < bank().porRound; i++) out.push(generarItem());
       return out;
     },
     mount: function (item, play) {
       var tries = 0;
-      botonObjetivo = null;
+      buttonObjective = null;
       consignaEl.textContent = App.i18n.t('consigna')
         .replace('{rel}', App.i18n.t('rel_' + item.rel))
         .replace('{ref}', item.ref.del);
@@ -87,30 +87,30 @@
         btn.type = 'button';
         btn.className = 'object';
         btn.textContent = obj.picto;
-        btn.setAttribute('aria-label', App.i18n.t('ariaObjeto').replace('{objeto}', obj.el));
-        if (obj === item.objetivo) botonObjetivo = btn;
+        btn.setAttribute('aria-label', App.i18n.t('ariaObject').replace('{objeto}', obj.el));
+        if (obj === item.objective) buttonObjective = btn;
         btn.addEventListener('click', function () {
-          var isCorrect = obj === item.objetivo;
+          var isCorrect = obj === item.objective;
           if (!isCorrect) {
             tries += 1;
             /* Second miss: the target is marked, as before. */
-            if (tries >= 2 && botonObjetivo) botonObjetivo.classList.add('suggested');
+            if (tries >= 2 && buttonObjective) buttonObjective.classList.add('suggested');
           }
           play.attempt(isCorrect, {
             control: btn,
             /* The first miss gives the strategy, never the answer. */
-            hint: App.i18n.t('pista')
+            hint: App.i18n.t('hint')
               .replace('{ref}', item.ref.el)
               .replace('{mira}', App.i18n.t('mira_' + item.rel)),
             explanation: isCorrect
               ? App.i18n.t('okRelacion')
-                  .replace('{objeto}', cap(item.objetivo.el))
+                  .replace('{objeto}', cap(item.objective.el))
                   .replace('{rel}', App.i18n.t('rel_' + item.rel))
                   .replace('{ref}', item.ref.del)
-              : App.i18n.t('malRelacion')
+              : App.i18n.t('wrongRelacion')
                   .replace('{Rel}', cap(App.i18n.t('rel_' + item.rel)))
                   .replace('{ref}', item.ref.del)
-                  .replace('{objeto}', item.objetivo.el)
+                  .replace('{objeto}', item.objective.el)
           });
         });
         sceneEl.appendChild(btn);
@@ -121,7 +121,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      $('#endSummary').textContent = '\n' + App.i18n.t('proximoNivel', { n: Math.min(play.progress.roundsCompleted + 1, bank().niveles.length) });
+      $('#endSummary').textContent = '\n' + App.i18n.t('proximoLevel', { n: Math.min(play.progress.roundsCompleted + 1, bank().niveles.length) });
     }
   });
 })();

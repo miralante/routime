@@ -11,7 +11,7 @@
 
 .progress-bar { margin-bottom: var(--espacio); }
 
-#areaJuego {
+#areaGame {
   position: relative;
   height: min(60vh, 520px);
   min-height: 320px;
@@ -22,7 +22,7 @@
   touch-action: manipulation;
 }
 
-#objetivo {
+#objective {
   position: absolute;
   display: flex;
   align-items: center;
@@ -36,8 +36,8 @@
   transition: transform 0.15s ease;
 }
 
-#objetivo:hover { transform: scale(1.08); }
-#objetivo:active { transform: scale(0.92); }
+#objective:hover { transform: scale(1.08); }
+#objective:active { transform: scale(0.92); }
 
 .emoji-large { font-size: 96px; }
 

@@ -33,13 +33,13 @@
   }
 
   function topicCatalog(level) {
-    return level.casos.map(function (item) { return { level: level, item: item }; });
+    return level.cases.map(function (item) { return { level: level, item: item }; });
   }
 
   // Cada ronda toma los casos seguidos desde donde quedó la anterior del tema.
   function roundEntries(all, start) {
     var out = [];
-    for (var i = 0; i < bank.porRonda; i++) {
+    for (var i = 0; i < bank.perRound; i++) {
       out.push(all[(start + i) % all.length]);
     }
     return out;
@@ -47,14 +47,14 @@
 
   /* ---------- Menu de temas ---------- */
   function renderMenu() {
-    var cont = $('#listaTemas');
+    var cont = $('#topicList');
     cont.innerHTML = '';
-    bank.niveles.forEach(function (level) {
+    bank.levels.forEach(function (level) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn btn-level';
       var done = progress.completed[level.id] ? ' ⭐' : '';
-      b.textContent = level.name + ' · ' + level.descripcion + done;
+      b.textContent = level.name + ' · ' + level.description + done;
       b.addEventListener('click', function () { startTopic(level); });
       cont.appendChild(b);
     });
@@ -81,9 +81,9 @@
     var item = entry.item;
     solved = false;
     attempts = 0;
-    $('#grupoCaso').textContent = entry.level.name + ' · ' + entry.level.grupos[item.grupo];
+    $('#caseGroup').textContent = entry.level.name + ' · ' + entry.level.groups[item.group];
     $('#caseIcon').textContent = item.picto;
-    $('#caseText').textContent = item.situacion;
+    $('#caseText').textContent = item.situation;
     $('#feedback').textContent = '';
     $('#feedback').className = 'feedback';
     $('#explanationWrap').classList.add('hidden');
@@ -93,7 +93,7 @@
     $('#progressText').textContent = (index + 1) + ' / ' + cases.length;
 
     App.utils.shuffle(item.options.map(function (text, optionIndex) {
-      return { text: text, correct: optionIndex === item.correcta, index: optionIndex };
+      return { text: text, correct: optionIndex === item.correct, index: optionIndex };
     })).forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
@@ -109,7 +109,7 @@
     $('#explanationWrap').classList.remove('hidden');
   }
 
-  // Socratic hint for the option chosen (item.pistas[index]): why it does
+  // Socratic hint for the option chosen (item.hints[index]): why it does
   // not fit this case, with a clue toward the right one.
   function answer(button, correct, item, index) {
     if (solved) return;
@@ -119,9 +119,9 @@
       button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage($('#feedback'));
-      showExplanation('🤔 ' + item.pistas[index]);
+      showExplanation('🤔 ' + item.hints[index]);
       App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'), function () {
-        if (answerAfterHint) showExplanation(item.explicacion);
+        if (answerAfterHint) showExplanation(item.explanation);
       });
       return;
     }
@@ -131,7 +131,7 @@
     App.feedback.markCorrect(button, App.utils.$$('#options .btn-option'));
     App.feedback.success($('#feedback'));
     /* The explanation stays until «Understood» (no timer); «Next» appears after it. */
-    showExplanation(item.explicacion);
+    showExplanation(item.explanation);
     App.feedback.waitAck($('#explanationWrap'), function () {
       $('#explanationWrap').classList.add('hidden');
       $('#nextButton').classList.remove('hidden');
@@ -152,27 +152,27 @@
     // El tema da estrellas la primera vez que se practica.
     if (!progress.completed[topic.id]) {
       progress.completed[topic.id] = true;
-      progress.stars += topic.estrellas || 1;
+      progress.stars += topic.stars || 1;
     }
-    var total = topic.casos.length;
+    var total = topic.cases.length;
     var position = (roundStart + cases.length) % total;
     progress.positions[topic.id] = position;
     progress.roundsCompleted += 1;
     save();
     paintStars();
     $('#endText').textContent = App.i18n.t('endText');
-    $('#resumenFinal').textContent = App.i18n.t('siguienteRonda')
+    $('#finalSummary').textContent = App.i18n.t('nextRound')
       .replace('{desde}', position + 1)
       .replace('{hasta}', Math.min(position + cases.length, total))
       .replace('{total}', total);
-    $('#transferencia').textContent = App.i18n.t('transferencia');
+    $('#transfer').textContent = App.i18n.t('transfer');
     showScreen('endScreen');
     App.feedback.celebrate(App.i18n.t('roundComplete'));
   }
 
   $('#nextButton').addEventListener('click', next);
   $('#btnRepeat').addEventListener('click', function () { startTopic(topic); });
-  $('#btnOtroTemaCaso').addEventListener('click', goToMenu);
-  $('#btnOtroTemaFin').addEventListener('click', goToMenu);
+  $('#btnOtherTopicCase').addEventListener('click', goToMenu);
+  $('#btnOtherTopicEnd').addEventListener('click', goToMenu);
   goToMenu();
 })();

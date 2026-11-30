@@ -14,9 +14,9 @@
 
   var $ = App.utils.$;
   var levelEl = $('#level');
-  var signsEl = $('#senales');
+  var signsEl = $('#signs');
   var meaningsEl = $('#significados');
-  var instructionEl = $('#tableroInstruccion');
+  var instructionEl = $('#boardInstruction');
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
   var explanationEl = $('#explanation');
@@ -62,7 +62,7 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return boardsOf(App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda));
+      return boardsOf(App.utils.shuffle(currentLevel.items).slice(0, bank().porRound));
     },
     mount: function (board, play) {
       signsEl.innerHTML = '';
@@ -71,7 +71,7 @@
       explanationEl.textContent = '';
       feedbackEl.textContent = '';
       feedbackEl.className = 'feedback';
-      instructionEl.textContent = App.i18n.t('tableroInstruccion');
+      instructionEl.textContent = App.i18n.t('boardInstruction');
 
       var pairs = board.map(function (item) { return { item: item, tile: null, button: null }; });
       var selected = null;   /* the pair whose sign is picked */
@@ -83,7 +83,7 @@
         if (selected) selected.tile.classList.remove('is-selected');
         selected = pair;
         pair.tile.classList.add('is-selected');
-        instructionEl.textContent = App.i18n.t('tableroSignificado');
+        instructionEl.textContent = App.i18n.t('boardSignificado');
       }
 
       function chooseMeaning(pair) {
@@ -91,7 +91,7 @@
         var chosen = selected;
         selected = null;
         chosen.tile.classList.remove('is-selected');
-        instructionEl.textContent = App.i18n.t('tableroInstruccion');
+        instructionEl.textContent = App.i18n.t('boardInstruction');
         if (chosen === pair) {
           pair.tile.classList.add('is-matched');
           pair.tile.disabled = true;
@@ -102,7 +102,7 @@
           if (matched === pairs.length) {
             done = true;
             instructionEl.textContent = '';
-            play.attempt(true, { control: null, explanation: App.i18n.t('explicacionCorrecta') });
+            play.attempt(true, { control: null, explanation: App.i18n.t('explanationCorrect') });
           }
           return;
         }
@@ -111,16 +111,16 @@
         pair.button.classList.add('encourage');
         App.feedback.encourage(feedbackEl);
         showHint(misses > 1
-          ? App.i18n.t('explicacionIncorrectaA') + chosen.item.options[chosen.item.correcta] + '.'
-          : App.i18n.t('pista') + '"' + chosen.item.name + '"');
+          ? App.i18n.t('explanationIncorrectaA') + chosen.item.options[chosen.item.correct] + '.'
+          : App.i18n.t('hint') + '"' + chosen.item.name + '"');
       }
 
       pairs.forEach(function (pair) {
         var tile = document.createElement('button');
         tile.type = 'button';
-        tile.className = 'sign-tile ' + pair.item.tipo;
-        tile.textContent = pair.item.senal;
-        tile.setAttribute('aria-label', App.i18n.t('senalAria').replace('{name}', pair.item.name));
+        tile.className = 'sign-tile ' + pair.item.type;
+        tile.textContent = pair.item.sign;
+        tile.setAttribute('aria-label', App.i18n.t('signAria').replace('{name}', pair.item.name));
         tile.addEventListener('click', function () { if (!done && !tile.disabled) chooseSign(pair); });
         pair.tile = tile;
         signsEl.appendChild(tile);
@@ -131,7 +131,7 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-option';
-        btn.textContent = pair.item.options[pair.item.correcta];
+        btn.textContent = pair.item.options[pair.item.correct];
         btn.addEventListener('click', function () { if (!btn.disabled) chooseMeaning(pair); });
         pair.button = btn;
         meaningsEl.appendChild(btn);
@@ -143,7 +143,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

@@ -95,7 +95,7 @@
     var lvl = levels[state.currentLevel];
     var situations = DATA.situaciones || DATA.situations || [];
     var situationsInLevel = situations.filter(function (s) {
-      return (s.nivel || s.level) === (state.currentLevel + 1);
+      return (s.level || s.level) === (state.currentLevel + 1);
     });
 
     if (situationsInLevel.length === 0) {
@@ -130,7 +130,7 @@
     // Progress bar (rule 13: gradual progression)
     var levels = DATA.niveles || DATA.levels || [];
     var lvl = levels[state.currentLevel];
-    var total = lvl.maxSituaciones || lvl.maxSituations;
+    var total = lvl.maxSituations || lvl.maxSituations;
     var progress = document.createElement('div');
     progress.className = 'progress-bar';
     var fill = document.createElement('div');
@@ -209,7 +209,7 @@
 
     var feedbackZone = App.utils.$('#feedback');
     var optionBtns = App.utils.$$('.btn-option', App.utils.$('#app'));
-    var isCorrect = optionKey === (state.currentSituation.correcta || state.currentSituation.correct);
+    var isCorrect = optionKey === (state.currentSituation.correct || state.currentSituation.correct);
 
     if (isCorrect) {
       // Correct answer -> celebrate, no punishment
@@ -225,7 +225,7 @@
 
         var levels = DATA.niveles || DATA.levels || [];
         var lvl = levels[state.currentLevel];
-        if (state.completedRounds >= (lvl.maxSituaciones || lvl.maxSituations)) {
+        if (state.completedRounds >= (lvl.maxSituations || lvl.maxSituations)) {
           showCompletion();
         } else {
           state.attempts = 0;
@@ -251,7 +251,7 @@
       btn.classList.add('error');
       App.feedback.encourage(feedbackZone);
       var explanation = App.i18n.t('feedback.explanation') + ' ' +
-        App.i18n.t(state.currentSituation.correcta || state.currentSituation.correct) + '.';
+        App.i18n.t(state.currentSituation.correct || state.currentSituation.correct) + '.';
       feedbackZone.textContent = explanation;
       optionBtns.forEach(function (b) { b.disabled = true; });
       App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
@@ -259,7 +259,7 @@
         saveProgress();
 
         var lvl = (DATA.niveles || DATA.levels || [])[state.currentLevel];
-        if (state.completedRounds >= (lvl.maxSituaciones || lvl.maxSituations)) {
+        if (state.completedRounds >= (lvl.maxSituations || lvl.maxSituations)) {
           showCompletion();
         } else {
           state.attempts = 0;

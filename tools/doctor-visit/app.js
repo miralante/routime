@@ -14,7 +14,7 @@
   'use strict';
 
   var $ = App.utils.$;
-  var textQuestionEl = $('#situacionTexto');
+  var textQuestionEl = $('#situationText');
   var optionsEl = $('#options');
   var levelEl = $('#level');
   var currentLevel = null;
@@ -46,7 +46,7 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
       textQuestionEl.textContent = item.text;
@@ -63,10 +63,10 @@
           /* The hint points back to the scene already on screen; the explanation names the right phrase. */
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: App.i18n.t('pista') + '"' + item.text + '"',
+            hint: App.i18n.t('hint') + '"' + item.text + '"',
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.options[item.correct] + '.'
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
           });
         });
         optionsEl.appendChild(btn);
@@ -77,7 +77,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

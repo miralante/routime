@@ -1,228 +1,227 @@
 /* ============================================================
-   Datos: La Compra (razonamiento/autonomía — AVD instrumental:
-   secciones del supermercado y planificar la lista de la compra).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { secciones: { porRonda, niveles: [{ id, name, descripcion,
-       estrellas, categorias: string[3], items: [{ picto, palabra,
-       categoria }] }] },
-     lista: { porRonda, momentos: string[3] (compartidos por todos
-       los niveles), niveles: [{ id, name, descripcion, estrellas,
-       items: [{ picto, palabra, timeOfDay }] }] } }
-   Dos actividades independientes elegibles desde un menú (regla 10):
-   - 'secciones': clon exacto del motor de ¿Dónde lo guardo? —
-     producto → sección del supermercado (Frutería/Carnicería/
-     Limpieza). Regla 13: única variable por nivel es lo evidente del
-     producto.
-   - 'lista': clon exacto del motor de Partes del Día — producto →
-     para qué comida del día (Desayuno/Comida/Cena), acumulando una
-     lista visual por caja. Regla 13: única variable por nivel es lo
-     evidente del producto.
-   Cierra la cadena de AVD instrumental junto con El Monedero (pagar)
-   y La Casa (cocinar/save).
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Data: The Shopping (reasoning / autonomy — instrumental daily
+   living: supermarket sections and planning the shopping list).
+   Format: DATA.es / DATA.en, each with:
+   { sections: { perRound, levels: [{ id, name, description,
+       stars, categories: string[3], items: [{ picto, word,
+       category }] }] },
+     list: { perRound, moments: string[3] (shared by all levels),
+       levels: [{ id, name, description, stars,
+       items: [{ picto, word, timeOfDay }] }] } }
+   Two independent activities, chosen from a menu (rule 10):
+   - 'sections': exact clone of the "Where do I store it?" engine:
+     product -> supermarket section (Fruit/Meat/Cleaning). Rule 13:
+     the only variable per level is how obvious the product is.
+   - 'list': exact clone of the "Parts of the day" engine: product ->
+     meal of the day (Breakfast/Lunch/Dinner), building a visual list
+     per box. Rule 13: the only variable per level is how obvious the
+     product is.
+   It closes the instrumental daily-living chain together with
+   The Purse (paying) and The Home (cooking).
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {
-    secciones: {
-      porRonda: 10,
-      niveles: [
+    sections: {
+      perRound: 10,
+      levels: [
         {
           id: 1,
           name: 'Nivel 1',
-          descripcion: 'Productos muy claros',
-          estrellas: 1,
-          categorias: ['Frutería', 'Carnicería', 'Limpieza'],
+          description: 'Productos muy claros',
+          stars: 1,
+          categories: ['Frutería', 'Carnicería', 'Limpieza'],
           items: [
-            { picto: '🍎', palabra: 'Manzana', categoria: 'Frutería' },
-            { picto: '🍌', palabra: 'Plátano', categoria: 'Frutería' },
-            { picto: '🍇', palabra: 'Uvas', categoria: 'Frutería' },
-            { picto: '🍊', palabra: 'Naranja', categoria: 'Frutería' },
-            { picto: '🍗', palabra: 'Pollo', categoria: 'Carnicería' },
-            { picto: '🥩', palabra: 'Filete de ternera', categoria: 'Carnicería' },
-            { picto: '🌭', palabra: 'Salchichas', categoria: 'Carnicería' },
-            { picto: '🥓', palabra: 'Bacon', categoria: 'Carnicería' },
-            { picto: '🧽', palabra: 'Estropajo', categoria: 'Limpieza' },
-            { picto: '🧴', palabra: 'Detergente', categoria: 'Limpieza' },
-            { picto: '🧻', palabra: 'Papel higiénico', categoria: 'Limpieza' },
-            { picto: '🧹', palabra: 'Escoba', categoria: 'Limpieza' },
-            { picto: '🍓', palabra: 'Fresas', categoria: 'Frutería' },
-            { picto: '🧼', palabra: 'Pastilla de jabón', categoria: 'Limpieza' }
+            { picto: '🍎', word: 'Manzana', category: 'Frutería' },
+            { picto: '🍌', word: 'Plátano', category: 'Frutería' },
+            { picto: '🍇', word: 'Uvas', category: 'Frutería' },
+            { picto: '🍊', word: 'Naranja', category: 'Frutería' },
+            { picto: '🍗', word: 'Pollo', category: 'Carnicería' },
+            { picto: '🥩', word: 'Filete de ternera', category: 'Carnicería' },
+            { picto: '🌭', word: 'Salchichas', category: 'Carnicería' },
+            { picto: '🥓', word: 'Bacon', category: 'Carnicería' },
+            { picto: '🧽', word: 'Estropajo', category: 'Limpieza' },
+            { picto: '🧴', word: 'Detergente', category: 'Limpieza' },
+            { picto: '🧻', word: 'Papel higiénico', category: 'Limpieza' },
+            { picto: '🧹', word: 'Escoba', category: 'Limpieza' },
+            { picto: '🍓', word: 'Fresas', category: 'Frutería' },
+            { picto: '🧼', word: 'Pastilla de jabón', category: 'Limpieza' }
           ]
         },
         {
           id: 2,
           name: 'Nivel 2',
-          descripcion: 'Productos menos evidentes',
-          estrellas: 2,
-          categorias: ['Frutería', 'Carnicería', 'Limpieza'],
+          description: 'Productos menos evidentes',
+          stars: 2,
+          categories: ['Frutería', 'Carnicería', 'Limpieza'],
           items: [
-            { picto: '🍋', palabra: 'Limón', categoria: 'Frutería' },
-            { picto: '🥔', palabra: 'Patata', categoria: 'Frutería' },
-            { picto: '🧄', palabra: 'Ajo', categoria: 'Frutería' },
-            { picto: '🍅', palabra: 'Tomate', categoria: 'Frutería' },
-            { picto: '🦃', palabra: 'Pavo', categoria: 'Carnicería' },
-            { picto: '🍖', palabra: 'Costillas', categoria: 'Carnicería' },
-            { picto: '🥚', palabra: 'Huevos', categoria: 'Carnicería' },
-            { picto: '🐔', palabra: 'Muslos de pollo', categoria: 'Carnicería' },
-            { picto: '🧼', palabra: 'Jabón de manos', categoria: 'Limpieza' },
-            { picto: '🪣', palabra: 'Cubo', categoria: 'Limpieza' },
-            { picto: '🧺', palabra: 'Cesta de la ropa', categoria: 'Limpieza' },
-            { picto: '🧤', palabra: 'Guantes de goma', categoria: 'Limpieza' },
-            { picto: '🥬', palabra: 'Acelgas', categoria: 'Frutería' },
-            { picto: '🧆', palabra: 'Albóndigas', categoria: 'Carnicería' }
+            { picto: '🍋', word: 'Limón', category: 'Frutería' },
+            { picto: '🥔', word: 'Patata', category: 'Frutería' },
+            { picto: '🧄', word: 'Ajo', category: 'Frutería' },
+            { picto: '🍅', word: 'Tomate', category: 'Frutería' },
+            { picto: '🦃', word: 'Pavo', category: 'Carnicería' },
+            { picto: '🍖', word: 'Costillas', category: 'Carnicería' },
+            { picto: '🥚', word: 'Huevos', category: 'Carnicería' },
+            { picto: '🐔', word: 'Muslos de pollo', category: 'Carnicería' },
+            { picto: '🧼', word: 'Jabón de manos', category: 'Limpieza' },
+            { picto: '🪣', word: 'Cubo', category: 'Limpieza' },
+            { picto: '🧺', word: 'Cesta de la ropa', category: 'Limpieza' },
+            { picto: '🧤', word: 'Guantes de goma', category: 'Limpieza' },
+            { picto: '🥬', word: 'Acelgas', category: 'Frutería' },
+            { picto: '🧆', word: 'Albóndigas', category: 'Carnicería' }
           ]
         }
       ]
     },
-    lista: {
-      porRonda: 8,
-      momentos: ['Desayuno', 'Comida', 'Cena'],
-      niveles: [
+    list: {
+      perRound: 8,
+      moments: ['Desayuno', 'Comida', 'Cena'],
+      levels: [
         {
           id: 1,
           name: 'Nivel 1',
-          descripcion: 'Productos muy claros',
-          estrellas: 1,
+          description: 'Productos muy claros',
+          stars: 1,
           items: [
-            { picto: '🥛', palabra: 'Leche', timeOfDay: 'Desayuno' },
-            { picto: '🥐', palabra: 'Cruasán', timeOfDay: 'Desayuno' },
-            { picto: '🍞', palabra: 'Pan de molde', timeOfDay: 'Desayuno' },
-            { picto: '🍯', palabra: 'Miel', timeOfDay: 'Desayuno' },
-            { picto: '🍚', palabra: 'Arroz', timeOfDay: 'Comida' },
-            { picto: '🥔', palabra: 'Patatas', timeOfDay: 'Comida' },
-            { picto: '🍅', palabra: 'Tomate frito', timeOfDay: 'Comida' },
-            { picto: '🐟', palabra: 'Filetes de merluza', timeOfDay: 'Comida' },
-            { picto: '🥣', palabra: 'Sopa de sobre', timeOfDay: 'Cena' },
-            { picto: '🥗', palabra: 'Lechuga para ensalada', timeOfDay: 'Cena' },
-            { picto: '🧀', palabra: 'Queso', timeOfDay: 'Cena' },
-            { picto: '🍳', palabra: 'Huevos para tortilla', timeOfDay: 'Cena' },
-            { picto: '🍪', palabra: 'Galletas', timeOfDay: 'Desayuno' },
-            { picto: '🍗', palabra: 'Pollo asado', timeOfDay: 'Comida' }
+            { picto: '🥛', word: 'Leche', timeOfDay: 'Desayuno' },
+            { picto: '🥐', word: 'Cruasán', timeOfDay: 'Desayuno' },
+            { picto: '🍞', word: 'Pan de molde', timeOfDay: 'Desayuno' },
+            { picto: '🍯', word: 'Miel', timeOfDay: 'Desayuno' },
+            { picto: '🍚', word: 'Arroz', timeOfDay: 'Comida' },
+            { picto: '🥔', word: 'Patatas', timeOfDay: 'Comida' },
+            { picto: '🍅', word: 'Tomate frito', timeOfDay: 'Comida' },
+            { picto: '🐟', word: 'Filetes de merluza', timeOfDay: 'Comida' },
+            { picto: '🥣', word: 'Sopa de sobre', timeOfDay: 'Cena' },
+            { picto: '🥗', word: 'Lechuga para ensalada', timeOfDay: 'Cena' },
+            { picto: '🧀', word: 'Queso', timeOfDay: 'Cena' },
+            { picto: '🍳', word: 'Huevos para tortilla', timeOfDay: 'Cena' },
+            { picto: '🍪', word: 'Galletas', timeOfDay: 'Desayuno' },
+            { picto: '🍗', word: 'Pollo asado', timeOfDay: 'Comida' }
           ]
         },
         {
           id: 2,
           name: 'Nivel 2',
-          descripcion: 'Productos menos evidentes',
-          estrellas: 2,
+          description: 'Productos menos evidentes',
+          stars: 2,
           items: [
-            { picto: '🥣', palabra: 'Cereales', timeOfDay: 'Desayuno' },
-            { picto: '🍊', palabra: 'Zumo de naranja', timeOfDay: 'Desayuno' },
-            { picto: '🧈', palabra: 'Mantequilla', timeOfDay: 'Desayuno' },
-            { picto: '🍫', palabra: 'Cacao en polvo', timeOfDay: 'Desayuno' },
-            { picto: '🍝', palabra: 'Pasta', timeOfDay: 'Comida' },
-            { picto: '🫘', palabra: 'Lentejas', timeOfDay: 'Comida' },
-            { picto: '🌽', palabra: 'Maíz en lata', timeOfDay: 'Comida' },
-            { picto: '🧅', palabra: 'Cebolla para el sofrito', timeOfDay: 'Comida' },
-            { picto: '🍲', palabra: 'Caldo', timeOfDay: 'Cena' },
-            { picto: '🥒', palabra: 'Pepino', timeOfDay: 'Cena' },
-            { picto: '🥪', palabra: 'Pan de sándwich', timeOfDay: 'Cena' },
-            { picto: '🍇', palabra: 'Uvas de postre', timeOfDay: 'Cena' },
-            { picto: '🫐', palabra: 'Arándanos para el yogur', timeOfDay: 'Desayuno' },
-            { picto: '🥫', palabra: 'Atún en lata', timeOfDay: 'Cena' }
+            { picto: '🥣', word: 'Cereales', timeOfDay: 'Desayuno' },
+            { picto: '🍊', word: 'Zumo de naranja', timeOfDay: 'Desayuno' },
+            { picto: '🧈', word: 'Mantequilla', timeOfDay: 'Desayuno' },
+            { picto: '🍫', word: 'Cacao en polvo', timeOfDay: 'Desayuno' },
+            { picto: '🍝', word: 'Pasta', timeOfDay: 'Comida' },
+            { picto: '🫘', word: 'Lentejas', timeOfDay: 'Comida' },
+            { picto: '🌽', word: 'Maíz en lata', timeOfDay: 'Comida' },
+            { picto: '🧅', word: 'Cebolla para el sofrito', timeOfDay: 'Comida' },
+            { picto: '🍲', word: 'Caldo', timeOfDay: 'Cena' },
+            { picto: '🥒', word: 'Pepino', timeOfDay: 'Cena' },
+            { picto: '🥪', word: 'Pan de sándwich', timeOfDay: 'Cena' },
+            { picto: '🍇', word: 'Uvas de postre', timeOfDay: 'Cena' },
+            { picto: '🫐', word: 'Arándanos para el yogur', timeOfDay: 'Desayuno' },
+            { picto: '🥫', word: 'Atún en lata', timeOfDay: 'Cena' }
           ]
         }
       ]
     }
   },
   en: {
-    secciones: {
-      porRonda: 10,
-      niveles: [
+    sections: {
+      perRound: 10,
+      levels: [
         {
           id: 1,
           name: 'Level 1',
-          descripcion: 'Very clear products',
-          estrellas: 1,
-          categorias: ['Fruit shop', 'Butcher', 'Cleaning'],
+          description: 'Very clear products',
+          stars: 1,
+          categories: ['Fruit shop', 'Butcher', 'Cleaning'],
           items: [
-            { picto: '🍎', palabra: 'Apple', categoria: 'Fruit shop' },
-            { picto: '🍌', palabra: 'Banana', categoria: 'Fruit shop' },
-            { picto: '🍇', palabra: 'Grapes', categoria: 'Fruit shop' },
-            { picto: '🍊', palabra: 'Orange', categoria: 'Fruit shop' },
-            { picto: '🍗', palabra: 'Chicken', categoria: 'Butcher' },
-            { picto: '🥩', palabra: 'Beef steak', categoria: 'Butcher' },
-            { picto: '🌭', palabra: 'Sausages', categoria: 'Butcher' },
-            { picto: '🥓', palabra: 'Bacon', categoria: 'Butcher' },
-            { picto: '🧽', palabra: 'Scourer', categoria: 'Cleaning' },
-            { picto: '🧴', palabra: 'Detergent', categoria: 'Cleaning' },
-            { picto: '🧻', palabra: 'Toilet paper', categoria: 'Cleaning' },
-            { picto: '🧹', palabra: 'Broom', categoria: 'Cleaning' },
-            { picto: '🍓', palabra: 'Strawberries', categoria: 'Fruit shop' },
-            { picto: '🧼', palabra: 'Bar of soap', categoria: 'Cleaning' }
+            { picto: '🍎', word: 'Apple', category: 'Fruit shop' },
+            { picto: '🍌', word: 'Banana', category: 'Fruit shop' },
+            { picto: '🍇', word: 'Grapes', category: 'Fruit shop' },
+            { picto: '🍊', word: 'Orange', category: 'Fruit shop' },
+            { picto: '🍗', word: 'Chicken', category: 'Butcher' },
+            { picto: '🥩', word: 'Beef steak', category: 'Butcher' },
+            { picto: '🌭', word: 'Sausages', category: 'Butcher' },
+            { picto: '🥓', word: 'Bacon', category: 'Butcher' },
+            { picto: '🧽', word: 'Scourer', category: 'Cleaning' },
+            { picto: '🧴', word: 'Detergent', category: 'Cleaning' },
+            { picto: '🧻', word: 'Toilet paper', category: 'Cleaning' },
+            { picto: '🧹', word: 'Broom', category: 'Cleaning' },
+            { picto: '🍓', word: 'Strawberries', category: 'Fruit shop' },
+            { picto: '🧼', word: 'Bar of soap', category: 'Cleaning' }
           ]
         },
         {
           id: 2,
           name: 'Level 2',
-          descripcion: 'Less obvious products',
-          estrellas: 2,
-          categorias: ['Fruit shop', 'Butcher', 'Cleaning'],
+          description: 'Less obvious products',
+          stars: 2,
+          categories: ['Fruit shop', 'Butcher', 'Cleaning'],
           items: [
-            { picto: '🍋', palabra: 'Lemon', categoria: 'Fruit shop' },
-            { picto: '🥔', palabra: 'Potato', categoria: 'Fruit shop' },
-            { picto: '🧄', palabra: 'Garlic', categoria: 'Fruit shop' },
-            { picto: '🍅', palabra: 'Tomato', categoria: 'Fruit shop' },
-            { picto: '🦃', palabra: 'Turkey', categoria: 'Butcher' },
-            { picto: '🍖', palabra: 'Ribs', categoria: 'Butcher' },
-            { picto: '🥚', palabra: 'Eggs', categoria: 'Butcher' },
-            { picto: '🐔', palabra: 'Chicken thighs', categoria: 'Butcher' },
-            { picto: '🧼', palabra: 'Hand soap', categoria: 'Cleaning' },
-            { picto: '🪣', palabra: 'Bucket', categoria: 'Cleaning' },
-            { picto: '🧺', palabra: 'Laundry basket', categoria: 'Cleaning' },
-            { picto: '🧤', palabra: 'Rubber gloves', categoria: 'Cleaning' },
-            { picto: '🥬', palabra: 'Chard', categoria: 'Fruit shop' },
-            { picto: '🧆', palabra: 'Meatballs', categoria: 'Butcher' }
+            { picto: '🍋', word: 'Lemon', category: 'Fruit shop' },
+            { picto: '🥔', word: 'Potato', category: 'Fruit shop' },
+            { picto: '🧄', word: 'Garlic', category: 'Fruit shop' },
+            { picto: '🍅', word: 'Tomato', category: 'Fruit shop' },
+            { picto: '🦃', word: 'Turkey', category: 'Butcher' },
+            { picto: '🍖', word: 'Ribs', category: 'Butcher' },
+            { picto: '🥚', word: 'Eggs', category: 'Butcher' },
+            { picto: '🐔', word: 'Chicken thighs', category: 'Butcher' },
+            { picto: '🧼', word: 'Hand soap', category: 'Cleaning' },
+            { picto: '🪣', word: 'Bucket', category: 'Cleaning' },
+            { picto: '🧺', word: 'Laundry basket', category: 'Cleaning' },
+            { picto: '🧤', word: 'Rubber gloves', category: 'Cleaning' },
+            { picto: '🥬', word: 'Chard', category: 'Fruit shop' },
+            { picto: '🧆', word: 'Meatballs', category: 'Butcher' }
           ]
         }
       ]
     },
-    lista: {
-      porRonda: 8,
-      momentos: ['Breakfast', 'Lunch', 'Dinner'],
-      niveles: [
+    list: {
+      perRound: 8,
+      moments: ['Breakfast', 'Lunch', 'Dinner'],
+      levels: [
         {
           id: 1,
           name: 'Level 1',
-          descripcion: 'Very clear products',
-          estrellas: 1,
+          description: 'Very clear products',
+          stars: 1,
           items: [
-            { picto: '🥛', palabra: 'Milk', timeOfDay: 'Breakfast' },
-            { picto: '🥐', palabra: 'Croissant', timeOfDay: 'Breakfast' },
-            { picto: '🍞', palabra: 'Sliced bread', timeOfDay: 'Breakfast' },
-            { picto: '🍯', palabra: 'Honey', timeOfDay: 'Breakfast' },
-            { picto: '🍚', palabra: 'Rice', timeOfDay: 'Lunch' },
-            { picto: '🥔', palabra: 'Potatoes', timeOfDay: 'Lunch' },
-            { picto: '🍅', palabra: 'Tomato sauce', timeOfDay: 'Lunch' },
-            { picto: '🐟', palabra: 'Hake fillets', timeOfDay: 'Lunch' },
-            { picto: '🥣', palabra: 'Instant soup', timeOfDay: 'Dinner' },
-            { picto: '🥗', palabra: 'Lettuce for salad', timeOfDay: 'Dinner' },
-            { picto: '🧀', palabra: 'Cheese', timeOfDay: 'Dinner' },
-            { picto: '🍳', palabra: 'Eggs for omelette', timeOfDay: 'Dinner' },
-            { picto: '🍪', palabra: 'Biscuits', timeOfDay: 'Breakfast' },
-            { picto: '🍗', palabra: 'Roast chicken', timeOfDay: 'Lunch' }
+            { picto: '🥛', word: 'Milk', timeOfDay: 'Breakfast' },
+            { picto: '🥐', word: 'Croissant', timeOfDay: 'Breakfast' },
+            { picto: '🍞', word: 'Sliced bread', timeOfDay: 'Breakfast' },
+            { picto: '🍯', word: 'Honey', timeOfDay: 'Breakfast' },
+            { picto: '🍚', word: 'Rice', timeOfDay: 'Lunch' },
+            { picto: '🥔', word: 'Potatoes', timeOfDay: 'Lunch' },
+            { picto: '🍅', word: 'Tomato sauce', timeOfDay: 'Lunch' },
+            { picto: '🐟', word: 'Hake fillets', timeOfDay: 'Lunch' },
+            { picto: '🥣', word: 'Instant soup', timeOfDay: 'Dinner' },
+            { picto: '🥗', word: 'Lettuce for salad', timeOfDay: 'Dinner' },
+            { picto: '🧀', word: 'Cheese', timeOfDay: 'Dinner' },
+            { picto: '🍳', word: 'Eggs for omelette', timeOfDay: 'Dinner' },
+            { picto: '🍪', word: 'Biscuits', timeOfDay: 'Breakfast' },
+            { picto: '🍗', word: 'Roast chicken', timeOfDay: 'Lunch' }
           ]
         },
         {
           id: 2,
           name: 'Level 2',
-          descripcion: 'Less obvious products',
-          estrellas: 2,
+          description: 'Less obvious products',
+          stars: 2,
           items: [
-            { picto: '🥣', palabra: 'Cereal', timeOfDay: 'Breakfast' },
-            { picto: '🍊', palabra: 'Orange juice', timeOfDay: 'Breakfast' },
-            { picto: '🧈', palabra: 'Butter', timeOfDay: 'Breakfast' },
-            { picto: '🍫', palabra: 'Cocoa powder', timeOfDay: 'Breakfast' },
-            { picto: '🍝', palabra: 'Pasta', timeOfDay: 'Lunch' },
-            { picto: '🫘', palabra: 'Lentils', timeOfDay: 'Lunch' },
-            { picto: '🌽', palabra: 'Tinned sweetcorn', timeOfDay: 'Lunch' },
-            { picto: '🧅', palabra: 'Onion for the sauce', timeOfDay: 'Lunch' },
-            { picto: '🍲', palabra: 'Broth', timeOfDay: 'Dinner' },
-            { picto: '🥒', palabra: 'Cucumber', timeOfDay: 'Dinner' },
-            { picto: '🥪', palabra: 'Sandwich bread', timeOfDay: 'Dinner' },
-            { picto: '🍇', palabra: 'Grapes for dessert', timeOfDay: 'Dinner' },
-            { picto: '🫐', palabra: 'Blueberries for yoghurt', timeOfDay: 'Breakfast' },
-            { picto: '🥫', palabra: 'Tinned tuna', timeOfDay: 'Dinner' }
+            { picto: '🥣', word: 'Cereal', timeOfDay: 'Breakfast' },
+            { picto: '🍊', word: 'Orange juice', timeOfDay: 'Breakfast' },
+            { picto: '🧈', word: 'Butter', timeOfDay: 'Breakfast' },
+            { picto: '🍫', word: 'Cocoa powder', timeOfDay: 'Breakfast' },
+            { picto: '🍝', word: 'Pasta', timeOfDay: 'Lunch' },
+            { picto: '🫘', word: 'Lentils', timeOfDay: 'Lunch' },
+            { picto: '🌽', word: 'Tinned sweetcorn', timeOfDay: 'Lunch' },
+            { picto: '🧅', word: 'Onion for the sauce', timeOfDay: 'Lunch' },
+            { picto: '🍲', word: 'Broth', timeOfDay: 'Dinner' },
+            { picto: '🥒', word: 'Cucumber', timeOfDay: 'Dinner' },
+            { picto: '🥪', word: 'Sandwich bread', timeOfDay: 'Dinner' },
+            { picto: '🍇', word: 'Grapes for dessert', timeOfDay: 'Dinner' },
+            { picto: '🫐', word: 'Blueberries for yoghurt', timeOfDay: 'Breakfast' },
+            { picto: '🥫', word: 'Tinned tuna', timeOfDay: 'Dinner' }
           ]
         }
       ]

@@ -26,7 +26,7 @@
    words sin usar por idioma para una futura ampliación.
    ============================================================ */
 var DATA = {
-  porRonda: 8,
+  porRound: 8,
   es: [
     {
       id: 'level1',

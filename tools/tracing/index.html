@@ -25,10 +25,10 @@
 
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" data-i18n="instruccion">Repasa la forma con el dedo o con el ratón, sin salirte de la línea.</p>
+        <p class="instruction-text" data-i18n="instruction">Repasa la forma con el dedo o con el ratón, sin salirte de la línea.</p>
       </div>
       <button type="button" class="btn btn-primary" id="btnPlay">
-        <span data-i18n="btnJugar">Jugar!</span>
+        <span data-i18n="btnPlay">Jugar!</span>
       </button>
     </section>
 
@@ -41,21 +41,21 @@
       </div>
       <div class="tracing-container">
         <div class="selection-screen" id="selectionScreen">
-          <p id="formaTitulo" class="shape-title"></p>
+          <p id="formaTitle" class="shape-title"></p>
           <div class="selection-buttons">
-            <button type="button" class="btn btn-secondary" id="btnSeleccionarMayus">Mayusculas</button>
-            <button type="button" class="btn btn-secondary" id="btnSeleccionarMinus">Minusculas</button>
-            <button type="button" class="btn btn-secondary" id="btnSeleccionarTodo">Todo</button>
-            <button type="button" class="btn btn-secondary" id="btnSeleccionarNada">Quitar todo</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectMayus">Mayusculas</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectMinus">Minusculas</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectAll">Todo</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectNothing">Quitar todo</button>
           </div>
-          <p id="seleccionResumen" class="selection-summary"></p>
+          <p id="selectionSummary" class="selection-summary"></p>
           <button type="button" class="btn" id="btnIniciarPractica">Practicar</button>
-          <button type="button" class="btn btn-secondary" id="btnModoLibre">Modo libre</button>
+          <button type="button" class="btn btn-secondary" id="btnModeFree">Modo libre</button>
         </div>
         <div class="canvas-container">
           <div class="grids-container">
-            <div id="rejillaMayus" class="grid-uppercase"></div>
-            <div id="rejillaMinus" class="grid-lowercase"></div>
+            <div id="gridMayus" class="grid-uppercase"></div>
+            <div id="gridMinus" class="grid-lowercase"></div>
           </div>
           <svg id="canvas" class="canvas-stroke" viewBox="0 0 400 400">
             <path id="guia" fill="none" stroke="#ccc" stroke-width="3"/>
@@ -64,7 +64,7 @@
         </div>
         <div class="stroke-controls">
           <button type="button" class="btn btn-secondary" id="btnErase">Borrar</button>
-          <button type="button" class="btn" id="btnComprobar">Comprobar</button>
+          <button type="button" class="btn" id="btnCheck">Comprobar</button>
         </div>
       </div>
       <div class="feedback" id="feedback" aria-live="polite"></div>

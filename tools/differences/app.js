@@ -15,12 +15,12 @@
 
   var gameScreen = $('#gameScreen');
   var startScreen = $('#startScreen');
-  var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnEmpezar'));
+  var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnStart'));
   var endScreen = $('#endScreen');
-  var sceneTitleEl = $('#escenaTitulo');
-  var gridLeftEl = $('#rejillaIzquierda');
-  var gridRightEl = $('#rejillaDerecha');
-  var counterEl = $('#contador');
+  var sceneTitleEl = $('#sceneTitle');
+  var gridLeftEl = $('#gridLeft');
+  var gridRightEl = $('#gridRight');
+  var counterEl = $('#counter');
   var feedbackEl = $('#feedback');
   var btnNext = $('#btnNext');
   var progressFill = $('#progressFill');
@@ -38,8 +38,8 @@
   var differencesMap = {};   /* celda -> pictoDerecha */
   var encontradas = {};       /* celda -> true */
   var totalDifferences = 0;
-  var fallosSeguidos = 0;
-  var ayudaTimeout = null;
+  var missesSeguidos = 0;
+  var helpTimeout = null;
   var roundHits = 0;
 
   var glue = App.activityGlue({
@@ -52,8 +52,8 @@
 
   function startRound() {
     var bank = DATA[App.i18n.locale()] || DATA.es;
-    escenas = App.utils.shuffle(bank.escenas).slice(0, bank.porRonda);
-    perRound = bank.porRonda;
+    escenas = App.utils.shuffle(bank.escenas).slice(0, bank.porRound);
+    perRound = bank.porRound;
     sceneIdx = 0;
     roundHits = 0;
     endScreen.classList.add('hidden');
@@ -69,33 +69,33 @@
 
   function createGrid(container) {
     container.innerHTML = '';
-    var celdas = [];
+    var cells = [];
     for (var i = 0; i < CELDAS; i++) {
       var div = document.createElement('div');
       div.className = 'cell';
       container.appendChild(div);
-      celdas.push(div);
+      cells.push(div);
     }
-    return celdas;
+    return cells;
   }
 
   function paintScene() {
-    if (ayudaTimeout) { clearTimeout(ayudaTimeout); ayudaTimeout = null; }
+    if (helpTimeout) { clearTimeout(helpTimeout); helpTimeout = null; }
     var scene = escenas[sceneIdx];
-    sceneTitleEl.textContent = App.i18n.t(scene.nombreKey);
+    sceneTitleEl.textContent = App.i18n.t(scene.nameKey);
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     btnNext.classList.add('hidden');
-    fallosSeguidos = 0;
+    missesSeguidos = 0;
     encontradas = {};
     differencesMap = {};
-    scene.diferencias.forEach(function (d) { differencesMap[d.celda] = d.pictoDerecha; });
+    scene.diferencias.forEach(function (d) { differencesMap[d.celda] = d.pictoRight; });
     totalDifferences = scene.diferencias.length;
 
     var cellsLeft = createGrid(gridLeftEl);
     var cellsRight = createGrid(gridRightEl);
 
-    scene.objetos.forEach(function (obj) {
+    scene.objects.forEach(function (obj) {
       cellsLeft[obj.celda].textContent = obj.picto;
       cellsLeft[obj.celda].setAttribute('aria-hidden', 'true');
 
@@ -104,7 +104,7 @@
       btn.type = 'button';
       btn.className = 'object-btn';
       btn.textContent = picto;
-      btn.setAttribute('aria-label', App.i18n.t('ariaDibujo'));
+      btn.setAttribute('aria-label', App.i18n.t('ariaDrawing'));
       btn.dataset.celda = obj.celda;
       btn.addEventListener('click', function () { tap(obj.celda, btn); });
       cellsRight[obj.celda].appendChild(btn);
@@ -127,7 +127,7 @@
       encontradas[cell] = true;
       btn.classList.add('found');
       btn.disabled = true;
-      fallosSeguidos = 0;
+      missesSeguidos = 0;
       App.feedback.success(feedbackEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -139,11 +139,11 @@
         finishScene();
       }
     } else {
-      fallosSeguidos += 1;
+      missesSeguidos += 1;
       App.feedback.encourage(feedbackEl);
-      if (fallosSeguidos >= FALLOS_PARA_AYUDA) {
+      if (missesSeguidos >= FALLOS_PARA_AYUDA) {
         showHelp();
-        fallosSeguidos = 0;
+        missesSeguidos = 0;
       }
     }
   }
@@ -158,16 +158,16 @@
     var btn = gridRightEl.querySelector('[data-celda="' + cell + '"]');
     if (!btn) return;
     btn.classList.add('help');
-    if (ayudaTimeout) clearTimeout(ayudaTimeout);
-    ayudaTimeout = setTimeout(function () { btn.classList.remove('help'); }, 2500);
+    if (helpTimeout) clearTimeout(helpTimeout);
+    helpTimeout = setTimeout(function () { btn.classList.remove('help'); }, 2500);
   }
 
   function finishScene() {
     btnNext.classList.remove('hidden');
     if (sceneIdx >= perRound - 1) {
-      btnNext.textContent = App.i18n.t('verResultado');
+      btnNext.textContent = App.i18n.t('seeResult');
     } else {
-      btnNext.textContent = App.i18n.t('siguienteEscena');
+      btnNext.textContent = App.i18n.t('nextScene');
     }
     btnNext.focus();
   }
@@ -186,9 +186,9 @@
     save();
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
-    $('#resumenFinal').textContent = App.i18n.t('resumenFinal', { n: roundHits, total: progress.stars });
-    App.i18n.applyTo('#transferencia');
-    App.feedback.celebrate(App.i18n.t('rondaCompletadaTitulo'));
+    $('#summaryFinal').textContent = App.i18n.t('summaryFinal', { n: roundHits, total: progress.stars });
+    App.i18n.applyTo('#transfer');
+    App.feedback.celebrate(App.i18n.t('roundCompletadaTitle'));
   }
 
   /* Events */
@@ -198,6 +198,6 @@
   renderStars();
   // Iniciar directamente la actividad
   startScreen.classList.remove('hidden');
-  $('#btnEmpezar').addEventListener('click', function () { startRound(); });
+  $('#btnStart').addEventListener('click', function () { startRound(); });
 })();
 

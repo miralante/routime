@@ -15,8 +15,8 @@
   var $ = App.utils.$;
   var levelEl = $('#level');
   var itemPictoEl = $('#itemPicto');
-  var itemWordEl = $('#itemPalabra');
-  var boxesEl = $('#cajas');
+  var itemWordEl = $('#itemWord');
+  var boxesEl = $('#boxes');
   var currentLevel = null;
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
@@ -46,30 +46,30 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
       itemPictoEl.textContent = item.picto;
-      itemWordEl.textContent = item.palabra;
+      itemWordEl.textContent = item.word;
       boxesEl.innerHTML = '';
       var boxes = [];
-      App.utils.shuffle(currentLevel.categorias).forEach(function (categoria) {
+      App.utils.shuffle(currentLevel.categories).forEach(function (category) {
         var row = document.createElement('div');
         row.className = 'row-box';
 
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn box';
-        btn.textContent = categoria;
+        btn.textContent = category;
         btn.addEventListener('click', function () {
           /* The explanation of a right try adds the food's effect on the body. */
-          var isCorrect = categoria === item.categoria;
+          var isCorrect = category === item.category;
           play.attempt(isCorrect, {
             control: btn,
-            hint: App.i18n.t('pista'),
+            hint: App.i18n.t('hint'),
             explanation: isCorrect
               ? App.i18n.t('acierto') + ' ' + item.consecuencia
-              : App.i18n.t('incorrectoA') + item.categoria + '. ' + item.consecuencia
+              : App.i18n.t('incorrectoA') + item.category + '. ' + item.consecuencia
           });
         });
 
@@ -82,7 +82,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

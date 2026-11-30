@@ -8,24 +8,24 @@
 
   App.i18n.register({
     "title": "🔍 Diferencias",
-    "instruccion": "Mira los dos dibujos. Toca en el de la derecha lo que es distinto.",
-    "empezar": "Empezar",
-    "etiquetaIgual": "Igual",
-    "etiquetaBusca": "Busca lo distinto",
+    "instruction": "Mira los dos dibujos. Toca en el de la derecha lo que es distinto.",
+    "start": "Empezar",
+    "labelIgual": "Igual",
+    "labelBusca": "Busca lo distinto",
     "ariaOriginal": "Dibujo original",
     "ariaDistinto": "Toca lo que es distinto",
-    "ariaDibujo": "Dibujo",
-    "contador": "{n} de {total} diferencias",
-    "progresoEscena": "Escena {n} de {total}",
-    "siguienteEscena": "→",
-    "siguienteEscenaAria": "Siguiente escena",
-    "verResultado": "👀 Resultado",
-    "escenaCocina": "La cocina",
-    "escenaParque": "El parque",
-    "escenaDormitorio": "El dormitorio",
-    "rondaCompletadaTitulo": "¡Ronda completada!",
-    "resumenFinal": "Has encontrado {n} diferencias. Ahora tienes {total} estrellas."
+    "ariaDrawing": "Dibujo",
+    "counter": "{n} de {total} diferencias",
+    "progressScene": "Escena {n} de {total}",
+    "nextScene": "→",
+    "nextSceneAria": "Siguiente escena",
+    "seeResult": "👀 Resultado",
+    "sceneCocina": "La cocina",
+    "sceneParque": "El parque",
+    "sceneDormitorio": "El dormitorio",
+    "roundCompletadaTitle": "¡Ronda completada!",
+    "summaryFinal": "Has encontrado {n} diferencias. Ahora tienes {total} estrellas."
   ,
-  "transferencia": "Esto te ayuda a fijarte en los detalles cuando ordenas tu cuarto."
+  "transfer": "Esto te ayuda a fijarte en los detalles cuando ordenas tu cuarto."
 }, 'es');
 })();

@@ -15,7 +15,7 @@
     "roundsCount": "rondas",
     "wordsCount": "palabras",
     "part": "Parte",
-    "noRondasForTier": "No hay rondas para este nivel en este bloque. Prueba otro nivel.",
+    "noRoundsForTier": "No hay rondas para este nivel en este bloque. Prueba otro nivel.",
     "done": "✔ Hecha",
     "definitionLabel": "Significa:",
     "exampleLabel": "Por ejemplo:",
@@ -31,6 +31,6 @@
     "matchRight": "✅ ¡Muy bien! Esa pareja es correcta.",
     "chooseAnotherBlock": "Elegir otro bloque",
     "finalSummary": "Has ganado {n} estrellas en esta ronda. Ahora tienes {total} estrellas en total.",
-    "transferencia": "Ahora recordarás mejor las palabras por temas. Te servirá para hablar de cocina, ropa, familia y otros temas del día a día."
+    "transfer": "Ahora recordarás mejor las palabras por temas. Te servirá para hablar de cocina, ropa, familia y otros temas del día a día."
   }, 'es');
 })();

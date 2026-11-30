@@ -49,21 +49,21 @@
 
   window.DATA = {
     es: {
-      porRonda: 3,
-      colores: { R: 'rojo', B: 'azul', Y: 'amarillo' },
-      niveles: [
-        { id: 1, name: 'Nivel 1', descripcion: '4 bloques', modelos: MODELOS_1 },
-        { id: 2, name: 'Nivel 2', descripcion: '6 bloques', modelos: MODELOS_2 },
-        { id: 3, name: 'Nivel 3', descripcion: '8 bloques', modelos: MODELOS_3 }
+      porRound: 3,
+      colors: { R: 'rojo', B: 'azul', Y: 'amarillo' },
+      levels: [
+        { id: 1, name: 'Nivel 1', description: '4 bloques', modelos: MODELOS_1 },
+        { id: 2, name: 'Nivel 2', description: '6 bloques', modelos: MODELOS_2 },
+        { id: 3, name: 'Nivel 3', description: '8 bloques', modelos: MODELOS_3 }
       ]
     },
     en: {
-      porRonda: 3,
-      colores: { R: 'red', B: 'blue', Y: 'yellow' },
-      niveles: [
-        { id: 1, name: 'Level 1', descripcion: '4 blocks', modelos: MODELOS_1 },
-        { id: 2, name: 'Level 2', descripcion: '6 blocks', modelos: MODELOS_2 },
-        { id: 3, name: 'Level 3', descripcion: '8 blocks', modelos: MODELOS_3 }
+      porRound: 3,
+      colors: { R: 'red', B: 'blue', Y: 'yellow' },
+      levels: [
+        { id: 1, name: 'Level 1', description: '4 blocks', modelos: MODELOS_1 },
+        { id: 2, name: 'Level 2', description: '6 blocks', modelos: MODELOS_2 },
+        { id: 3, name: 'Level 3', description: '8 blocks', modelos: MODELOS_3 }
       ]
     }
   };

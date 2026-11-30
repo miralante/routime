@@ -25,21 +25,21 @@
 
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" data-i18n="instruccion">Lee la situación y elige la respuesta correcta.</p>
+        <p class="instruction-text" data-i18n="instruction">Lee la situación y elige la respuesta correcta.</p>
       </div>
       <button type="button" class="btn btn-primary" id="btnPlay">
-        <span data-i18n="btnJugar">Jugar!</span>
+        <span data-i18n="btnPlay">Jugar!</span>
       </button>
     </section>
 
-    <section id="pantallaIntro" class="hidden stack-list centered intro-screen" aria-live="polite">
-      <h2 class="intro-title" data-i18n="introTitulo">Antes de empezar, ¿sabes distinguirlos?</h2>
+    <section id="screenIntro" class="hidden stack-list centered intro-screen" aria-live="polite">
+      <h2 class="intro-title" data-i18n="introTitle">Antes de empezar, ¿sabes distinguirlos?</h2>
       <div class="card-tiles-intro">
         <div class="card-tile-intro">
           <span class="card-tile-pictogram" aria-hidden="true">🫂</span>
           <div>
-            <h3 data-i18n="labelAmigo">Amigo</h3>
-            <p data-i18n="introAmigo">Un amigo es alguien que te importa mucho. Confías en esa persona y compartes cosas importantes contigo. Es alguien con quien pasas tiempo también fuera del colegio.</p>
+            <h3 data-i18n="labelFriend">Amigo</h3>
+            <p data-i18n="introFriend">Un amigo es alguien que te importa mucho. Confías en esa persona y compartes cosas importantes contigo. Es alguien con quien pasas tiempo también fuera del colegio.</p>
           </div>
         </div>
         <div class="card-tile-intro">
@@ -57,7 +57,7 @@
           </div>
         </div>
       </div>
-      <button type="button" class="btn" id="btnContinuarIntro" data-i18n="btnContinuarIntro">¡Entendido, jugar!</button>
+      <button type="button" class="btn" id="btnContinueIntro" data-i18n="btnContinueIntro">¡Entendido, jugar!</button>
     </section>
 
     <section id="gameScreen" class="hidden stack-list centered">
@@ -68,8 +68,8 @@
         <span class="difficulty" id="level"></span>
       </div>
       <div class="card centered stack">
-        <span id="situacionPicto" class="pictogram-situation"></span>
-        <p id="situacionTexto" class="situation-text"></p>
+        <span id="situationPicto" class="pictogram-situation"></span>
+        <p id="situationText" class="situation-text"></p>
       </div>
       <div class="options stack" id="options"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>

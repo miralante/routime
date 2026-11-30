@@ -7,12 +7,12 @@
   var TOOL_ID = 'situaciones';
   var $ = App.utils.$;
   var menuScreen = $('#menuScreen');
-  var menuLevels = $('#menuNiveles');
+  var menuLevels = $('#menuLevels');
   var gameScreen = $('#gameScreen');
   var endScreen = $('#endScreen');
   var levelEl = $('#level');
-  var situationIcon = $('#situacionPicto');
-  var situationText = $('#situacionTexto');
+  var situationIcon = $('#situationPicto');
+  var situationText = $('#situationText');
   var optionsEl = $('#options');
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
@@ -61,17 +61,17 @@
   // Menú: una sección por nivel, con una tarjeta por subactividad.
   function renderMenu() {
     menuLevels.innerHTML = '';
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       var block = document.createElement('div');
       block.className = 'level-block';
 
       var heading = document.createElement('h2');
-      heading.textContent = level.name + ' · ' + level.descripcion;
+      heading.textContent = level.name + ' · ' + level.description;
       block.appendChild(heading);
 
       var grid = document.createElement('div');
       grid.className = 'cards-grid';
-      Object.keys(level.grupos).forEach(function (group) {
+      Object.keys(level.groups).forEach(function (group) {
         var entries = itemsOf(level, group);
         var done = progress.completed[keyOf(level, group)] || 0;
 
@@ -86,11 +86,11 @@
 
         var name = document.createElement('span');
         name.className = 'name';
-        name.textContent = level.grupos[group];
+        name.textContent = level.groups[group];
 
         var detalle = document.createElement('span');
         detalle.className = 'detail';
-        detalle.textContent = App.i18n.t('numSituaciones').replace('{n}', entries.length);
+        detalle.textContent = App.i18n.t('numSituations').replace('{n}', entries.length);
 
         var marca = document.createElement('span');
         marca.className = 'brand';
@@ -136,9 +136,9 @@
     var item = entry.item;
     solved = false;
     attempts = 0;
-    levelEl.textContent = entry.level.name + ' · ' + entry.level.descripcion + ' · ' + entry.level.grupos[item.grupo];
+    levelEl.textContent = entry.level.name + ' · ' + entry.level.description + ' · ' + entry.level.groups[item.grupo];
     situationIcon.textContent = item.picto;
-    situationText.textContent = item.situacion;
+    situationText.textContent = item.situation;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     explanationWrap.classList.add('hidden');
@@ -162,8 +162,8 @@
 
   function showExplanation(correct, item) {
     explanationEl.textContent = correct
-      ? App.i18n.t('explicacionCorrecta')
-      : App.i18n.t('explicacionIncorrectaA') + item.options[item.correcta] + '.';
+      ? App.i18n.t('explanationCorrect')
+      : App.i18n.t('explanationIncorrectaA') + item.options[item.correcta] + '.';
     explanationWrap.classList.remove('hidden');
   }
 
@@ -175,11 +175,11 @@
       button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage(feedbackEl);
-      explanationEl.textContent = App.i18n.t('pista') + ' "' + item.situacion + '"';
+      explanationEl.textContent = App.i18n.t('hint') + ' "' + item.situation + '"';
       explanationWrap.classList.remove('hidden');
       App.feedback.lockUntilAck(optionsEl.querySelectorAll('.btn-option'), explanationWrap, function () {
         if (answerAfterHint) {
-          explanationEl.textContent = App.i18n.t('explicacionIncorrectaA') + item.options[item.correcta] + '.';
+          explanationEl.textContent = App.i18n.t('explanationIncorrectaA') + item.options[item.correcta] + '.';
           explanationWrap.classList.remove('hidden');
         }
       });
@@ -218,7 +218,7 @@
   }
 
   btnNext.addEventListener('click', next);
-  $('#btnMenuJuego').addEventListener('click', showMenu);
+  $('#btnMenuGame').addEventListener('click', showMenu);
   $('#btnMenuFin').addEventListener('click', showMenu);
   $('#repeatBtn').addEventListener('click', function () { startGame(current.level, current.grupo); });
 

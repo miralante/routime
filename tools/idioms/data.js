@@ -22,7 +22,7 @@ const DATA = {
         "Dormir tarde trae mala suerte"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Dios elige a unos por encima de otros? Piensa en lo que hace quien se levanta pronto.",
         "¿Dormir tarde trae mala suerte? Piensa en lo que gana quien madruga."
@@ -36,7 +36,7 @@ const DATA = {
         "Hay que dormir más para que amanezca antes"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Puede el esfuerzo mover el sol? Piensa en lo que el dicho dice de madrugar.",
         "",
         "¿Dormir más adelanta el amanecer? Fíjate en la palabra 'mucho' del dicho."
@@ -50,7 +50,7 @@ const DATA = {
         "Es mejor ser modesto que presumir"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Los ambiciosos nunca se conforman? Piensa en qué pasa cuando alguien quiere abarcarlo todo.",
         "¿Presumir es malo? Piensa en lo que pasa con quien intenta muchas cosas a la vez."
@@ -64,7 +64,7 @@ const DATA = {
         "Los animales de granja tienen santos protectores"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Los cerdos celebran San Martín? Piensa en qué significa 'San Martín' en el dicho.",
         "",
         "¿Tienen santos los animales? Piensa en lo que se dice de quien hace algo malo."
@@ -78,7 +78,7 @@ const DATA = {
         "Más vale lo seguro que lo que aún no tienes"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Hay que cazar muchos pájaros? Piensa en qué significa 'en mano' en el dicho.",
         "¿Los pájaros de la mano son más bonitos? Piensa en lo seguro frente a lo que no se tiene.",
         ""
@@ -92,7 +92,7 @@ const DATA = {
         "Las nueces hacen mucho ruido al caer"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Hay que cascar nueces con ruido? Piensa en lo que el dicho dice del resultado.",
         "¿Las nueces hacen ruido al caer? Piensa en lo que se compara: ruido frente a algo pequeño."
@@ -106,7 +106,7 @@ const DATA = {
         "Las moscas no quieren entrar en casa"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Hay que comer con la boca cerrada? Piensa en lo que quiere decir el dicho, no en la mesa.",
         "",
         "¿Las moscas evitan las casas? Piensa en lo que puede pasar cuando alguien habla de más."
@@ -120,7 +120,7 @@ const DATA = {
         "Hay que nadar contra la corriente"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Los camarones duermen en el agua? Piensa en lo que le pasa a quien se distrae.",
         "¿Hay que nadar contra la corriente? Piensa en lo que pasa a quien se duerme."
@@ -134,7 +134,7 @@ const DATA = {
         "Las personas se conocen por sus amistades"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Todas las personas son iguales? Piensa en lo que dice el dicho sobre los amigos.",
         "¿Es mejor andar solo? Piensa en quién acompaña a alguien.",
         ""
@@ -148,7 +148,7 @@ const DATA = {
         "Llegar tarde siempre es lo mejor"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿La puntualidad es lo más importante? Piensa en lo que dice el dicho sobre llegar tarde.",
         "",
         "¿Llegar tarde siempre es lo mejor? Piensa en lo que se gana al hacer algo, aunque sea tarde."
@@ -162,7 +162,7 @@ const DATA = {
         "De un problema puede salir algo bueno"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Los problemas siempre traen algo malo? Piensa en la palabra 'bien' del dicho.",
         "¿Hay que evitar todos los problemas? Piensa en lo que se gana después de un mal momento.",
         ""
@@ -176,7 +176,7 @@ const DATA = {
         "Los pescadores prefieren el río sucio"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Hay que pescar con cuidado? Piensa en lo que pasa cuando el agua se mueve.",
         "",
         "¿Prefieren los pescadores el río sucio? Piensa en quién se aprovecha de un desorden."
@@ -190,7 +190,7 @@ const DATA = {
         "Solo se equivocan los que hablan en público"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Tener boca da más hambre? Piensa en lo que dice la palabra 'boca' en el dicho.",
         "¿Solo se equivocan en público? Piensa en quién puede equivocarse."
@@ -204,7 +204,7 @@ const DATA = {
         "Es mejor no ganar que arriesgar"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Hay que apostar siempre todo? Piensa en lo que dice el dicho sobre el riesgo.",
         "¿Es mejor no ganar? Piensa en quién se queda sin ganar."
@@ -218,7 +218,7 @@ const DATA = {
         "Quien entiende bien no necesita muchas explicaciones"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Hablar poco es señal de inteligencia? Piensa en lo que hace falta para entender algo.",
         "¿Hay que hablar mucho? Piensa en lo que dice el dicho sobre entender.",
         ""
@@ -232,7 +232,7 @@ const DATA = {
         "El corazón siente lo que los ojos ven"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Hay que cerrar los ojos al dolor? Piensa en lo que dice el dicho sobre el corazón.",
         "",
         "¿Sentimos solo lo que vemos? Piensa en lo que el dicho dice que no se siente."
@@ -246,7 +246,7 @@ const DATA = {
         "Hay que hablar mucho para hacer algo"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Lo que se dice siempre se hace? Piensa en la distancia que hay entre dos cosas.",
         "¿Hay que hablar mucho para actuar? Piensa en lo que separa el dicho del hecho."
@@ -260,7 +260,7 @@ const DATA = {
         "No se debe criticar lo que nos regalan"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Hay que revisar los dientes? Piensa en lo que se hace con un regalo.",
         "¿Los regalos tienen precio? Piensa en lo que pasa con un caballo que te regalan.",
         ""
@@ -274,7 +274,7 @@ const DATA = {
         "Los diablos no envejecen"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿El diablo es viejo? Piensa en la palabra 'viejo' del dicho.",
         "",
         "¿Envejecen los diablos? Piensa en lo que el dicho dice de la experiencia."
@@ -288,7 +288,7 @@ const DATA = {
         "La gente siempre se ríe de los demás"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Hay que tener calor para reír? Piensa en lo que el dicho dice de los demás.",
         "¿Se ríe siempre la gente de los demás? Piensa en qué actitud expresa el dicho."
@@ -302,7 +302,7 @@ const DATA = {
         "La apariencia no dice quién es una persona"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Los monjes visten igual siempre? Piensa en qué significa 'hábito'.",
         "¿Un hábito dice quién eres? Piensa en la palabra 'hábito' como ropa.",
         ""
@@ -316,7 +316,7 @@ const DATA = {
         "Los toros tienen cuernos muy grandes"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Hay que evitar los toros? Piensa en lo que el dicho recomienda hacer.",
         "",
         "¿Tienen cuernos grandes los toros? Piensa en el significado del dicho, no en el animal."
@@ -330,7 +330,7 @@ const DATA = {
         "Dar siempre cuesta mucho"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Hay que dar dos veces lo mismo? Piensa en la palabra 'pronto' del dicho.",
         "¿Dar cuesta siempre mucho? Piensa en lo que se gana al ayudar a tiempo."
@@ -344,7 +344,7 @@ const DATA = {
         "Las mañas son malas"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿La fuerza siempre basta? Piensa en lo que significa 'maña' en el dicho.",
         "",
         "¿Las mañas son siempre malas? Piensa en qué quiere decir la palabra 'maña' aquí."
@@ -358,7 +358,7 @@ const DATA = {
         "El pan y el vino son lo mismo"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Hay que comer pan con vino? Piensa en lo que el dicho dice sobre las palabras.",
         "¿Son lo mismo el pan y el vino? Piensa en lo que el dicho distingue."
@@ -372,7 +372,7 @@ const DATA = {
         "Ir al dentista cada año"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Hay que mirar con atención? Piensa en lo que el dicho habla de devolver.",
         "¿Es un consejo sobre el dentista? Piensa en lo que devuelve el dicho."
@@ -386,7 +386,7 @@ const DATA = {
         "El agua de los ríos siempre suena"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Es lo que dice el dicho? Piensa en lo que se oye antes de confirmar algo.",
         "",
         "¿El agua suena siempre? Piensa en el sentido de 'suena' en el dicho."
@@ -400,7 +400,7 @@ const DATA = {
         "Hay que curarse antes de enfermar"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Curar es más barato? Piensa en lo que vale evitar algo antes de que pase.",
         "¿Hay que curarse antes de enfermar? Piensa en lo que se gana si el problema no llega."
@@ -414,7 +414,7 @@ const DATA = {
         "Hay que hablar de los reyes con respeto"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Los reyes entran siempre por la puerta? Piensa en lo que pasa cuando hablas de alguien.",
         "",
         "¿Hay que hablar con respeto de los reyes? Piensa en qué pasa justo cuando se nombra a alguien."
@@ -428,7 +428,7 @@ const DATA = {
         "Lo inesperado aparece cuando menos lo esperas"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Las liebres saltan en el campo? Piensa en lo que el dicho dice de la sorpresa.",
         "¿Hay que pensar mucho antes de actuar? Piensa en cuándo aparece la liebre.",
         ""
@@ -442,7 +442,7 @@ const DATA = {
         "Tener mucho dinero"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Es viajar en avión? Piensa en quien mira al cielo sin ver lo que tiene delante.",
         "",
         "¿Es tener dinero? Piensa en lo que hace alguien que está distraído."
@@ -456,7 +456,7 @@ const DATA = {
         "Tener muy mala suerte"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Es escribir con la izquierda? Piensa en lo que se necesita para tratar bien a la gente.",
         "",
         "¿Es mala suerte? Piensa en lo que se usa al tratar con personas."
@@ -470,7 +470,7 @@ const DATA = {
         "Hacer daño a alguien"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Es clavar con un martillo? Piensa en lo que se acierta al decir algo.",
         "",
         "¿Es hacer daño? Piensa en lo que pasa cuando la respuesta es exacta."
@@ -484,7 +484,7 @@ const DATA = {
         "Cambiar de casa cada año"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Es abrir las ventanas? Piensa en lo que se gasta sin medida.",
         "¿Es cambiar de casa? Piensa en el dinero que se gasta sin control."
@@ -498,7 +498,7 @@ const DATA = {
         "Llorar con el corazón en la mano"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Es cocinar? Piensa en lo que hay que reunir para algo que cuesta.",
         "",
         "¿Es llorar? Piensa en lo que se hace cuando algo da miedo o asco."
@@ -512,7 +512,7 @@ const DATA = {
         "Los árboles dan buena sombra siempre"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Es sentarse a la sombra? Piensa en quién recibe la protección.",
         "¿Dan siempre buena sombra los árboles? Piensa en lo que se arrima."
@@ -526,7 +526,7 @@ const DATA = {
         "Los cuervos son muy listos"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Es peligroso criar animales? Piensa en quién te paga con daño lo que haces por él.",
         "",
         "¿Son listos los cuervos? Piensa en lo que hace el ingrato."
@@ -540,7 +540,7 @@ const DATA = {
         "Hay que tener suerte para ser feliz"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿La suerte siempre llega tarde? Piensa en lo que el dicho dice de lo bueno.",
         "¿Hay que tener suerte para ser feliz? Piensa en la palabra 'dicha'."
@@ -554,7 +554,7 @@ const DATA = {
         "Hay que tener cuidado con los perros"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Son peligrosos los perros que ladran? Piensa en lo que dice el dicho del que ladra.",
         "",
         "¿Hay que tener cuidado con los perros? Piensa en lo que hace quien ladra mucho."
@@ -568,7 +568,7 @@ const DATA = {
         "Las habas son comida de todos los lugares"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Se cocinan habas en todas las cocinas? Piensa en lo que el dicho quiere decir de los problemas.",
         "",
         "¿Son las habas comida de todos los sitios? Piensa en lo que se repite en todas partes."
@@ -584,7 +584,7 @@ const DATA = {
         "Leave a place quickly"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Do people hurt themselves on purpose? Think about what the phrase wishes someone before a show.",
         "Is it about leaving quickly? Think about how a performer is encouraged."
@@ -598,7 +598,7 @@ const DATA = {
         "A party with lots of food"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it a dessert? Think about what the phrase describes, not food.",
         "",
         "Is it about a party? Think about how the task feels."
@@ -612,7 +612,7 @@ const DATA = {
         "Feeling a bit ill"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is someone outside in the rain? Think about how the person feels.",
         "Is someone happy? Think about the word 'under'.",
         ""
@@ -626,7 +626,7 @@ const DATA = {
         "Cook beans for dinner"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about the kitchen? Think about what gets revealed when it 'spills'.",
         "Is it about cooking? Think about what a secret does when it comes out."
@@ -640,7 +640,7 @@ const DATA = {
         "A sky that is blue at night"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Does it happen every night? Think about the word 'once'.",
         "",
         "Is it about the sky? Think about how often a blue moon really happens."
@@ -654,7 +654,7 @@ const DATA = {
         "Start a fight"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about hitting someone? Think about what 'sack' means here.",
         "Is it a fight? Think about how someone feels at the end of the day."
@@ -668,7 +668,7 @@ const DATA = {
         "Be very expensive"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Does it mean an injury? Think about what the phrase is about.",
         "Is it easy to lift? Think about the word 'cost'.",
         ""
@@ -682,7 +682,7 @@ const DATA = {
         "Say the day is ugly"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about planning? Think about what happens after the work is done.",
         "Is it about the weather? Think about what 'call' means here."
@@ -696,7 +696,7 @@ const DATA = {
         "You play tennis well"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Did you drop the ball? Think about who has to act now.",
         "",
         "Do you play tennis? Think about a decision, not a game."
@@ -710,7 +710,7 @@ const DATA = {
         "Avoid talking directly about something"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about hunting? Think about how someone talks in a conversation.",
         "Is it about a garden? Think about how someone talks when they are nervous.",
         ""
@@ -724,7 +724,7 @@ const DATA = {
         "Get hurt by a gun"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about eating? Think about how someone faces a hard task.",
         "Is it about a weapon? Think about what the phrase encourages."
@@ -738,7 +738,7 @@ const DATA = {
         "Build a new road"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Does it mean a car crash? Think about what a traveller does.",
         "",
         "Is it about building? Think about the idea of setting off."
@@ -752,7 +752,7 @@ const DATA = {
         "Tease someone as a joke"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about sport? Think about what a friend does when joking.",
         "Is it about helping? Think about how the joke is meant.",
         ""
@@ -766,7 +766,7 @@ const DATA = {
         "Throw stones at two people"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about animals? Think about what the phrase says about doing things efficiently.",
         "Is it about violence? Think about what the phrase praises."
@@ -780,7 +780,7 @@ const DATA = {
         "Go skating on a frozen lake"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about cold drinks? Think about what makes people feel awkward.",
         "",
         "Is it about skating? Think about what happens at the start of a meeting."
@@ -794,7 +794,7 @@ const DATA = {
         "Become too scared to do something you planned"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about socks and winter? Think about how someone feels before doing something big.",
         "Is it about happiness? Think about the word 'cold'.",
         ""
@@ -808,7 +808,7 @@ const DATA = {
         "The best part of a story"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about drinking? Think about what makes someone finally give up.",
         "Is it a story? Think about the word 'last' in the phrase."
@@ -822,7 +822,7 @@ const DATA = {
         "Win a race"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about jumping? Think about what happens when someone starts before the signal.",
         "",
         "Is it about winning? Think about the race and the timing."
@@ -836,7 +836,7 @@ const DATA = {
         "Work or study late at night"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about cooking? Think about what 'burn' means for a person.",
         "Is it about sleep? Think about the time the phrase mentions.",
         ""
@@ -850,7 +850,7 @@ const DATA = {
         "Very hot and tired"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about a bath? Think about how the person feels in the situation.",
         "Is it about tiredness? Think about the situation, not the temperature."
@@ -864,7 +864,7 @@ const DATA = {
         "Chew your food slowly"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about a big meal? Think about what the phrase warns about.",
         "",
         "Is it about slow eating? Think about what happens when you have too many tasks."
@@ -878,7 +878,7 @@ const DATA = {
         "Looking in the wrong place or asking the wrong person"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about dogs? Think about what the phrase means for someone who is searching.",
         "Is it about forests? Think about the mistake someone makes.",
         ""
@@ -892,7 +892,7 @@ const DATA = {
         "Climb a fence to see better"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about a chair? Think about someone who avoids deciding.",
         "Is it about climbing? Think about the choice the phrase describes."
@@ -906,7 +906,7 @@ const DATA = {
         "Speak with a loud voice"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about someone very bad? Think about the joke in the phrase.",
         "",
         "Is it about volume? Think about what happens right after the talk."
@@ -920,7 +920,7 @@ const DATA = {
         "Hurt someone by accident"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about carpentry? Think about what a precise answer does.",
         "Is it about hurting someone? Think about what it means to be right."
@@ -934,7 +934,7 @@ const DATA = {
         "Feed the dog before bed"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about putting a dog to sleep? Think about what 'let lie' means.",
         "",
         "Is it about feeding a dog? Think about the calm the phrase protects."
@@ -948,7 +948,7 @@ const DATA = {
         "Start studying seriously"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about throwing books? Think about what 'hit' means when studying.",
         "Reading in a library is only part of it. Think about the effort the phrase means.",
         ""
@@ -962,7 +962,7 @@ const DATA = {
         "Be proud of your achievements"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about carrying something? Think about the feeling the phrase describes.",
         "Is it about pride? Think about how a grudge feels."
@@ -976,7 +976,7 @@ const DATA = {
         "Sold only in shops that use dimes"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it expensive? Think about the word 'dime', which is a small coin.",
         "",
         "Is it about shops and coins? Think about what 'a dozen' means."
@@ -990,7 +990,7 @@ const DATA = {
         "Get straight to the main point"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about running? Think about a conversation that skips the details.",
         "Is it about cars? Think about how the phrase moves forward.",
         ""
@@ -1004,7 +1004,7 @@ const DATA = {
         "Hidden in a drawer"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about the floor? Think about where money is passed in secret.",
         "Is it about a drawer? Think about what is hidden but not against the law."
@@ -1018,7 +1018,7 @@ const DATA = {
         "Be hungry all day"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about eating with your hands? Think about who helps you.",
         "",
         "Is it about hunger? Think about how someone repays help."
@@ -1032,7 +1032,7 @@ const DATA = {
         "Be afraid of storms"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about pets? Think about the image of the phrase, not real animals.",
         "Is it about fear? Think about how much water falls."
@@ -1046,7 +1046,7 @@ const DATA = {
         "After a bad experience you become more careful"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Are dogs dangerous? Think about the person, not the dog.",
         "Is it about bites? Think about the word 'shy'.",
         ""
@@ -1060,7 +1060,7 @@ const DATA = {
         "Travel by car every day"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about a long walk? Think about the effort the phrase praises.",
         "",
         "Is it about travelling? Think about what the word 'extra' adds."
@@ -1074,7 +1074,7 @@ const DATA = {
         "Pay for medicine"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about the nose? Think about how much money it costs.",
         "Is it about medicine? Think about what the phrase means: paying a lot."
@@ -1088,7 +1088,7 @@ const DATA = {
         "Suspect that something is wrong"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it about a rat at home? Think about the word 'smell'.",
         "Is it about a bad smell? Think about what the phrase describes: a feeling.",
         ""
@@ -1102,7 +1102,7 @@ const DATA = {
         "Eat too much food"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about an injury? Think about what the phrase says about talking.",
         "",
         "Is it about food? Think about speaking openly."
@@ -1116,7 +1116,7 @@ const DATA = {
         "Be very tired"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is it about being high up? Think about the feeling of being happy.",
         "Is it about tiredness? Think about the joy in the phrase."
@@ -1130,7 +1130,7 @@ const DATA = {
         "Talk quietly to yourself"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is it about reading minds? Think about who is speaking.",
         "",
         "Is it about talking quietly? Think about the word 'mind'."

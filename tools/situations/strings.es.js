@@ -1,12 +1,12 @@
 /* Routime - Situations strings ES */
 App.i18n.register({
   "title": "Situaciones",
-  "instruccion": "Elige una subactividad para practicar.",
-  "numSituaciones": "{n} situaciones",
+  "instruction": "Elige una subactividad para practicar.",
+  "numSituations": "{n} situaciones",
   "btnMenu": "Volver al menú",
-  "explicacionCorrecta": "✅ Muy bien. Esa es la respuesta más adecuada.",
-  "explicacionIncorrectaA": "La respuesta más adecuada es: ",
-  "pista": "🤔 Lee la situación otra vez y piensa qué puedes hacer.",
+  "explanationCorrect": "✅ Muy bien. Esa es la respuesta más adecuada.",
+  "explanationIncorrectaA": "La respuesta más adecuada es: ",
+  "hint": "🤔 Lee la situación otra vez y piensa qué puedes hacer.",
   "roundComplete": "¡Ronda completada!",
   "roundSummary": "Has acertado {hits} de {total} situaciones.",
 }, 'es');

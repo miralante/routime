@@ -15,13 +15,13 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 8,
+    porRound: 8,
     niveles: [
       {
         id: 1,
-        nombre: 'Nivel 1',
-        descripcion: 'Una cosa muy clara',
-        estrellas: 1,
+        name: 'Nivel 1',
+        description: 'Una cosa muy clara',
+        stars: 1,
         items: [
           { text: 'Vas a lavarte los dientes.', options: ['Cepillo y pasta de dientes', 'El móvil', 'Un libro'], correct: 0 },
           { text: 'Vas a hacer los deberes de mates.', options: ['Cuaderno y lápiz', 'El bañador', 'Un paraguas'], correct: 0 },
@@ -41,9 +41,9 @@ const DATA = {
       },
       {
         id: 2,
-        nombre: 'Nivel 2',
-        descripcion: 'Hay que pensar un poco más',
-        estrellas: 2,
+        name: 'Nivel 2',
+        description: 'Hay que pensar un poco más',
+        stars: 2,
         items: [
           { text: 'Vas a hacer una tarta de cumpleaños.', options: ['Harina, huevos y azúcar', 'Un balón', 'Un paraguas'], correct: 0 },
           { text: 'Vas a acampar en el jardín por la noche.', options: ['Una linterna', 'Gafas de sol', 'Un abanico'], correct: 0 },
@@ -62,13 +62,13 @@ const DATA = {
     ]
   },
   en: {
-    porRonda: 8,
+    porRound: 8,
     niveles: [
       {
         id: 1,
-        nombre: 'Level 1',
-        descripcion: 'One very clear thing',
-        estrellas: 1,
+        name: 'Level 1',
+        description: 'One very clear thing',
+        stars: 1,
         items: [
           { text: 'You are going to brush your teeth.', options: ['A toothbrush and toothpaste', 'A phone', 'A book'], correct: 0 },
           { text: 'You are going to do your maths homework.', options: ['A notebook and a pencil', 'Swimming trunks', 'An umbrella'], correct: 0 },
@@ -88,9 +88,9 @@ const DATA = {
       },
       {
         id: 2,
-        nombre: 'Level 2',
-        descripcion: 'You have to think a bit more',
-        estrellas: 2,
+        name: 'Level 2',
+        description: 'You have to think a bit more',
+        stars: 2,
         items: [
           { text: 'You are going to make a birthday cake.', options: ['Flour, eggs and sugar', 'A ball', 'An umbrella'], correct: 0 },
           { text: 'You are going to camp in the garden at night.', options: ['A torch', 'Sunglasses', 'A fan'], correct: 0 },

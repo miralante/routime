@@ -8,13 +8,13 @@
 
   App.i18n.register({
     "title": "🎭 Jokes",
-    "instruccion": "Read the joke. Then choose why it is funny.",
-    "pregunta": "Why is it funny?",
-    "resumenFinal": "You won {n} stars. You now have {total} stars.",
-    "explicacionCorrecta": "✅ Correct! That is why it is funny.",
-    "explicacionIncorrectaA": "❌ That is not the reason. The reason is: ",
-    "explicacionIncorrectaB": "",
-    "pista": "🤔 Try again. Read the joke again: ",
-  "transferencia": "This will help you understand jokes better with family, friends or on TV, and enjoy the laugh more.",
+    "instruction": "Read the joke. Then choose why it is funny.",
+    "question": "Why is it funny?",
+    "summaryFinal": "You won {n} stars. You now have {total} stars.",
+    "explanationCorrect": "✅ Correct! That is why it is funny.",
+    "explanationIncorrectaA": "❌ That is not the reason. The reason is: ",
+    "explanationIncorrectaB": "",
+    "hint": "🤔 Try again. Read the joke again: ",
+  "transfer": "This will help you understand jokes better with family, friends or on TV, and enjoy the laugh more.",
   }, 'en');
 })();

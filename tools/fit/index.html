@@ -24,10 +24,10 @@
 
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" data-i18n="instruccion">Pulsa Jugar para empezar.</p>
+        <p class="instruction-text" data-i18n="instruction">Pulsa Jugar para empezar.</p>
       </div>
       <button type="button" class="btn btn-primary" id="btnPlay">
-        <span data-i18n="btnJugar">Jugar!</span>
+        <span data-i18n="btnPlay">Jugar!</span>
       </button>
     </section>
 
@@ -41,12 +41,12 @@
       <div class="row centered-row">
         <p class="status" id="status" aria-live="polite"></p>
       </div>
-      <div class="board-pieces" id="tablero" aria-label="Tablero de las piezas"></div>
+      <div class="board-pieces" id="board" aria-label="Tablero de las piezas"></div>
       <div class="remote">
-        <button type="button" class="btn btn-control" id="btnIzquierda">&#11013;</button>
+        <button type="button" class="btn btn-control" id="btnLeft">&#11013;</button>
         <button type="button" class="btn btn-control" id="btnGirar">&#128260;</button>
         <button type="button" class="btn btn-control" id="btnMoveDown">&#11014;</button>
-        <button type="button" class="btn btn-control" id="btnDerecha">&#10145;</button>
+        <button type="button" class="btn btn-control" id="btnRight">&#10145;</button>
       </div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
       <div class="row explanation-box hidden" id="explanationWrap">

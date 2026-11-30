@@ -12,7 +12,7 @@
   'use strict';
 
   var $ = App.utils.$;
-  var textEl = $('#textoPregunta');
+  var textEl = $('#textQuestion');
   var optionsEl = $('#options');
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
@@ -24,13 +24,13 @@
       game: '#gameScreen',
       end: '#endScreen',
       feedback: '#feedback',
-      explanationWrap: '#explicacionWrap',
-      explanation: '#explicacion',
+      explanationWrap: '#explanationWrap',
+      explanation: '#explanation',
       btnNext: '#btnNext',
       progressFill: '#progressFill',
       progressText: '#progressText',
       stars: '#stars',
-      summary: '#resumenFinal',
+      summary: '#summaryFinal',
       btnRepeat: '#btnRepeat'
     },
     items: function () {
@@ -51,10 +51,10 @@
           /* The hint is the chosen option's own; the explanation names the right meaning. */
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: '🤔 ' + item.pistas[op.index],
+            hint: '🤔 ' + item.hints[op.index],
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.options[item.correct] + App.i18n.t('explicacionIncorrectaB') + '.'
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + App.i18n.t('explanationIncorrectaB') + '.'
           });
         });
         optionsEl.appendChild(btn);
@@ -63,11 +63,11 @@
       return buttons;
     },
     summary: function (hits, stars) {
-      return App.i18n.t('resumenFinal').replace('{n}', hits).replace('{total}', stars);
+      return App.i18n.t('summaryFinal').replace('{n}', hits).replace('{total}', stars);
     },
     onEnd: function () {
-      var transferEl = $('#transferencia');
-      if (transferEl) transferEl.textContent = App.i18n.t('transferencia');
+      var transferEl = $('#transfer');
+      if (transferEl) transferEl.textContent = App.i18n.t('transfer');
     }
   });
 })();

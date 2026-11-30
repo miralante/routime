@@ -20,7 +20,7 @@ const DATA = {
         "El café es peligroso porque tiene mucha cafeína"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Puede un café escaparse de la cafetera? Piensa en el nombre de la bebida.",
         "",
         "¿Solo importa la cafeína? Fíjate en cómo suena el nombre del café."
@@ -34,7 +34,7 @@ const DATA = {
         "Las abejas no pueden entrar en el gimnasio"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Hace la abeja ejercicio para producir miel? Piensa en el sonido que hace al volar.",
         "¿Está prohibido que entren abejas? Fíjate en la palabra que dice la abeja."
@@ -48,7 +48,7 @@ const DATA = {
         "Los libros se entristecen cuando nadie los lee"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿La historia es aburrida, o hay una palabra con dos sentidos? Mira la palabra 'pasado'.",
         "",
         "¿Los libros sienten algo cuando nadie los lee? Fíjate en la palabra 'pasado'."
@@ -62,7 +62,7 @@ const DATA = {
         "Juego con la forma: el 8 tiene una parte estrecha en el medio, como un cinturón"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Los números tienen modales? Piensa en lo que se dice de alguien bien vestido.",
         "¿Los ceros se ponen cinturón? Fíjate en la forma del cero, no en lo que lleva.",
         ""
@@ -76,7 +76,7 @@ const DATA = {
         "Los jardineros se enfadan con sus plantas"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Lo que más le gusta a un jardinero es plantar? Piensa en otra forma de usar 'plantado'.",
         "",
         "¿Se enfada el jardinero con sus plantas? Fíjate en la palabra 'plantado' de la frase."
@@ -90,7 +90,7 @@ const DATA = {
         "Juego con 'cambiar': el semáforo cambia de color, y suena a cambiarse de ropa"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Los semáforos llevan ropa? Piensa en lo que cambia un semáforo cuando funciona.",
         "¿Los coches miran a los semáforos? Piensa en la palabra 'cambiando'.",
         ""
@@ -104,7 +104,7 @@ const DATA = {
         "Los pacientes invisibles no pagan"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Un buen médico escucha bien? Piensa en lo que hace el médico al final.",
         "",
         "¿Pagar o no pagar cambia algo? Fíjate en lo que dice el médico."
@@ -118,7 +118,7 @@ const DATA = {
         "Las iguanas viven en el mismo sitio"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Solo se parecen? Piensa en cómo suena la palabra 'iguanas'.",
         "",
         "¿Dónde viven las iguanas? Piensa en el sonido de la palabra, no en el lugar."
@@ -132,7 +132,7 @@ const DATA = {
         "Los techos son muy altos"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Los techos hablan? Piensa en lo que se dice cuando alguien nos falta.",
         "",
         "¿Qué tiene de especial la altura? Escucha bien la frase: ¿suena igual a otra?"
@@ -146,7 +146,7 @@ const DATA = {
         "Las ensaladas se visten de rojo"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Tiene calor un tomate? Piensa en por qué se pone rojo una persona.",
         "",
         "¿Se visten de rojo las ensaladas? Piensa en lo que sentimos al ver algo que no esperamos."
@@ -160,7 +160,7 @@ const DATA = {
         "La cebra es la más vieja de la sabana"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Viven mucho las cebras? Piensa en qué significa 'antiguo' en la pregunta.",
         "",
         "¿Es la más vieja de la sabana? Fíjate en lo que dice la frase sobre los colores."
@@ -174,7 +174,7 @@ const DATA = {
         "Las fiestas son peligrosas para los peces"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Los peces son tímidos de verdad? Piensa en la palabra 'pescar' de la frase.",
         "",
         "¿Es peligrosa la fiesta? Fíjate en la palabra 'pescaran' y en lo que quiere decir."
@@ -188,7 +188,7 @@ const DATA = {
         "Los chistes son peligrosos para los huevos"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿A los huevos les gusta reír? Piensa en la palabra 'romper'.",
         "¿Son peligrosos los chistes? Fíjate en lo que puede romperse en la frase."
@@ -202,7 +202,7 @@ const DATA = {
         "Juego con 'Luz' (nombre y electricidad) y quedarse a oscuras"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Trabajan de noche los electricistas? Piensa en qué significa el nombre de la mujer.",
         "¿Le da calor una mujer? Fíjate en lo que es la palabra 'Luz'.",
         ""
@@ -216,7 +216,7 @@ const DATA = {
         "A los panaderos les gusta mucho el pan"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Tienen muchos amigos los panaderos? Piensa en otra forma de decir 'masa'.",
         "¿Les gusta el pan a los panaderos? Fíjate en la palabra 'masa'."
@@ -230,7 +230,7 @@ const DATA = {
         "Las impresoras hablan en voz alta"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Se enfadan las impresoras? Piensa en la palabra 'impresión'.",
         "",
         "¿Hablan en voz alta? Mira qué significa 'impresión' en la frase."
@@ -244,7 +244,7 @@ const DATA = {
         "Juego de palabras: 'dar frío' como incomodar, y el frío del hielo"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Son amigos el agua y el hielo? Piensa en qué pasa cuando el agua se congela.",
         "¿El hielo moja? Piensa en lo que hace el hielo cuando se derrite.",
         ""
@@ -258,7 +258,7 @@ const DATA = {
         "Los jaguares juegan al escondite"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Son rápidos los jaguares? Piensa en la palabra 'jaguar' de la frase.",
         "¿Juegan al escondite? Fíjate en la frase 'ya te pillo'."
@@ -272,7 +272,7 @@ const DATA = {
         "Juego de palabras: 'manzana' (fruta) y 'manzana' (calle de la ciudad)"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "¿Viven los gusanos en las manzanas? Piensa en por qué se lo dice el gusano.",
         "¿Son sociables los gusanos? Fíjate en la palabra 'manzana' y lo que puede significar.",
         ""
@@ -286,7 +286,7 @@ const DATA = {
         "Los ceros se llevan mal con los demás números"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Valen algo los ceros? Piensa en lo que vale un número cero.",
         "",
         "¿Se llevan mal los números? Fíjate en la palabra 'nada' de la respuesta."
@@ -300,7 +300,7 @@ const DATA = {
         "Los químicos usan ácidos para despedirse"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "¿Están siempre de mal humor los químicos? Piensa en lo que dice la frase.",
         "¿Usan ácidos para despedirse? Fíjate en el sonido de la palabra 'ácido'."
@@ -314,7 +314,7 @@ const DATA = {
         "Los peces prefieren el agua al aire"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿No saben los peces usar el móvil? Piensa en lo que de verdad temen.",
         "",
         "¿Prefieren el agua al aire? Piensa en la palabra 'red' de la frase."
@@ -328,7 +328,7 @@ const DATA = {
         "Es el nombre de un banco"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Tiene que ver un globo con los precios? Piensa en la palabra 'sube' de la respuesta.",
         "",
         "¿Qué banco tiene que ver con los precios? Piensa en lo que le pasa a tu sueldo."
@@ -342,7 +342,7 @@ const DATA = {
         "El 3 es mejor número que el 30"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Los números se pelean? Piensa en lo que hace el cero en el número 30.",
         "",
         "¿Es mejor el 3 que el 30? Piensa en lo que añade el cero."
@@ -356,7 +356,7 @@ const DATA = {
         "Los libros tienen mucha hambre"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Comen papel los libros? Piensa en lo que significa 'comerse' aquí.",
         "",
         "¿Tienen hambre los libros? Piensa en la expresión 'comerse las palabras'."
@@ -370,7 +370,7 @@ const DATA = {
         "El ajo es un llorón"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "¿Se quieren mucho las verduras? Piensa en lo que pasa al cortar una de ellas.",
         "",
         "¿Llora el ajo? Piensa en quién hace llorar en la frase."
@@ -386,7 +386,7 @@ const DATA = {
         "Skeletons are always friends"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Are skeletons too tired to fight? Think about what the joke is playing with.",
         "",
         "Are skeletons always friends? Think about what a skeleton is made of."
@@ -400,7 +400,7 @@ const DATA = {
         "Pun: 'nacho' sounds like 'not yo', which means 'not yours'"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Does the cheese taste spicy? Think about what the joke does with the word 'nacho'.",
         "Is the cheese too old? Listen to the sounds in the question.",
         ""
@@ -414,7 +414,7 @@ const DATA = {
         "A scarecrow can talk to birds"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Do scarecrows never win prizes? Think about what a scarecrow does all day.",
         "Can a scarecrow talk to birds? Think about the words 'outstanding in his field'."
@@ -428,7 +428,7 @@ const DATA = {
         "Pun: a gummy bear is a sweet you can eat even without teeth"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Does a bear lose its teeth in a fight? Think about what the joke means by 'no teeth'.",
         "Does a bear only eat honey? Think about the word 'gummy'.",
         ""
@@ -442,7 +442,7 @@ const DATA = {
         "A dinosaur that is afraid of the dark"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Is a dinosaur tired? Think about what the joke is describing.",
         "",
         "Is a dinosaur afraid of the dark? Listen to the sounds in the name 'dino-snore'."
@@ -456,7 +456,7 @@ const DATA = {
         "Jokes are dangerous for eggs"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Are eggs too shy to speak? Think about what happens to an egg when it breaks.",
         "Are jokes dangerous? Think about the words 'crack each other up'."
@@ -470,7 +470,7 @@ const DATA = {
         "Pun: 'two tired' sounds like 'too tired', and a bicycle has two wheels"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Do bicycles need rest? Listen to the words 'two tired' in the joke.",
         "Does a wet road make bicycles fall? Look at the word 'tired'.",
         ""
@@ -484,7 +484,7 @@ const DATA = {
         "Bankers are always bored"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Can a banker lose money? Think about what 'interest' means in a bank.",
         "",
         "Are bankers always bored? Think about the word 'interest' again."
@@ -498,7 +498,7 @@ const DATA = {
         "Pun: 'atmosphere' means the air around a planet, and also the mood of a place"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Are there many restaurants on the moon? Think about why the joke says 'no atmosphere'.",
         "Is the food cold on the moon? Think about what 'great food' is saying.",
         ""
@@ -512,7 +512,7 @@ const DATA = {
         "Penguins never build houses"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Do penguins build houses out of wood? Think about where penguins live.",
         "Do penguins never build houses? Listen to the word 'igloos'."
@@ -526,7 +526,7 @@ const DATA = {
         "Books cannot be read upside down"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Are anti-gravity books heavy? Think about what 'anti-gravity' means.",
         "",
         "Can books not be read upside down? Think about the phrase 'put down'."
@@ -540,7 +540,7 @@ const DATA = {
         "Books can feel sad"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Are maths books boring? Think about the word 'problems' in the joke.",
         "Can books feel sad? Think about what the joke says about the book."
@@ -554,7 +554,7 @@ const DATA = {
         "Pun: 'impasta' sounds like 'impostor' (a fake), and pasta is a noodle"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is it long? Think about the word 'fake' in the question.",
         "Is it from Italy? Listen to the sounds in the answer.",
         ""
@@ -568,7 +568,7 @@ const DATA = {
         "Atoms are always lying"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Are atoms too small to see? Think about the phrase 'make up'.",
         "",
         "Do atoms lie? Think about the phrase 'make up everything'."
@@ -582,7 +582,7 @@ const DATA = {
         "Pun: 'waved' means moved the water, and also said hello with a hand"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Is the ocean loud? Think about what the ocean does to the beach.",
         "Can the beach hear? Think about the word 'waved'.",
         ""
@@ -596,7 +596,7 @@ const DATA = {
         "Salad dressing is red"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Do tomatoes turn red when they are hot? Think about why a person turns red.",
         "",
         "Is salad dressing red? Think about what 'turn red' means in the joke."
@@ -610,7 +610,7 @@ const DATA = {
         "Sticks can fly"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is a boomerang always lost? Think about what a boomerang is supposed to do.",
         "Can sticks fly? Think about what the joke says the object is."
@@ -624,7 +624,7 @@ const DATA = {
         "Pun: 'up to something' means plotting something, and stairs go up"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Are stairs dangerous? Think about what 'up to something' means in English.",
         "Are scientists afraid of heights? Think about the word 'up' in the joke.",
         ""
@@ -638,7 +638,7 @@ const DATA = {
         "People on diets cannot see food"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Does a seafood diet mean eating only fish? Think about what 'I eat it' means in the joke.",
         "Can people on diets not see food? Think about the phrase 'I see food'."
@@ -652,7 +652,7 @@ const DATA = {
         "Computers are afraid of doctors"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Do computers get sick in winter? Think about what 'virus' means for a computer.",
         "",
         "Are computers afraid of doctors? Think about why the computer goes to the doctor."
@@ -666,7 +666,7 @@ const DATA = {
         "Coffee cannot write"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Was the coffee too hot? Think about what 'filed a report' means.",
         "",
         "Can coffee not write? Think about what a police report needs."
@@ -680,7 +680,7 @@ const DATA = {
         "Pun: 'labracadabrador' mixes 'abracadabra' and 'labrador', a dog breed"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Does the dog sleep all day? Think about what the word 'magic' points to.",
         "Does it love swimming? Listen to the start of the word.",
         ""
@@ -694,7 +694,7 @@ const DATA = {
         "Cows need to be warned about bees"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Do cows like music? Think about what the bell is for.",
         "",
         "Do cows fear bees? Think about the word 'horns' in the joke."
@@ -708,7 +708,7 @@ const DATA = {
         "Dancing is bad for paper"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Are tissues shy? Think about what a tissue is used for.",
         "Is dancing bad for paper? Think about the word 'boogie'."
@@ -722,7 +722,7 @@ const DATA = {
         "Pun: 'overswept' sounds like 'overslept', and a broom sweeps"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Are brooms slow? Think about the sound of the joke.",
         "Can brooms tell the time? Listen to the word 'overswept'.",
         ""
@@ -736,7 +736,7 @@ const DATA = {
         "Belts are for telling the time"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Are watches expensive? Think about what the joke plays with: a belt and time.",
         "Do belts tell the time? Think about what a belt is made of."
@@ -750,7 +750,7 @@ const DATA = {
         "Golf is cold in winter"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Do golfers wear many trousers? Think about what the joke is about: a hole.",
         "",
         "Is golf cold? Think about why someone needs two pairs."
@@ -764,7 +764,7 @@ const DATA = {
         "Pun: 'investigator' sounds like 'in a vest' plus 'alligator'"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Does an alligator love clothes? Think about the word 'vest'.",
         "Does it work in a shop? Listen to the sounds in 'investigator'.",
         ""
@@ -778,7 +778,7 @@ const DATA = {
         "A bull that can't wake up"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is a bull tired? Think about why the name sounds like a machine.",
         "Can a bull not wake up? Think about the name 'bulldozer'."
@@ -792,7 +792,7 @@ const DATA = {
         "The doctor likes cookies"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Do cookies get sick easily? Think about what 'felt' is saying.",
         "",
         "Does the doctor like cookies? Think about the word 'crummy'."
@@ -806,7 +806,7 @@ const DATA = {
         "Pun: 'plan it' sounds like 'planet'"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Are parties held in space? Think about the word 'organize'.",
         "Do planets dance? Think about the sound of the joke.",
         ""
@@ -820,7 +820,7 @@ const DATA = {
         "A parrot that eats carrots"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Is there an orange parrot? Think about what the riddle is asking.",
         "Do parrots eat carrots? Listen to the sound of the answer."
@@ -834,7 +834,7 @@ const DATA = {
         "Jails are full of pictures"
       ],
       correct: 1,
-      pistas: [
+      hints: [
         "Do pictures commit crimes? Think about what 'framed' means.",
         "",
         "Are jails full of pictures? Think about the word 'framed'."
@@ -848,7 +848,7 @@ const DATA = {
         "Pun: 'root beer' is a drink, and trees have roots"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Do trees drink water? Think about what 'favourite' means for a drink.",
         "Do trees like lemonade? Think about the word 'root'.",
         ""
@@ -862,7 +862,7 @@ const DATA = {
         "Homework is tasty"
       ],
       correct: 0,
-      pistas: [
+      hints: [
         "",
         "Do students like cake? Think about what the teacher meant by 'piece of cake'.",
         "Is homework tasty? Think about why he ate it."
@@ -876,7 +876,7 @@ const DATA = {
         "Pun: 'civil serpent' sounds like 'civil servant'"
       ],
       correct: 2,
-      pistas: [
+      hints: [
         "Does a snake love the government? Think about what a civil servant does.",
         "Does it wear a uniform? Listen to 'civil serpent'.",
         ""

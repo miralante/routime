@@ -8,13 +8,13 @@
 
   App.i18n.register({
     "title": "⚽ Catch It",
-    "instruccion": "Touch the picture. It moves when you touch it.",
-    "areaJuegoAria": "Play area. Touch the picture.",
-    "objetivoAria": "Target. Touch it.",
-    "rondaCompletadaTitulo": "Round complete!",
-    "resumenFinal": "You caught {n} pictures. Well done!",
+    "instruction": "Touch the picture. It moves when you touch it.",
+    "areaGameAria": "Play area. Touch the picture.",
+    "objectiveAria": "Target. Touch it.",
+    "roundCompletadaTitle": "Round complete!",
+    "summaryFinal": "You caught {n} pictures. Well done!",
     "transfer": "This trains your eye-hand coordination. It will help you catch things, play and move around more safely."
   ,
-  "transferencia": "This helps you react quickly when you grab moving things."
+  "transfer": "This helps you react quickly when you grab moving things."
 }, 'en');
 })();

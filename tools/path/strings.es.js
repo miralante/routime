@@ -8,24 +8,24 @@
 
   App.i18n.register({
     "title": "🐢 El Camino",
-    "instruccion": "Lleva a la tortuga hasta la estrella. Usa las flechas.",
-    "instruccionNivel": " Primero elige el nivel.",
-    "elegirNivel": "Elige el nivel",
-    "veces": "veces",
-    "btnJugar": "¡Jugar!",
+    "instruction": "Lleva a la tortuga hasta la estrella. Usa las flechas.",
+    "instructionLevel": " Primero elige el nivel.",
+    "chooseLevel": "Elige el nivel",
+    "times": "veces",
+    "btnPlay": "¡Jugar!",
     "enMarcha": "Lleva a la tortuga hasta la estrella.",
     "choqueArbol": "🌳 Ahí hay un árbol. Busca otro camino.",
     "choqueBorde": "🤔 Por ahí no se puede salir. Prueba otra flecha.",
     "llegada": "🎉 ¡Has llegado a la estrella!",
-    "resumenFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "btnOtroNivel": "Elegir otro nivel",
+    "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
+    "btnOtherLevel": "Elegir otro nivel",
     "btnMenu": "Volver al inicio",
     "ariaArriba": "Mover arriba",
     "ariaAbajo": "Mover abajo",
-    "ariaIzquierda": "Mover a la izquierda",
-    "ariaDerecha": "Mover a la derecha",
-    "ariaTablero": "Tablero del camino"
+    "ariaLeft": "Mover a la izquierda",
+    "ariaRight": "Mover a la derecha",
+    "ariaBoard": "Tablero del camino"
   ,
-  "transferencia": "Esto te ayuda a seguir indicaciones y llegar a un sitio por ti mismo/a."
+  "transfer": "Esto te ayuda a seguir indicaciones y llegar a un sitio por ti mismo/a."
 }, 'es');
 })();

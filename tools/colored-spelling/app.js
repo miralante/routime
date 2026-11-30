@@ -38,7 +38,7 @@
   var quizScreen = $('#quizScreen');
   var endScreen = $('#endScreen');
   var starsEl = $('#stars');
-  var levelEl = $('#dificultad');
+  var levelEl = $('#difficulty');
 
   var sentencePicto = $('#sentencePicto');
   var hintLine = $('#hintLine');
@@ -260,9 +260,9 @@
     show(endScreen);
     finalSummaryEl.textContent = t('finalSummary')
       .replace('{total}', progress.stars);
-    $('#resumenFinal').textContent = '';
-    $('#resumenFinal').textContent += '\n' + App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank().length) });
-    $('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = '';
+    $('#summaryFinal').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().length) });
+    $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

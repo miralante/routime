@@ -34,9 +34,9 @@
     starsEl: function () { return starsEl; }
   });
   var save = glue.save, renderStars = glue.paintStars;
-  var tapsPerRound = DATA.tapsPerRound || DATA.toquesPorRonda;
+  var tapsPerRound = DATA.tapsPerRound || DATA.toquesPorRound;
   var targetSize = DATA.size || DATA.tamano;
-  var targets = DATA.targets || DATA.objetivos || [];
+  var targets = DATA.targets || DATA.objectives || [];
 
 
   function renderProgress() {
@@ -95,8 +95,8 @@
     save();
     endScreen.classList.remove('hidden');
     summaryEl.textContent = '';
-    App.i18n.applyTo('#transferencia');
-    App.feedback.celebrate(App.i18n.t('rondaCompletadaTitulo'));
+    App.i18n.applyTo('#transfer');
+    App.feedback.celebrate(App.i18n.t('roundCompletadaTitle'));
   }
 
   /* Events */

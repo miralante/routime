@@ -10,10 +10,10 @@
   var TOOL_ID = 'emociones';
   var $ = App.utils.$;
 
-  var selectionScreen = $('#pantallaSeleccion');
-  var responseScreen = $('#pantallaRespuesta');
-  var breathingScreen = $('#pantallaRespiracion');
-  var weekScreen = $('#pantallaSemana');
+  var selectionScreen = $('#screenSelection');
+  var responseScreen = $('#screenAnswer');
+  var breathingScreen = $('#screenRespiracion');
+  var weekScreen = $('#screenWeek');
 
   /* Progreso: historial de emociones [{fecha, id}] */
   var progress = App.storage.get(TOOL_ID);
@@ -59,9 +59,9 @@
     /* Log it (one entry per day: the last one chosen) */
     var hoy = App.utils.hoy();
     progress.historial = progress.historial.filter(function (r) {
-      return r.fecha !== hoy;
+      return r.date !== hoy;
     });
-    progress.historial.push({ fecha: hoy, id: emo.id });
+    progress.historial.push({ date: hoy, id: emo.id });
     /* Keep only the last 30 days */
     if (progress.historial.length > 30) {
       progress.historial = progress.historial.slice(-30);
@@ -69,14 +69,14 @@
     save();
 
     /* Paint the adapted response */
-    $('#respuestaPicto').textContent = '';
-    $('#respuestaMensaje').textContent = '';
-    $('#respuestaMensaje').style.color = emo.color;
-    $('#respuestaSugerencia').textContent = '';
+    $('#answerPicto').textContent = '';
+    $('#answerMessage').textContent = '';
+    $('#answerMessage').style.color = emo.color;
+    $('#answerSugerencia').textContent = '';
     document.body.style.background = emo.colorSuave;
 
     var btnBreathe = $('#btnRespirar');
-    if (emo.sugerencia.tipo === 'respiracion') {
+    if (emo.sugerencia.type === 'respiracion') {
       btnBreathe.classList.remove('hidden');
     } else {
       btnBreathe.classList.add('hidden');
@@ -89,7 +89,7 @@
   function breathe() {
     showScreen(breathingScreen);
     var circulo = $('#circuloRespiracion');
-    var text = $('#textoRespiracion');
+    var text = $('#textRespiracion');
     var ciclosEl = $('#ciclosRespiracion');
     var ciclo = 0;
     var total = 3;
@@ -122,37 +122,37 @@
     step(true);
   }
 
-  function salirRespiracion() {
+  function exitRespiracion() {
     clearTimeout(respiracionTimer);
     showScreen(responseScreen);
   }
 
   /* ---- Mi semana ---- */
   function seeWeek() {
-    var cont = $('#listaSemana');
+    var cont = $('#listWeek');
     cont.innerHTML = '';
-    var hoyDate = new Date();
+    var todayDate = new Date();
 
     for (var i = 6; i >= 0; i--) {
-      var d = new Date(hoyDate);
-      d.setDate(hoyDate.getDate() - i);
+      var d = new Date(todayDate);
+      d.setDate(todayDate.getDate() - i);
       var key = d.getFullYear() + '-' +
         String(d.getMonth() + 1).padStart(2, '0') + '-' +
         String(d.getDate()).padStart(2, '0');
 
       var registro = null;
       for (var j = 0; j < progress.historial.length; j++) {
-        if (progress.historial[j].fecha === key) registro = progress.historial[j];
+        if (progress.historial[j].date === key) registro = progress.historial[j];
       }
       var emo = registro ? DATOS.emociones.filter(function (e) { return e.id === registro.id; })[0] : null;
 
       var row = document.createElement('div');
       row.className = 'day-week card';
-      var nameDay = (i === 0) ? App.i18n.t('hoy') : DATOS.dias[d.getDay()];
+      var nameDay = (i === 0) ? App.i18n.t('today') : DATOS.days[d.getDay()];
       row.innerHTML =
         '<span class="day">' + nameDay + '</span>' +
         '<span class="pictogram" aria-hidden="true">' + (emo ? emo.picto : '·') + '</span>' +
-        '<span class="name">' + (emo ? emo.name : App.i18n.t('sinRegistro')) + '</span>';
+        '<span class="name">' + (emo ? emo.name : App.i18n.t('withoutRegistro')) + '</span>';
       cont.appendChild(row);
     }
     showScreen(weekScreen);
@@ -165,10 +165,10 @@
 
   /* Events */
   $('#btnRespirar').addEventListener('click', breathe);
-  $('#btnSalirRespiracion').addEventListener('click', salirRespiracion);
-  $('#btnVolverSeleccion').addEventListener('click', backSelection);
-  $('#btnSemana').addEventListener('click', seeWeek);
-  $('#btnVolverDeSemana').addEventListener('click', backSelection);
+  $('#btnExitRespiracion').addEventListener('click', exitRespiracion);
+  $('#btnBackSelection').addEventListener('click', backSelection);
+  $('#btnWeek').addEventListener('click', seeWeek);
+  $('#btnBackDeWeek').addEventListener('click', backSelection);
 
   renderEmotions();
 })();

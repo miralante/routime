@@ -26,8 +26,8 @@
   var endScreen = $('#endScreen');
   var startScreen = $('#startScreen');
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
-  var listTitleEl = $('#listaTitulo');
-  var sequenceEl = $('#secuencia');
+  var listTitleEl = $('#listTitle');
+  var sequenceEl = $('#sequence');
   var disponiblesEl = $('#disponibles');
   var feedbackEl = $('#feedback');
   var feedbackCreateEl = $('#feedbackCrear');
@@ -57,7 +57,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return DATOS.niveles; }
+    levels: function () { return DATOS.levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
   function itemText(item) { return item && (item.textContent || item.text) || ''; }
@@ -80,11 +80,11 @@
 
   function startGame() {
     currentLevel = levelBasedOnProgress();
-    if (currentLevel.listasLibres) {
-      abrirPantallaCrear();
+    if (currentLevel.listsFree) {
+      abrirScreenCrear();
       return;
     }
-    lists = App.utils.shuffle(currentLevel.listas).slice(0, DATOS.porRonda);
+    lists = App.utils.shuffle(currentLevel.listas).slice(0, DATOS.porRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -95,11 +95,11 @@
 
   function startLevel(n) {
     currentLevel = n;
-    if (n.listasLibres) {
-      abrirPantallaCrear();
+    if (n.listsFree) {
+      abrirScreenCrear();
       return;
     }
-    lists = App.utils.shuffle(currentLevel.listas).slice(0, DATOS.porRonda);
+    lists = App.utils.shuffle(currentLevel.listas).slice(0, DATOS.porRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -108,7 +108,7 @@
   }
 
   function renderProgress() {
-    progressFill.style.width = ((idx / DATOS.porRonda) * 100) + '%';
+    progressFill.style.width = ((idx / DATOS.porRound) * 100) + '%';
     progressText.textContent = '';
   }
 
@@ -132,7 +132,7 @@
       btn.className = 'btn task-btn';
       btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
         '<span class="task-text">' + itemText(p.item) + '</span>';
-      btn.setAttribute('aria-label', App.i18n.t('ariaTarea') + ': ' + itemText(p.item));
+      btn.setAttribute('aria-label', App.i18n.t('ariaTask') + ': ' + itemText(p.item));
       btn.addEventListener('click', function () { tap(p.orden, btn); });
       disponiblesEl.appendChild(btn);
     });
@@ -186,7 +186,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= DATOS.porRonda) {
+    if (idx >= DATOS.porRound) {
       endRound();
     } else {
       render();
@@ -199,7 +199,7 @@
     pair.leave(false);
     showScreen('endScreen');
     $('#endSummary').textContent = '';
-    if ($('#transferencia')) $('#transferencia').textContent = '';
+    if ($('#transfer')) $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
@@ -225,12 +225,12 @@
      ============================================================ */
   var listCreate = { name: '', items: [], selected: -1 };
 
-  function abrirPantallaCrear() {
+  function abrirScreenCrear() {
     listCreate = { name: '', items: [], selected: -1 };
     showScreen('pantallaCrear');
-    $('#panelNombre').classList.remove('hidden');
+    $('#panelName').classList.remove('hidden');
     $('#panelEditor').classList.add('hidden');
-    var inputName = $('#inputNombreListaCrear');
+    var inputName = $('#inputNameListCrear');
     inputName.value = '';
     inputName.placeholder = App.i18n.t('promptListNameDefault');
     feedbackCreateEl.textContent = '';
@@ -240,20 +240,20 @@
     inputName.focus();
   }
 
-  function confirmarNombreLista() {
-    var inputName = $('#inputNombreListaCrear');
+  function confirmarNameList() {
+    var inputName = $('#inputNameListCrear');
     var name = inputName.value.trim().slice(0, 30);
     if (!name) {
-      feedbackCreateEl.textContent = App.i18n.t('nombreRequerido');
+      feedbackCreateEl.textContent = App.i18n.t('nameRequerido');
       feedbackCreateEl.className = 'feedback encourage';
       App.feedback.encourage(feedbackCreateEl);
       inputName.focus();
       return;
     }
     listCreate.name = name;
-    $('#panelNombre').classList.add('hidden');
+    $('#panelName').classList.add('hidden');
     $('#panelEditor').classList.remove('hidden');
-    if ($('#tituloListaCrear')) $('#tituloListaCrear').textContent = '';
+    if ($('#titleListCrear')) $('#titleListCrear').textContent = '';
     var inputItem = $('#inputNuevoItemCrear');
     inputItem.placeholder = App.i18n.t('placeholderInputItem');
     inputItem.setAttribute('aria-label', App.i18n.t('ariaInputItem'));
@@ -264,7 +264,7 @@
   }
 
   function paintItemsCreate() {
-    var el = $('#itemsListaCrear');
+    var el = $('#itemsListCrear');
     el.innerHTML = '';
     if (listCreate.items.length === 0) {
       var p = document.createElement('li');
@@ -289,13 +289,13 @@
         check.setAttribute('aria-pressed', String(Boolean(it.done)));
         check.setAttribute(
           'aria-label',
-          (it.done ? App.i18n.t('ariaItemHecho') : App.i18n.t('ariaItemPendiente'))
+          (it.done ? App.i18n.t('ariaItemDone') : App.i18n.t('ariaItemPendiente'))
             .replace('{text}', itemText(it))
         );
         check.textContent = it.done ? '✔' : '○';
         check.addEventListener('click', function (e) {
           e.stopPropagation();
-          toggleHecho(i);
+          toggleDone(i);
         });
 
         var text = document.createElement('span');
@@ -306,19 +306,19 @@
         sel.type = 'button';
         sel.className = 'item-select';
         sel.setAttribute('aria-label',
-          App.i18n.t('ariaSeleccionarItem').replace('{n}', i + 1).replace('{text}', itemText(it)));
+          App.i18n.t('ariaSelectItem').replace('{n}', i + 1).replace('{text}', itemText(it)));
         sel.textContent = '↕';
         sel.addEventListener('click', function (e) {
           e.stopPropagation();
           selectItem(i);
         });
 
-        var quitar = document.createElement('button');
-        quitar.type = 'button';
-        quitar.className = 'item-remove';
-        quitar.textContent = '✕';
-        quitar.setAttribute('aria-label', App.i18n.t('ariaRemoveItem').replace('{text}', itemText(it)));
-        quitar.addEventListener('click', function (e) {
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'item-remove';
+        remove.textContent = '✕';
+        remove.setAttribute('aria-label', App.i18n.t('ariaRemoveItem').replace('{text}', itemText(it)));
+        remove.addEventListener('click', function (e) {
           e.stopPropagation();
           removeItemCreate(i);
         });
@@ -327,7 +327,7 @@
         li.appendChild(check);
         li.appendChild(text);
         li.appendChild(sel);
-        li.appendChild(quitar);
+        li.appendChild(remove);
 
         li.addEventListener('click', function () { selectItem(i); });
         el.appendChild(li);
@@ -336,20 +336,20 @@
 
     var done = listCreate.items.filter(function (x) { return x.done; }).length;
     var total = listCreate.items.length;
-    var progEl = $('#progresoListaCrear');
+    var progEl = $('#progressListCrear');
     if (total === 0) {
       progEl.textContent = '';
     } else if (done === total) {
-      progEl.textContent = App.i18n.t('progresoCrearCompleta');
+      progEl.textContent = App.i18n.t('progressCrearCompleta');
     } else {
       progEl.textContent = '';
     }
 
-    $('#btnGuardarListaCrear').disabled = listCreate.items.length === 0;
+    $('#btnSaveListCrear').disabled = listCreate.items.length === 0;
 
     var sel = listCreate.selected;
-    var btnMoveUp = $('#btnSubirItemCrear');
-    var btnMoveDown = $('#btnBajarItemCrear');
+    var btnMoveUp = $('#btnUpItemCrear');
+    var btnMoveDown = $('#btnDownItemCrear');
     btnMoveUp.disabled = !(sel > 0 && listCreate.items.length > 0);
     btnMoveDown.disabled = !(sel >= 0 && sel < listCreate.items.length - 1);
   }
@@ -358,10 +358,10 @@
     listCreate.selected = (listCreate.selected === i) ? -1 : i;
     paintItemsCreate();
     if (listCreate.selected === -1) {
-      feedbackCreateEl.textContent = App.i18n.t('selectorVacio');
+      feedbackCreateEl.textContent = App.i18n.t('selectorEmpty');
       feedbackCreateEl.className = 'feedback';
     } else {
-      feedbackCreateEl.textContent = App.i18n.t('seleccionaParaMover');
+      feedbackCreateEl.textContent = App.i18n.t('seleccionaParaMove');
       feedbackCreateEl.className = 'feedback';
     }
   }
@@ -369,7 +369,7 @@
   function moveItemCreate(dir) {
     var sel = listCreate.selected;
     if (sel < 0) {
-      feedbackCreateEl.textContent = App.i18n.t('selectorVacio');
+      feedbackCreateEl.textContent = App.i18n.t('selectorEmpty');
       feedbackCreateEl.className = 'feedback';
       return;
     }
@@ -407,7 +407,7 @@
     paintItemsCreate();
   }
 
-  function toggleHecho(i) {
+  function toggleDone(i) {
     var it = listCreate.items[i];
     it.done = !it.done;
     if (it.done) {
@@ -442,13 +442,13 @@
       progress.myLists.push({
         name: listCreate.name,
         items: entradas,
-        guardada: App.utils.hoy()
+        saved: App.utils.hoy()
       });
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star(); /* Sumar estrella solo al save una lista nueva. */
     } else {
       progress.myLists[idxExistente].items = entradas;
-      progress.myLists[idxExistente].guardada = App.utils.hoy();
+      progress.myLists[idxExistente].saved = App.utils.hoy();
     }
     save();
     renderStars();
@@ -488,16 +488,16 @@
       info.appendChild(name);
       info.appendChild(count);
 
-      var acciones = document.createElement('div');
-      acciones.className = 'saved-list-actions';
+      var actions = document.createElement('div');
+      actions.className = 'saved-list-actions';
 
       var btnAbrir = document.createElement('button');
       btnAbrir.type = 'button';
       btnAbrir.textContent = '✏️';
-      btnAbrir.setAttribute('aria-label', App.i18n.t('ariaAbrirLista').replace('{name}', list.name));
+      btnAbrir.setAttribute('aria-label', App.i18n.t('ariaAbrirList').replace('{name}', list.name));
       btnAbrir.addEventListener('click', function (e) {
         e.stopPropagation();
-        abrirListaGuardada(i);
+        abrirListSaved(i);
       });
 
       var btnErase = document.createElement('button');
@@ -513,11 +513,11 @@
         feedbackCreateEl.textContent = App.i18n.t('listDeletedFeedback');
       });
 
-      acciones.appendChild(btnAbrir);
-      acciones.appendChild(btnErase);
+      actions.appendChild(btnAbrir);
+      actions.appendChild(btnErase);
 
       row.appendChild(info);
-      row.appendChild(acciones);
+      row.appendChild(actions);
       wrap.appendChild(row);
 
       var itemsEl = document.createElement('ul');
@@ -544,10 +544,10 @@
      crear otra lista, abrir otra guardada o borrar alguna sin perder
      el sitio (los cambios sin save de la lista current se pierden,
      igual que al pulsar "Volver": guardarListaCrear() es explícito). */
-  function volverAMisListas() {
+  function backAmisLists() {
     $('#panelEditor').classList.add('hidden');
-    $('#panelNombre').classList.remove('hidden');
-    var inputName = $('#inputNombreListaCrear');
+    $('#panelName').classList.remove('hidden');
+    var inputName = $('#inputNameListCrear');
     inputName.value = '';
     inputName.placeholder = App.i18n.t('promptListNameDefault');
     feedbackCreateEl.textContent = '';
@@ -557,7 +557,7 @@
     inputName.focus();
   }
 
-  function abrirListaGuardada(i) {
+  function abrirListSaved(i) {
     var list = progress.myLists[i];
     if (!list) return;
     listCreate = {
@@ -565,9 +565,9 @@
       items: list.items.map(function (x) { return { text: itemText(x), done: Boolean(x.done) }; }),
       selected: -1
     };
-    $('#panelNombre').classList.add('hidden');
+    $('#panelName').classList.add('hidden');
     $('#panelEditor').classList.remove('hidden');
-    if ($('#tituloListaCrear')) $('#tituloListaCrear').textContent = '';
+    if ($('#titleListCrear')) $('#titleListCrear').textContent = '';
     var inputItem = $('#inputNuevoItemCrear');
     inputItem.value = '';
     inputItem.placeholder = App.i18n.t('placeholderInputItem');
@@ -583,24 +583,24 @@
   if ($('#repeatBtn')) $('#repeatBtn').addEventListener('click', function () { startGame(); });
 
   /* Eventos del Nivel 3 — "Crea tu lista". */
-  var btnStartCreate = $('#btnEmpezarCrear');
-  if (btnStartCreate) btnStartCreate.addEventListener('click', confirmarNombreLista);
-  var inputNameListCreate = $('#inputNombreListaCrear');
+  var btnStartCreate = $('#btnStartCrear');
+  if (btnStartCreate) btnStartCreate.addEventListener('click', confirmarNameList);
+  var inputNameListCreate = $('#inputNameListCrear');
   if (inputNameListCreate) inputNameListCreate.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); confirmarNombreLista(); }
+    if (e.key === 'Enter') { e.preventDefault(); confirmarNameList(); }
   });
-  var btnAddItemCreate = $('#btnAnadirItemCrear');
+  var btnAddItemCreate = $('#btnAddItemCrear');
   if (btnAddItemCreate) btnAddItemCreate.addEventListener('click', addItemCreate);
   var inputNuevoItemCrear = $('#inputNuevoItemCrear');
   if (inputNuevoItemCrear) inputNuevoItemCrear.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); addItemCreate(); }
   });
-  var btnEmptyListCreate = $('#btnVaciarListaCrear');
+  var btnEmptyListCreate = $('#btnClearListCrear');
   if (btnEmptyListCreate) btnEmptyListCreate.addEventListener('click', emptyListCreate);
-  if ($('#btnGuardarListaCrear')) $('#btnGuardarListaCrear').addEventListener('click', saveListCreate);
-  if ($('#btnSubirItemCrear')) $('#btnSubirItemCrear').addEventListener('click', function () { moveItemCreate(-1); });
-  if ($('#btnBajarItemCrear')) $('#btnBajarItemCrear').addEventListener('click', function () { moveItemCreate(1); });
-  if ($('#btnMisListas')) $('#btnMisListas').addEventListener('click', volverAMisListas);
+  if ($('#btnSaveListCrear')) $('#btnSaveListCrear').addEventListener('click', saveListCreate);
+  if ($('#btnUpItemCrear')) $('#btnUpItemCrear').addEventListener('click', function () { moveItemCreate(-1); });
+  if ($('#btnDownItemCrear')) $('#btnDownItemCrear').addEventListener('click', function () { moveItemCreate(1); });
+  if ($('#btnMisLists')) $('#btnMisLists').addEventListener('click', backAmisLists);
 
   /* "Volver" contextual: si la persona está en medio de "Crea tu
      lista", la primera pulsación la lleva al menú de niveles

@@ -13,7 +13,7 @@
       privacy_respect: 'El baño es un lugar privado. ¿Qué harías para respetar a quien está dentro?',
       quiet_space: 'En la biblioteca, ¿qué necesita la gente que está leyendo o estudiando?',
       others_first: 'En el autobús, ¿a quién le toca entrar primero? Piensa en la persona mayor o con movilidad reducida.',
-      turn_park: 'En el parque, ¿cómo se disfruta más del juego: turnándose o peleándose?',
+      turn_park: 'En el parque, ¿cómo se disfruta más del game: turnándose o peleándose?',
       recycling_colour: '¿Sabes qué va en cada contenedor? Fíjate en el color y el dibujo.',
       light_safety: '¿Qué pasa si cruzas cuando está en rojo? ¿Quién te está cuidando?',
       let_pass: 'En la acera, ¿cómo puede moverse mejor la gente con carritos, sillas o bastón?',

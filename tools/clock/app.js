@@ -20,20 +20,20 @@
   var $ = App.utils.$;
 
   var startScreen = $('#startScreen');
-  var screenLevels = $('#pantallaNiveles');
+  var screenLevels = $('#levelsScreen');
   var gameScreen = $('#gameScreen');
   var endScreen = $('#endScreen');
-  var pair = App.utils.pairStart(startScreen, gameScreen, $('#modos'));
-  var zoneQuestionEl = $('#zonaPregunta');
+  var pair = App.utils.pairStart(startScreen, gameScreen, $('#modes'));
+  var zoneQuestionEl = $('#questionZone');
   var textQuestionEl = $('#questionText');
   var optionsEl = $('#options');
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
   var explanationEl = $('#explanation');
   var btnNext = $('#btnNext');
-  var progressFill = $('#progresoRelleno');
-  var progressText = $('#progresoTexto');
-  var estrellasEl = $('#estrellas');
+  var progressFill = $('#progressFill');
+  var progressText = $('#progressText');
+  var starsEl = $('#stars');
 
   /* Progreso persistente */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -42,10 +42,10 @@
   var mode = null;
   var lvl = null;
   var questions = [];
-  var idx = 0;
+  var index = 0;
   var roundHits = 0;
   /* The misses of the round are kept by App.reinforce (assets/js/feedback.js). */
-  var enRefuerzo = false;
+  var inReinforce = false;
   var solved = false;
   var attempts = 0;
   /* Estado de borrador (modo "poner"). */
@@ -57,13 +57,13 @@
   var glue = App.activityGlue({
     toolId: TOOL_ID,
     progress: function () { return progress; },
-    starsEl: function () { return estrellasEl; }
+    starsEl: function () { return starsEl; }
   });
   var save = glue.save, renderStars = glue.paintStars;
 
 
   /* ---- Helpers de hora ---- */
-  function hora12(h24) {
+  function hour12(h24) {
     var h = h24 % 12;
     return h === 0 ? 12 : h;
   }
@@ -71,11 +71,11 @@
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
 
   function textHour(h, minute) {
-    if (minute === 0)  return App.i18n.t('enPunto').replace('{h}', h);
-    if (minute === 15) return App.i18n.t('yCuarto').replace('{h}', h);
-    if (minute === 30) return App.i18n.t('yMedia').replace('{h}', h);
+    if (minute === 0)  return App.i18n.t('onTheHour').replace('{h}', h);
+    if (minute === 15) return App.i18n.t('quarterPast').replace('{h}', h);
+    if (minute === 30) return App.i18n.t('halfPast').replace('{h}', h);
     var next = h === 12 ? 1 : h + 1;
-    return App.i18n.t('menosCuarto').replace('{h}', next);
+    return App.i18n.t('quarterTo').replace('{h}', next);
   }
 
   function hourDigital(h, m) { return pad2(h) + ':' + pad2(m); }
@@ -107,17 +107,17 @@
   function hourRandom() { return 1 + Math.floor(Math.random() * 12); }
 
   function minuteRandom() {
-    var opts = lvl.minutos;
+    var opts = lvl.minutes;
     return opts[Math.floor(Math.random() * opts.length)];
   }
 
-  function combinacionDistinta(excluir) {
+  function differentCombo(exclude) {
     var h, m, attempts = 0;
     do {
       h = hourRandom();
       m = minuteRandom();
       attempts++;
-    } while (excluir.some(function (e) { return e.h === h && e.m === m; }) && attempts < 30);
+    } while (exclude.some(function (e) { return e.h === h && e.m === m; }) && attempts < 30);
     return { h: h, m: m };
   }
 
@@ -128,20 +128,20 @@
     var used = [{ h: h, m: m }];
     var options = [{ text: textHour(h, m), isCorrect: true }];
     while (options.length < 3) {
-      var d = combinacionDistinta(used);
+      var d = differentCombo(used);
       used.push(d);
       var text = textHour(d.h, d.m);
       if (options.some(function (o) { return o.text === text; })) continue;
       options.push({ text: text, isCorrect: false });
     }
-    return { tipo: 'leer', hora: h, minuto: m, options: options };
+    return { type: 'read', hour: h, minute: m, options: options };
   }
 
   function questionPut() {
     return {
-      tipo: 'poner',
-      hora: hourRandom(),
-      minuto: minuteRandom()
+      type: 'put',
+      hour: hourRandom(),
+      minute: minuteRandom()
     };
   }
 
@@ -151,46 +151,46 @@
     var used = [{ h: h, m: m }];
     var options = [{ h: h, m: m, isCorrect: true }];
     while (options.length < 3) {
-      var d = combinacionDistinta(used);
+      var d = differentCombo(used);
       used.push(d);
       options.push({ h: d.h, m: d.m, isCorrect: false });
     }
-    return { tipo: 'convertir', hora: h, minuto: m, options: options };
+    return { type: 'convert', hour: h, minute: m, options: options };
   }
 
   function questionSituation() {
-    var momentos = bank().momentos;
-    var timeOfDay = momentos[Math.floor(Math.random() * momentos.length)];
-    var h = hora12(timeOfDay.hora);
+    var moments = bank().moments;
+    var timeOfDay = moments[Math.floor(Math.random() * moments.length)];
+    var h = hour12(timeOfDay.hour);
     var m = minuteRandom();
     var used = [{ h: h, m: m }];
     var options = [{ h: h, m: m, isCorrect: true }];
     while (options.length < 3) {
-      var d = combinacionDistinta(used);
+      var d = differentCombo(used);
       used.push(d);
       options.push({ h: d.h, m: d.m, isCorrect: false });
     }
-    return { tipo: 'situaciones', timeOfDay: timeOfDay, options: options };
+    return { type: 'situations', timeOfDay: timeOfDay, options: options };
   }
 
   /* ---- Pantallas de inicio (modo → nivel → juego) ---- */
   function paintModes() {
-    var cont = $('#modos');
-    if (!cont) return;
-    cont.innerHTML = '';
-    bank().modos.forEach(function (m) {
+    var container = $('#modes');
+    if (!container) return;
+    container.innerHTML = '';
+    bank().modes.forEach(function (m) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-mode';
       btn.innerHTML =
-        '<strong data-i18n="modo.' + m.id + '.name">' +
-          App.i18n.t('modo.' + m.id + '.name') +
+        '<strong data-i18n="mode.' + m.id + '.name">' +
+          App.i18n.t('mode.' + m.id + '.name') +
         '</strong>' +
-        '<span class="mode-description" data-i18n="modo.' + m.id + '.descripcion">' +
-          App.i18n.t('modo.' + m.id + '.descripcion') +
+        '<span class="mode-description" data-i18n="mode.' + m.id + '.description">' +
+          App.i18n.t('mode.' + m.id + '.description') +
         '</span>';
       btn.addEventListener('click', function () { chooseMode(m); });
-      cont.appendChild(btn);
+      container.appendChild(btn);
     });
   }
 
@@ -202,37 +202,37 @@
   }
 
   function renderLevels() {
-    var cont = $('#niveles');
-    cont.innerHTML = '';
-    bank().niveles.forEach(function (n) {
+    var container = $('#levels');
+    container.innerHTML = '';
+    bank().levels.forEach(function (n) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-level';
-      btn.innerHTML = n.name + ' — ' + n.descripcion;
+      btn.innerHTML = n.name + ' — ' + n.description;
       btn.addEventListener('click', function () { startRound(n); });
-      cont.appendChild(btn);
+      container.appendChild(btn);
     });
   }
 
   function startRound(n) {
     lvl = n;
-    var constructores = {
-      leer: questionRead,
-      poner: questionPut,
-      convertir: questionConvert,
-      situaciones: questionSituation
+    var builders = {
+      read: questionRead,
+      put: questionPut,
+      convert: questionConvert,
+      situations: questionSituation
     };
     questions = [];
-    for (var i = 0; i < bank().porRonda; i++) {
-      var q = constructores[mode.id]();
-      if (mode.id === 'convertir') {
-        q.direccion = (i % 2 === 0) ? 'a2d' : 'd2a';
+    for (var i = 0; i < bank().perRound; i++) {
+      var q = builders[mode.id]();
+      if (mode.id === 'convert') {
+        q.direction = (i % 2 === 0) ? 'a2d' : 'd2a';
       }
       questions.push(q);
     }
-    idx = 0;
+    index = 0;
     roundHits = 0;
-    enRefuerzo = false;
+    inReinforce = false;
     App.reinforce.start();
     screenLevels.classList.add('hidden');
     endScreen.classList.add('hidden');
@@ -242,14 +242,14 @@
   }
 
   function renderProgress() {
-    var total = bank().porRonda;
-    progressFill.style.width = ((idx / total) * 100) + '%';
+    var total = bank().perRound;
+    progressFill.style.width = ((index / total) * 100) + '%';
     progressText.textContent = '';
   }
 
   /* ---- Render ---- */
   function render() {
-    var p = questions[idx];
+    var p = questions[index];
     solved = false;
     attempts = 0;
     feedbackEl.textContent = '';
@@ -260,25 +260,25 @@
     optionsEl.innerHTML = '';
     optionsEl.className = 'stack-list';
     var live = zoneQuestionEl.querySelector('.digital-live');
-    if (live) detenerDigital(live);
+    if (live) stopDigital(live);
     zoneQuestionEl.innerHTML = '';
     draftHour = null;
     draftMinute = null;
     textQuestionEl.textContent = '';
 
     if (!p) return;
-    if (p.tipo === 'leer')            renderRead(p);
-    else if (p.tipo === 'poner')      renderPut(p);
-    else if (p.tipo === 'convertir')  renderConvert(p);
-    else if (p.tipo === 'situaciones') renderSituation(p);
+    if (p.type === 'read')            renderRead(p);
+    else if (p.type === 'put')      renderPut(p);
+    else if (p.type === 'convert')  renderConvert(p);
+    else if (p.type === 'situations') renderSituation(p);
 
     renderProgress();
     renderStars();
   }
 
   function renderRead(p) {
-    zoneQuestionEl.innerHTML = svgClock(p.hora, p.minuto);
-    textQuestionEl.textContent = App.i18n.t('queHora');
+    zoneQuestionEl.innerHTML = svgClock(p.hour, p.minute);
+    textQuestionEl.textContent = App.i18n.t('whatTime');
     App.utils.shuffle(p.options).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -290,51 +290,51 @@
   }
 
   function renderPut(p) {
-    var startH = ((p.hora % 12) + 11) % 12 + 1;
-    if (startH === p.hora) startH = ((p.hora % 12) + 6) % 12 + 1;
-    var startM = lvl.minutos[0];
+    var startH = ((p.hour % 12) + 11) % 12 + 1;
+    if (startH === p.hour) startH = ((p.hour % 12) + 6) % 12 + 1;
+    var startM = lvl.minutes[0];
     draftHour = startH;
     draftMinute = startM;
 
     zoneQuestionEl.innerHTML =
       '<div class="objective-set">' +
-        '<span class="objective-tag">' + App.i18n.t('etiquetaPoner') + '</span>' +
-        '<span class="objective-time">' + textHour(p.hora, p.minuto) + '</span>' +
+        '<span class="objective-tag">' + App.i18n.t('putLabel') + '</span>' +
+        '<span class="objective-time">' + textHour(p.hour, p.minute) + '</span>' +
       '</div>' +
       svgClock(draftHour, draftMinute);
 
-    textQuestionEl.textContent = App.i18n.t('modo.poner.pregunta');
+    textQuestionEl.textContent = App.i18n.t('mode.put.question');
 
     optionsEl.className = 'stack-list options-steppers';
     optionsEl.innerHTML =
-      htmlStepper('hora', App.i18n.t('ponerHora'), startH, 1, 12) +
-      htmlStepper('minuto', App.i18n.t('ponerMinuto'), startM, 0, 59) +
-      '<button type="button" class="btn btn-confirm" id="btnConfirmarPoner">' +
-        App.i18n.t('ponerConfirmar') + '</button>';
+      htmlStepper('hour', App.i18n.t('putHour'), startH, 1, 12) +
+      htmlStepper('minute', App.i18n.t('putMinute'), startM, 0, 59) +
+      '<button type="button" class="btn btn-confirm" id="btnConfirmPut">' +
+        App.i18n.t('putConfirm') + '</button>';
 
-    enlazarStepper('hora', 1, 12);
-    enlazarStepper('minuto', 0, 59);
+    bindStepper('hour', 1, 12);
+    bindStepper('minute', 0, 59);
 
-    $('#btnConfirmarPoner').addEventListener('click', function () {
-      answer($('#btnConfirmarPoner'),
-        draftHour === p.hora && draftMinute === p.minuto,
+    $('#btnConfirmPut').addEventListener('click', function () {
+      answer($('#btnConfirmPut'),
+        draftHour === p.hour && draftMinute === p.minute,
         p);
     });
   }
 
-  function htmlStepper(tipo, etiqueta, valor, min, max) {
-    return '<div class="stepper" data-tipo="' + tipo + '">' +
-      '<span class="stepper-tag">' + etiqueta + '</span>' +
+  function htmlStepper(type, label, valueText, min, max) {
+    return '<div class="stepper" data-tipo="' + type + '">' +
+      '<span class="stepper-tag">' + label + '</span>' +
       '<button type="button" class="btn-step btn-step-down" aria-label="' +
-        App.i18n.t('ponerDecrementar') + '">−</button>' +
-      '<span class="stepper-value" data-value="' + valor + '">' + valor + '</span>' +
+        App.i18n.t('putDecrement') + '">−</button>' +
+      '<span class="stepper-value" data-value="' + valueText + '">' + valueText + '</span>' +
       '<button type="button" class="btn-step btn-step-up" aria-label="' +
-        App.i18n.t('ponerIncrementar') + '">+</button>' +
+        App.i18n.t('putIncrement') + '">+</button>' +
       '</div>';
   }
 
-  function enlazarStepper(tipo, min, max) {
-    var root = optionsEl.querySelector('.stepper[data-tipo="' + tipo + '"]');
+  function bindStepper(type, min, max) {
+    var root = optionsEl.querySelector('.stepper[data-tipo="' + type + '"]');
     if (!root) return;
     var valEl = root.querySelector('.stepper-value');
     function setVal(v) {
@@ -342,7 +342,7 @@
       if (v > max) v = min;
       valEl.setAttribute('data-value', String(v));
       valEl.textContent = String(v);
-      if (tipo === 'hora') draftHour = v;
+      if (type === 'hour') draftHour = v;
       else draftMinute = v;
       var svgHost = zoneQuestionEl.querySelector('svg');
       if (svgHost) {
@@ -359,36 +359,36 @@
     });
   }
 
-  function detenerDigital(host) {
+  function stopDigital(host) {
     if (!host || !host.dataset.tickId) return;
     clearInterval(parseInt(host.dataset.tickId, 10));
     delete host.dataset.tickId;
   }
 
   function renderConvert(p) {
-    if (p.direccion === 'a2d') {
-      zoneQuestionEl.innerHTML = svgClock(p.hora, p.minuto);
-      textQuestionEl.textContent = App.i18n.t('convertirAnalogicoDigital');
+    if (p.direction === 'a2d') {
+      zoneQuestionEl.innerHTML = svgClock(p.hour, p.minute);
+      textQuestionEl.textContent = App.i18n.t('convertAnalogToDigital');
       App.utils.shuffle(p.options).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-option';
         btn.innerHTML = '<span class="dig-pair">' + hourDigital(op.h, op.m) + '</span>';
-        btn.setAttribute('aria-label', App.i18n.t('ariaReloj').replace('{text}', hourDigital(op.h, op.m)));
+        btn.setAttribute('aria-label', App.i18n.t('ariaClock').replace('{text}', hourDigital(op.h, op.m)));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
     } else {
       zoneQuestionEl.innerHTML = '<div class="digital-face">' +
-        '<span class="dig-pair">' + hourDigital(p.hora, p.minuto) + '</span></div>';
-      textQuestionEl.textContent = App.i18n.t('convertirDigitalAnalogico');
+        '<span class="dig-pair">' + hourDigital(p.hour, p.minute) + '</span></div>';
+      textQuestionEl.textContent = App.i18n.t('convertDigitalToAnalog');
       optionsEl.className = 'stack-list options-clock';
       App.utils.shuffle(p.options).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-option option-clock';
         btn.innerHTML = svgClock(op.h, op.m);
-        btn.setAttribute('aria-label', App.i18n.t('ariaReloj').replace('{text}', textHour(op.h, op.m)));
+        btn.setAttribute('aria-label', App.i18n.t('ariaClock').replace('{text}', textHour(op.h, op.m)));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
@@ -398,14 +398,14 @@
   function renderSituation(p) {
     zoneQuestionEl.innerHTML = '<div class="timeOfDay-pictogram" aria-hidden="true">' +
       p.timeOfDay.picto + '</div>';
-    textQuestionEl.textContent = App.i18n.t('timeOfDay.' + p.timeOfDay.id + '.question-prompt');
+    textQuestionEl.textContent = App.i18n.t('timeOfDay.' + p.timeOfDay.id + '.question');
     optionsEl.className = 'stack-list options-clock';
     App.utils.shuffle(p.options).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option option-clock';
       btn.innerHTML = svgClock(op.h, op.m);
-      btn.setAttribute('aria-label', App.i18n.t('ariaReloj').replace('{text}', textHour(op.h, op.m)));
+      btn.setAttribute('aria-label', App.i18n.t('ariaClock').replace('{text}', textHour(op.h, op.m)));
       btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
       optionsEl.appendChild(btn);
     });
@@ -413,18 +413,18 @@
 
   /* ---- Evaluación (compartida por las 4 mecánicas) ---- */
   function correctText(p) {
-    if (p.tipo === 'leer') {
+    if (p.type === 'read') {
       var c0 = p.options.filter(function (o) { return o.isCorrect; })[0];
       return c0 ? c0.textContent : '';
     }
-    if (p.tipo === 'poner') return textHour(p.hora, p.minuto);
-    if (p.tipo === 'convertir') {
+    if (p.type === 'put') return textHour(p.hour, p.minute);
+    if (p.type === 'convert') {
       var c1 = p.options.filter(function (o) { return o.isCorrect; })[0];
-      return p.direccion === 'a2d'
+      return p.direction === 'a2d'
         ? hourDigital(c1.h, c1.m)
         : textHour(c1.h, c1.m);
     }
-    if (p.tipo === 'situaciones') {
+    if (p.type === 'situations') {
       var c2 = p.options.filter(function (o) { return o.isCorrect; })[0];
       return textHour(c2.h, c2.m);
     }
@@ -432,9 +432,9 @@
   }
 
   function showExplanation(isCorrect, p) {
-    var prefijo = isCorrect ? App.i18n.t('explicacionCorrecta')
-                             : App.i18n.t('explicacionIncorrectaA');
-    explanationEl.textContent = prefijo + correctText(p) + '.';
+    var prefix = isCorrect ? App.i18n.t('explanationCorrect')
+                             : App.i18n.t('explanationIncorrectA');
+    explanationEl.textContent = prefix + correctText(p) + '.';
     explanationWrap.classList.remove('hidden');
   }
 
@@ -443,10 +443,10 @@
      la hora correcta (showExplanation). */
   function showHint(p) {
     var key;
-    if (p.tipo === 'leer') key = 'pistaLeer';
-    else if (p.tipo === 'situaciones') key = 'pistaAsociar';
-    else if (p.tipo === 'poner') key = 'pistaPoner';
-    else key = 'pistaConvertir';
+    if (p.type === 'read') key = 'hintRead';
+    else if (p.type === 'situations') key = 'hintMatch';
+    else if (p.type === 'put') key = 'hintPut';
+    else key = 'hintConvert';
     explanationEl.textContent = App.i18n.t(key);
     explanationWrap.classList.remove('hidden');
   }
@@ -454,7 +454,7 @@
   function answer(btn, isCorrect, p) {
     if (solved) return;
     if (isCorrect) {
-      if (enRefuerzo) {
+      if (inReinforce) {
         explanationEl.textContent = '';
         explanationWrap.classList.add('hidden');
       } else {
@@ -462,7 +462,7 @@
       }
       solved = true;
       App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option, #options .btn-step'));
-      App.utils.$$('#btnConfirmarPoner').forEach(function (b) { b.disabled = true; });
+      App.utils.$$('#btnConfirmPut').forEach(function (b) { b.disabled = true; });
       btn.classList.add('correct');
       App.feedback.success(feedbackEl);
       progress.stars += 1;
@@ -474,33 +474,33 @@
       btnNext.focus();
     } else {
       attempts += 1;
-      if (attempts === 1 && !enRefuerzo) App.reinforce.add('q' + idx, p);
+      if (attempts === 1 && !inReinforce) App.reinforce.add('q' + index, p);
       var answerAfterHint = attempts > 1;
       showHint(p);
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
       App.feedback.lockUntilAck(
-        App.utils.$$('#options .btn-option, #options .btn-step, #btnConfirmarPoner'),
+        App.utils.$$('#options .btn-option, #options .btn-step, #btnConfirmPut'),
         explanationWrap, function () { if (answerAfterHint) showExplanation(isCorrect, p); });
     }
   }
 
   function next() {
-    idx += 1;
+    index += 1;
     optionsEl.className = 'stack-list';
-    if (idx >= questions.length) {
-      if (!enRefuerzo) {
+    if (index >= questions.length) {
+      if (!inReinforce) {
         var replay = App.reinforce.consume();
         if (replay.length) {
           questions = replay.map(function (entry) { return entry.payload; });
-          idx = 0;
-          enRefuerzo = true;
+          index = 0;
+          inReinforce = true;
           render();
           return;
         }
       }
-      enRefuerzo = false;
+      inReinforce = false;
       App.reinforce.clear();
       endRound();
       return;
@@ -525,8 +525,8 @@
     pair.leave(true);
     if (startScreen) startScreen.classList.remove('hidden');
   }
-  var btnOtherMode = $('#btnOtroModo');
-  var btnOtherModeFinal = $('#btnOtroModoFinal');
+  var btnOtherMode = $('#btnOtherMode');
+  var btnOtherModeFinal = $('#btnOtherModeFinal');
   if (btnOtherMode) btnOtherMode.addEventListener('click', backAModes);
   if (btnOtherModeFinal) btnOtherModeFinal.addEventListener('click', backAModes);
 

@@ -10,8 +10,8 @@
 
   var $ = App.utils.$;
   var levelEl = $('#level');
-  var situationPictoEl = $('#situacionPicto');
-  var situationTextEl = $('#situacionTexto');
+  var situationPictoEl = $('#situationPicto');
+  var situationTextEl = $('#situationText');
   var optionsEl = $('#options');
   var currentLevel = null;
   var roundSize = 0;
@@ -43,18 +43,18 @@
     items: function (progress) {
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
-      levelEl.textContent = currentLevel.name + ' · ' + currentLevel.descripcion;
-      var entries = App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      levelEl.textContent = currentLevel.name + ' · ' + currentLevel.description;
+      var entries = App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
       roundSize = entries.length;
       return entries;
     },
     mount: function (item, play) {
       situationPictoEl.textContent = item.picto;
-      situationTextEl.textContent = item.situacion;
+      situationTextEl.textContent = item.situation;
       optionsEl.innerHTML = '';
       var buttons = [];
       App.utils.shuffle(item.options.map(function (text, i) {
-        return { text: text, isCorrect: i === item.correcta, index: i };
+        return { text: text, isCorrect: i === item.correct, index: i };
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -62,13 +62,13 @@
         btn.textContent = op.text;
         btn.addEventListener('click', function () {
           /* Socratic hint for the option chosen: why it is not right and a clue toward the right one. */
-          var hint = item.pistas[op.index];
+          var hint = item.hints[op.index];
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: hint ? '🤔 ' + hint : App.i18n.t('pista'),
+            hint: hint ? '🤔 ' + hint : App.i18n.t('hint'),
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.options[item.correcta] + '.'
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
           });
         });
         optionsEl.appendChild(btn);

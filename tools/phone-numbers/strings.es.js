@@ -16,7 +16,7 @@
     },
     "numberLabel": "El número es:",
     "summaryTitle": "Un solo número para todo",
-    "summaryText": "Para la policía, los bomberos o una emergencia médica, el número siempre es el mismo: el 112.",
+    "summaryText": "Para la policía, los bomberos o una emergencia médica, el número siempre es el same: el 112.",
     "startQuiz": "Hacer el test",
     "quizQuestion": "¿A qué número llamas?",
     "correctExplanation": "✅ ¡Correcto! El número es el 112.",
@@ -26,9 +26,9 @@
     "eraseDigit": "Borrar la última cifra",
     "checkNumber": "Comprobar el número",
     "finalSummary": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-  "contexto": "Estás en una situación en la que necesitas ayuda. Tienes que saber a qué número llamar y qué decir.",
-  "pista": "🤔 Piensa si es un policía, un bombero o una emergencia médica, y llama al número que corresponde.",
-  "explicacion": "✅ El 112 sirve para cualquier emergencia real. Saberlo de memoria puede ayudarte mucho.",
-  "transferencia": "Esto te servirá para pedir ayuda rápido si pasa algo en casa, en la calle o con alguien que está mal.",
+  "context": "Estás en una situación en la que necesitas ayuda. Tienes que saber a qué número llamar y qué decir.",
+  "hint": "🤔 Piensa si es un policía, un bombero o una emergencia médica, y llama al número que corresponde.",
+  "explanation": "✅ El 112 sirve para cualquier emergencia real. Saberlo de memoria puede ayudarte mucho.",
+  "transfer": "Esto te servirá para pedir ayuda rápido si pasa algo en casa, en la calle o con alguien que está mal.",
   }, 'es');
 })();

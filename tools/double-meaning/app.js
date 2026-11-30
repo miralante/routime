@@ -16,7 +16,7 @@
   'use strict';
 
   var $ = App.utils.$;
-  var levelEl = $('#dificultad');
+  var levelEl = $('#difficulty');
   var sentenceText = $('#sentenceText');
   var optionsEl = $('#options');
   var currentLevel = null;
@@ -55,7 +55,7 @@
     items: function (progress) {
       currentLevel = levelFor(progress);
       var count = currentLevel.items.length;
-      levelEl.textContent = count + ' ' + (count === 1 ? t('frase') : t('frases'));
+      levelEl.textContent = count + ' ' + (count === 1 ? t('sentence') : t('phrases'));
       return App.utils.shuffle(currentLevel.items);
     },
     mount: function (item, play) {
@@ -73,7 +73,7 @@
         btn.addEventListener('click', function () {
           play.attempt(op.value === item.hasDouble, {
             control: btn,
-            hint: '🤔 ' + item.pistas[op.index],
+            hint: '🤔 ' + item.hints[op.index],
             explanation: explanationFor(item)
           });
         });
@@ -83,10 +83,10 @@
       return buttons;
     },
     onEnd: function (play) {
-      $('#resumenFinal').textContent = t('proximoNivel')
+      $('#summaryFinal').textContent = t('proximoLevel')
         .replace('{n}', Math.min(play.progress.roundsCompleted + 1, bank().length));
-      var transferEl = $('#transferencia');
-      if (transferEl) transferEl.textContent = t('transferencia');
+      var transferEl = $('#transfer');
+      if (transferEl) transferEl.textContent = t('transfer');
     }
   });
 })();

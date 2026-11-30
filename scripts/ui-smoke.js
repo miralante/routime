@@ -672,13 +672,13 @@ const ANSWER_SELECTOR = [
   'button.game-option:visible', 'button.btn-option:visible',
   'button.option-btn:visible', '.course-answers button:visible',
   '#options button:visible', '#quizOptions button:visible',
-  '#chatOpciones button:visible', '#opcionesSaber button:visible',
-  '#opcionesReconocer button:visible', '#choiceOptions button:visible',
+  '#chatOptions button:visible', '#opcionesSaber button:visible',
+  '#optionsReconocer button:visible', '#choiceOptions button:visible',
   '[data-action="answer"]:visible',
 ].join(', ');
 const NEXT_SELECTOR = [
   '#btnNext:visible', '#btnNextQuiz:visible', '#btnNextPay:visible',
-  '#btnSiguienteSaber:visible', '#btnSiguienteReconocer:visible',
+  '#btnSiguienteSaber:visible', '#btnNextReconocer:visible',
   '#nextFact:visible', '#nextCardBtn:visible', '#nextBtn:visible',
   '#juego-siguiente:visible', '[data-action="next"]:visible',
 ].join(', ');
@@ -1680,17 +1680,17 @@ async function exerciseNumbers(page, baseUrl) {
 }
 
 async function exerciseRoutimeSafeChat(page) {
-  const cards = page.locator('#listaChats .chat-card:visible');
+  const cards = page.locator('#listChats .chat-card:visible');
   const cardCount = await cards.count();
   const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).escenarios.length);
   assert.equal(cardCount, expectedCards, 'Chat Seguro no muestra todos sus escenarios');
   await cards.first().click({ timeout: 3000 });
-  await page.locator('#pantallaChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+  await page.locator('#screenChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
   let validatedSocraticPause = false;
 
   /* After every message of the contact the chat waits for «Entendido»: the button sits in
-     its own zone at the end of the log (#chatMensajes), not in the answer area. */
-  const messageAck = page.locator('#chatMensajes .chat-got-it .btn-entendido:visible').first();
+     its own zone at the end of the log (#chatMessages), not in the answer area. */
+  const messageAck = page.locator('#chatMessages .chat-got-it .btn-entendido:visible').first();
 
   /* The chat needs one turn per message and one per answer, so the bound is wider than
      the number of steps of a variant. */
@@ -1699,7 +1699,7 @@ async function exerciseRoutimeSafeChat(page) {
        own content while it shows), so it is checked by its class and text, not by its box. */
     if (await page.evaluate(() => !!document.querySelector('#reglaFinal:not(.hidden)'))) {
       await page.locator('#app-celebration:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      assert.match(await page.locator('#reglaTexto').textContent(), /\S/,
+      assert.match(await page.locator('#reglaText').textContent(), /\S/,
         'Chat Seguro termina sin mostrar la regla de cierre');
       assert.match(await page.locator('#stars').innerText(), /[1-9]/,
         'Completar un chat debe sumar una estrella');
@@ -1715,7 +1715,7 @@ async function exerciseRoutimeSafeChat(page) {
       continue;
     }
 
-    const choices = page.locator('#chatOpciones .btn-option:visible');
+    const choices = page.locator('#chatOptions .btn-option:visible');
     if (await choices.count()) {
       const answers = await page.evaluate(() => {
         const locale = App.i18n.locale();
@@ -1727,25 +1727,25 @@ async function exerciseRoutimeSafeChat(page) {
         /* The step is found by the options that are on screen, not by the message before
            them: a message with quotes is shown in several bubbles, so the text of the
            last bubble is not always the text of the step. */
-        const onScreen = Array.from(document.querySelectorAll('#chatOpciones .btn-option'))
+        const onScreen = Array.from(document.querySelectorAll('#chatOptions .btn-option'))
           .map(button => button.textContent.trim());
         const choice = variant.steps
-          .filter(step => step.tipo === 'eleccion')
+          .filter(step => step.type === 'eleccion')
           .find(step => step.options.some(option => onScreen.includes(option.text)));
-        const safe = choice && choice.options.find(option => option.segura);
-        const wrong = choice && choice.options.find(option => !option.segura);
+        const safe = choice && choice.options.find(option => option.safe);
+        const wrong = choice && choice.options.find(option => !option.safe);
         return { safe: safe ? safe.text : '', wrong: wrong ? wrong.text : '' };
       });
       assert.ok(answers.safe, 'No se encontró la respuesta segura del paso actual');
       if (!validatedSocraticPause && answers.wrong) {
-        const wrongButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.wrong });
-        const safeButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe });
+        const wrongButton = page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.wrong });
+        const safeButton = page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.safe });
         await wrongButton.click({ timeout: 3000 });
         const hintZone = page.locator('#consejo');
         await hintZone.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-        assert.ok((await page.locator('#consejoTexto').innerText()).trim(),
+        assert.ok((await page.locator('#consejoText').innerText()).trim(),
           'Un fallo debe mostrar una pista socrática');
-        assert.equal(await page.locator('#chatOpciones .btn-option:visible').count(), 0,
+        assert.equal(await page.locator('#chatOptions .btn-option:visible').count(), 0,
           'Mientras se ve la pista, las respuestas deben quedar ocultas');
         await hintZone.locator('.btn-entendido').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
@@ -1755,16 +1755,16 @@ async function exerciseRoutimeSafeChat(page) {
           'La respuesta ya probada debe seguir bloqueada');
         validatedSocraticPause = true;
       }
-      await page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe })
+      await page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
       /* The praise and the advice wait for «Entendido» before the chat moves on. */
-      await page.locator('#consejoSeguro .btn-entendido:visible, #feedback .btn-entendido:visible').first()
+      await page.locator('#consejoSafe .btn-entendido:visible, #feedback .btn-entendido:visible').first()
         .click({ timeout: NAV_TIMEOUT });
       await page.waitForTimeout(300);
       continue;
     }
 
-    const action = page.locator('#chatOpciones button:visible').first();
+    const action = page.locator('#chatOptions button:visible').first();
     if (await action.count() && await action.isVisible().catch(() => false)) {
       await action.click({ timeout: 3000 });
       await page.locator('#feedback .btn-entendido:visible').first().click({ timeout: NAV_TIMEOUT });
@@ -1772,10 +1772,10 @@ async function exerciseRoutimeSafeChat(page) {
       continue;
     }
     /* La última acción del chat puede abrir directamente la regla de cierre:
-       entonces #chatOpciones se queda vacío y no llega ningún botón. Se espera
+       entonces #chatOptions se queda vacío y no llega ningún botón. Se espera
        lo que ocurra primero: un botón nuevo o la pantalla de cierre. */
     await Promise.race([
-      page.locator('#chatOpciones button:visible').first()
+      page.locator('#chatOptions button:visible').first()
         .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
       page.locator('#reglaFinal:not(.hidden)')
         .waitFor({ state: 'attached', timeout: NAV_TIMEOUT }).catch(() => null),
@@ -1801,19 +1801,19 @@ const ROUTIME_ROUNDS = [
   ['post-or-not', [[]]], ['sentence', [[]]], ['signs', [[]]], ['times-of-day', [[]]],
   ['healthy-food', [[]]], ['idioms', [[]]], ['double-meaning', [[]]], ['where-is', [[]]],
   ['be-prepared', [['#tarjetaSaber']]],
-  ['situations', [['#menuNiveles .card-tile-activity']]],
-  ['emergencies', [['#tarjetaReconocer']]],
+  ['situations', [['#menuLevels .card-tile-activity']]],
+  ['emergencies', [['#cardReconocer']]],
   ['social-safety', [['#listaTemas button']]],
-  ['while-help-arrives', [['#tarjetaQueHago']]],
+  ['while-help-arrives', [['#cardQueHago']]],
   ['phone-numbers', [[]]],
-  ['shop', [['[data-actividad="quedame"]', '#niveles button'],
-    ['[data-actividad="tienda"]', '#niveles button']]],
+  ['shop', [['[data-actividad="keep"]', '#levels button'],
+    ['[data-actividad="shop"]', '#levels button']]],
   ['shopping', [['#tarjetaSecciones']]],
   ['turns-mirrors', [[]]], ['whats-missing', [[]]],
   ['clock', [['#modos .btn-mode', '#niveles .btn-level']]],
   ['spelling', [[]]], ['dictionary', [[]]],
-  ['bullying-chat', [['#listaChats .chat-card:not(:first-child)']]],
-  ['phishing-alert', [['#listaChats .chat-card:not(:first-child)']]],
+  ['bullying-chat', [['#listChats .chat-card:not(:first-child)']]],
+  ['phishing-alert', [['#listChats .chat-card:not(:first-child)']]],
   ['good-manners', [['#app .btn-level']]],
   ['education-norms', [['#app .btn-level']]],
 ];
@@ -1939,18 +1939,18 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   const ANSWERS = [
     '.sign-tile', '.pair-word', '.letter-option', '.option-pictogram',
     '#options .btn-option', '#options .box', '#options .option-figure', '#options .pad',
-    '#opciones .btn-option', '#opciones .box', '#cajas .box', '#listasDia .box',
-    '#cajasSecciones .box', '#cajasReconocer .btn-option', '#opcionesQueHago .btn-option', '#opcionesSaber .btn-option',
-    '#opcionesReconocer .btn-option', '#quizOptions .btn-option', '#escena .object',
-    '#optionsQuiz .btn-option', '#accionesTienda .btn-option', '#chatOpciones .btn-option',
-    '#app .btn-option', '#app .btn-option', '#chatOpciones button',
+    '#opciones .btn-option', '#opciones .box', '#boxes .box', '#listasDia .box',
+    '#cajasSecciones .box', '#boxesReconocer .btn-option', '#optionsQueHago .btn-option', '#opcionesSaber .btn-option',
+    '#optionsReconocer .btn-option', '#quizOptions .btn-option', '#scene .object',
+    '#optionsQuiz .btn-option', '#actionsShop .btn-option', '#chatOptions .btn-option',
+    '#app .btn-option', '#app .btn-option', '#chatOptions button',
   ].join(', ');
   const NEXTS = [
-    '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinuarTienda',
-    '#btnSiguienteSecciones', '#btnSiguienteSaber', '#btnSiguienteReconocer', '#btnSiguienteQueHago',
+    '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinueShop',
+    '#btnSiguienteSecciones', '#btnSiguienteSaber', '#btnNextReconocer', '#btnNextQueHago',
     '#quizNextBtn', '#startQuizBtn', '#btnListo',
   ].join(', ');
-  const PAY = '#accionesTienda .btn:not(.btn-option)';
+  const PAY = '#actionsShop .btn:not(.btn-option)';
   let answered = 0;
   let stalled = 0;
   const starsBefore = await starsCount(page);
@@ -1965,10 +1965,10 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
     }
     let label = '';
     if (await safeClick('.btn-entendido')) label = 'ack';
-    else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
+    else if (await safeClick('#btnPlay, #btnContinueIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
-      for (let coin = 0; coin < 20 && await safeClick('#mesaTienda button'); coin += 1) {
+      for (let coin = 0; coin < 20 && await safeClick('#mesaShop button'); coin += 1) {
         await page.waitForTimeout(SETTLE_MS);
       }
       await safeClick(PAY);

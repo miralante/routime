@@ -24,11 +24,11 @@ const DATA = {
 
   canciones: [
     {
-      id: 'cumpleanos', dificultad: 'facil',
+      id: 'cumpleanos', difficulty: 'facil',
       secuencia: ['C', 'C', 'D', 'C', 'F', 'E', 'C', 'C', 'D', 'C', 'G', 'F', 'C', 'C', 'C', 'A', 'F', 'E', 'D', 'B', 'B', 'A', 'F', 'G', 'F']
     },
     {
-      id: 'estrellita', dificultad: 'facil',
+      id: 'estrellita', difficulty: 'facil',
       secuencia: ['C', 'C', 'G', 'G', 'A', 'A', 'G', 'F', 'F', 'E', 'E', 'D', 'D', 'C']
     },
     {
@@ -37,11 +37,11 @@ const DATA = {
          as "estrellita" — they're the same melody in two languages,
          not two different songs. Replaced with a genuinely different
          song so content isn't repeated. */
-      id: 'himnoalegria', dificultad: 'media',
+      id: 'himnoalegria', difficulty: 'media',
       secuencia: ['E', 'E', 'F', 'G', 'G', 'F', 'E', 'D', 'C', 'C', 'D', 'E', 'D', 'C']
     },
     {
-      id: 'verde', dificultad: 'media',
+      id: 'verde', difficulty: 'media',
       secuencia: ['E', 'E', 'E', 'E', 'E', 'E', 'E', 'G', 'C', 'D', 'E', 'F', 'F', 'F', 'F', 'F', 'E', 'E', 'E', 'E', 'E', 'E', 'E', 'D', 'D', 'E', 'D', 'G']
     }
   ]

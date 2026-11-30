@@ -292,7 +292,7 @@
   outline: 4px solid var(--mod-secuencia);
 }
 
-.slot-posicion {
+.slot-position {
   font-size: var(--texto-grande);
   font-weight: 800;
   color: var(--mod-secuencia);
@@ -506,7 +506,7 @@
 }
 .btn-cancel-edit:hover { background: var(--color-superficie-2, #f7f4ef); }
 
-.saved-list-editando { outline: 3px solid var(--mod-secuencia); outline-offset: 2px; }
+.saved-list-editing { outline: 3px solid var(--mod-secuencia); outline-offset: 2px; }
 
 
 .input-list {

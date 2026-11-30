@@ -26,12 +26,12 @@
     <!-- Menu: one subactivity per topic, so each run stays short -->
     <section id="menuScreen" class="stack-list">
       <p class="instruction-text centered" data-i18n="instruction">Practica cómo protegerte ante situaciones difíciles en redes sociales.</p>
-      <div class="stack-list" id="listaTemas"></div>
+      <div class="stack-list" id="topicList"></div>
     </section>
 
     <section id="caseScreen" class="hidden stack-list">
       <div class="progress-bar" data-suite-progress><div class="progress-fill" id="progressFill"></div><span class="progress-text" id="progressText">1 / 5</span></div>
-      <span class="difficulty" id="grupoCaso" aria-live="polite"></span>
+      <span class="difficulty" id="caseGroup" aria-live="polite"></span>
       <div class="card centered stack-list">
         <div class="case-icon" id="caseIcon" aria-hidden="true"></div>
         <p class="text-primary" id="caseText"></p>
@@ -43,7 +43,7 @@
         <p id="explanation" aria-live="polite"></p>
       </div>
       <button type="button" class="btn hidden" id="nextButton" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
-      <button type="button" class="btn btn-secondary" id="btnOtroTemaCaso" data-i18n="anotherTopic">Elegir otro tema</button>
+      <button type="button" class="btn btn-secondary" id="btnOtherTopicCase" data-i18n="anotherTopic">Elegir otro tema</button>
     </section>
 
     <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
@@ -52,12 +52,12 @@
         <span aria-hidden="true">🛟</span>
         <p data-i18n="safetyNote">Si algo parecido te ha ocurrido, no es tu culpa. Para, guarda las pruebas y pide ayuda a una persona de confianza.</p>
       </div>
-      <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>
+      <p id="transfer" class="transferencia" data-i18n="transfer"></p>
       <h2 data-i18n="roundComplete">Tema completado</h2>
       <p id="endText"></p>
-      <p id="resumenFinal"></p>
+      <p id="finalSummary"></p>
       <button type="button" class="btn" id="btnRepeat" data-i18n="repeat">Practicar otra vez</button>
-      <button type="button" class="btn btn-secondary" id="btnOtroTemaFin" data-i18n="anotherTopic">Elegir otro tema</button>
+      <button type="button" class="btn btn-secondary" id="btnOtherTopicEnd" data-i18n="anotherTopic">Elegir otro tema</button>
     </section>
 
     </main>

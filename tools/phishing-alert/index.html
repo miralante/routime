@@ -26,57 +26,57 @@
     <!-- Screen: chat menu -->
     <section id="menuScreen" class="stack-list">
       <div class="row centered-row">
-        <p class="instruction-text centered" id="instruccion" data-i18n="instruccion">Practica cómo detectar correos falsos, enlaces sospechosos y archivos adjuntos peligrosos.</p>
+        <p class="instruction-text centered" id="instruction" data-i18n="instruction">Practica cómo detectar correos falsos, enlaces sospechosos y archivos adjuntos peligrosos.</p>
       </div>
-      <div class="cards-grid" id="listaChats"></div>
+      <div class="cards-grid" id="listChats"></div>
     </section>
 
     <!-- Pantalla: mis normas -->
-    <section id="pantallaNormas" class="hidden stack-list">
+    <section id="screenRules" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnVolverDeNormas" data-i18n="volverChats">← Chats</button>
-        <h2 class="title-section" data-i18n="normasTitulo">Mis normas</h2>
+        <button type="button" class="btn btn-secondary" id="btnBackDeRules" data-i18n="backChats">← Chats</button>
+        <h2 class="title-section" data-i18n="rulesTitle">Mis normas</h2>
       </div>
-      <p class="instruction-text" data-i18n="instruccionNormas">Estas normas te protegen de correos y mensajes peligrosos.</p>
-      <div class="stack-list" id="listaNormas"></div>
+      <p class="instruction-text" data-i18n="instructionRules">Estas normas te protegen de correos y mensajes peligrosos.</p>
+      <div class="stack-list" id="listRules"></div>
     </section>
 
     <!-- Pantalla: chat -->
-    <section id="pantallaChat" class="hidden stack-list">
+    <section id="screenChat" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnSalirChat" data-i18n="volverChats">← Chats</button>
+        <button type="button" class="btn btn-secondary" id="btnExitChat" data-i18n="backChats">← Chats</button>
         <div class="chat-contact">
           <span class="chat-avatar" id="chatAvatar" aria-hidden="true">📧</span>
           <span class="stack-mini">
             <span class="chat-alias" id="chatAlias" data-i18n="desconocado">Remitente desconocido</span>
-            <span class="chat-badge" id="chatTipo">📧 Correo electrónico</span>
+            <span class="chat-badge" id="chatType">📧 Correo electrónico</span>
           </span>
         </div>
       </div>
 
       <div class="chat-frame">
-        <div class="chat-messages stack-list" id="chatMensajes"></div>
+        <div class="chat-messages stack-list" id="chatMessages"></div>
       </div>
 
       <div class="feedback" id="feedback" aria-live="polite"></div>
 
       <div class="tip hidden" id="consejo">
-        <p id="consejoTexto"></p>
+        <p id="consejoText"></p>
       </div>
 
-      <div class="tip tip-safe hidden" id="consejoSeguro">
-        <p id="consejoSeguroTexto"></p>
+      <div class="tip tip-safe hidden" id="consejoSafe">
+        <p id="consejoSafeText"></p>
       </div>
 
-      <p class="question-prompt centered hidden" id="chatPregunta" data-i18n="chatPregunta">¿Qué respondes?</p>
-      <div class="stack-list" id="chatOpciones"></div>
+      <p class="question-prompt centered hidden" id="chatQuestion" data-i18n="chatQuestion">¿Qué respondes?</p>
+      <div class="stack-list" id="chatOptions"></div>
 
       <div class="rule-final hidden" id="reglaFinal">
-        <h3 data-i18n="reglaFinalTitulo">⭐ Para recordar</h3>
-        <p id="reglaTexto"></p>
-        <p class="note-safe" id="notaSegura"></p>
+        <h3 data-i18n="reglaFinalTitle">⭐ Para recordar</h3>
+        <p id="reglaText"></p>
+        <p class="note-safe" id="notaSafe"></p>
         <div class="row centered-row">
-          <button type="button" class="btn" id="btnBackToMenu" data-i18n="volverAChats">Volver a los chats</button>
+          <button type="button" class="btn" id="btnBackToMenu" data-i18n="backAchats">Volver a los chats</button>
         </div>
       </div>
     </section>

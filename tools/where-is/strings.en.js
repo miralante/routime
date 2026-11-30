@@ -8,11 +8,11 @@
 
   App.i18n.register({
     "title": "🧭 Where Is It?",
-    "instruccion": "Read the sentence. Touch the right picture.",
-    "instruccionNivel": " First, choose the level.",
-    "elegirNivel": "Choose the level",
-    "veces": "times",
-    "btnJugar": "Play!",
+    "instruction": "Read the sentence. Touch the right picture.",
+    "instructionLevel": " First, choose the level.",
+    "chooseLevel": "Choose the level",
+    "times": "times",
+    "btnPlay": "Play!",
     "relacion": "direction",
     "relaciones": "directions",
     "consigna": "Touch what is {rel} {ref}.",
@@ -25,14 +25,14 @@
     "mira_enc": "up",
     "mira_deb": "down",
     "okRelacion": "✅ Correct! {objeto} is {rel} {ref}.",
-    "pista": "🤔 First find {ref}. Then look {mira}.",
-    "malRelacion": "❌ {Rel} {ref} is {objeto}. It is marked: touch it.",
-    "resumenFinal": "You won {n} stars. You now have {total} stars.",
-    "proximoNivel": "Next step: {n}",
+    "hint": "🤔 First find {ref}. Then look {mira}.",
+    "wrongRelacion": "❌ {Rel} {ref} is {objeto}. It is marked: touch it.",
+    "summaryFinal": "You won {n} stars. You now have {total} stars.",
+    "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
-    "ariaObjeto": "Touch {objeto}",
-  "contexto": "You are looking at a scene with several objects or people. You have to say where each one is: to the left, to the right, above or below another.",
-  "explicacion": "✅ You can place things in space. That helps you describe where a lost object is or follow directions like 'on your left'.",
-  "transferencia": "This will help you find things at home, follow directions in the street and understand simple maps."
+    "ariaObject": "Touch {objeto}",
+  "context": "You are looking at a scene with several objects or people. You have to say where each one is: to the left, to the right, above or below another.",
+  "explanation": "✅ You can place things in space. That helps you describe where a lost object is or follow directions like 'on your left'.",
+  "transfer": "This will help you find things at home, follow directions in the street and understand simple maps."
   }, 'en');
 })();

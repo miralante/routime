@@ -25,15 +25,18 @@
   var $ = App.utils.$;
 
   var screenMenu = $('#menuScreen');
-  var pantallaQueHago = $('#pantallaQueHago');
-  var screenSort = $('#pantallaOrdenar');
+  var screenQueHago = $('#screenQueHago');
+  var screenSort = $('#screenArrange');
   var endScreen = $('#endScreen');
   var starsEl = $('#stars');
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
+  /* Keys renamed to English: carry over saved progress, then drop the old names. */
+  if (progress.completadoArrange === undefined && progress.completadoOrdenar !== undefined) progress.completadoArrange = progress.completadoOrdenar;
+  delete progress.completadoOrdenar;
   if (!progress.completadoQueHago) progress.completadoQueHago = 0;
-  if (!progress.completadoOrdenar) progress.completadoOrdenar = 0;
+  if (!progress.completadoArrange) progress.completadoArrange = 0;
 
   var activityCurrent = null; /* 'queHago' | 'ordenar' */
 
@@ -47,12 +50,12 @@
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
   function hideAll() {
-    [screenMenu, pantallaQueHago, screenSort, endScreen].forEach(function (p) {
+    [screenMenu, screenQueHago, screenSort, endScreen].forEach(function (p) {
       p.classList.add('hidden');
     });
   }
 
-  function irMenu() {
+  function goMenu() {
     hideAll();
     paintMenu();
     screenMenu.classList.remove('hidden');
@@ -60,7 +63,7 @@
 
   function paintMenu() {
     $('#marcaQueHago').textContent = '';
-    $('#marcaOrdenar').textContent = '';
+    $('#marcaArrange').textContent = '';
     renderStars();
   }
 
@@ -71,28 +74,28 @@
   var resueltoQ = false;
   var attemptsQ = 0;
 
-  var situationPictoEl = $('#situacionPicto');
-  var situationTextEl = $('#situacionTexto');
-  var optionsQEl = $('#opcionesQueHago');
+  var situationPictoEl = $('#situationPicto');
+  var situationTextEl = $('#situationText');
+  var optionsQEl = $('#optionsQueHago');
   var feedbackQEl = $('#feedbackQueHago');
-  var explanationQWrap = $('#explicacionQueHagoWrap');
-  var explanationQEl = $('#explicacionQueHago');
+  var explanationQWrap = $('#explanationQueHagoWrap');
+  var explanationQEl = $('#explanationQueHago');
   var progressQFill = $('#progressQueHagoFill');
   var progressQText = $('#progressQueHagoText');
-  var btnNextWhatToDo = $('#btnSiguienteQueHago');
+  var btnNextWhatToDo = $('#btnNextQueHago');
 
   function iniciarQueHago() {
     activityCurrent = 'queHago';
-    itemsQueHago = App.utils.shuffle(bank().queHago).slice(0, bank().porRonda);
+    itemsQueHago = App.utils.shuffle(bank().queHago).slice(0, bank().porRound);
     idxQ = 0;
     hitsQ = 0;
     hideAll();
-    pantallaQueHago.classList.remove('hidden');
+    screenQueHago.classList.remove('hidden');
     renderQueHago();
   }
 
   function paintProgressQ() {
-    var perRound = bank().porRonda;
+    var perRound = bank().porRound;
     progressQFill.style.width = ((idxQ / perRound) * 100) + '%';
     progressQText.textContent = '';
   }
@@ -102,7 +105,7 @@
     resueltoQ = false;
     attemptsQ = 0;
     situationPictoEl.textContent = item.picto;
-    situationTextEl.textContent = item.situacion;
+    situationTextEl.textContent = item.situation;
     feedbackQEl.textContent = '';
     feedbackQEl.className = 'feedback';
     explanationQWrap.classList.add('hidden');
@@ -111,7 +114,7 @@
     optionsQEl.innerHTML = '';
 
     var options = App.utils.shuffle(item.opciones.map(function (opt, i) {
-      return { texto: opt, isCorrect: i === item.correcta };
+      return { texto: opt, isCorrect: i === item.correct };
     }));
     options.forEach(function (op) {
       var btn = document.createElement('button');
@@ -128,8 +131,8 @@
 
   function showExplanationQ(isCorrect, item) {
     var text = isCorrect
-      ? App.i18n.t('explicacionCorrecta')
-      : App.i18n.t('explicacionIncorrectaA') + item.opciones[item.correcta] + '.';
+      ? App.i18n.t('explanationCorrect')
+      : App.i18n.t('explanationIncorrectaA') + item.opciones[item.correct] + '.';
     explanationQEl.textContent = text;
     explanationQWrap.classList.remove('hidden');
   }
@@ -140,7 +143,7 @@
       showExplanationQ(isCorrect, item);
       resueltoQ = true;
       btn.classList.add('correct');
-      App.feedback.markCorrect(btn, App.utils.$$('#opcionesQueHago .btn-option'));
+      App.feedback.markCorrect(btn, App.utils.$$('#optionsQueHago .btn-option'));
       App.feedback.success(feedbackQEl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -152,18 +155,18 @@
     } else {
       attemptsQ += 1;
       var answerAfterHint = attemptsQ > 1;
-      explanationQEl.textContent = App.i18n.t('pista') + '"' + item.situacion + '"';
+      explanationQEl.textContent = App.i18n.t('hint') + '"' + item.situation + '"';
         explanationQWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackQEl);
-      App.feedback.lockUntilAck(App.utils.$$('#opcionesQueHago .btn-option'), explanationQWrap, function () { if (answerAfterHint) showExplanationQ(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#optionsQueHago .btn-option'), explanationQWrap, function () { if (answerAfterHint) showExplanationQ(isCorrect, item); });
     }
   }
 
   function nextWhatToDo() {
     idxQ += 1;
-    if (idxQ >= bank().porRonda) {
+    if (idxQ >= bank().porRound) {
       terminarQueHago();
     } else {
       renderQueHago();
@@ -175,8 +178,8 @@
     save();
     hideAll();
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = '';
-    $('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = '';
+    $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
@@ -187,16 +190,16 @@
   var nextExpectedO = 0;
   var slotsO = [];
 
-  var listTitleEl = $('#listaTitulo');
-  var sequenceEl = $('#secuencia');
+  var listTitleEl = $('#listTitle');
+  var sequenceEl = $('#sequence');
   var disponiblesEl = $('#disponibles');
-  var feedbackOEl = $('#feedbackOrdenar');
-  var progressOFill = $('#progressOrdenarFill');
-  var progressOText = $('#progressOrdenarText');
+  var feedbackOEl = $('#feedbackArrange');
+  var progressOFill = $('#progressArrangeFill');
+  var progressOText = $('#progressArrangeText');
 
   function startSort() {
     activityCurrent = 'ordenar';
-    listsSort = App.utils.shuffle(bank().pasos);
+    listsSort = App.utils.shuffle(bank().steps);
     idxO = 0;
     hitsO = 0;
     hideAll();
@@ -216,7 +219,7 @@
     slotsO = new Array(list.items.length).fill(null);
     feedbackOEl.textContent = '';
     feedbackOEl.className = 'feedback';
-    listTitleEl.textContent = list.nombre;
+    listTitleEl.textContent = list.name;
 
     paintSlotsO();
 
@@ -229,7 +232,7 @@
       btn.className = 'btn task-btn';
       btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
         '<span class="task-text">' + p.item.texto + '</span>';
-      btn.setAttribute('aria-label', App.i18n.t('ariaPaso') + ': ' + p.item.texto);
+      btn.setAttribute('aria-label', App.i18n.t('ariaStep') + ': ' + p.item.texto);
       btn.addEventListener('click', function () { tapO(p.orden, btn); });
       disponiblesEl.appendChild(btn);
     });
@@ -282,26 +285,26 @@
   }
 
   function finishSort() {
-    progress.completadoOrdenar += 1;
+    progress.completadoArrange += 1;
     save();
     hideAll();
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = '';
+    $('#summaryFinal').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
   /* ---- Eventos ---- */
-  $('#tarjetaQueHago').addEventListener('click', iniciarQueHago);
-  $('#tarjetaOrdenar').addEventListener('click', startSort);
-  $('#btnVolverQueHago').addEventListener('click', irMenu);
-  $('#btnVolverOrdenar').addEventListener('click', irMenu);
+  $('#cardQueHago').addEventListener('click', iniciarQueHago);
+  $('#cardArrange').addEventListener('click', startSort);
+  $('#btnBackQueHago').addEventListener('click', goMenu);
+  $('#btnBackArrange').addEventListener('click', goMenu);
   btnNextWhatToDo.addEventListener('click', nextWhatToDo);
   $('#btnRepeat').addEventListener('click', function () {
     if (activityCurrent === 'queHago') iniciarQueHago();
     else startSort();
   });
-  $('#btnVolverMenuFinal').addEventListener('click', irMenu);
+  $('#btnBackMenuFinal').addEventListener('click', goMenu);
 
 
-  irMenu();
+  goMenu();
 })();

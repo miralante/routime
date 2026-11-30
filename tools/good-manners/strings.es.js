@@ -3,17 +3,17 @@
   App.i18n.register({
     title: 'Buenos Modales',
     instruction: 'Escucha la situación. Elige la frase de cortesía correcta.',
-    nivel: {
+    level: {
       nivel1: 'Fácil: palabras simples',
       nivel2: 'Medio: en contexto',
       nivel3: 'Difícil: situaciones complejas'
     },
-    situacion: {
+    situation: {
       dentista: 'En el dentista',
-      comida: 'En la comida',
+      lunch: 'En la comida',
       regalo: 'Recibiendo un regalo',
-      tienda: 'En una tienda',
-      puerta: 'En la puerta',
+      shop: 'En una tienda',
+      door: 'En la puerta',
       parada_bus: 'En la parada del autobús',
       manana_casa: 'Por la mañana en casa',
       colegio_llegada: 'Llegada al colegio',
@@ -38,23 +38,23 @@
       calle_parada: 'Cruzando la calle',
       piscina: 'En la piscina'
     },
-    mensaje: {
+    message: {
       medicamento: 'Aquí está tu medicina.',
-      comida: 'Toma tu comida.',
+      lunch: 'Toma tu comida.',
       regalo: 'Esto es para ti. ¡Un regalo!',
       ayuda_tienda: '¿Te puedo ayudar a buscar algo?',
-      paso: 'Necesito pasar.',
+      step: 'Necesito pasar.',
       acerca: 'Disculpa, ¿puedo pasar?',
-      manana: 'Buenos días. Hora de levantarse.',
+      morning: 'Buenos días. Hora de levantarse.',
       saludar: '¡Buenos días, clase!',
       despedida_tarde: 'Tengo que irme a casa.',
-      dormir: 'Hora de dormir.',
+      sleep: 'Hora de dormir.',
       llegada_visita: '¡He venido a visitarte!',
       viaje: '¡Me voy de viaje! ¡Adiós!',
       pedido: '¿Qué quieres pedir?',
       escaleras: 'Las escaleras me cuesta subirlas.',
       libro: 'Te ayudo a buscar un libro.',
-      juego: 'Estamos jugando juntos.',
+      game: 'Estamos jugando juntos.',
       pass: '¿Me pasas el pan?',
       banco: '¿Puedo sentarme aquí?',
       medicina: 'Aquí está tu medicamento.',
@@ -66,9 +66,9 @@
       pastel: '¡Aquí hay pastel para todos!',
       hasta_manana: '¡Hasta mañana!',
       paso_calle: 'Disculpa, necesito pasar.',
-      turno: 'Espera tu turno.'
+      turn: 'Espera tu turno.'
     },
-    opcion: {
+    option: {
       gracias: 'Gracias.',
       por_favor: 'Por favor.',
       buenos_dias: 'Buenos días.',
@@ -77,7 +77,7 @@
       hasta_luego: 'Hasta luego.',
       hola: 'Hola.',
       ceder_paso: 'Claro. Pasa, por favor.',
-      ayuda: 'Te ayudo.',
+      help: 'Te ayudo.',
       puedo_jugar: '¿Puedo jugar con vosotros?',
       disculpa: 'Disculpa.',
       entendido: 'Vale. Entendido.',
@@ -87,21 +87,21 @@
     },
     feedback: {
       correct: '¡Muy bien! Esa es la respuesta correcta.',
-      pista: 'Piensa en la frase que usa la gente cuando quiere ser amable.',
-      explicacion: 'Esa es la forma correcta de ser amable en esta situación. Bravo.'
+      hint: 'Piensa en la frase que usa la gente cuando quiere ser amable.',
+      explanation: 'Esa es la forma correcta de ser amable en esta situación. Bravo.'
     },
-    respuestaCorrecta: 'La respuesta correcta es:',
+    answerCorrect: 'La respuesta correcta es:',
     fin_ronda: 'Ronda terminada. Muy bien.',
     siguiente_nivel: 'Ya estás listo para el siguiente nivel.',
     queDices: '¿Qué dices?',
-    rondaTerminada: '¡Ronda terminada!',
+    roundTerminada: '¡Ronda terminada!',
     total: 'Total:',
-    estrella: 'estrella',
-    estrellas: 'estrellas',
+    star: 'estrella',
+    stars: 'estrellas',
     excelente: '¡Excelente!',
-    contexto: 'Estás en una situación con otra persona. Tienes que elegir qué decir o hacer para que la otra se sienta bien.',
-    pista: '🤔 Piensa cómo te gustaría que te hablaran a ti, y qué le dirías.',
-    explicacion: '✅ Así se dice con educación. Las personas se sienten a gusto cuando se las trata así.',
-    transferencia: 'Esto te servirá para llevarte bien con la familia, los amigos y en el cole: las palabras amables siempre ayudan.'
+    context: 'Estás en una situación con otra persona. Tienes que elegir qué decir o hacer para que la otra se sienta bien.',
+    hint: '🤔 Piensa cómo te gustaría que te hablaran a ti, y qué le dirías.',
+    explanation: '✅ Así se dice con educación. Las personas se sienten a gusto cuando se las trata así.',
+    transfer: 'Esto te servirá para llevarte bien con la familia, los amigos y en el cole: las palabras amables siempre ayudan.'
   }, 'es');
 })();

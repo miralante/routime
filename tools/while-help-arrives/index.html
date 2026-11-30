@@ -26,28 +26,28 @@
     <!-- Screen: menu of the 2 activities -->
     <section id="menuScreen" class="stack-list">
       <div class="row centered-row">
-        <p class="instruction-text" id="instruccion" data-i18n="instruccion">Acabas de llamar al 112. Ahora toca esperar unos minutos. Mientras tanto, ¿qué haces? Esto es lo que se aprende aquí.</p>
+        <p class="instruction-text" id="instruction" data-i18n="instruction">Acabas de llamar al 112. Ahora toca esperar unos minutos. Mientras tanto, ¿qué haces? Esto es lo que se aprende aquí.</p>
       </div>
       <div class="grid-cards-large">
-        <button type="button" class="card-tile-activity" id="tarjetaQueHago">
+        <button type="button" class="card-tile-activity" id="cardQueHago">
           <span class="pictogram" aria-hidden="true">🤔</span>
           <span class="name" data-i18n="menuQueHago">¿Qué hago ahora?</span>
           <span class="detail" data-i18n="menuQueHagoDetalle">Elige qué hacer mientras llega la ayuda.</span>
           <span class="brand" id="marcaQueHago"></span>
         </button>
-        <button type="button" class="card-tile-activity" id="tarjetaOrdenar">
+        <button type="button" class="card-tile-activity" id="cardArrange">
           <span class="pictogram" aria-hidden="true">📋</span>
-          <span class="name" data-i18n="menuOrdenar">Ordena los pasos</span>
-          <span class="detail" data-i18n="menuOrdenarDetalle">Pon en orden lo que se hace mientras se espera.</span>
-          <span class="brand" id="marcaOrdenar"></span>
+          <span class="name" data-i18n="menuArrange">Ordena los pasos</span>
+          <span class="detail" data-i18n="menuArrangeDetalle">Pon en orden lo que se hace mientras se espera.</span>
+          <span class="brand" id="marcaArrange"></span>
         </button>
       </div>
     </section>
 
     <!-- Pantalla: ¿Qué hago ahora? (quiz) -->
-    <section id="pantallaQueHago" class="hidden stack-list">
+    <section id="screenQueHago" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnVolverQueHago" data-i18n="volverMenu">← Volver</button>
+        <button type="button" class="btn btn-secondary" id="btnBackQueHago" data-i18n="backMenu">← Volver</button>
       </div>
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressQueHagoFill"></div>
@@ -55,48 +55,48 @@
       </div>
 
       <div class="card centered stack-list">
-        <div class="situation-pictogram" id="situacionPicto"></div>
-        <p class="text-primary" id="situacionTexto" data-i18n="core.loading">Cargando…</p>      </div>
-      <h2 class="question-prompt centered" data-i18n="pregunta">¿Qué haces mientras esperas?</h2>
-      <div class="stack-list" id="opcionesQueHago"></div>
+        <div class="situation-pictogram" id="situationPicto"></div>
+        <p class="text-primary" id="situationText" data-i18n="core.loading">Cargando…</p>      </div>
+      <h2 class="question-prompt centered" data-i18n="question">¿Qué haces mientras esperas?</h2>
+      <div class="stack-list" id="optionsQueHago"></div>
       <div class="feedback" id="feedbackQueHago" aria-live="polite"></div>
-      <div class="row explanation-box hidden" id="explicacionQueHagoWrap">
-        <p id="explicacionQueHago" aria-live="polite"></p>      </div>
-      <button type="button" class="btn hidden" id="btnSiguienteQueHago" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
+      <div class="row explanation-box hidden" id="explanationQueHagoWrap">
+        <p id="explanationQueHago" aria-live="polite"></p>      </div>
+      <button type="button" class="btn hidden" id="btnNextQueHago" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </section>
 
     <!-- Pantalla: ordena los pasos (motor de ordenar) -->
-    <section id="pantallaOrdenar" class="hidden stack-list">
+    <section id="screenArrange" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnVolverOrdenar" data-i18n="volverMenu">← Volver</button>
+        <button type="button" class="btn btn-secondary" id="btnBackArrange" data-i18n="backMenu">← Volver</button>
       </div>
       <div class="row centered-row">
-        <p class="instruction-text" id="instruccionOrdenar" data-i18n="instruccionOrdenar">Toca los pasos en el orden correcto para actuar mientras esperas a la ayuda.</p>
+        <p class="instruction-text" id="instructionArrange" data-i18n="instructionArrange">Toca los pasos en el orden correcto para actuar mientras esperas a la ayuda.</p>
       </div>
       <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressOrdenarFill"></div>
-        <span class="progress-text" id="progressOrdenarText">0 / 4</span>
+        <div class="progress-fill" id="progressArrangeFill"></div>
+        <span class="progress-text" id="progressArrangeText">0 / 4</span>
       </div>
 
-      <p class="list-title centered" id="listaTitulo"></p>
+      <p class="list-title centered" id="listTitle"></p>
 
-      <p class="tag centered" data-i18n="etiquetaOrden">Tus pasos</p>
-      <div class="stack-sequence" id="secuencia"></div>
+      <p class="tag centered" data-i18n="labelOrder">Tus pasos</p>
+      <div class="stack-sequence" id="sequence"></div>
 
-      <p class="tag centered" data-i18n="etiquetaPasos">Pasos</p>
+      <p class="tag centered" data-i18n="labelSteps">Pasos</p>
       <div class="stack-available" id="disponibles"></div>
 
-      <div class="feedback" id="feedbackOrdenar" aria-live="polite"></div>
+      <div class="feedback" id="feedbackArrange" aria-live="polite"></div>
     </section>
 
     <!-- Pantalla final (compartida por las 2 actividades) -->
     <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
-      <p id="resumenFinal"></p>
-      <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>
+      <p id="summaryFinal"></p>
+      <p id="transfer" class="transferencia" data-i18n="transfer"></p>
       <button type="button" class="btn" id="btnRepeat" data-i18n="core.playAgain">Jugar otra vez</button>
-      <button type="button" class="btn btn-secondary" id="btnVolverMenuFinal" data-i18n="volverMenu">← Volver</button>
+      <button type="button" class="btn btn-secondary" id="btnBackMenuFinal" data-i18n="backMenu">← Volver</button>
     </section>
     </main>
     <footer data-suite-footer data-suite-base="../../"></footer>

@@ -8,13 +8,13 @@
 
   App.i18n.register({
     "title": "⚽ Atrapa",
-    "instruccion": "Toca el dibujo. Se mueve cuando lo tocas.",
-    "areaJuegoAria": "Zona de juego. Toca el dibujo.",
-    "objetivoAria": "Objetivo. Tócalo.",
-    "rondaCompletadaTitulo": "¡Ronda completada!",
-    "resumenFinal": "Has atrapado {n} dibujos. ¡Muy bien!",
+    "instruction": "Toca el dibujo. Se mueve cuando lo tocas.",
+    "areaGameAria": "Zona de juego. Toca el dibujo.",
+    "objectiveAria": "Objetivo. Tócalo.",
+    "roundCompletadaTitle": "¡Ronda completada!",
+    "summaryFinal": "Has atrapado {n} dibujos. ¡Muy bien!",
     "transfer": "Esto entrena tu coordinación ojo-mano. Te servirá para atrapar cosas, jugar y moverte con más seguridad."
   ,
-  "transferencia": "Esto te ayuda a reaccionar rápido cuando coges cosas en movimiento."
+  "transfer": "Esto te ayuda a reaccionar rápido cuando coges cosas en movimiento."
 }, 'es');
 })();

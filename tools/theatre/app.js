@@ -27,13 +27,13 @@
   var personajeEl = $('#personajeActual');
   var scenarioEl = $('#escenario');
   var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explicacionWrap');
-  var explanationEl = $('#explicacion');
+  var explanationWrap = $('#explanationWrap');
+  var explanationEl = $('#explanation');
   var btnNext = $('#btnNext');
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
   var starsEl = $('#stars');
-  var levelEl = $('#dificultad');
+  var levelEl = $('#difficulty');
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -53,7 +53,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank().niveles; }
+    levels: function () { return bank().levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
@@ -82,7 +82,7 @@
   }
 
   function renderProgress() {
-    var perRound = bank().porRonda;
+    var perRound = bank().porRound;
     progressFill.style.width = ((idxScene / perRound) * 100) + '%';
     progressText.textContent = '';
   }
@@ -134,7 +134,7 @@
     if (slots[i]) {
       return App.i18n.t('ariaOcupado').replace('{name}', slots[i].name).replace('{c}', col);
     }
-    return App.i18n.t(row === 0 ? 'ariaSitioFondo' : 'ariaSitioDelante').replace('{c}', col);
+    return App.i18n.t(row === 0 ? 'ariaPlaceFondo' : 'ariaPlaceDelante').replace('{c}', col);
   }
 
   function paintScenario(markGoal) {
@@ -160,7 +160,7 @@
     }
   }
 
-  function textoConsigna() {
+  function textConsigna() {
     var o = ordenes[idxOrder];
     return App.i18n.t('consigna')
       .replace('{pers}', o.personaje.el)
@@ -172,7 +172,7 @@
     attempts = 0;
     var o = ordenes[idxOrder];
     personajeEl.textContent = o.personaje.picto;
-    consignaEl.textContent = textoConsigna();
+    consignaEl.textContent = textConsigna();
   }
 
   function tapPlace(i) {
@@ -181,14 +181,14 @@
     if (i === slotGoal()) {
       slots[i] = { picto: o.personaje.picto, name: o.personaje.el };
       App.feedback.success(feedbackEl);
-      explanationEl.textContent = App.i18n.t('okSitio')
+      explanationEl.textContent = App.i18n.t('okPlace')
         .replace('{pers}', cap(o.personaje.el))
         .replace('{rel}', App.i18n.t('rel_' + o.rel))
         .replace('{ref}', o.ref.del);
       explanationWrap.classList.remove('hidden');
       idxOrder += 1;
       if (idxOrder >= ordenes.length) {
-        completarEscena();
+        completarScene();
       } else {
         paintScenario();
         paintOrder();
@@ -199,12 +199,12 @@
       if (attempts === 1) {
         /* Rule 12: first failure → shows which row is front/back */
         explanationEl.textContent = App.i18n
-          .t(o.rel === 'delante' ? 'pistaDelante' : 'pistaDetras')
+          .t(o.rel === 'delante' ? 'hintDelante' : 'hintDetras')
           .replace('{ref}', o.ref.el);
         paintScenario();
       } else {
         /* Segundo fallo → se marca el sitio correct */
-        explanationEl.textContent = App.i18n.t('malSitio')
+        explanationEl.textContent = App.i18n.t('wrongPlace')
           .replace('{rel}', App.i18n.t('rel_' + o.rel))
           .replace('{ref}', o.ref.del);
         paintScenario(true);
@@ -213,7 +213,7 @@
     }
   }
 
-  function completarEscena() {
+  function completarScene() {
     insideScene = false;
     idxScene += 1;
     roundHits += 1;
@@ -224,14 +224,14 @@
     renderProgress();
     paintScenario();
     personajeEl.textContent = '';
-    consignaEl.textContent = App.i18n.t('escenaCompletada');
-    App.feedback.celebrate(App.i18n.t('escenaCompletada'));
+    consignaEl.textContent = App.i18n.t('sceneCompletada');
+    App.feedback.celebrate(App.i18n.t('sceneCompletada'));
     btnNext.classList.remove('hidden');
     btnNext.focus();
   }
 
   function next() {
-    if (idxScene >= bank().porRonda) {
+    if (idxScene >= bank().porRound) {
       endRound();
     } else {
       newerScene();
@@ -243,9 +243,9 @@
     save();
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
-    $('#resumenFinal').textContent = '';
-    $('#resumenFinal').textContent += '\n' + App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank().niveles.length) });
-    $('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = '';
+    $('#summaryFinal').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().levels.length) });
+    $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

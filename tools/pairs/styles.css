@@ -13,7 +13,7 @@
 
 .difficulty { color: var(--color-texto-suave, #666); margin-bottom: var(--espacio); }
 
-#tablero {
+#board {
   display: grid;
   gap: var(--espacio);
   max-width: 560px;
@@ -21,7 +21,7 @@
   width: 100%;
 }
 
-.carta {
+.card {
   aspect-ratio: 1;
   min-width: 90px;
   min-height: 90px;
@@ -32,13 +32,13 @@
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.carta:hover { transform: scale(1.04); }
+.card:hover { transform: scale(1.04); }
 
-.carta.view {
+.card.view {
   background: var(--color-superficie);
 }
 
-.carta.discovered {
+.card.discovered {
   background: var(--color-acierto-suave);
   border-color: var(--color-acierto);
   cursor: default;
@@ -51,7 +51,7 @@
 #endScreen .btn { align-self: center; min-width: 280px; }
 
 @media (max-width: 480px) {
-  .carta { font-size: 36px; min-width: 64px; min-height: 64px; }
+  .card { font-size: 36px; min-width: 64px; min-height: 64px; }
 
   #endScreen .transferencia {
     margin: 8px auto 24px;

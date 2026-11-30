@@ -22,8 +22,8 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 8,
-    objetos: [
+    porRound: 8,
+    objects: [
       { picto: '🏠', el: 'la casa', del: 'de la casa' },
       { picto: '🌳', el: 'el árbol', del: 'del árbol' },
       { picto: '🚗', el: 'el coche', del: 'del coche' },
@@ -36,14 +36,14 @@ const DATA = {
       { picto: '🐦', el: 'el pájaro', del: 'del pájaro' }
     ],
     niveles: [
-      { id: 1, nombre: 'Nivel 1', descripcion: 'Izquierda y derecha', eje: 'fila', relaciones: ['izq', 'der'] },
-      { id: 2, nombre: 'Nivel 2', descripcion: 'Encima y debajo', eje: 'columna', relaciones: ['enc', 'deb'] },
-      { id: 3, nombre: 'Nivel 3', descripcion: 'Todo mezclado', eje: 'mixto', relaciones: ['izq', 'der', 'enc', 'deb'] }
+      { id: 1, name: 'Nivel 1', description: 'Izquierda y derecha', eje: 'fila', relaciones: ['izq', 'der'] },
+      { id: 2, name: 'Nivel 2', description: 'Encima y debajo', eje: 'columna', relaciones: ['enc', 'deb'] },
+      { id: 3, name: 'Nivel 3', description: 'Todo mezclado', eje: 'mixto', relaciones: ['izq', 'der', 'enc', 'deb'] }
     ]
   },
   en: {
-    porRonda: 8,
-    objetos: [
+    porRound: 8,
+    objects: [
       { picto: '🏠', el: 'the house', del: 'the house' },
       { picto: '🌳', el: 'the tree', del: 'the tree' },
       { picto: '🚗', el: 'the car', del: 'the car' },
@@ -56,9 +56,9 @@ const DATA = {
       { picto: '🐦', el: 'the bird', del: 'the bird' }
     ],
     niveles: [
-      { id: 1, nombre: 'Level 1', descripcion: 'Left and right', eje: 'fila', relaciones: ['izq', 'der'] },
-      { id: 2, nombre: 'Level 2', descripcion: 'Above and below', eje: 'columna', relaciones: ['enc', 'deb'] },
-      { id: 3, nombre: 'Level 3', descripcion: 'All mixed', eje: 'mixto', relaciones: ['izq', 'der', 'enc', 'deb'] }
+      { id: 1, name: 'Level 1', description: 'Left and right', eje: 'fila', relaciones: ['izq', 'der'] },
+      { id: 2, name: 'Level 2', description: 'Above and below', eje: 'columna', relaciones: ['enc', 'deb'] },
+      { id: 3, name: 'Level 3', description: 'All mixed', eje: 'mixto', relaciones: ['izq', 'der', 'enc', 'deb'] }
     ]
   }
 };

@@ -8,14 +8,14 @@
 
   App.i18n.register({
     "title": "English idioms",
-    "instruccion": "Read the idiom. Then choose what it means.",
-    "pregunta": "What does it mean?",
-    "rondaCompletadaTitulo": "Round complete!",
-    "resumenFinal": "You won {n} stars. You now have {total} stars.",
-    "explicacionCorrecta": "✅ Correct! That is what it means.",
-    "explicacionIncorrectaA": "❌ That is not what it means. It means: ",
-    "explicacionIncorrectaB": "",
-    "pista": "🤔 Try again. Read the idiom again: ",
-  "transferencia": "This will help you understand older people, songs and films better, because many idioms come up in everyday talk.",
+    "instruction": "Read the idiom. Then choose what it means.",
+    "question": "What does it mean?",
+    "roundCompletadaTitle": "Round complete!",
+    "summaryFinal": "You won {n} stars. You now have {total} stars.",
+    "explanationCorrect": "✅ Correct! That is what it means.",
+    "explanationIncorrectaA": "❌ That is not what it means. It means: ",
+    "explanationIncorrectaB": "",
+    "hint": "🤔 Try again. Read the idiom again: ",
+  "transfer": "This will help you understand older people, songs and films better, because many idioms come up in everyday talk.",
   }, 'en');
 })();

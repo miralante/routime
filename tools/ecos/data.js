@@ -9,19 +9,19 @@
    app.js usa DATA[App.i18n.locale()].
    ============================================================ */
 const COLORES = [
-  { id: 'rojo', nombreKey: 'colorRojo', frecuencia: 261.63 },
-  { id: 'azul', nombreKey: 'colorAzul', frecuencia: 329.63 },
-  { id: 'verde', nombreKey: 'colorVerde', frecuencia: 392.0 },
-  { id: 'amarillo', nombreKey: 'colorAmarillo', frecuencia: 523.25 }
+  { id: 'rojo', nameKey: 'colorRojo', frecuencia: 261.63 },
+  { id: 'azul', nameKey: 'colorAzul', frecuencia: 329.63 },
+  { id: 'verde', nameKey: 'colorVerde', frecuencia: 392.0 },
+  { id: 'amarillo', nameKey: 'colorAmarillo', frecuencia: 523.25 }
 ];
 
 const NIVELES = [
-  { id: 1, nombreKey: 'nivel1', descripcionKey: 'descripcion3', estrellas: 1, longitud: 3 },
-  { id: 2, nombreKey: 'nivel2', descripcionKey: 'descripcion4', estrellas: 2, longitud: 4 },
-  { id: 3, nombreKey: 'nivel3', descripcionKey: 'descripcion5', estrellas: 3, longitud: 5 }
+  { id: 1, nameKey: 'nivel1', descriptionKey: 'descripcion3', stars: 1, longitud: 3 },
+  { id: 2, nameKey: 'nivel2', descriptionKey: 'descripcion4', stars: 2, longitud: 4 },
+  { id: 3, nameKey: 'nivel3', descriptionKey: 'descripcion5', stars: 3, longitud: 5 }
 ];
 
 const DATA = {
-  es: { porRonda: 5, colores: COLORES, niveles: NIVELES },
-  en: { porRonda: 5, colores: COLORES, niveles: NIVELES }
+  es: { porRound: 5, colors: COLORES, levels: NIVELES },
+  en: { porRound: 5, colors: COLORES, levels: NIVELES }
 };

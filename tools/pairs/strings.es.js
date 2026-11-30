@@ -8,19 +8,19 @@
 
   App.i18n.register({
     "title": "🃏 Parejas",
-    "instruccion": "Busca las dos cartas iguales. Toca una carta para verla.",
-    "btnJugar": "¡Jugar!",
-    "parejas": "parejas",
-    "tableroAria": "Tablero de cartas",
-    "cartaTapada": "Carta tapada",
-    "cartaConSimbolo": "Carta con {picto}",
-    "contador": "{n} de {total} parejas",
-    "finalTitulo": "¡Lo has conseguido!",
-    "resumenFinalUna": "Has encontrado todas las parejas. Ganas 1 estrella.",
-    "resumenFinalVarias": "Has encontrado todas las parejas. Ganas {n} estrellas.",
-    "proximoNivel": "Siguiente: {n} parejas",
-    "celebrarTexto": "¡Todas las parejas!",
+    "instruction": "Busca las dos cartas iguales. Toca una carta para verla.",
+    "btnPlay": "¡Jugar!",
+    "pairs": "parejas",
+    "boardAria": "Tablero de cartas",
+    "cardTapada": "Carta tapada",
+    "cardWithSimbolo": "Carta con {picto}",
+    "counter": "{n} de {total} parejas",
+    "finalTitle": "¡Lo has conseguido!",
+    "summaryFinalUna": "Has encontrado todas las parejas. Ganas 1 estrella.",
+    "summaryFinalVarias": "Has encontrado todas las parejas. Ganas {n} estrellas.",
+    "proximoLevel": "Siguiente: {n} parejas",
+    "celebrarText": "¡Todas las parejas!",
     "btnMenu": "Volver al inicio",
-    "transferencia": "Esto te ayuda a recordar dónde está cada cosa en casa."
+    "transfer": "Esto te ayuda a recordar dónde está cada cosa en casa."
 }, 'es');
 })();

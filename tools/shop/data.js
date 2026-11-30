@@ -55,7 +55,7 @@ const FIAR_BASE = [
 ];
 
 /* El nivel de un producto se deduce SOLO de su precio. */
-function nivelDePrecio(cent) {
+function levelDePrice(cent) {
   if (cent % 100 === 0) return 1;   /* whole euros */
   if (cent % 50 === 0) return 2;    /* ends in ,50 */
   return 3;                         /* tenths (,10 … ,90) */
@@ -69,7 +69,7 @@ const PRODUCTOS = [
   { picto: '🧢', clave: 'gorra', precio: 6 },
   { picto: '⚽', clave: 'balon', precio: 8 },
   { picto: '📕', clave: 'libro', precio: 10 },
-  { picto: '🎒', clave: 'mochila', precio: 15 },
+  { picto: '🎒', clave: 'backpack', precio: 15 },
   { picto: '🎮', clave: 'videojuego', precio: 25 },
   { picto: '👟', clave: 'zapatillas', precio: 35 },
   /* Nivel 2 — precios con ,50 */
@@ -96,7 +96,7 @@ const PRODUCTOS = [
 const NOMBRES = {
   es: {
     leche: 'La leche', cuaderno: 'El cuaderno', gorra: 'La gorra', balon: 'El balón',
-    libro: 'El libro', mochila: 'La mochila', videojuego: 'El videojuego', zapatillas: 'Las zapatillas',
+    libro: 'El libro', backpack: 'La mochila', videojuego: 'El videojuego', zapatillas: 'Las zapatillas',
     galletas: 'Las galletas', zumo: 'El zumo', helado: 'El helado', bocadillo: 'El bocadillo',
     gel: 'El gel de ducha', taza: 'La taza', peluche: 'El peluche',
     sacapuntas: 'El sacapuntas', caramelos: 'Los caramelos', manzana: 'La manzana',
@@ -105,7 +105,7 @@ const NOMBRES = {
   },
   en: {
     leche: 'The milk', cuaderno: 'The notebook', gorra: 'The cap', balon: 'The ball',
-    libro: 'The book', mochila: 'The backpack', videojuego: 'The video game', zapatillas: 'The trainers',
+    libro: 'The book', backpack: 'The backpack', videojuego: 'The video game', zapatillas: 'The trainers',
     galletas: 'The biscuits', zumo: 'The juice', helado: 'The ice cream', bocadillo: 'The sandwich',
     gel: 'The shower gel', taza: 'The mug', peluche: 'The teddy bear',
     sacapuntas: 'The pencil sharpener', caramelos: 'The sweets', manzana: 'The apple',
@@ -119,48 +119,48 @@ const NIVELES_TXT = {
   es: {
     importe: { 1: 'Importes enteros', 2: 'Con 50 céntimos', 3: 'Con 10 y 20 céntimos' },
     mucho: { 1: 'Diferencias enormes', 2: 'Diferencias grandes', 3: 'Diferencias claras' },
-    fiar: { 1: 'Gangas imposibles', 2: 'Gangas enormes', 3: 'Gangas claras' }
+    credit: { 1: 'Gangas imposibles', 2: 'Gangas enormes', 3: 'Gangas claras' }
   },
   en: {
     importe: { 1: 'Whole amounts', 2: 'With 50 cents', 3: 'With 10 and 20 cents' },
     mucho: { 1: 'Huge differences', 2: 'Big differences', 3: 'Clear differences' },
-    fiar: { 1: 'Impossible bargains', 2: 'Huge bargains', 3: 'Clear bargains' }
+    credit: { 1: 'Impossible bargains', 2: 'Huge bargains', 3: 'Clear bargains' }
   }
 };
 
-function construirTienda(loc) {
+function construirShop(loc) {
   var txt = NIVELES_TXT[loc] || NIVELES_TXT.es;
-  var nombres = NOMBRES[loc] || NOMBRES.es;
+  var names = NOMBRES[loc] || NOMBRES.es;
   var prefijo = loc === 'en' ? 'Level ' : 'Nivel ';
 
   var productos = PRODUCTOS.map(function (p) {
     var cent = Math.round(p.precio * 100);
-    return { picto: p.picto, name: nombres[p.clave] || p.clave, precioCent: cent, bucket: nivelDePrecio(cent) };
+    return { picto: p.picto, name: names[p.clave] || p.clave, priceCent: cent, bucket: levelDePrice(cent) };
   });
 
   var importe = NIVELES_IMPORTE.map(function (n) {
-    return { id: n.id, name: prefijo + n.id, descripcion: txt.importe[n.id], paso: n.paso };
+    return { id: n.id, name: prefijo + n.id, description: txt.importe[n.id], paso: n.paso };
   });
 
   var mucho = MUCHO_BASE.map(function (n) {
-    return { id: n.id, name: prefijo + n.id, descripcion: txt.mucho[n.id], mult: n.mult };
+    return { id: n.id, name: prefijo + n.id, description: txt.mucho[n.id], mult: n.mult };
   });
 
-  var fiar = FIAR_BASE.map(function (n) {
-    return { id: n.id, name: prefijo + n.id, descripcion: txt.fiar[n.id], div: n.div };
+  var credit = FIAR_BASE.map(function (n) {
+    return { id: n.id, name: prefijo + n.id, description: txt.credit[n.id], div: n.div };
   });
 
   return {
-    porRonda: 6,
-    porRondaTienda: 3,
+    porRound: 6,
+    porRoundShop: 3,
     productos: productos,
-    importe: { niveles: importe },
-    mucho: { niveles: mucho },
-    fiar: { niveles: fiar }
+    importe: { levels: importe },
+    mucho: { levels: mucho },
+    credit: { levels: credit }
   };
 }
 
 const DATA = {
-  es: construirTienda('es'),
-  en: construirTienda('en')
+  es: construirShop('es'),
+  en: construirShop('en')
 };

@@ -9,10 +9,10 @@
   App.i18n.register({
     "title": "👀 Double Meaning",
     "instruction": "Some words can mean two different things. Listen to the phrase and decide if it has one meaning or two.",
-    "btnJugar": "Play!",
-    "frase": "phrase",
-    "frases": "phrases",
-    "proximoNivel": "Next group with {n} phrases.",
+    "btnPlay": "Play!",
+    "sentence": "phrase",
+    "phrases": "phrases",
+    "proximoLevel": "Next group with {n} phrases.",
     "question": "Does this phrase have a double meaning?",
     "optionYes": "Yes, it can mean two things",
     "optionNo": "No, it only means one thing",
@@ -20,9 +20,9 @@
     "singleExplanation": "✅ Correct! It only means: {m1}.",
     "hint": "🤔 Try again. Listen to the phrase carefully.",
     "finalSummary": "You earned stars. Now you have {total} stars.",
-    "contexto": "You are listening to a sentence. Some words have two meanings: pay attention to the rest of the sentence to know which one it is.",
-    "pista": "🤔 Read the whole sentence and think which meaning the word has here.",
-    "explicacion": "✅ That word has two meanings: now you know both and when to use each one.",
-    "transferencia": "This will help you understand jokes and conversations better and avoid confusion with words that sound the same.",
+    "context": "You are listening to a sentence. Some words have two meanings: pay attention to the rest of the sentence to know which one it is.",
+    "hint": "🤔 Read the whole sentence and think which meaning the word has here.",
+    "explanation": "✅ That word has two meanings: now you know both and when to use each one.",
+    "transfer": "This will help you understand jokes and conversations better and avoid confusion with words that sound the same.",
   }, 'en');
 })();

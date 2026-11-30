@@ -63,25 +63,25 @@
 
   window.DATA = {
     es: {
-      porRonda: 4,
+      porRound: 4,
       columnas: 6,
-      filas: 5,
-      piezas: PIEZAS,
-      niveles: [
-        { id: 1, name: 'Nivel 1', descripcion: 'Piezas de 2', piezas: ['duo'] },
-        { id: 2, name: 'Nivel 2', descripcion: 'Piezas de 3', piezas: ['triI', 'triL'] },
-        { id: 3, name: 'Nivel 3', descripcion: 'Piezas de 4', piezas: ['cuadrado', 'barra', 'te', 'ele'] }
+      rows: 5,
+      pieces: PIEZAS,
+      levels: [
+        { id: 1, name: 'Nivel 1', description: 'Piezas de 2', pieces: ['duo'] },
+        { id: 2, name: 'Nivel 2', description: 'Piezas de 3', pieces: ['triI', 'triL'] },
+        { id: 3, name: 'Nivel 3', description: 'Piezas de 4', pieces: ['cuadrado', 'barra', 'te', 'ele'] }
       ]
     },
     en: {
-      porRonda: 4,
+      porRound: 4,
       columnas: 6,
-      filas: 5,
-      piezas: PIEZAS,
-      niveles: [
-        { id: 1, name: 'Level 1', descripcion: '2-cell pieces', piezas: ['duo'] },
-        { id: 2, name: 'Level 2', descripcion: '3-cell pieces', piezas: ['triI', 'triL'] },
-        { id: 3, name: 'Level 3', descripcion: '4-cell pieces', piezas: ['cuadrado', 'barra', 'te', 'ele'] }
+      rows: 5,
+      pieces: PIEZAS,
+      levels: [
+        { id: 1, name: 'Level 1', description: '2-cell pieces', pieces: ['duo'] },
+        { id: 2, name: 'Level 2', description: '3-cell pieces', pieces: ['triI', 'triL'] },
+        { id: 3, name: 'Level 3', description: '4-cell pieces', pieces: ['cuadrado', 'barra', 'te', 'ele'] }
       ]
     }
   };

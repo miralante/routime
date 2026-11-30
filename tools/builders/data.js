@@ -28,7 +28,7 @@ DATA.tamanos = [
 /* Los 8 bloques, siempre todos disponibles. Se identifican por su
    textura CSS (clase bloque-<id>) y su aria-label (clave bloque<Id>
    en strings.js); no llevan pictograma. */
-DATA.bloques = [
+DATA.blocks = [
   { id: 'tierra' },
   { id: 'cesped' },
   { id: 'piedra' },

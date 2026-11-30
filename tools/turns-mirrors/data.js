@@ -46,33 +46,33 @@
   ];
 
   var LETRAS = [
-    { modelo: 'b', opciones: ['b', 'd', 'p'], correcta: 0 },
-    { modelo: 'd', opciones: ['d', 'b', 'q'], correcta: 0 },
-    { modelo: 'p', opciones: ['p', 'q', 'b'], correcta: 0 },
-    { modelo: 'q', opciones: ['q', 'p', 'd'], correcta: 0 },
-    { modelo: 'n', opciones: ['n', 'u', 'm'], correcta: 0 },
-    { modelo: 'u', opciones: ['u', 'n', 'v'], correcta: 0 },
-    { modelo: 'M', opciones: ['M', 'W', 'N'], correcta: 0 },
-    { modelo: 'W', opciones: ['W', 'M', 'V'], correcta: 0 },
-    { modelo: '6', opciones: ['6', '9', '8'], correcta: 0 },
-    { modelo: '9', opciones: ['9', '6', '8'], correcta: 0 }
+    { modelo: 'b', options: ['b', 'd', 'p'], correct: 0 },
+    { modelo: 'd', options: ['d', 'b', 'q'], correct: 0 },
+    { modelo: 'p', options: ['p', 'q', 'b'], correct: 0 },
+    { modelo: 'q', options: ['q', 'p', 'd'], correct: 0 },
+    { modelo: 'n', options: ['n', 'u', 'm'], correct: 0 },
+    { modelo: 'u', options: ['u', 'n', 'v'], correct: 0 },
+    { modelo: 'M', options: ['M', 'W', 'N'], correct: 0 },
+    { modelo: 'W', options: ['W', 'M', 'V'], correct: 0 },
+    { modelo: '6', options: ['6', '9', '8'], correct: 0 },
+    { modelo: '9', options: ['9', '6', '8'], correct: 0 }
   ];
 
   window.DATA = {
     es: {
-      porRonda: 8,
-      niveles: [
-        { id: 1, tipo: 'giro', nombre: 'Nivel 1', descripcion: 'Figuras giradas', items: GIRO },
-        { id: 2, tipo: 'espejo', nombre: 'Nivel 2', descripcion: 'Reflejos en el espejo', items: ESPEJO },
-        { id: 3, tipo: 'letras', nombre: 'Nivel 3', descripcion: 'Letras que se parecen', items: LETRAS }
+      porRound: 8,
+      levels: [
+        { id: 1, type: 'giro', name: 'Nivel 1', description: 'Figuras giradas', items: GIRO },
+        { id: 2, type: 'espejo', name: 'Nivel 2', description: 'Reflejos en el espejo', items: ESPEJO },
+        { id: 3, type: 'letras', name: 'Nivel 3', description: 'Letras que se parecen', items: LETRAS }
       ]
     },
     en: {
-      porRonda: 8,
-      niveles: [
-        { id: 1, tipo: 'giro', nombre: 'Level 1', descripcion: 'Rotated shapes', items: GIRO },
-        { id: 2, tipo: 'espejo', nombre: 'Level 2', descripcion: 'Mirror reflections', items: ESPEJO },
-        { id: 3, tipo: 'letras', nombre: 'Level 3', descripcion: 'Look-alike letters', items: LETRAS }
+      porRound: 8,
+      levels: [
+        { id: 1, type: 'giro', name: 'Level 1', description: 'Rotated shapes', items: GIRO },
+        { id: 2, type: 'espejo', name: 'Level 2', description: 'Mirror reflections', items: ESPEJO },
+        { id: 3, type: 'letras', name: 'Level 3', description: 'Look-alike letters', items: LETRAS }
       ]
     }
   };

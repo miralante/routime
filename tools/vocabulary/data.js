@@ -19,8 +19,8 @@
      solo rondas con palabras del tier elegido (1, 2, 3 o 4). */
 
   var DATA = {
-    porRonda: 8,
-    bloques: [
+    porRound: 8,
+    blocks: [
   {
     "id": "A",
     "nombre": {

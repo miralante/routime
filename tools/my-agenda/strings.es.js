@@ -5,10 +5,10 @@
   App.i18n.register({
     title: '📅 Mi agenda',
     instruction: 'Elige el plan que está bien preparado.',
-    btnJugar: '¡Jugar!',
+    btnPlay: '¡Jugar!',
     caso: 'caso',
     casos: 'casos',
-    proximoNivel: 'Siguiente nivel con {n} casos.',
+    proximoLevel: 'Siguiente nivel con {n} casos.',
     question: '¿Qué plan eliges?',
     completed: 'Completado',
     hintLabel: 'Pista:',
@@ -23,9 +23,9 @@
     listenSummary: 'Escuchar el resumen',
     newCompletion: 'Has completado este nivel y has ganado una estrella.',
     repeatCompletion: 'Has vuelto a completar el nivel. Tu progreso se conserva.',
-    contexto: "Tienes una cita o tarea y necesitas prepararte: qué llevar, a qué hora salir y qué hacer primero.",
-    pista: "🤔 Lee el plan entero y fíjate en lo que necesitas antes de salir.",
-    explicacion: "✅ Ese es el orden correcto. Prepararse con tiempo siempre ayuda a no llegar tarde.",
-    transferencia: "Esto te servirá para preparar planes de verdad: una cita con el médico, una salida o una tarea de casa.",
+    context: "Tienes una cita o tarea y necesitas prepararte: qué llevar, a qué hora salir y qué hacer primero.",
+    hint: "🤔 Lee el plan entero y fíjate en lo que necesitas antes de salir.",
+    explanation: "✅ Ese es el orden correcto. Prepararse con tiempo siempre ayuda a no llegar tarde.",
+    transfer: "Esto te servirá para preparar planes de truth: una cita con el médico, una salida o una tarea de casa.",
   }, 'es');
 })();

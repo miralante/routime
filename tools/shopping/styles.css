@@ -1,9 +1,9 @@
 /* The Shopping — tool-specific styles. Shared styles live in assets/css/.
-   Acento del módulo Autonomía y hogar (verde --mod-secuencia).
-   Combina el motor de ¿Dónde lo guardo? (cajas de sección) y el de
-   Partes del Día (columnas con lista acumulativa) tras un menú de
-   2 actividades — las cajas se escopan por contenedor (#cajasSecciones
-   vs #listasDia) para que sus tamaños no choquen entre sí. */
+   Accent for the "Autonomy and home" module (green --mod-secuencia).
+   Combines the "Where do I store it?" engine (section boxes) and the
+   "Parts of the day" engine (columns with an accumulating list) behind
+   a menu of 2 activities. The boxes are scoped per container (#boxesSections
+   vs #listsDay) so their sizes do not clash. */
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
@@ -31,19 +31,19 @@
 
 
 /* ---- Activity 1: Which section? (large boxes in a column) ---- */
-#cajasSecciones .row-box {
+#boxesSections .row-box {
   display: flex;
   align-items: center;
   gap: var(--espacio);
 }
 
-#cajasSecciones .box {
+#boxesSections .box {
   flex: 1;
   min-height: 88px;
   font-size: var(--texto-grande);
 }
 
-/* ---- Actividad 2: mi lista de la compra (columnas con lista) ---- */
+/* ---- Activity 2: my shopping list (columns with a list) ---- */
 
 
 .column-day .row-box {

@@ -1,9 +1,9 @@
 /* ============================================================
-   Routime — La Compra (AVD instrumental: supermercado y lista
-   de la compra)
-   Dos actividades: secciones del súper y lista de la compra.
-   Cada una tiene sus propios niveles internos que se auto-seleccionan
-   según el progress guardado, sin mostrar selección de nivel.
+   Routime — The Shopping (instrumental daily living: supermarket and
+   shopping list).
+   Two activities: supermarket sections and the shopping list.
+   Each one has its own internal levels, selected automatically from
+   the saved progress, without showing a level picker.
    ============================================================ */
 (function () {
   'use strict';
@@ -13,16 +13,22 @@
 
   var startScreen = $('#startScreen');
   var gameScreen = $('#gameScreen');
-  var screenGameSections = $('#pantallaJuegoSecciones');
-  var screenGameList = $('#pantallaJuegoLista');
+  var screenGameSections = $('#screenGameSections');
+  var screenGameList = $('#screenGameList');
   var endScreen = $('#endScreen');
-  var pair = App.utils.pairStart(startScreen, gameScreen, [$('#tarjetaSecciones'), $('#tarjetaLista')]);
+  var pair = App.utils.pairStart(startScreen, gameScreen, [$('#cardSections'), $('#cardList')]);
   var starsEl = $('#stars');
 
-  /* Progreso persistente (un contador de estrellas compartido) */
+  /* Persistent progress (one shared star counter) */
   var progress = App.storage.getWithStars(TOOL_ID);
-  if (!progress.roundsCompletedSecciones) progress.roundsCompletedSecciones = 0;
-  if (!progress.roundsCompletedLista) progress.roundsCompletedLista = 0;
+  /* Keys were renamed to English: carry over progress saved under the
+     old names, then drop them so the stored object uses the new ones. */
+  if (progress.roundsCompletedSections === undefined && progress.roundsCompletedSecciones !== undefined) progress.roundsCompletedSections = progress.roundsCompletedSecciones;
+  if (progress.roundsCompletedList === undefined && progress.roundsCompletedLista !== undefined) progress.roundsCompletedList = progress.roundsCompletedLista;
+  delete progress.roundsCompletedSecciones;
+  delete progress.roundsCompletedLista;
+  if (!progress.roundsCompletedSections) progress.roundsCompletedSections = 0;
+  if (!progress.roundsCompletedList) progress.roundsCompletedList = 0;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -41,31 +47,31 @@
   /* ================= Activity 1: Which section? ================= */
   var levelS = null;
   var itemsS = [];
-  var idxS = 0;
-  var resueltoS = false;
+  var indexS = 0;
+  var solvedS = false;
   var attemptsS = 0;
 
-  var itemPictoSEl = $('#itemPictoSecciones');
-  var itemWordSEl = $('#itemPalabraSecciones');
-  var boxesSEl = $('#cajasSecciones');
-  var feedbackSEl = $('#feedbackSecciones');
-  var explanationSWrap = $('#explanationSeccionesWrap');
-  var explanationSEl = $('#explanationSecciones');
-  var progressSFill = $('#progressSeccionesFill');
-  var progressSText = $('#progressSeccionesText');
-  var btnNextSections = $('#btnSiguienteSecciones');
+  var itemPictoSEl = $('#itemPictoSections');
+  var itemWordSEl = $('#itemWordSections');
+  var boxesSEl = $('#boxesSections');
+  var feedbackSEl = $('#feedbackSections');
+  var explanationSWrap = $('#explanationSectionsWrap');
+  var explanationSEl = $('#explanationSections');
+  var progressSFill = $('#progressSectionsFill');
+  var progressSText = $('#progressSectionsText');
+  var btnNextSections = $('#btnNextSections');
 
-  function nivelSegunProgresoS() {
-    var levels = bank().secciones.niveles;
-    var idx = Math.min(progress.roundsCompletedSecciones, levels.length - 1);
+  function levelForSectionsProgress() {
+    var levels = bank().sections.levels;
+    var idx = Math.min(progress.roundsCompletedSections, levels.length - 1);
     return levels[idx];
   }
 
   function startSections() {
-    levelS = nivelSegunProgresoS();
-    itemsS = App.utils.shuffle(levelS.items).slice(0, bank().secciones.porRonda);
-    idxS = 0;
-    resueltoS = false;
+    levelS = levelForSectionsProgress();
+    itemsS = App.utils.shuffle(levelS.items).slice(0, bank().sections.perRound);
+    indexS = 0;
+    solvedS = false;
     hideAll();
     gameScreen.classList.remove('hidden'); screenGameSections.classList.remove('hidden');
     pair.enter();
@@ -73,14 +79,14 @@
   }
 
   function paintProgressS() {
-    var perRound = bank().secciones.porRonda;
-    progressSFill.style.width = ((idxS / perRound) * 100) + '%';
+    var perRound = bank().sections.perRound;
+    progressSFill.style.width = ((indexS / perRound) * 100) + '%';
     progressSText.textContent = '';
   }
 
   function renderSections() {
-    var item = itemsS[idxS];
-    resueltoS = false;
+    var item = itemsS[indexS];
+    solvedS = false;
     attemptsS = 0;
     feedbackSEl.textContent = '';
     feedbackSEl.className = 'feedback';
@@ -89,18 +95,18 @@
     if (btnNextSections) btnNextSections.classList.add('hidden');
 
     itemPictoSEl.textContent = item.picto;
-    itemWordSEl.textContent = item.palabra;
+    itemWordSEl.textContent = item.word;
 
     boxesSEl.innerHTML = '';
-    App.utils.shuffle(levelS.categorias).forEach(function (categoria) {
+    App.utils.shuffle(levelS.categories).forEach(function (category) {
       var row = document.createElement('div');
       row.className = 'row-box';
 
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn box';
-      btn.textContent = categoria;
-      btn.addEventListener('click', function () { answerSections(btn, categoria === item.categoria, item); });
+      btn.textContent = category;
+      btn.addEventListener('click', function () { answerSections(btn, category === item.category, item); });
 
       row.appendChild(btn);
       boxesSEl.appendChild(row);
@@ -112,17 +118,17 @@
 
   function showExplanationS(isCorrect, item) {
     var text = isCorrect
-      ? App.i18n.t('explicacionCorrecta')
-      : App.i18n.t('explicacionIncorrectaA') + item.categoria + '.';
+      ? App.i18n.t('explanationCorrect')
+      : App.i18n.t('explanationIncorrectA') + item.category + '.';
     explanationSEl.textContent = text;
     explanationSWrap.classList.remove('hidden');
   }
 
   function answerSections(btn, isCorrect, item) {
-    if (resueltoS) return;
+    if (solvedS) return;
     if (isCorrect) {
       showExplanationS(isCorrect, item);
-      resueltoS = true;
+      solvedS = true;
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('.box', boxesSEl));
       App.feedback.success(feedbackSEl);
@@ -137,7 +143,7 @@
     } else {
       attemptsS += 1;
       var answerAfterHint = attemptsS > 1;
-      explanationSEl.textContent = App.i18n.t('pista');
+      explanationSEl.textContent = App.i18n.t('hint');
         explanationSWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
@@ -147,8 +153,8 @@
   }
 
   function nextSections() {
-    idxS += 1;
-    if (idxS >= bank().secciones.porRonda) {
+    indexS += 1;
+    if (indexS >= bank().sections.perRound) {
       finishSections();
     } else {
       renderSections();
@@ -156,45 +162,45 @@
   }
 
   function finishSections() {
-    progress.roundsCompletedSecciones += 1;
+    progress.roundsCompletedSections += 1;
     save();
     hideAll();
     pair.leave(false);
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = '';
-    $('#resumenFinal').textContent = App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompletedSecciones + 1, bank().secciones.niveles.length) });
-    $('#transferencia').textContent = '';
+    $('#finalSummary').textContent = '';
+    $('#finalSummary').textContent = App.i18n.t('nextLevel', { n: Math.min(progress.roundsCompletedSections + 1, bank().sections.levels.length) });
+    $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
-  /* ================= Activity 2: mi lista de la compra ================= */
+  /* ================= Activity 2: my shopping list ================= */
   var levelL = null;
   var itemsL = [];
-  var idxL = 0;
-  var resueltoL = false;
+  var indexL = 0;
+  var solvedL = false;
   var attemptsL = 0;
   var listsEl = {};
 
-  var itemPictoLEl = $('#itemPictoLista');
-  var itemWordLEl = $('#itemPalabraLista');
-  var listsDayEl = $('#listasDia');
-  var feedbackLEl = $('#feedbackLista');
-  var explanationLWrap = $('#explanationListaWrap');
-  var explanationLEl = $('#explanationLista');
-  var progressLFill = $('#progressListaFill');
-  var progressLText = $('#progressListaText');
-  var btnNextList = $('#btnSiguienteLista');
+  var itemPictoLEl = $('#itemPictoList');
+  var itemWordLEl = $('#itemWordList');
+  var listsDayEl = $('#listsDay');
+  var feedbackLEl = $('#feedbackList');
+  var explanationLWrap = $('#explanationListWrap');
+  var explanationLEl = $('#explanationList');
+  var progressLFill = $('#progressListFill');
+  var progressLText = $('#progressListText');
+  var btnNextList = $('#btnNextList');
 
-  function nivelSegunProgresoL() {
-    var levels = bank().lista.niveles;
-    var idx = Math.min(progress.roundsCompletedLista, levels.length - 1);
+  function levelForListProgress() {
+    var levels = bank().list.levels;
+    var idx = Math.min(progress.roundsCompletedList, levels.length - 1);
     return levels[idx];
   }
 
   function paintColumnsEmpty() {
     listsDayEl.innerHTML = '';
     listsEl = {};
-    bank().lista.momentos.forEach(function (timeOfDay) {
+    bank().list.moments.forEach(function (timeOfDay) {
       var column = document.createElement('div');
       column.className = 'column-day';
 
@@ -203,7 +209,7 @@
       btnBox.className = 'btn box';
       btnBox.textContent = timeOfDay;
       btnBox.addEventListener('click', function () {
-        answerList(btnBox, timeOfDay === itemsL[idxL].timeOfDay, itemsL[idxL]);
+        answerList(btnBox, timeOfDay === itemsL[indexL].timeOfDay, itemsL[indexL]);
       });
 
       var row = document.createElement('div');
@@ -216,15 +222,15 @@
       column.appendChild(row);
       column.appendChild(list);
       listsDayEl.appendChild(column);
-      listsEl[timeOfDay] = { lista: list, boton: btnBox };
+      listsEl[timeOfDay] = { list: list, button: btnBox };
     });
   }
 
   function startList() {
-    levelL = nivelSegunProgresoL();
-    itemsL = App.utils.shuffle(levelL.items).slice(0, bank().lista.porRonda);
-    idxL = 0;
-    resueltoL = false;
+    levelL = levelForListProgress();
+    itemsL = App.utils.shuffle(levelL.items).slice(0, bank().list.perRound);
+    indexL = 0;
+    solvedL = false;
     hideAll();
     gameScreen.classList.remove('hidden'); screenGameList.classList.remove('hidden');
     pair.enter();
@@ -233,14 +239,14 @@
   }
 
   function paintProgressL() {
-    var perRound = bank().lista.porRonda;
-    progressLFill.style.width = ((idxL / perRound) * 100) + '%';
+    var perRound = bank().list.perRound;
+    progressLFill.style.width = ((indexL / perRound) * 100) + '%';
     progressLText.textContent = '';
   }
 
   function renderList() {
-    var item = itemsL[idxL];
-    resueltoL = false;
+    var item = itemsL[indexL];
+    solvedL = false;
     attemptsL = 0;
     feedbackLEl.textContent = '';
     feedbackLEl.className = 'feedback';
@@ -249,37 +255,37 @@
     if (btnNextList) btnNextList.classList.add('hidden');
 
     itemPictoLEl.textContent = item.picto;
-    itemWordLEl.textContent = item.palabra;
+    itemWordLEl.textContent = item.word;
     App.utils.$$('.btn.box', listsDayEl).forEach(function (b) {
       b.disabled = false;
       b.classList.remove('encourage', 'correct');
     });
 
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(item.palabra);
+    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(item.word);
     paintProgressL();
     renderStars();
   }
 
   function showExplanationL(isCorrect, item) {
     var text = isCorrect
-      ? App.i18n.t('explicacionCorrecta')
-      : App.i18n.t('explicacionIncorrectaA') + item.timeOfDay + '.';
+      ? App.i18n.t('explanationCorrect')
+      : App.i18n.t('explanationIncorrectA') + item.timeOfDay + '.';
     explanationLEl.textContent = text;
     explanationLWrap.classList.remove('hidden');
   }
 
   function addAList(item) {
-    var destino = listsEl[item.timeOfDay];
+    var target = listsEl[item.timeOfDay];
     var li = document.createElement('li');
-    li.textContent = item.picto + ' ' + item.palabra;
-    destino.lista.appendChild(li);
+    li.textContent = item.picto + ' ' + item.word;
+    target.list.appendChild(li);
   }
 
   function answerList(btn, isCorrect, item) {
-    if (resueltoL) return;
+    if (solvedL) return;
     if (isCorrect) {
       showExplanationL(isCorrect, item);
-      resueltoL = true;
+      solvedL = true;
       addAList(item);
       App.utils.$$('.btn.box', listsDayEl).forEach(function (b) { b.disabled = true; });
       App.feedback.success(feedbackLEl);
@@ -294,7 +300,7 @@
     } else {
       attemptsL += 1;
       var answerAfterHint = attemptsL > 1;
-      explanationLEl.textContent = App.i18n.t('pista');
+      explanationLEl.textContent = App.i18n.t('hint');
         explanationLWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
@@ -304,8 +310,8 @@
   }
 
   function nextList() {
-    idxL += 1;
-    if (idxL >= bank().lista.porRonda) {
+    indexL += 1;
+    if (indexL >= bank().list.perRound) {
       finishList();
     } else {
       renderList();
@@ -313,27 +319,27 @@
   }
 
   function finishList() {
-    progress.roundsCompletedLista += 1;
+    progress.roundsCompletedList += 1;
     save();
     hideAll();
     pair.leave(false);
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = '';
-    $('#resumenFinal').textContent = App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompletedLista + 1, bank().lista.niveles.length) });
+    $('#finalSummary').textContent = '';
+    $('#finalSummary').textContent = App.i18n.t('nextLevel', { n: Math.min(progress.roundsCompletedList + 1, bank().list.levels.length) });
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
-  /* ---- Eventos ---- */
+  /* ---- Events ---- */
   // Start screen: two sub-activity cards
-  $('#tarjetaSecciones').addEventListener('click', startSections);
-  $('#tarjetaLista').addEventListener('click', startList);
+  $('#cardSections').addEventListener('click', startSections);
+  $('#cardList').addEventListener('click', startList);
 
   if (btnNextSections) btnNextSections.addEventListener('click', nextSections);
   if (btnNextList) btnNextList.addEventListener('click', nextList);
 
   $('#btnRepeat').addEventListener('click', function () {
     // repeats the last activity
-    if (activityCurrent === 'secciones') startSections();
+    if (activityCurrent === 'sections') startSections();
     else startList();
   });
 

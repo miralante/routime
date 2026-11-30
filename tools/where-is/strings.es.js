@@ -8,11 +8,11 @@
 
   App.i18n.register({
     "title": "🧭 ¿Dónde está?",
-    "instruccion": "Lee la frase. Toca el dibujo correcto.",
-    "instruccionNivel": " Primero elige el nivel.",
-    "elegirNivel": "Elige el nivel",
-    "veces": "veces",
-    "btnJugar": "¡Jugar!",
+    "instruction": "Lee la frase. Toca el dibujo correcto.",
+    "instructionLevel": " Primero elige el nivel.",
+    "chooseLevel": "Elige el nivel",
+    "times": "veces",
+    "btnPlay": "¡Jugar!",
     "relacion": "relación",
     "relaciones": "relaciones",
     "consigna": "Toca lo que está {rel} {ref}.",
@@ -25,14 +25,14 @@
     "mira_enc": "arriba",
     "mira_deb": "abajo",
     "okRelacion": "✅ ¡Correcto! {objeto} está {rel} {ref}.",
-    "pista": "🤔 Busca primero {ref}. Después mira {mira}.",
-    "malRelacion": "❌ {Rel} {ref} está {objeto}. Está marcado: tócalo.",
-    "resumenFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "proximoNivel": "Siguiente paso: {n}",
+    "hint": "🤔 Busca primero {ref}. Después mira {mira}.",
+    "wrongRelacion": "❌ {Rel} {ref} está {objeto}. Está marcado: tócalo.",
+    "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
+    "proximoLevel": "Siguiente step: {n}",
     "btnMenu": "Volver al inicio",
-    "ariaObjeto": "Tocar {objeto}",
-  "contexto": "Estás mirando una escena con varios objetos o personas. Tienes que decir dónde está cada uno: a la izquierda, a la derecha, encima o debajo de otro.",
-  "explicacion": "✅ Sabes situar las cosas en el espacio. Eso te ayuda a describir dónde está un objeto que se ha perdido o a entender indicaciones como 'a tu izquierda'.",
-  "transferencia": "Esto te servirá para encontrar objetos en casa, seguir indicaciones en la calle y entender planos sencillos."
+    "ariaObject": "Tocar {objeto}",
+  "context": "Estás mirando una escena con varios objetos o personas. Tienes que decir dónde está cada uno: a la izquierda, a la derecha, encima o debajo de otro.",
+  "explanation": "✅ Sabes situar las cosas en el espacio. Eso te ayuda a describir dónde está un objeto que se ha perdido o a entender indicaciones como 'a tu izquierda'.",
+  "transfer": "Esto te servirá para encontrar objetos en casa, seguir indicaciones en la calle y entender planos sencillos."
   }, 'es');
 })();

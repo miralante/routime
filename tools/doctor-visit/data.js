@@ -21,13 +21,13 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 8,
+    porRound: 8,
     niveles: [
       {
         id: 1,
         name: 'Nivel 1',
-        descripcion: 'Dónde me duele',
-        estrellas: 1,
+        description: 'Dónde me duele',
+        stars: 1,
         items: [
           { text: 'Te duele la tripa desde esta mañana.', options: ['Me duele la tripa', 'Me duele la pierna', 'No me duele nada'], correct: 0 },
           { text: 'Te duele la cabeza.', options: ['Me duele la cabeza', 'Me duele el brazo', 'Tengo frío'], correct: 0 },
@@ -47,8 +47,8 @@ const DATA = {
       {
         id: 2,
         name: 'Nivel 2',
-        descripcion: 'Qué siento y desde cuándo',
-        estrellas: 2,
+        description: 'Qué siento y desde cuándo',
+        stars: 2,
         items: [
           { text: 'Te pica mucho la piel del brazo desde ayer.', options: ['Me pica el brazo desde ayer', 'Me duele el brazo desde hace un mes', 'No me pasa nada en el brazo'], correct: 0 },
           { text: 'Notas mareo cuando te levantas rápido.', options: ['Me mareo cuando me levanto rápido', 'Me pica la mano cuando como', 'Tengo mucha hambre por la mañana'], correct: 0 },
@@ -68,8 +68,8 @@ const DATA = {
       {
         id: 3,
         name: 'Nivel 3',
-        descripcion: 'Antes de entrar y en la sala de espera',
-        estrellas: 3,
+        description: 'Antes de entrar y en la sala de espera',
+        stars: 3,
         items: [
           { text: 'Estás en la sala de espera y te llaman por tu nombre.', options: ['Levantar la mano, decir "soy yo" y seguir al profesional', 'Quedarte sentado en silencio sin moverte', 'Ir detrás de otra persona que se levante'], correct: 0 },
           { text: 'La persona de recepción te pregunta tu nombre.', options: ['Decir tu nombre despacio', 'Inventarte un name distinto', 'No contestar y mirar al suelo'], correct: 0 },
@@ -88,8 +88,8 @@ const DATA = {
       {
         id: 4,
         name: 'Nivel 4',
-        descripcion: 'Entiendo lo que me dicen',
-        estrellas: 3,
+        description: 'Entiendo lo que me dicen',
+        stars: 3,
         items: [
           { text: 'El médico te dice: "te vamos a hacer un análisis de sangre".', options: ['Me van a sacar un poco de sangre para mirarla', 'Me van a operar del corazón', 'Me van a poner una inyección para dormirme'], correct: 0 },
           { text: 'El médico te dice: "esto se cura en una semana".', options: ['En una semana estaré mejor', 'Me tendré que quedar en el hospital un mes', 'Ya nunca se me pasará'], correct: 0 },
@@ -108,13 +108,13 @@ const DATA = {
     ]
   },
   en: {
-    porRonda: 8,
+    porRound: 8,
     niveles: [
       {
         id: 3,
         name: 'Level 3',
-        descripcion: 'Before the visit and in the waiting room',
-        estrellas: 3,
+        description: 'Before the visit and in the waiting room',
+        stars: 3,
         items: [
           { text: 'You are in the waiting room and someone calls your name.', options: ['Raise your hand, say "that is me" and follow the staff member', 'Stay seated in silence without moving', 'Follow another person who stands up'], correct: 0 },
           { text: 'The receptionist asks your name.', options: ['Say your name slowly', 'Make up a different name', 'Stay silent and look at the floor'], correct: 0 },
@@ -133,8 +133,8 @@ const DATA = {
       {
         id: 4,
         name: 'Level 4',
-        descripcion: 'Understanding what they tell me',
-        estrellas: 3,
+        description: 'Understanding what they tell me',
+        stars: 3,
         items: [
           { text: 'The doctor says: "we are going to do a blood test".', options: ['They will take a little of my blood to look at it', 'They will operate on my heart', 'They will give me a shot to put me to sleep'], correct: 0 },
           { text: 'The doctor says: "this will clear up in a week".', options: ['In a week I will feel better', 'I will have to stay in hospital for a month', 'It will never go away'], correct: 0 },
@@ -153,8 +153,8 @@ const DATA = {
       {
         id: 1,
         name: 'Level 1',
-        descripcion: 'Where it hurts',
-        estrellas: 1,
+        description: 'Where it hurts',
+        stars: 1,
         items: [
           { text: 'Your tummy has hurt since this morning.', options: ['My tummy hurts', 'My leg hurts', 'Nothing hurts'], correct: 0 },
           { text: 'You have a headache.', options: ['My head hurts', 'My arm hurts', 'I am cold'], correct: 0 },
@@ -174,8 +174,8 @@ const DATA = {
       {
         id: 2,
         name: 'Level 2',
-        descripcion: 'What you feel and since when',
-        estrellas: 2,
+        description: 'What you feel and since when',
+        stars: 2,
         items: [
           { text: 'Your arm has been very itchy since yesterday.', options: ['My arm has been itchy since yesterday', 'My arm has hurt for a month', 'Nothing is wrong with my arm'], correct: 0 },
           { text: 'You feel dizzy when you stand up quickly.', options: ['I feel dizzy when I stand up quickly', 'My hand itches when I eat', 'I am very hungry in the morning'], correct: 0 },

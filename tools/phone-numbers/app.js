@@ -134,7 +134,7 @@
   var quizAttempts = 0;
 
   function startQuiz() {
-    quizItems = App.utils.shuffle(quizBank()).slice(0, DATA.porRonda);
+    quizItems = App.utils.shuffle(quizBank()).slice(0, DATA.porRound);
     quizIdx = 0;
     quizCorrectCount = 0;
     show(quizScreen);
@@ -142,7 +142,7 @@
   }
 
   function paintQuizProgress() {
-    var total = DATA.porRonda;
+    var total = DATA.porRound;
     quizProgressFill.style.width = ((quizIdx / total) * 100) + '%';
     quizProgressText.textContent = '';
   }
@@ -152,7 +152,7 @@
     quizResolved = false;
     quizAttempts = 0;
     quizPicto.textContent = item.picto;
-    quizSituation.textContent = item.situacion;
+    quizSituation.textContent = item.situation;
     quizFeedback.textContent = '';
     quizFeedback.className = 'feedback';
     quizExplanationWrap.classList.add('hidden');
@@ -268,7 +268,7 @@
     } else {
       quizAttempts += 1;
       if (quizAttempts === 1) {
-        quizExplanation.textContent = t('hint') + '"' + item.situacion + '"';
+        quizExplanation.textContent = t('hint') + '"' + item.situation + '"';
         quizExplanationWrap.classList.remove('hidden');
       } else {
         showQuizExplanation();
@@ -282,7 +282,7 @@
 
   function nextQuiz() {
     quizIdx += 1;
-    if (quizIdx >= DATA.porRonda) {
+    if (quizIdx >= DATA.porRound) {
       finishQuiz();
     } else {
       renderQuiz();
@@ -294,7 +294,7 @@
     save();
     show(endScreen);
     $('#finalSummary').textContent = '';
-$('#transferencia').textContent = '';
+$('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

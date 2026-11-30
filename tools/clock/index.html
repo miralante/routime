@@ -20,28 +20,28 @@
       <h1>Routime</h1>
     </div>
     <main class="suite-body">
-    <span class="stars" data-suite-stars id="estrellas">&starf; 0</span>
+    <span class="stars" data-suite-stars id="stars">&starf; 0</span>
 
     <section id="startScreen" class="stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" data-i18n="instruccion">Elige qué quieres practicar con el reloj.</p>
+        <p class="instruction-text" data-i18n="instruction">Elige qué quieres practicar con el reloj.</p>
       </div>
-      <div id="modos" class="stack-list"></div>
+      <div id="modes" class="stack-list"></div>
     </section>
 
-    <section id="pantallaNiveles" class="hidden stack-list centered">
+    <section id="levelsScreen" class="hidden stack-list centered">
       <p class="instruction-text">Elige un nivel para empezar.</p>
-      <div id="niveles" class="stack-list"></div>
-      <button type="button" class="btn btn-secondary" id="btnOtroModo">Elegir otro modo</button>
+      <div id="levels" class="stack-list"></div>
+      <button type="button" class="btn btn-secondary" id="btnOtherMode">Elegir otro modo</button>
     </section>
 
     <section id="gameScreen" class="hidden stack-list centered">
 
       <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progresoRelleno"></div>
-        <span class="progress-text" id="progresoTexto"></span>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText"></span>
       </div>
-      <div class="card centered stack" id="zonaPregunta"></div>
+      <div class="card centered stack" id="questionZone"></div>
       <p id="questionText" class="prompt centered" aria-live="polite"></p>
       <div class="options stack" id="options"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
@@ -57,7 +57,7 @@
         <p id="endSummary"></p>
         <p class="transferencia">Sigue praticando para aprender mas.</p>
         <button type="button" class="btn" id="repeatBtn">Jugar otra vez</button>
-        <button type="button" class="btn btn-secondary" id="btnOtroModoFinal">Elegir otro modo</button>
+        <button type="button" class="btn btn-secondary" id="btnOtherModeFinal">Elegir otro modo</button>
       </section>
     </main>
     <footer data-suite-footer data-suite-base="../../"></footer>

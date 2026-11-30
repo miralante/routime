@@ -8,13 +8,13 @@
 
   App.i18n.register({
     "title": "🎭 Chistes",
-    "instruccion": "Lee el chiste. Después elige por qué es gracioso.",
-    "pregunta": "¿Por qué es gracioso?",
-    "resumenFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "explicacionCorrecta": "✅ ¡Correcto! Por eso es gracioso.",
-    "explicacionIncorrectaA": "❌ Esa no es la razón. La razón es: ",
-    "explicacionIncorrectaB": "",
-    "pista": "🤔 Prueba otra vez. Vuelve a leer el chiste: ",
-  "transferencia": "Esto te servirá para entender mejor los chistes en familia, con los amigos o en la tele, y para reírte con más ganas.",
+    "instruction": "Lee el chiste. Después elige por qué es gracioso.",
+    "question": "¿Por qué es gracioso?",
+    "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
+    "explanationCorrect": "✅ ¡Correcto! Por eso es gracioso.",
+    "explanationIncorrectaA": "❌ Esa no es la razón. La razón es: ",
+    "explanationIncorrectaB": "",
+    "hint": "🤔 Prueba otra vez. Vuelve a leer el joke: ",
+  "transfer": "Esto te servirá para entender mejor los chistes en familia, con los amigos o en la tele, y para reírte con más ganas.",
   }, 'es');
 })();

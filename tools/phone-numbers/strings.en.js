@@ -26,9 +26,9 @@
     "eraseDigit": "Erase the last digit",
     "checkNumber": "Check the number",
     "finalSummary": "You earned {n} stars. Now you have {total} stars.",
-  "contexto": "You are in a situation where you need help. You have to know which number to call and what to say.",
-  "pista": "🤔 Think about whether it is the police, the fire service or a medical emergency, and call the right number.",
-  "explicacion": "✅ 112 works for any real emergency. Knowing it by heart can help you a lot.",
-  "transferencia": "This will help you call for help quickly if something happens at home, in the street or with someone who is unwell.",
+  "context": "You are in a situation where you need help. You have to know which number to call and what to say.",
+  "hint": "🤔 Think about whether it is the police, the fire service or a medical emergency, and call the right number.",
+  "explanation": "✅ 112 works for any real emergency. Knowing it by heart can help you a lot.",
+  "transfer": "This will help you call for help quickly if something happens at home, in the street or with someone who is unwell.",
   }, 'en');
 })();

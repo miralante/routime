@@ -23,7 +23,7 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 3,
+    porRound: 3,
     referencias: [
       { picto: '🌳', el: 'el árbol', del: 'del árbol' },
       { picto: '🏠', el: 'la casa', del: 'de la casa' },
@@ -42,14 +42,14 @@ const DATA = {
       { picto: '⭐', el: 'la estrella' },
       { picto: '⚽', el: 'la pelota' }
     ],
-    niveles: [
-      { id: 1, name: 'Nivel 1', descripcion: '2 personajes', ordenes: 2 },
-      { id: 2, name: 'Nivel 2', descripcion: '3 personajes', ordenes: 3 },
-      { id: 3, name: 'Nivel 3', descripcion: '4 personajes', ordenes: 4 }
+    levels: [
+      { id: 1, name: 'Nivel 1', description: '2 personajes', ordenes: 2 },
+      { id: 2, name: 'Nivel 2', description: '3 personajes', ordenes: 3 },
+      { id: 3, name: 'Nivel 3', description: '4 personajes', ordenes: 4 }
     ]
   },
   en: {
-    porRonda: 3,
+    porRound: 3,
     referencias: [
       { picto: '🌳', el: 'the tree', del: 'the tree' },
       { picto: '🏠', el: 'the house', del: 'the house' },
@@ -68,10 +68,10 @@ const DATA = {
       { picto: '⭐', el: 'the star' },
       { picto: '⚽', el: 'the ball' }
     ],
-    niveles: [
-      { id: 1, name: 'Level 1', descripcion: '2 characters', ordenes: 2 },
-      { id: 2, name: 'Level 2', descripcion: '3 characters', ordenes: 3 },
-      { id: 3, name: 'Level 3', descripcion: '4 characters', ordenes: 4 }
+    levels: [
+      { id: 1, name: 'Level 1', description: '2 characters', ordenes: 2 },
+      { id: 2, name: 'Level 2', description: '3 characters', ordenes: 3 },
+      { id: 3, name: 'Level 3', description: '4 characters', ordenes: 4 }
     ]
   }
 };

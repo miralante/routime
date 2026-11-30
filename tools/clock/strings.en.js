@@ -7,65 +7,65 @@
   'use strict';
 
   App.i18n.register({
-    titulo: '🕐 The Clock',
-    instruccion: 'Look at the clock. Choose the right time.',
-    elegirModo: 'Choose an activity',
-    elegirNivel: 'Choose a level',
-    elegirOtroModo: 'Choose another mechanic',
-    elegirOtroNivel: 'Choose another level',
-    queHora: 'What time is it?',
-    ariaReloj: 'Clock: {text}',
-    resumenFinal: 'You won {n} stars. You now have {total} stars.',
-    explicacionCorrecta: "✅ Correct! It's ",
-    explicacionIncorrectaA: "❌ That is not the time. It's ",
-    pistaLeer: '🤔 Try again. Look calmly at the clock.',
-    pistaAsociar: '🤔 Try again. Think about that time of day.',
-    pistaPoner: '🤔 Try again. Adjust the time with the buttons.',
-    pistaConvertir: '🤔 Try again. Compare the clock face with the numbers.',
-    convertirAnalogicoDigital: 'What time does this clock show?',
-    convertirDigitalAnalogico: 'Tap the clock that matches this time.',
-    etiquetaPoner: 'Set the clock to:',
-    ponerHora: 'Hour',
-    ponerMinuto: 'Minutes',
-    ponerIncrementar: 'Increment',
-    ponerDecrementar: 'Decrement',
-    ponerConfirmar: 'Check',
-    refuerzoTitulo: 'Reinforcement',
-    refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    transferencia: 'This will help you read the time on the kitchen clock, at school or on your own watch, without having to keep asking.',
-    enPunto: "{h} o'clock",
-    yCuarto: 'quarter past {h}',
-    yMedia: 'half past {h}',
-    menosCuarto: 'quarter to {h}',
-    modo: {
-      leer: {
+    title: '🕐 The Clock',
+    instruction: 'Look at the clock. Choose the right time.',
+    chooseMode: 'Choose an activity',
+    chooseLevel: 'Choose a level',
+    chooseOtherMode: 'Choose another mechanic',
+    chooseOtherLevel: 'Choose another level',
+    whatTime: 'What time is it?',
+    ariaClock: 'Clock: {text}',
+    finalSummary: 'You won {n} stars. You now have {total} stars.',
+    explanationCorrect: "✅ Correct! It's ",
+    explanationIncorrectA: "❌ That is not the time. It's ",
+    hintRead: '🤔 Try again. Look calmly at the clock.',
+    hintMatch: '🤔 Try again. Think about that time of day.',
+    hintPut: '🤔 Try again. Adjust the time with the buttons.',
+    hintConvert: '🤔 Try again. Compare the clock face with the numbers.',
+    convertAnalogToDigital: 'What time does this clock show?',
+    convertDigitalToAnalog: 'Tap the clock that matches this time.',
+    putLabel: 'Set the clock to:',
+    putHour: 'Hour',
+    putMinute: 'Minutes',
+    putIncrement: 'Increment',
+    putDecrement: 'Decrement',
+    putConfirm: 'Check',
+    reinforceTitle: 'Reinforcement',
+    reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
+    transfer: 'This will help you read the time on the kitchen clock, at school or on your own watch, without having to keep asking.',
+    onTheHour: "{h} o'clock",
+    quarterPast: 'quarter past {h}',
+    halfPast: 'half past {h}',
+    quarterTo: 'quarter to {h}',
+    mode: {
+      read: {
         name: 'Read the clock',
-        descripcion: 'Look at the clock and pick the right time.',
-        pregunta: 'What time is it?'
+        description: 'Look at the clock and pick the right time.',
+        question: 'What time is it?'
       },
-      poner: {
+      put: {
         name: 'Set the clock',
-        descripcion: 'Read the time and move the hands with the buttons.',
-        pregunta: 'Move the hands to the right time.'
+        description: 'Read the time and move the hands with the buttons.',
+        question: 'Move the hands to the right time.'
       },
-      convertir: {
+      convert: {
         name: 'Analog ↔ Digital',
-        descripcion: 'Match the analog clock with its digital twin.',
-        pregunta: 'Match the clock with its digital time.'
+        description: 'Match the analog clock with its digital twin.',
+        question: 'Match the clock with its digital time.'
       },
-      situaciones: {
+      situations: {
         name: 'Moments of the day',
-        descripcion: 'Pick the clock that matches each moment of the day.',
-        pregunta: 'What time is this?'
+        description: 'Pick the clock that matches each moment of the day.',
+        question: 'What time is this?'
       }
     },
     timeOfDay: {
-      desayuno: { name: 'breakfast',   pregunta: 'What time is breakfast?' },
-      colegio:  { name: 'going to school', pregunta: 'What time do you go to school?' },
-      comida:   { name: 'lunch',       pregunta: 'What time is lunch?' },
-      merienda: { name: 'snack time',  pregunta: 'What time is snack time?' },
-      cena:     { name: 'dinner',      pregunta: 'What time is dinner?' },
-      dormir:   { name: 'bedtime',     pregunta: 'What time do you go to bed?' }
+      breakfast: { name: 'breakfast',   question: 'What time is breakfast?' },
+      school:  { name: 'going to school', question: 'What time do you go to school?' },
+      lunch:   { name: 'lunch',       question: 'What time is lunch?' },
+      snack: { name: 'snack time',  question: 'What time is snack time?' },
+      dinner:     { name: 'dinner',      question: 'What time is dinner?' },
+      sleep:   { name: 'bedtime',     question: 'What time do you go to bed?' }
     }
   }, 'en');
 })();

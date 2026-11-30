@@ -63,11 +63,11 @@
 
 .emoji-large { font-size: 96px; }
 
-#pantallaFinal { padding-top: 48px; }
+#screenFinal { padding-top: 48px; }
 
-#pantallaFinal .btn { align-self: center; min-width: 280px; }
+#screenFinal .btn { align-self: center; min-width: 280px; }
 
-#pantallaFinal .transferencia {
+#screenFinal .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
   color: var(--color-texto-suave, #555);

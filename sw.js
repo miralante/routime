@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Routime — Service Worker
    Network-first strategy with a cache fallback (works offline).
    The server copy wins whenever the device is online, so a deploy
@@ -6,7 +6,7 @@
    When adding new files: add them to ARCHIVOS and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'routime-v254';
+var VERSION = 'routime-v257';
 
 var ARCHIVOS = [
   './',

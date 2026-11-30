@@ -24,8 +24,8 @@
   var startScreen = $('#startScreen');
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
   var endScreen = $('#endScreen');
-  var boardEl = $('#tablero');
-  var estadoEl = $('#status');
+  var boardEl = $('#board');
+  var stateEl = $('#status');
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
   var explanationEl = $('#explanation');
@@ -56,13 +56,13 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank().niveles; }
+    levels: function () { return bank().levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
   function cols() { return bank().columnas; }
-  function fils() { return bank().filas; }
-  function orientaciones() { return bank().piezas[keyPiece]; }
+  function fils() { return bank().rows; }
+  function orientaciones() { return bank().pieces[keyPiece]; }
   function cellsPiece() { return orientaciones()[orientacion]; }
 
   function anchura(cells) {
@@ -83,8 +83,8 @@
   /* Muestra la dificultad current (número de piezas en el nivel). */
   function renderLevel() {
     if (levelEl) {
-      var n = currentLevel.piezas.length;
-      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'pieza' : 'piezas');
+      var n = currentLevel.pieces.length;
+      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'piece' : 'pieces');
     }
   }
 
@@ -100,15 +100,15 @@
   }
 
   function renderProgress() {
-    var perRound = bank().porRonda;
+    var perRound = bank().porRound;
     progressFill.style.width = ((idxPiece / perRound) * 100) + '%';
     progressText.textContent = '';
   }
 
   /* ---- Generation: hueco = footprint of the piece resting on the floor ---- */
   function newerPiece() {
-    keyPiece = App.utils.shuffle(currentLevel.piezas)[0];
-    var ors = bank().piezas[keyPiece];
+    keyPiece = App.utils.shuffle(currentLevel.pieces)[0];
+    var ors = bank().pieces[keyPiece];
     var orFinal = Math.floor(Math.random() * ors.length);
     var cells = ors[orFinal];
     var xFinal = Math.floor(Math.random() * (cols() - anchura(cells) + 1));
@@ -140,7 +140,7 @@
     explanationWrap.classList.add('hidden');
     explanationEl.textContent = '';
     btnNext.classList.add('hidden');
-    estadoEl.textContent = App.i18n.t('enJuego');
+    stateEl.textContent = App.i18n.t('enGame');
     renderBoard();
     renderProgress();
     renderStars();
@@ -206,23 +206,23 @@
     });
   }
 
-  function mismoConjunto(a, b) {
+  function sameConjunto(a, b) {
     if (a.length !== b.length) return false;
     for (var i = 0; i < a.length; i++) { if (b.indexOf(a[i]) === -1) return false; }
     return true;
   }
 
-  function bajar() {
+  function down() {
     if (!insideGame) return;
     var aterrizaje = calcularAterrizaje();
-    if (mismoConjunto(aterrizaje, gap)) {
+    if (sameConjunto(aterrizaje, gap)) {
       encajar(false);
     } else {
       attempts += 1;
       App.feedback.encourage(feedbackEl);
       if (attempts === 1) {
         /* Rule 12: first mistake → hint, never the solution */
-        explanationEl.textContent = App.i18n.t('pistaForma');
+        explanationEl.textContent = App.i18n.t('hintForma');
         explanationWrap.classList.remove('hidden');
         renderBoard();
       } else if (attempts === 2) {
@@ -249,7 +249,7 @@
     save();
     renderStars();
     renderProgress();
-    estadoEl.textContent = App.i18n.t('encajada');
+    stateEl.textContent = App.i18n.t('encajada');
     if (!automatico) {
       feedbackEl.textContent = '';
       feedbackEl.className = 'feedback';
@@ -262,7 +262,7 @@
   }
 
   function next() {
-    if (idxPiece >= bank().porRonda) {
+    if (idxPiece >= bank().porRound) {
       endRound();
     } else {
       newerPiece();
@@ -276,22 +276,22 @@
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
     $('#endSummary').textContent = '';
-    $('#endSummary').textContent += '\n' + App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank().niveles.length) });
-if ($('#transferencia')) $('#transferencia').textContent = '';
+    $('#endSummary').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().levels.length) });
+if ($('#transfer')) $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
   /* Events */
-  $('#btnIzquierda').addEventListener('click', function () { move(-1); });
-  $('#btnDerecha').addEventListener('click', function () { move(1); });
+  $('#btnLeft').addEventListener('click', function () { move(-1); });
+  $('#btnRight').addEventListener('click', function () { move(1); });
   $('#btnGirar').addEventListener('click', girar);
-  $('#btnMoveDown').addEventListener('click', bajar);
+  $('#btnMoveDown').addEventListener('click', down);
   document.addEventListener('keydown', function (ev) {
     if (!insideGame || gameScreen.classList.contains('hidden')) return;
     if (ev.key === 'ArrowLeft') { ev.preventDefault(); move(-1); }
     else if (ev.key === 'ArrowRight') { ev.preventDefault(); move(1); }
     else if (ev.key === 'ArrowUp') { ev.preventDefault(); girar(); }
-    else if (ev.key === 'ArrowDown') { ev.preventDefault(); bajar(); }
+    else if (ev.key === 'ArrowDown') { ev.preventDefault(); down(); }
   });
   btnNext.addEventListener('click', next);
   $('#repeatBtn').addEventListener('click', function () { startGame(); });

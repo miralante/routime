@@ -24,7 +24,7 @@
   var quizScreen = $('#quizScreen');
   var pair = App.utils.pairStart(cardsScreen, quizScreen, [$('#nextCardBtn'), $('#backLevelsBtnCards')]);
   var endScreen = $('#endScreen');
-  var blocksEl = $('#bloques');
+  var blocksEl = $('#blocks');
   var tiersEl = $('#tiers');
   var roundsTitle = $('#roundsTitle');
   var roundsEl = $('#rounds');
@@ -101,7 +101,7 @@
 
   function paintBlocks() {
     blocksEl.innerHTML = '';
-    bank().bloques.forEach(function (bloque) {
+    bank().blocks.forEach(function (bloque) {
       var countRounds = roundsOf(bloque).length;
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -122,8 +122,8 @@
     });
   }
 
-  function tiersInBloque(blockId) {
-    var bloque = bank().bloques.filter(function (b) { return b.id === blockId; })[0];
+  function tiersInBlock(blockId) {
+    var bloque = bank().blocks.filter(function (b) { return b.id === blockId; })[0];
     if (!bloque) return [];
     var set = {};
      roundsOf(bloque).forEach(function (r) { set[roundTier(r)] = true; });
@@ -133,7 +133,7 @@
   function paintTiers() {
     tiersEl.innerHTML = '';
     if (!selectedBlockId) return;
-    tiersInBloque(selectedBlockId).forEach(function (tier) {
+    tiersInBlock(selectedBlockId).forEach(function (tier) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-tier' + (selectedTier === tier ? ' selected' : '');
@@ -150,7 +150,7 @@
 
   function roundsFiltered() {
     if (!selectedBlockId) return [];
-    var bloque = bank().bloques.filter(function (b) { return b.id === selectedBlockId; })[0];
+    var bloque = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
     if (!bloque) return [];
     if (selectedTier == null) return roundsOf(bloque);
     return roundsOf(bloque).filter(function (r) { return roundTier(r) === selectedTier; });
@@ -162,7 +162,7 @@
     if (selectedBlockId && rounds.length === 0) {
       var msg = document.createElement('p');
       msg.className = 'instruction';
-      msg.textContent = t('noRondasForTier');
+      msg.textContent = t('noRoundsForTier');
       roundsEl.appendChild(msg);
       roundsTitle.classList.add('hidden');
       return;
@@ -206,13 +206,13 @@
        (todas las palabras del bloque, en el idioma activo). Esto da
        siempre 3 opciones plausibles y "nunca inventadas", como en
        tools/dictionary. */
-    var bloque = bank().bloques.filter(function (b) { return b.id === selectedBlockId; })[0];
+    var bloque = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
     var pool = [];
     roundsOf(bloque).forEach(function (r) {
       r.words.forEach(function (w) { pool.push(w); });
     });
     poolRound = pool;
-    items = App.utils.shuffle(ronda.words).slice(0, bank().porRonda);
+    items = App.utils.shuffle(ronda.words).slice(0, bank().porRound);
     idx = 0;
     roundHits = 0;
     showScreen('cards');
@@ -402,7 +402,7 @@
     finalSummary.textContent = t('finalSummary')
       .replace('{n}', roundHits)
       .replace('{total}', progress.stars);
-    $('#transferencia').textContent = '';
+    $('#transfer').textContent = '';
     App.feedback.celebrate(t('core.roundComplete'), null, window.ApptonomiaStars.line(progress.stars, {
       reached: t('core.starsReached'),
       goal: t('core.starsGoal')

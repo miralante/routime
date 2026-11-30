@@ -23,7 +23,7 @@
   var glue = App.activityGlue({
     toolId: TOOL_ID,
     progress: function () { return progress; },
-    levels: function () { return bank.niveles; }
+    levels: function () { return bank.levels; }
   });
   var save = glue.save, levelBasedOnProgress = glue.levelFromProgress;
   function paintStars() { $('#stars').textContent = ''; }
@@ -35,16 +35,16 @@
   /* ---------- Nivel según progress ---------- */
 
   function renderLevel() {
-    var el = $('#dificultad');
+    var el = $('#difficulty');
     if (el) {
-      el.textContent = bank.porRonda + ' ' + (bank.porRonda === 1 ? App.i18n.t('caso') : App.i18n.t('casos'));
+      el.textContent = bank.porRound + ' ' + (bank.porRound === 1 ? App.i18n.t('caso') : App.i18n.t('casos'));
     }
   }
 
   /* ---------- Pantalla inicial ---------- */
   function startGame() {
     level = levelBasedOnProgress();
-    cases = App.utils.shuffle(level.casos).slice(0, bank.porRonda);
+    cases = App.utils.shuffle(level.casos).slice(0, bank.porRound);
     index = 0;
     showScreen('caseScreen');
     pair.enter();
@@ -63,7 +63,7 @@
     $('#explanationWrap').classList.add('hidden');
     $('#nextButton').classList.add('hidden');
     $('#options').innerHTML = '';
-    $('#progressFill').style.width = ((index / bank.porRonda) * 100) + '%';
+    $('#progressFill').style.width = ((index / bank.porRound) * 100) + '%';
     $('#progressText').textContent = '';
 
     App.utils.shuffle(item.options.map(function (text, optionIndex) {
@@ -91,9 +91,9 @@
       button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage($('#feedback'));
-      showExplanation(item.pista);
+      showExplanation(item.hint);
       App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'), function () {
-        if (answerAfterHint) showExplanation(item.explicacion);
+        if (answerAfterHint) showExplanation(item.explanation);
       });
       return;
     }
@@ -102,7 +102,7 @@
     button.classList.add('correct');
     App.feedback.markCorrect(button, App.utils.$$('#options .btn-option'));
     App.feedback.success($('#feedback'));
-    showExplanation(item.explicacion);
+    showExplanation(item.explanation);
     $('#nextButton').classList.remove('hidden');
     $('#nextButton').focus();
   }
@@ -122,9 +122,9 @@
     save();
     paintStars();
     $('#endText').textContent = '';
-    $('#resumenFinal').textContent = '';
-    $('#resumenFinal').textContent = App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank.niveles.length) });
-    $('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = '';
+    $('#summaryFinal').textContent = App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank.levels.length) });
+    $('#transfer').textContent = '';
     pair.leave(false);
     showScreen('endScreen');
     App.feedback.celebrate(App.i18n.t('roundComplete'));

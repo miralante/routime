@@ -29,9 +29,9 @@
   var $ = App.utils.$;
 
   var menuScreen = $('#menuScreen');
-  var screenRecognize = $('#pantallaReconocer');
-  var screenCall = $('#pantallaLlamada');
-  var screenElevator = $('#pantallaAscensor');
+  var screenRecognize = $('#screenReconocer');
+  var screenCall = $('#screenLlamada');
+  var screenElevator = $('#screenAscensor');
   var endScreen = $('#endScreen');
   var starsEl = $('#stars');
 
@@ -57,7 +57,7 @@
     });
   }
 
-  function irMenu() {
+  function goMenu() {
     hideAll();
     renderMenu();
     menuScreen.classList.remove('hidden');
@@ -77,26 +77,26 @@
   var resueltoR = false;
   var attemptsR = 0;
 
-  var situationPictoEl = $('#situacionPicto');
-  var situationTextEl = $('#situacionTexto');
-  var optionsREl = $('#opcionesReconocer');
+  var situationPictoEl = $('#situationPicto');
+  var situationTextEl = $('#situationText');
+  var optionsREl = $('#optionsReconocer');
   var feedbackREl = $('#feedbackReconocer');
-  var explanationRWrap = $('#explicacionReconocerWrap');
-  var explanationREl = $('#explicacionReconocer');
+  var explanationRWrap = $('#explanationReconocerWrap');
+  var explanationREl = $('#explanationReconocer');
   var progressRFill = $('#progressReconocerFill');
   var progressRText = $('#progressReconocerText');
-  var btnNextRecognize = $('#btnSiguienteReconocer');
+  var btnNextRecognize = $('#btnNextReconocer');
   var faseReconocerEl = $('#faseReconocer');
-  var cajasReconocerEl = $('#cajasReconocer');
+  var boxesReconocerEl = $('#boxesReconocer');
   var boxOkR = false;
   var attemptsBoxR = 0;
   /* The first step asks what kind of situation it is; the three boxes are these kinds. */
   var BOX_KEYS = { emergency: 'boxEmergency', urgent: 'boxUrgent', none: 'boxNone' };
-  var TYPE_KEYS = { emergency: 'tipoEmergency', urgent: 'tipoUrgent', none: 'tipoNone' };
+  var TYPE_KEYS = { emergency: 'typeEmergency', urgent: 'typeUrgent', none: 'typeNone' };
 
   function startRecognize() {
     activityCurrent = 'reconocer';
-    itemsRecognize = App.utils.shuffle(bank().reconocer).slice(0, bank().porRonda);
+    itemsRecognize = App.utils.shuffle(bank().reconocer).slice(0, bank().porRound);
     idxR = 0;
     hitsR = 0;
     hideAll();
@@ -105,7 +105,7 @@
   }
 
   function paintProgressR() {
-    var perRound = bank().porRonda;
+    var perRound = bank().porRound;
     progressRFill.style.width = ((idxR / perRound) * 100) + '%';
     progressRText.textContent = '';
   }
@@ -117,7 +117,7 @@
     attemptsR = 0;
     attemptsBoxR = 0;
     situationPictoEl.textContent = item.picto;
-    situationTextEl.textContent = item.situacion;
+    situationTextEl.textContent = item.situation;
     feedbackREl.textContent = '';
     feedbackREl.className = 'feedback';
     explanationRWrap.classList.add('hidden');
@@ -134,26 +134,26 @@
   /* Step 1: the person sorts the situation into one of three boxes. Each box is a game move: a right one
      opens the actions, a wrong one gets the hint and waits for «Entendido» (no punishment). */
   function paintBoxes(item) {
-    faseReconocerEl.textContent = App.i18n.t('faseTipo');
-    cajasReconocerEl.innerHTML = '';
-    cajasReconocerEl.classList.remove('hidden');
-    App.utils.shuffle(['emergency', 'urgent', 'none']).forEach(function (tipo) {
+    faseReconocerEl.textContent = App.i18n.t('faseType');
+    boxesReconocerEl.innerHTML = '';
+    boxesReconocerEl.classList.remove('hidden');
+    App.utils.shuffle(['emergency', 'urgent', 'none']).forEach(function (type) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option';
-      btn.setAttribute('data-tipo', tipo);
-      btn.textContent = App.i18n.t(BOX_KEYS[tipo]);
-      btn.addEventListener('click', function () { answerBox(btn, tipo, item); });
-      cajasReconocerEl.appendChild(btn);
+      btn.setAttribute('data-tipo', type);
+      btn.textContent = App.i18n.t(BOX_KEYS[type]);
+      btn.addEventListener('click', function () { answerBox(btn, type, item); });
+      boxesReconocerEl.appendChild(btn);
     });
   }
 
-  function answerBox(btn, tipo, item) {
+  function answerBox(btn, type, item) {
     if (boxOkR || btn.disabled) return;
-    if (tipo === item.tipo) {
+    if (type === item.type) {
       boxOkR = true;
       btn.classList.add('correct');
-      App.feedback.markCorrect(btn, App.utils.$$('#cajasReconocer .btn-option'));
+      App.feedback.markCorrect(btn, App.utils.$$('#boxesReconocer .btn-option'));
       App.feedback.success(feedbackREl);
       explanationREl.textContent = App.i18n.t('boxRight');
       explanationRWrap.classList.remove('hidden');
@@ -162,26 +162,26 @@
     }
     attemptsBoxR += 1;
     var explainAfterHint = attemptsBoxR > 1;
-    explanationREl.textContent = App.i18n.t('pista') + '"' + item.situacion + '"';
+    explanationREl.textContent = App.i18n.t('hint') + '"' + item.situation + '"';
     explanationRWrap.classList.remove('hidden');
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackREl);
-    App.feedback.lockUntilAck(App.utils.$$('#cajasReconocer .btn-option'), explanationRWrap, function () {
+    App.feedback.lockUntilAck(App.utils.$$('#boxesReconocer .btn-option'), explanationRWrap, function () {
       if (!explainAfterHint) return;
-      explanationREl.textContent = App.i18n.t('boxExplain').replace('{tipo}', App.i18n.t(TYPE_KEYS[item.tipo]));
+      explanationREl.textContent = App.i18n.t('boxExplain').replace('{tipo}', App.i18n.t(TYPE_KEYS[item.type]));
       explanationRWrap.classList.remove('hidden');
     });
   }
 
   /* Step 2: the three actions of the situation, as before. */
   function showActions(item) {
-    cajasReconocerEl.classList.add('hidden');
-    faseReconocerEl.textContent = App.i18n.t('faseAccion');
+    boxesReconocerEl.classList.add('hidden');
+    faseReconocerEl.textContent = App.i18n.t('faseAction');
     optionsREl.innerHTML = '';
     optionsREl.classList.remove('hidden');
     var options = App.utils.shuffle(item.options.map(function (opt, i) {
-      return { text: opt, isCorrect: i === item.correcta };
+      return { text: opt, isCorrect: i === item.correct };
     }));
     options.forEach(function (op) {
       var btn = document.createElement('button');
@@ -195,8 +195,8 @@
 
   function showExplanationR(isCorrect, item) {
     var text = isCorrect
-      ? App.i18n.t('explicacionCorrecta')
-      : App.i18n.t('explicacionIncorrectaA') + item.options[item.correcta] + '.';
+      ? App.i18n.t('explanationCorrect')
+      : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.';
     explanationREl.textContent = text;
     explanationRWrap.classList.remove('hidden');
   }
@@ -207,7 +207,7 @@
       showExplanationR(isCorrect, item);
       resueltoR = true;
       btn.classList.add('correct');
-      App.feedback.markCorrect(btn, App.utils.$$('#opcionesReconocer .btn-option'));
+      App.feedback.markCorrect(btn, App.utils.$$('#optionsReconocer .btn-option'));
       App.feedback.success(feedbackREl);
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -219,18 +219,18 @@
     } else {
       attemptsR += 1;
       var answerAfterHint = attemptsR > 1;
-      explanationREl.textContent = App.i18n.t('pista') + '"' + item.situacion + '"';
+      explanationREl.textContent = App.i18n.t('hint') + '"' + item.situation + '"';
         explanationRWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackREl);
-      App.feedback.lockUntilAck(App.utils.$$('#opcionesReconocer .btn-option'), explanationRWrap, function () { if (answerAfterHint) showExplanationR(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#optionsReconocer .btn-option'), explanationRWrap, function () { if (answerAfterHint) showExplanationR(isCorrect, item); });
     }
   }
 
   function nextRecognize() {
     idxR += 1;
-    if (idxR >= bank().porRonda) {
+    if (idxR >= bank().porRound) {
       finishRecognize();
     } else {
       renderRecognize();
@@ -242,8 +242,8 @@
     save();
     hideAll();
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = '';
-$('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = '';
+$('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
@@ -254,8 +254,8 @@ $('#transferencia').textContent = '';
   var nextExpectedL = 0;
   var slotsL = [];
 
-  var listTitleEl = $('#listaTitulo');
-  var sequenceEl = $('#secuencia');
+  var listTitleEl = $('#listTitle');
+  var sequenceEl = $('#sequence');
   var disponiblesEl = $('#disponibles');
   var feedbackLEl = $('#feedbackLlamada');
   var progressLFill = $('#progressLlamadaFill');
@@ -296,7 +296,7 @@ $('#transferencia').textContent = '';
       btn.className = 'btn task-btn';
       btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
         '<span class="task-text">' + p.item.text + '</span>';
-      btn.setAttribute('aria-label', App.i18n.t('ariaPaso') + ': ' + p.item.text);
+      btn.setAttribute('aria-label', App.i18n.t('ariaStep') + ': ' + p.item.text);
       btn.addEventListener('click', function () { tapL(p.orden, btn); });
       disponiblesEl.appendChild(btn);
     });
@@ -353,7 +353,7 @@ $('#transferencia').textContent = '';
     save();
     hideAll();
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = '';
+    $('#summaryFinal').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
@@ -368,28 +368,28 @@ $('#transferencia').textContent = '';
   var stepsElevator = [];
   var idxA = 0;
 
-  var elevatorTitleEl = $('#ascensorTitulo');
+  var elevatorTitleEl = $('#ascensorTitle');
   var ascHistoriaEl = $('#ascensorHistoria');
   var elevatorFeedbackEl = $('#ascensorFeedback');
   var elevatorTipEl = $('#ascensorConsejo');
-  var elevatorTipTextEl = $('#ascensorConsejoTexto');
-  var elevatorQuestionEl = $('#ascensorPregunta');
-  var elevatorOptionsEl = $('#ascensorOpciones');
-  var elevatorExplanationWrap = $('#ascensorExplicacionWrap');
-  var elevatorExplanationEl = $('#ascensorExplicacion');
-  var btnNextElevator = $('#btnSiguienteAscensor');
+  var elevatorTipTextEl = $('#ascensorConsejoText');
+  var elevatorQuestionEl = $('#ascensorQuestion');
+  var elevatorOptionsEl = $('#ascensorOptions');
+  var elevatorExplanationWrap = $('#ascensorExplanationWrap');
+  var elevatorExplanationEl = $('#ascensorExplanation');
+  var btnNextElevator = $('#btnNextAscensor');
   var elevatorRuleEl = $('#ascensorRegla');
-  var elevatorRuleTextEl = $('#ascensorReglaTexto');
+  var elevatorRuleTextEl = $('#ascensorReglaText');
 
   function startElevator() {
     activityCurrent = 'ascensor';
-    var datos = bank().ascensor;
-    stepsElevator = datos.escenario.pasos.concat(datos.llamada.pasos);
+    var data = bank().ascensor;
+    stepsElevator = data.escenario.steps.concat(data.llamada.steps);
     idxA = 0;
-    elevatorTitleEl.textContent = datos.tituloEscenario;
+    elevatorTitleEl.textContent = data.titleEscenario;
     ascHistoriaEl.innerHTML = '';
     elevatorRuleEl.classList.add('hidden');
-    elevatorRuleTextEl.textContent = datos.escenario.regla + ' ' + datos.llamada.regla;
+    elevatorRuleTextEl.textContent = data.escenario.regla + ' ' + data.llamada.regla;
     hideAll();
     screenElevator.classList.remove('hidden');
     nextStepA();
@@ -428,18 +428,18 @@ $('#transferencia').textContent = '';
       finishElevator();
       return;
     }
-    var datos = bank().ascensor;
+    var data = bank().ascensor;
     /* Al empezar la segunda etapa cambia el título de la pantalla. */
-    if (idxA === datos.escenario.pasos.length) {
-      elevatorTitleEl.textContent = datos.tituloLlamada;
+    if (idxA === data.escenario.steps.length) {
+      elevatorTitleEl.textContent = data.titleLlamada;
     }
     var step = stepsElevator[idxA];
     idxA += 1;
-    if (step.tipo === 'narracion') {
+    if (step.type === 'narracion') {
       var linea = narracionA(step);
       /* No timer: the story lines of a run appear at once in the history. The last line of a run
          waits for «Understood» before the next question. */
-      if (stepsElevator[idxA] && stepsElevator[idxA].tipo === 'narracion') {
+      if (stepsElevator[idxA] && stepsElevator[idxA].type === 'narracion') {
         nextStepA();
       } else {
         App.feedback.waitAck(linea, function () {
@@ -466,11 +466,11 @@ $('#transferencia').textContent = '';
   }
 
   function answerA(btn, op) {
-    if (op.correcta) {
+    if (op.correct) {
       App.feedback.markCorrect(btn, elevatorOptionsEl.querySelectorAll('.btn-option'));
       btn.classList.add('correct');
       App.feedback.success(elevatorFeedbackEl);
-      elevatorExplanationEl.textContent = op.explicacion;
+      elevatorExplanationEl.textContent = op.explanation;
       elevatorExplanationWrap.classList.remove('hidden');
       btnNextElevator.classList.remove('hidden');
       btnNextElevator.focus();
@@ -478,7 +478,7 @@ $('#transferencia').textContent = '';
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(elevatorFeedbackEl);
-      elevatorTipTextEl.textContent = op.pista || App.i18n.t('ascensorPista');
+      elevatorTipTextEl.textContent = op.hint || App.i18n.t('ascensorHint');
       elevatorTipEl.classList.remove('hidden');
       App.feedback.lockUntilAck(elevatorOptionsEl.querySelectorAll('.btn-option'), elevatorTipEl);
     }
@@ -495,16 +495,16 @@ $('#transferencia').textContent = '';
   }
 
   /* ---- Eventos ---- */
-  $('#tarjetaReconocer').addEventListener('click', startRecognize);
-  $('#tarjetaLlamada').addEventListener('click', startCall);
-  $('#tarjetaAscensor').addEventListener('click', startElevator);
-  $('#btnVolverReconocer').addEventListener('click', irMenu);
-  $('#btnVolverLlamada').addEventListener('click', irMenu);
-  $('#btnVolverAscensor').addEventListener('click', irMenu);
-  var btnRepeatElevator = $('#btnRepetirAscensor');
+  $('#cardReconocer').addEventListener('click', startRecognize);
+  $('#cardLlamada').addEventListener('click', startCall);
+  $('#cardAscensor').addEventListener('click', startElevator);
+  $('#btnBackReconocer').addEventListener('click', goMenu);
+  $('#btnBackLlamada').addEventListener('click', goMenu);
+  $('#btnBackAscensor').addEventListener('click', goMenu);
+  var btnRepeatElevator = $('#btnRepeatAscensor');
   if (btnRepeatElevator) btnRepeatElevator.addEventListener('click', startElevator);
   var btnMenuElevator = $('#btnMenuAscensor');
-  if (btnMenuElevator) btnMenuElevator.addEventListener('click', irMenu);
+  if (btnMenuElevator) btnMenuElevator.addEventListener('click', goMenu);
   btnNextRecognize.addEventListener('click', nextRecognize);
   btnNextElevator.addEventListener('click', function () {
     clearZoneA();
@@ -515,9 +515,9 @@ $('#transferencia').textContent = '';
     else if (activityCurrent === 'ascensor') startElevator();
     else startCall();
   });
-  $('#btnVolverMenuFinal').addEventListener('click', irMenu);
+  $('#btnBackMenuFinal').addEventListener('click', goMenu);
 
 
-  irMenu();
+  goMenu();
 })();
 

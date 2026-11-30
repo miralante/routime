@@ -26,47 +26,47 @@
    ============================================================ */
 var DATA = {
   es: {
-    porRonda: 8,
-    modos: [
-      { id: 'leer' },
-      { id: 'poner' },
-      { id: 'convertir' },
-      { id: 'situaciones' }
+    perRound: 8,
+    modes: [
+      { id: 'read' },
+      { id: 'put' },
+      { id: 'convert' },
+      { id: 'situations' }
     ],
-    niveles: [
-      { id: 1, name: 'Nivel 1', descripcion: 'Horas en punto', estrellas: 1, minutos: [0] },
-      { id: 2, name: 'Nivel 2', descripcion: 'Y media',        estrellas: 2, minutos: [0, 30] },
-      { id: 3, name: 'Nivel 3', descripcion: 'Y cuarto, menos cuarto', estrellas: 3, minutos: [0, 15, 30, 45] }
+    levels: [
+      { id: 1, name: 'Nivel 1', description: 'Horas en punto', stars: 1, minutes: [0] },
+      { id: 2, name: 'Nivel 2', description: 'Y media',        stars: 2, minutes: [0, 30] },
+      { id: 3, name: 'Nivel 3', description: 'Y cuarto, menos cuarto', stars: 3, minutes: [0, 15, 30, 45] }
     ],
-    momentos: [
-      { id: 'desayuno', picto: '🥐', hora: 8 },
-      { id: 'colegio',  picto: '🏫', hora: 9 },
-      { id: 'comida',   picto: '🍽️', hora: 14 },
-      { id: 'merienda', picto: '🍪', hora: 17 },
-      { id: 'cena',     picto: '🌙', hora: 21 },
-      { id: 'dormir',   picto: '😴', hora: 22 }
+    moments: [
+      { id: 'breakfast', picto: '🥐', hour: 8 },
+      { id: 'school',  picto: '🏫', hour: 9 },
+      { id: 'lunch',   picto: '🍽️', hour: 14 },
+      { id: 'snack', picto: '🍪', hour: 17 },
+      { id: 'dinner',     picto: '🌙', hour: 21 },
+      { id: 'sleep',   picto: '😴', hour: 22 }
     ]
   },
   en: {
-    porRonda: 8,
-    modos: [
-      { id: 'leer' },
-      { id: 'poner' },
-      { id: 'convertir' },
-      { id: 'situaciones' }
+    perRound: 8,
+    modes: [
+      { id: 'read' },
+      { id: 'put' },
+      { id: 'convert' },
+      { id: 'situations' }
     ],
-    niveles: [
-      { id: 1, name: 'Level 1', descripcion: "O'clock",       estrellas: 1, minutos: [0] },
-      { id: 2, name: 'Level 2', descripcion: 'Half past',     estrellas: 2, minutos: [0, 30] },
-      { id: 3, name: 'Level 3', descripcion: 'Quarters past / to', estrellas: 3, minutos: [0, 15, 30, 45] }
+    levels: [
+      { id: 1, name: 'Level 1', description: "O'clock",       stars: 1, minutes: [0] },
+      { id: 2, name: 'Level 2', description: 'Half past',     stars: 2, minutes: [0, 30] },
+      { id: 3, name: 'Level 3', description: 'Quarters past / to', stars: 3, minutes: [0, 15, 30, 45] }
     ],
-    momentos: [
-      { id: 'desayuno', picto: '🥐', hora: 8 },
-      { id: 'colegio',  picto: '🏫', hora: 9 },
-      { id: 'comida',   picto: '🍽️', hora: 14 },
-      { id: 'merienda', picto: '🍪', hora: 17 },
-      { id: 'cena',     picto: '🌙', hora: 21 },
-      { id: 'dormir',   picto: '😴', hora: 22 }
+    moments: [
+      { id: 'breakfast', picto: '🥐', hour: 8 },
+      { id: 'school',  picto: '🏫', hour: 9 },
+      { id: 'lunch',   picto: '🍽️', hour: 14 },
+      { id: 'snack', picto: '🍪', hour: 17 },
+      { id: 'dinner',     picto: '🌙', hour: 21 },
+      { id: 'sleep',   picto: '😴', hour: 22 }
     ]
   }
 };

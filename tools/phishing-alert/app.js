@@ -14,13 +14,13 @@
   var TOOL_ID = 'phishing-alert';
   var $ = App.utils.$;
   var $$ = App.utils.$$;
-  var SCREENS = ['menuScreen', 'pantallaNormas', 'pantallaChat'];
+  var SCREENS = ['menuScreen', 'screenRules', 'screenChat'];
   var DELAY = App.utils.reducedMotion() ? 0 : 700;
   var DATOS = DATA[App.i18n.locale()] || DATA.es;
   /* Icono y etiqueta de cada tipo de conversación (la etiqueta va en strings). */
   var types = {
-    correo: { icono: '📧', etiqueta: 'tipoCorreo' },
-    mensaje: { icono: '💬', etiqueta: 'tipoMensaje' }
+    correo: { icono: '📧', etiqueta: 'typeCorreo' },
+    message: { icono: '💬', etiqueta: 'typeMessage' }
   };
 
   /* Persistent progress */
@@ -31,12 +31,12 @@
   var scenario = null;
   var idx = 0;
   var attempts = 0;
-  var despuesDeRespuesta = false; /* the next message follows a chosen answer */
+  var despuesDeAnswer = false; /* the next message follows a chosen answer */
   var ultimoRemitente = null;     /* who sent the last bubble (group chats show names) */
   var correoActual = null;        /* email card being read; null when none is open */
   var NOMBRES_GRUPO = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
   /* A group has several people writing; a chat with one person does not. */
-  function esGrupo(contacto) { return /(^|\s)(grupo|compañeros|chat de|amigos|equipo)\b/i.test(contacto); }
+  function esGroup(contacto) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contacto); }
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -51,7 +51,7 @@
 
   /* ---------- Menu ---------- */
   function renderMenu() {
-    var cont = $('#listaChats');
+    var cont = $('#listChats');
     cont.innerHTML = '';
     /* "My rules" is the first card, in place of a button below the list */
     var rules = document.createElement('button');
@@ -59,11 +59,11 @@
     rules.className = 'chat-card';
     rules.innerHTML =
       '<span class="pictogram" aria-hidden="true">📜</span>' +
-      '<span class="name">' + App.i18n.t('normasTitulo') + '</span>' +
+      '<span class="name">' + App.i18n.t('rulesTitle') + '</span>' +
       '<span class="done"></span>';
     rules.addEventListener('click', function () {
       paintRules();
-      showScreen('pantallaNormas');
+      showScreen('screenRules');
     });
     cont.appendChild(rules);
     DATOS.escenarios.forEach(function (esc) {
@@ -73,7 +73,7 @@
       var done = progress.completed[esc.id] ? '⭐' : '';
       b.innerHTML =
         '<span class="pictogram" aria-hidden="true">' + esc.picto + '</span>' +
-        '<span class="name">' + esc.titulo + '</span>' +
+        '<span class="name">' + esc.title + '</span>' +
         '<span class="done">' + done + '</span>';
       b.addEventListener('click', function () { abrirChat(esc); });
       cont.appendChild(b);
@@ -81,7 +81,7 @@
     renderStars();
   }
 
-  function irMenu() {
+  function goMenu() {
     scenario = null;
     renderMenu();
     showScreen('menuScreen');
@@ -89,7 +89,7 @@
 
   /* ---------- Normas ---------- */
   function paintRules() {
-    var cont = $('#listaNormas');
+    var cont = $('#listRules');
     cont.innerHTML = '';
     DATOS.normas.forEach(function (n) {
       var row = document.createElement('div');
@@ -103,17 +103,17 @@
 
   /* Text with web addresses: each address looks like a link (blue, underlined).
      It opens nothing: the whole activity is a simulation. */
-  function escribirTexto(el, text) {
+  function escribirText(el, text) {
     /* Not inside an email address (name@domain): those are not links. */
     var re = /(?<![@\w.-])(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|net|org|online|ly|gl|io|es|uk)\b(?:\/[^\s.,;:!?)]*)?/gi;
     var last = 0;
     var m;
     while ((m = re.exec(text)) !== null) {
       if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
-      var enlace = document.createElement('span');
-      enlace.className = 'link';
-      enlace.textContent = m[0];
-      el.appendChild(enlace);
+      var link = document.createElement('span');
+      link.className = 'link';
+      link.textContent = m[0];
+      el.appendChild(link);
       last = m.index + m[0].length;
     }
     if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
@@ -126,7 +126,7 @@
     row.className = 'bubble-row ' + (quien === 'ellos' ? 'them' : 'me');
     var columna = document.createElement('div');
     columna.className = 'bubble-column';
-    if (quien === 'ellos' && scenario && scenario.grupo) {
+    if (quien === 'ellos' && scenario && scenario.group) {
       var inicio = remitente !== ultimoRemitente;
       var avatar = document.createElement('span');
       avatar.className = 'avatar-sender' + (inicio ? '' : ' empty');
@@ -134,25 +134,25 @@
       avatar.textContent = inicio ? remitente.charAt(0) : '';
       row.appendChild(avatar);
       if (inicio) {
-        var nombre = document.createElement('span');
-        nombre.className = 'sender';
-        nombre.textContent = remitente;
-        columna.appendChild(nombre);
+        var name = document.createElement('span');
+        name.className = 'sender';
+        name.textContent = remitente;
+        columna.appendChild(name);
       }
     }
     var b = document.createElement('div');
     b.className = 'bubble ' + (quien === 'ellos' ? 'them' : 'me');
-    escribirTexto(b, text);
+    escribirText(b, text);
     columna.appendChild(b);
     row.appendChild(columna);
     if (quien === 'yo') {
-      var estado = document.createElement('span');
-      estado.className = 'status-line';
-      estado.setAttribute('aria-hidden', 'true');
-      estado.textContent = '✓✓';
-      columna.appendChild(estado);
+      var state = document.createElement('span');
+      state.className = 'status-line';
+      state.setAttribute('aria-hidden', 'true');
+      state.textContent = '✓✓';
+      columna.appendChild(state);
     }
-    $('#chatMensajes').appendChild(row);
+    $('#chatMessages').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });
     ultimoRemitente = quien === 'ellos' ? (remitente || null) : null;
   }
@@ -167,68 +167,68 @@
     b.setAttribute('aria-label', App.i18n.t('escribiendo'));
     b.textContent = '…';
     row.appendChild(b);
-    $('#chatMensajes').appendChild(row);
+    $('#chatMessages').appendChild(row);
     return row;
   }
 
   /* Quoted text is what the other person wrote (a bubble). Anything around the
      quotes is narration: it goes to a labelled context note, not to the chat. */
-  function partesMensaje(text) {
+  function partesMessage(text) {
     var out = [];
     var re = /["“]([^"”]+)["”]/g;
     var last = 0;
     var m;
     while ((m = re.exec(text)) !== null) {
       var antes = text.slice(last, m.index).replace(/[\s:]+$/, '');
-      if (antes) out.push({ tipo: 'contexto', text: antes });
-      out.push({ tipo: 'ellos', text: m[1] });
+      if (antes) out.push({ type: 'contexto', text: antes });
+      out.push({ type: 'ellos', text: m[1] });
       last = re.lastIndex;
     }
-    if (last === 0) return [{ tipo: 'ellos', text: text }];
+    if (last === 0) return [{ type: 'ellos', text: text }];
     var despues = text.slice(last).trim();
-    if (despues) out.push({ tipo: 'ellos', text: despues });
+    if (despues) out.push({ type: 'ellos', text: despues });
     return out;
   }
 
   /* In a group, each message comes from the next member; never the same one twice in a row. */
-  function siguienteRemitente() {
-    if (!scenario.grupo) return scenario.contacto;
-    var n = scenario.nombres.length;
-    var nombre = scenario.nombres[scenario.emisor % n];
+  function nextRemitente() {
+    if (!scenario.group) return scenario.contacto;
+    var n = scenario.names.length;
+    var name = scenario.names[scenario.emisor % n];
     scenario.emisor += 1;
-    if (nombre === ultimoRemitente) {
-      nombre = scenario.nombres[scenario.emisor % n];
+    if (name === ultimoRemitente) {
+      name = scenario.names[scenario.emisor % n];
       scenario.emisor += 1;
     }
-    return nombre;
+    return name;
   }
 
-  function mostrarMensaje(step) {
-    if (step.tipo === 'contexto') {
-      contexto(step.text);
+  function mostrarMessage(step) {
+    if (step.type === 'contexto') {
+      context(step.text);
       return;
     }
-    partesMensaje(step.text).forEach(function (p) {
-      if (p.tipo === 'contexto') contexto(p.text);
-      else if (scenario.tipo === 'correo') correoMensaje(p.text);
-      else burbuja('ellos', p.text, siguienteRemitente());
+    partesMessage(step.text).forEach(function (p) {
+      if (p.type === 'contexto') context(p.text);
+      else if (scenario.type === 'correo') correoMessage(p.text);
+      else burbuja('ellos', p.text, nextRemitente());
     });
   }
 
   /* Context note: labelled and boxed, so it never reads as a message. */
-  function contexto(text) {
+  function context(text) {
     ultimoRemitente = null;
     correoActual = null;
     var row = document.createElement('div');
     row.className = 'note-context';
     var etiqueta = document.createElement('span');
     etiqueta.className = 'note-tag';
-    etiqueta.textContent = App.i18n.t('etiquetaContexto');
-    var cuerpo = document.createElement('span');
-    escribirTexto(cuerpo, text);
+    etiqueta.textContent = App.i18n.t('labelContext');
+    var body = document.createElement('span');
+    escribirText(body, text);
     row.appendChild(etiqueta);
-    row.appendChild(cuerpo);
-    $('#chatMensajes').appendChild(row);
+    row.appendChild(body);
+    $('#chatMessages').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });
   }
 
@@ -238,13 +238,13 @@
   var RE_DE = /^(De|From):\s*/i;
   var RE_ASUNTO = /^(Asunto|Subject):\s*/i;
 
-  function correoPon(fila, valor) {
+  function correoPon(fila, value) {
     fila.lastChild.textContent = '';
-    escribirTexto(fila.lastChild, valor);
+    escribirText(fila.lastChild, value);
     fila.hidden = false;
   }
 
-  function correoFila(clase, etiqueta, valor) {
+  function correoRow(clase, etiqueta, value) {
     var f = document.createElement('p');
     f.className = 'mail-row ' + clase;
     var e = document.createElement('span');
@@ -253,7 +253,7 @@
     f.appendChild(e);
     f.appendChild(document.createElement('span'));
     f.hidden = true;
-    if (valor) correoPon(f, valor);
+    if (value) correoPon(f, value);
     return f;
   }
 
@@ -264,20 +264,20 @@
     card.className = 'mail';
     var cabecera = document.createElement('div');
     cabecera.className = 'mail-header';
-    var de = correoFila('from', App.i18n.t('correoDe'), scenario.contacto);
-    var asunto = correoFila('subject', App.i18n.t('correoAsunto'), '');
-    var cuerpo = document.createElement('div');
-    cuerpo.className = 'mail-body';
+    var de = correoRow('from', App.i18n.t('correoDe'), scenario.contacto);
+    var asunto = correoRow('subject', App.i18n.t('correoAsunto'), '');
+    var body = document.createElement('div');
+    body.className = 'mail-body';
     cabecera.appendChild(de);
     cabecera.appendChild(asunto);
     card.appendChild(cabecera);
-    card.appendChild(cuerpo);
-    $('#chatMensajes').appendChild(card);
-    correoActual = { card: card, de: de, asunto: asunto, cuerpo: cuerpo };
+    card.appendChild(body);
+    $('#chatMessages').appendChild(card);
+    correoActual = { card: card, de: de, asunto: asunto, body: body };
     return correoActual;
   }
 
-  function correoMensaje(text) {
+  function correoMessage(text) {
     var c = correoAbrir();
     if (RE_DE.test(text)) {
       correoPon(c.de, text.replace(RE_DE, ''));
@@ -285,8 +285,8 @@
       correoPon(c.asunto, text.replace(RE_ASUNTO, ''));
     } else {
       var p = document.createElement('p');
-      escribirTexto(p, text);
-      c.cuerpo.appendChild(p);
+      escribirText(p, text);
+      c.body.appendChild(p);
     }
     c.card.scrollIntoView({ block: 'nearest' });
   }
@@ -301,15 +301,15 @@
     label.className = 'separator-text';
     label.textContent = text;
     row.appendChild(label);
-    $('#chatMensajes').appendChild(row);
+    $('#chatMessages').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });
   }
 
   function clearZoneAnswer() {
-    $('#chatOpciones').innerHTML = '';
-    $('#chatPregunta').classList.add('hidden');
+    $('#chatOptions').innerHTML = '';
+    $('#chatQuestion').classList.add('hidden');
     $('#consejo').classList.add('hidden');
-    $('#consejoSeguro').classList.add('hidden');
+    $('#consejoSafe').classList.add('hidden');
     var f = $('#feedback');
     f.textContent = '';
     f.className = 'feedback';
@@ -321,33 +321,33 @@
        (cases); ONE is played at random so the script is not memorized.
        The star (progress.completed) is still tracked per group. */
     var v = esc.variantes[Math.floor(Math.random() * esc.variantes.length)];
-    scenario = { id: esc.id, contacto: v.contacto, tipo: v.tipo, steps: v.steps, regla: v.regla };
+    scenario = { id: esc.id, contacto: v.contacto, type: v.type, steps: v.steps, regla: v.regla };
     idx = 0;
-    despuesDeRespuesta = false;
-    scenario.grupo = esGrupo(v.contacto);
-    scenario.nombres = App.utils.shuffle(NOMBRES_GRUPO).slice(0, 3);
+    despuesDeAnswer = false;
+    scenario.group = esGroup(v.contacto);
+    scenario.names = App.utils.shuffle(NOMBRES_GRUPO).slice(0, 3);
     scenario.emisor = 0;
     correoActual = null;
     ultimoRemitente = null;
     $('#chatAlias').textContent = v.contacto;
-    var tipo = types[v.tipo] || types.mensaje;
-    $('#chatAvatar').textContent = tipo.icono;
-    $('#chatTipo').textContent = tipo.icono + ' ' + App.i18n.t(tipo.etiqueta);
-    $('#chatMensajes').innerHTML = '';
+    var type = types[v.type] || types.message;
+    $('#chatAvatar').textContent = type.icono;
+    $('#chatType').textContent = type.icono + ' ' + App.i18n.t(type.etiqueta);
+    $('#chatMessages').innerHTML = '';
     $('#reglaFinal').classList.add('hidden');
     clearZoneAnswer();
-    showScreen('pantallaChat');
+    showScreen('screenChat');
     nextStep();
   }
 
   /* A message or context note stays on screen until «Entendido», so the person can read
      it before the next one arrives. The button sits in its own zone at the end of the log. */
   function esperarEntendido() {
-    var zona = document.createElement('div');
-    zona.className = 'chat-got-it';
-    $('#chatMensajes').appendChild(zona);
-    App.feedback.waitAck(zona, function () {
-      zona.remove();
+    var zone = document.createElement('div');
+    zone.className = 'chat-got-it';
+    $('#chatMessages').appendChild(zone);
+    App.feedback.waitAck(zone, function () {
+      zone.remove();
       nextStep();
     });
   }
@@ -360,22 +360,22 @@
     }
     var step = scenario.steps[idx];
     idx += 1;
-    if (step.tipo === 'msg' || step.tipo === 'contexto') {
+    if (step.type === 'msg' || step.type === 'contexto') {
       /* An email arrives whole: no typing indicator, which is a chat thing. */
-      var escribe = step.tipo === 'msg' && scenario.tipo !== 'correo' ? indicadorEscribiendo() : null;
+      var write = step.type === 'msg' && scenario.type !== 'correo' ? indicadorEscribiendo() : null;
       setTimeout(function () {
-        if (escribe) escribe.remove();
+        if (write) write.remove();
         if (!scenario) return;
-        if (despuesDeRespuesta) {
+        if (despuesDeAnswer) {
           separador(App.i18n.t('separadorDespues'));
-          despuesDeRespuesta = false;
+          despuesDeAnswer = false;
         }
-        mostrarMensaje(step);
+        mostrarMessage(step);
         esperarEntendido();
       }, DELAY);
-    } else if (step.tipo === 'eleccion') {
+    } else if (step.type === 'eleccion') {
       paintChoice(step);
-    } else if (step.tipo === 'accion') {
+    } else if (step.type === 'accion') {
       paintAction(step);
     }
   }
@@ -383,8 +383,8 @@
   function paintChoice(step) {
     clearZoneAnswer();
     attempts = 0;
-    $('#chatPregunta').classList.remove('hidden');
-    var cont = $('#chatOpciones');
+    $('#chatQuestion').classList.remove('hidden');
+    var cont = $('#chatOptions');
     App.utils.shuffle(step.options).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -396,24 +396,24 @@
   }
 
   function answer(btn, op) {
-    if (op.segura) {
-      App.feedback.markCorrect(btn, $$('#chatOpciones .btn-option'));
+    if (op.safe) {
+      App.feedback.markCorrect(btn, $$('#chatOptions .btn-option'));
       btn.classList.add('correct');
       App.feedback.success($('#feedback'));
-      if (scenario.tipo === 'correo') {
+      if (scenario.type === 'correo') {
         /* An email has no reply bubble: the chosen answer goes in a rule. */
         separador(App.i18n.t('separadorElegiste') + ': ' + op.text);
       } else {
         separador(App.i18n.t('separadorElegiste'));
         burbuja('yo', op.text);
       }
-      despuesDeRespuesta = true;
-      if (op.avisoSeguro) {
-        $('#consejoSeguroTexto').textContent = op.avisoSeguro;
-        $('#consejoSeguro').classList.remove('hidden');
+      despuesDeAnswer = true;
+      if (op.noticeSafe) {
+        $('#consejoSafeText').textContent = op.noticeSafe;
+        $('#consejoSafe').classList.remove('hidden');
       }
       /* The praise and the safety advice stay until «Entendido», so they can be read. */
-      App.feedback.waitAck(op.avisoSeguro ? $('#consejoSeguro') : $('#feedback'), function () {
+      App.feedback.waitAck(op.noticeSafe ? $('#consejoSafe') : $('#feedback'), function () {
         clearZoneAnswer();
         nextStep();
       });
@@ -423,11 +423,11 @@
       btn.disabled = true;
       App.feedback.encourage($('#feedback'));
       /* Socratic: the first mistake gets a hint; the second explains the danger. */
-      $('#consejoTexto').textContent = attempts > 1
-        ? (op.aviso || op.pista || App.i18n.t('pista'))
-        : (op.pista || op.aviso || App.i18n.t('pista'));
+      $('#consejoText').textContent = attempts > 1
+        ? (op.notice || op.hint || App.i18n.t('hint'))
+        : (op.hint || op.notice || App.i18n.t('hint'));
       $('#consejo').classList.remove('hidden');
-      App.feedback.lockUntilAck($$('#chatOpciones .btn-option'), $('#consejo'));
+      App.feedback.lockUntilAck($$('#chatOptions .btn-option'), $('#consejo'));
     }
   }
 
@@ -446,7 +446,7 @@
         nextStep();
       });
     });
-    $('#chatOpciones').appendChild(btn);
+    $('#chatOptions').appendChild(btn);
     btn.focus();
   }
 
@@ -459,19 +459,19 @@
       save();
       renderStars();
     }
-    $('#reglaTexto').textContent = esc.regla;
-    $('#notaSegura').textContent = App.i18n.t('safetyNote');
+    $('#reglaText').textContent = esc.regla;
+    $('#notaSafe').textContent = App.i18n.t('safetyNote');
     $('#reglaFinal').classList.remove('hidden');
     App.feedback.celebrate(App.i18n.t('chatSuperado'));
   }
 
   /* ---------- Eventos ---------- */
-  var btnBackOfRules = $('#btnVolverDeNormas');
-  if (btnBackOfRules) btnBackOfRules.addEventListener('click', irMenu);
-  var btnSalirChat = $('#btnSalirChat');
-  if (btnSalirChat) btnSalirChat.addEventListener('click', irMenu);
+  var btnBackOfRules = $('#btnBackDeRules');
+  if (btnBackOfRules) btnBackOfRules.addEventListener('click', goMenu);
+  var btnExitChat = $('#btnExitChat');
+  if (btnExitChat) btnExitChat.addEventListener('click', goMenu);
   var btnBackToMenu = $('#btnBackToMenu');
-  if (btnBackToMenu) btnBackToMenu.addEventListener('click', irMenu);
+  if (btnBackToMenu) btnBackToMenu.addEventListener('click', goMenu);
 
   /* ---------- Arranque ---------- */
   renderMenu();

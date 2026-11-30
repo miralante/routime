@@ -49,7 +49,7 @@
       btn.className = 'card-tile card-tile-drawing';
       btn.innerHTML =
         '<span class="pictogram" aria-hidden="true">' + d.picto + '</span>' +
-        '<span class="name">' + App.i18n.t('dibujo.' + d.id) + '</span>';
+        '<span class="name">' + App.i18n.t('drawing.' + d.id) + '</span>';
       btn.addEventListener('click', function () { start(d); });
       container.appendChild(btn);
     });
@@ -61,7 +61,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'color-btn' + (c.id === currentColor.id ? ' selected' : '');
-      btn.style.background = c.value || c.valor;
+      btn.style.background = c.value || c.value;
       btn.setAttribute('aria-label', App.i18n.t('color.' + c.id));
       btn.setAttribute('aria-pressed', c.id === currentColor.id ? 'true' : 'false');
       btn.addEventListener('click', function () {
@@ -74,7 +74,7 @@
 
   function start(drawing) {
     currentDrawing = drawing;
-    drawingTitleEl.textContent = App.i18n.t('dibujo.' + drawing.id);
+    drawingTitleEl.textContent = App.i18n.t('drawing.' + drawing.id);
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     startScreen.classList.add('hidden');
@@ -83,7 +83,7 @@
     pair.enter();
 
     canvas.innerHTML = '';
-    (drawing.zones || drawing.zonas || []).forEach(function (zone) {
+    (drawing.zones || drawing.zones || []).forEach(function (zone) {
       var el = document.createElementNS(SVG_NS, zone.tag);
       Object.keys(zone.attrs).forEach(function (attr) {
         el.setAttribute(attr, zone.attrs[attr]);
@@ -92,7 +92,7 @@
       el.setAttribute('fill', '#FFFFFF');
       el.setAttribute('tabindex', '0');
       el.setAttribute('role', 'button');
-      el.setAttribute('aria-label', App.i18n.t('zonaAria').replace('{name}', App.i18n.t('zona.' + zone.id)));
+      el.setAttribute('aria-label', App.i18n.t('zoneAria').replace('{name}', App.i18n.t('zone.' + zone.id)));
       el.addEventListener('click', function () { paintZone(el); });
       el.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); paintZone(el); }
@@ -105,7 +105,7 @@
   }
 
   function paintZone(el) {
-    el.setAttribute('fill', currentColor.value || currentColor.valor);
+    el.setAttribute('fill', currentColor.value || currentColor.value);
   }
 
   function finish() {
@@ -121,8 +121,8 @@
       ? App.i18n.t('dibujosPintadosUno')
       : App.i18n.t('dibujosPintadosVarios').replace('{n}', progress.drawingsPainted);
     $('#summary').textContent = paintedPart;
-    App.i18n.applyTo('#transferencia');
-    App.feedback.celebrate(App.i18n.t('finalTitulo'));
+    App.i18n.applyTo('#transfer');
+    App.feedback.celebrate(App.i18n.t('finalTitle'));
   }
 
   /* Events */

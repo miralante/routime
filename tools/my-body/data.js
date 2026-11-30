@@ -19,13 +19,13 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 8,
-    niveles: [
+    porRound: 8,
+    levels: [
       {
         id: 1,
         name: 'Nivel 1',
-        descripcion: 'Señales claras del cuerpo',
-        estrellas: 1,
+        description: 'Señales claras del cuerpo',
+        stars: 1,
         items: [
           { text: 'Te suena la tripa y notas que tienes hambre.', options: ['Comer algo', 'Beber agua', 'Dormir un rato'], correct: 0 },
           { text: 'Notas la boca seca y tienes sed.', options: ['Beber agua', 'Comer algo', 'Ponerte el abrigo'], correct: 0 },
@@ -45,8 +45,8 @@ const DATA = {
       {
         id: 2,
         name: 'Nivel 2',
-        descripcion: 'El cuerpo y las emociones',
-        estrellas: 2,
+        description: 'El cuerpo y las emociones',
+        stars: 2,
         items: [
           { text: 'Notas que el estómago se te encoge antes de un examen.', options: ['Respirar despacio y decir cómo te sientes', 'Aguantarte sin decir nada', 'Salir corriendo de la clase'], correct: 0 },
           { text: 'Te tiemblan las manos y notas que estás muy nervioso.', options: ['Hacer una respiración tranquila, como en Calma', 'Apretar los puños muy fuerte', 'Ignorarlo y seguir sin parar'], correct: 0 },
@@ -66,8 +66,8 @@ const DATA = {
       {
         id: 3,
         name: 'Nivel 3',
-        descripcion: 'Las señales previas al bajón',
-        estrellas: 3,
+        description: 'Las señales previas al bajón',
+        stars: 3,
         items: [
           { text: 'Llevas mucho rato con la mirada fija y notas la vista cansada.', options: ['Parar, mirar lejos unos segundos y descansar los ojos', 'Seguir mirando lo mismo sin parar', 'Frotarte los ojos muy fuerte'], correct: 0 },
           { text: 'Aprietas la mandíbula sin darte cuenta.', options: ['Soltar la mandíbula, bostezar suave y respirar', 'Apretar más fuerte los dientes', 'No decir nada y aguantar'], correct: 0 },
@@ -86,13 +86,13 @@ const DATA = {
     ]
   },
   en: {
-    porRonda: 8,
-    niveles: [
+    porRound: 8,
+    levels: [
       {
         id: 1,
         name: 'Level 1',
-        descripcion: 'Clear body signals',
-        estrellas: 1,
+        description: 'Clear body signals',
+        stars: 1,
         items: [
           { text: 'Your tummy rumbles and you feel hungry.', options: ['Eat something', 'Drink water', 'Sleep for a while'], correct: 0 },
           { text: 'Your mouth feels dry and you feel thirsty.', options: ['Drink water', 'Eat something', 'Put on your coat'], correct: 0 },
@@ -112,8 +112,8 @@ const DATA = {
       {
         id: 2,
         name: 'Level 2',
-        descripcion: 'Your body and emotions',
-        estrellas: 2,
+        description: 'Your body and emotions',
+        stars: 2,
         items: [
           { text: 'Your stomach tightens before a test.', options: ['Breathe slowly and say how you feel', 'Hold it in and say nothing', 'Run out of the classroom'], correct: 0 },
           { text: 'Your hands shake and you feel very nervous.', options: ['Do a calm breath, like in Calma', 'Clench your fists very hard', 'Ignore it and keep going'], correct: 0 },
@@ -133,8 +133,8 @@ const DATA = {
       {
         id: 3,
         name: 'Level 3',
-        descripcion: 'Early-warning signals before a crash',
-        estrellas: 3,
+        description: 'Early-warning signals before a crash',
+        stars: 3,
         items: [
           { text: 'You have been staring for a long time and your eyes feel tired.', options: ['Stop, look far away for a few seconds and rest your eyes', 'Keep staring without stopping', 'Rub your eyes very hard'], correct: 0 },
           { text: 'You clench your jaw without noticing.', options: ['Let your jaw go, yawn softly and breathe', 'Clench your teeth harder', 'Say nothing and hold it in'], correct: 0 },

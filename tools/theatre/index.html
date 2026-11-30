@@ -25,10 +25,10 @@
     <!-- Start screen -->
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" id="instruccion" data-i18n="instruccion">Monta la escena. Pon cada personaje donde diga la frase.</p>
+        <p class="instruction-text" id="instruction" data-i18n="instruction">Monta la escena. Pon cada personaje donde diga la frase.</p>
       </div>
       <button type="button" class="btn btn-primary" id="btnPlay">
-        <span data-i18n="btnJugar">¡Jugar!</span>
+        <span data-i18n="btnPlay">¡Jugar!</span>
       </button>
     </section>
 
@@ -38,7 +38,7 @@
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 3</span>
       </div>
-      <span class="difficulty" id="dificultad"></span>
+      <span class="difficulty" id="difficulty"></span>
 
       <div class="row centered-row">
         <span class="character-current" id="personajeActual" aria-hidden="true"></span>
@@ -48,8 +48,8 @@
       <div class="stage" id="escenario"></div>
 
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explanation-box hidden" id="explicacionWrap">
-        <p id="explicacion" aria-live="polite"></p>
+      <div class="row explanation-box hidden" id="explanationWrap">
+        <p id="explanation" aria-live="polite"></p>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
     </section>
@@ -58,8 +58,8 @@
     <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="emoji-large" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
-      <p id="resumenFinal"></p>
-      <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>
+      <p id="summaryFinal"></p>
+      <p id="transfer" class="transferencia" data-i18n="transfer"></p>
       <button type="button" class="btn" id="btnRepeat" data-i18n="core.playAgain">Jugar otra vez</button>
     </section>
     </main>

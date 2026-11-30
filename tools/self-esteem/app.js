@@ -16,8 +16,8 @@
   var gameScreen = $('#gameScreen');
   var endScreen = $('#endScreen');
   var levelEl = $('#level');
-  var situationPictoEl = $('#situacionPicto');
-  var situationTextEl = $('#situacionTexto');
+  var situationPictoEl = $('#situationPicto');
+  var situationTextEl = $('#situationText');
   var optionsEl = $('#options');
 
   /* The round in play: where it starts in the run, how many items it has, its level. */
@@ -31,7 +31,7 @@
      lista tal como está escrita en data.js. */
   function catalog() {
     var out = [];
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       level.items.forEach(function (item) { out.push({ level: level, item: item }); });
     });
     return out;
@@ -40,14 +40,14 @@
   /* Cada ronda toma los items seguidos desde donde quedó la anterior. */
   function roundEntries(all, start) {
     var out = [];
-    for (var i = 0; i < bank().porRonda; i++) {
+    for (var i = 0; i < bank().porRound; i++) {
       out.push(all[(start + i) % all.length]);
     }
     return out;
   }
 
   function renderLevel(level) {
-    levelEl.textContent = level.name + ' · ' + level.descripcion;
+    levelEl.textContent = level.name + ' · ' + level.description;
   }
 
   App.activityPlay({ collect: true,
@@ -79,11 +79,11 @@
       var item = entry.item;
       renderLevel(entry.level);
       situationPictoEl.textContent = item.picto;
-      situationTextEl.textContent = item.situacion;
+      situationTextEl.textContent = item.situation;
       optionsEl.innerHTML = '';
       var buttons = [];
       App.utils.shuffle(item.options.map(function (opt, i) {
-        return { text: opt, isCorrect: i === item.correcta };
+        return { text: opt, isCorrect: i === item.correct };
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -93,10 +93,10 @@
           /* The hint points back to the situation already on screen. */
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: App.i18n.t('pista') + '"' + item.situacion + '"',
+            hint: App.i18n.t('hint') + '"' + item.situation + '"',
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.options[item.correcta] + '.'
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
           });
         });
         optionsEl.appendChild(btn);
@@ -111,7 +111,7 @@
       play.progress.position = (roundStart + roundSize) % catalog().length;
       play.progress.completed[roundLevelId] = (play.progress.completed[roundLevelId] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

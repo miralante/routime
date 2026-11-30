@@ -21,20 +21,20 @@
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
   var endScreen = $('#endScreen');
   var selectionScreen = $('#selectionScreen');
-  var shapeTitleEl = $('#formaTitulo');
+  var shapeTitleEl = $('#formaTitle');
   var lienzo = $('#canvas');
   var guiaPath = $('#guia');
   var trazoPath = $('#trazoUsuario');
   var feedbackEl = $('#feedback');
   var btnErase = $('#btnErase');
-  var btnCheck = $('#btnComprobar');
+  var btnCheck = $('#btnCheck');
   var btnNext = $('#btnNext');
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
   var starsEl = $('#stars');
-  var rejillaMayus = $('#rejillaMayus');
-  var rejillaMinus = $('#rejillaMinus');
-  var selectionSummary = $('#seleccionResumen');
+  var gridMayus = $('#gridMayus');
+  var gridMinus = $('#gridMinus');
+  var selectionSummary = $('#selectionSummary');
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -54,7 +54,7 @@
   var DATOS = DATA[App.i18n.locale()] || DATA.es;
 
   /* Letras elegidas en modo libre. Cada entrada es { id, ref }. */
-  var letrasSeleccionadas = [];
+  var lettersSeleccionadas = [];
 
   /* Resuelve la geometría (puntos) de una forma: admite tanto
      el nuevo formato { ref } como el antiguo { puntos } directo,
@@ -71,7 +71,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return DATOS.niveles; }
+    levels: function () { return DATOS.levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
@@ -82,15 +82,15 @@
      es un botón con status presionado/no-presionado. La etiqueta
      accesible anuncia el name de la letra y si está elegida. */
   function paintGridLetters() {
-    rejillaMayus.innerHTML = '';
-    rejillaMinus.innerHTML = '';
-    paintGroupLetters(rejillaMayus, DATOS.alfabeto.mayusculas, 'Mayúscula');
-    paintGroupLetters(rejillaMinus, DATOS.alfabeto.minusculas, 'Minúscula');
+    gridMayus.innerHTML = '';
+    gridMinus.innerHTML = '';
+    paintGroupLetters(gridMayus, DATOS.alfabeto.mayusculas, 'Mayúscula');
+    paintGroupLetters(gridMinus, DATOS.alfabeto.minusculas, 'Minúscula');
     /* Restaura selección visual al volver a abrir la pantalla. */
     markSelectionCurrent();
   }
 
-  function paintGroupLetters(container, group, etiquetaGrupo) {
+  function paintGroupLetters(container, group, labelGroup) {
     group.forEach(function (letter) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -98,10 +98,10 @@
       btn.textContent = letter.id;
       btn.dataset.id = letter.id;
       btn.dataset.ref = letter.ref;
-      btn.dataset.grupo = etiquetaGrupo;
+      btn.dataset.grupo = labelGroup;
       btn.setAttribute('aria-pressed', 'false');
       btn.setAttribute('aria-label',
-        etiquetaGrupo + ' ' + letter.id +
+        labelGroup + ' ' + letter.id +
         '. ' + (App.i18n.t('ariaNoSeleccionada') || ''));
       btn.addEventListener('click', function () { toggleLetter(letter, btn); });
       container.appendChild(btn);
@@ -109,36 +109,36 @@
   }
 
   function toggleLetter(letter, btn) {
-    var i = letrasSeleccionadas.findIndex(function (l) {
+    var i = lettersSeleccionadas.findIndex(function (l) {
       return l.id === letter.id && l.ref === letter.ref;
     });
     if (i === -1) {
-      letrasSeleccionadas.push(letter);
+      lettersSeleccionadas.push(letter);
       btn.classList.add('selected');
       btn.setAttribute('aria-pressed', 'true');
     } else {
-      letrasSeleccionadas.splice(i, 1);
+      lettersSeleccionadas.splice(i, 1);
       btn.classList.remove('selected');
       btn.setAttribute('aria-pressed', 'false');
     }
     paintSummarySelection();
   }
 
-  function selectGroup(group, valor) {
-    var cont = group === 'mayusculas' ? rejillaMayus : rejillaMinus;
+  function selectGroup(group, value) {
+    var cont = group === 'mayusculas' ? gridMayus : gridMinus;
     var items = group === 'mayusculas'
       ? DATOS.alfabeto.mayusculas
       : DATOS.alfabeto.minusculas;
     items.forEach(function (letter) {
-      var idx2 = letrasSeleccionadas.findIndex(function (l) {
+      var idx2 = lettersSeleccionadas.findIndex(function (l) {
         return l.id === letter.id && l.ref === letter.ref;
       });
-      if (valor && idx2 === -1) letrasSeleccionadas.push(letter);
-      if (!valor && idx2 !== -1) letrasSeleccionadas.splice(idx2, 1);
+      if (value && idx2 === -1) lettersSeleccionadas.push(letter);
+      if (!value && idx2 !== -1) lettersSeleccionadas.splice(idx2, 1);
     });
     /* Refresca marcas visuales */
     Array.prototype.forEach.call(cont.children, function (btn) {
-      var on = letrasSeleccionadas.some(function (l) {
+      var on = lettersSeleccionadas.some(function (l) {
         return l.id === btn.dataset.id && l.ref === btn.dataset.ref;
       });
       btn.classList.toggle('selected', on);
@@ -147,10 +147,10 @@
   }
 
   function markSelectionCurrent() {
-    [['mayusculas', rejillaMayus], ['minusculas', rejillaMinus]].forEach(
+    [['mayusculas', gridMayus], ['minusculas', gridMinus]].forEach(
       function (par) {
         Array.prototype.forEach.call(par[1].children, function (btn) {
-          var on = letrasSeleccionadas.some(function (l) {
+          var on = lettersSeleccionadas.some(function (l) {
             return l.id === btn.dataset.id && l.ref === btn.dataset.ref;
           });
           btn.classList.toggle('selected', on);
@@ -161,8 +161,8 @@
   }
 
   function paintSummarySelection() {
-    var n = letrasSeleccionadas.length;
-    var template = App.i18n.t('seleccionResumen') || '{n} letters';
+    var n = lettersSeleccionadas.length;
+    var template = App.i18n.t('selectionSummary') || '{n} letters';
     selectionSummary.textContent = template.replace('{n}', n);
   }
 
@@ -170,13 +170,13 @@
 
   function renderLevel() {
     var levelEl = $('#level');
-    if (levelEl && currentLevel) levelEl.textContent = currentLevel.nombre;
+    if (levelEl && currentLevel) levelEl.textContent = currentLevel.name;
   }
 
   function startGame() {
     currentLevel = levelBasedOnProgress();
     mode = 'guiado';
-    shapes = App.utils.shuffle(currentLevel.formas).slice(0, DATOS.porRonda);
+    shapes = App.utils.shuffle(currentLevel.formas).slice(0, DATOS.porRound);
     totalRound = shapes.length;
     idx = 0;
     roundHits = 0;
@@ -195,7 +195,7 @@
     /* Construimos formas a partir de las letters elegidas. Como
        pueden repetirse entre ronda y ronda, las barajamos y nos
        quedamos con porRondaLibre (o menos si hay pocas letters). */
-    var tam = Math.min(DATOS.porRondaLibre, selection.length);
+    var tam = Math.min(DATOS.porRoundFree, selection.length);
     shapes = App.utils.shuffle(selection).slice(0, tam).map(function (it) {
       return { name: it.id, ref: it.ref };
     });
@@ -214,7 +214,7 @@
     progressText.textContent = '';
   }
 
-  function cadenaDesdePuntos(points) {
+  function cadenaFromPuntos(points) {
     return 'M ' + points.map(function (p) { return p[0] + ',' + p[1]; }).join(' L ');
   }
 
@@ -226,7 +226,7 @@
     feedbackEl.className = 'feedback';
     btnNext.classList.add('hidden');
     shapeTitleEl.textContent = shape.name;
-    guiaPath.setAttribute('d', cadenaDesdePuntos(pointsOfShape(shape)));
+    guiaPath.setAttribute('d', cadenaFromPuntos(pointsOfShape(shape)));
     trazoPath.setAttribute('d', '');
 
     renderProgress();
@@ -244,7 +244,7 @@
   function pintarTrazoUsuario() {
     var d = trazos
       .filter(function (t) { return t.length > 0; })
-      .map(cadenaDesdePuntos)
+      .map(cadenaFromPuntos)
       .join(' ');
     trazoPath.setAttribute('d', d);
   }
@@ -257,7 +257,7 @@
     trazos.push([coordenadas(evt)]);
   }
 
-  function continuarTrazo(evt) {
+  function continueTrazo(evt) {
     if (!dibujando || solved) return;
     evt.preventDefault();
     trazos[trazos.length - 1].push(coordenadas(evt));
@@ -342,15 +342,15 @@
     save();
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
-    var template = App.i18n.t('resumenFinal');
+    var template = App.i18n.t('summaryFinal');
     $('#endSummary').textContent = '';
-    if ($('#transferencia')) $('#transferencia').textContent = '';
-    App.feedback.celebrate(App.i18n.t('finalTitulo'));
+    if ($('#transfer')) $('#transfer').textContent = '';
+    App.feedback.celebrate(App.i18n.t('finalTitle'));
   }
 
   /* Events */
   lienzo.addEventListener('pointerdown', startStroke);
-  lienzo.addEventListener('pointermove', continuarTrazo);
+  lienzo.addEventListener('pointermove', continueTrazo);
   lienzo.addEventListener('pointerup', finishStroke);
   lienzo.addEventListener('pointercancel', finishStroke);
   btnErase.addEventListener('click', erase);
@@ -358,7 +358,7 @@
   if (btnNext) btnNext.addEventListener('click', next);
   $('#repeatBtn').addEventListener('click', function () {
     if (mode === 'libre') {
-      startPracticeFree(letrasSeleccionadas);
+      startPracticeFree(lettersSeleccionadas);
     } else if (currentLevel) {
       startGame();
     }
@@ -366,34 +366,34 @@
   if ($('#btnOtherLevel')) $('#btnOtherLevel').addEventListener('click', function () {
     App.utils.goMenu();
   });
-  $('#btnModoLibre').addEventListener('click', function () {
+  $('#btnModeFree').addEventListener('click', function () {
     paintGridLetters();
     paintSummarySelection();
     selectionScreen.classList.remove('hidden');
   });
-  if ($('#btnVolverInicio')) $('#btnVolverInicio').addEventListener('click', function () {
+  if ($('#btnBackInicio')) $('#btnBackInicio').addEventListener('click', function () {
     App.utils.goMenu();
   });
-  $('#btnSeleccionarMayus').addEventListener('click', function () {
+  $('#btnSelectMayus').addEventListener('click', function () {
     selectGroup('mayusculas', true);
     paintSummarySelection();
   });
-  $('#btnSeleccionarMinus').addEventListener('click', function () {
+  $('#btnSelectMinus').addEventListener('click', function () {
     selectGroup('minusculas', true);
     paintSummarySelection();
   });
-  $('#btnSeleccionarTodo').addEventListener('click', function () {
+  $('#btnSelectAll').addEventListener('click', function () {
     selectGroup('mayusculas', true);
     selectGroup('minusculas', true);
     paintSummarySelection();
   });
-  $('#btnSeleccionarNada').addEventListener('click', function () {
+  $('#btnSelectNothing').addEventListener('click', function () {
     selectGroup('mayusculas', false);
     selectGroup('minusculas', false);
     paintSummarySelection();
   });
   $('#btnIniciarPractica').addEventListener('click', function () {
-    var selection = letrasSeleccionadas.filter(function (l) {
+    var selection = lettersSeleccionadas.filter(function (l) {
       return FORMAS_COMUNES && FORMAS_COMUNES[l.ref];
     });
     if (!selection.length) {

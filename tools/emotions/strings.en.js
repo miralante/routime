@@ -8,20 +8,20 @@
 
   App.i18n.register({
     "title": "How do I feel?",
-    "pregunta": "How do you feel today?",
-    "ariaPregunta": "Listen to the question",
-    "verSemana": "📅 See my week",
-    "ariaOirRespuesta": "Listen to the message",
+    "question": "How do you feel today?",
+    "ariaQuestion": "Listen to the question",
+    "seeWeek": "📅 See my week",
+    "ariaOirAnswer": "Listen to the message",
     "respirarDespacio": "🫁 Breathe slowly",
-    "volver": "Back",
+    "back": "Back",
     "terminar": "Finish",
     "cogeAire": "Breathe in…",
     "sueltaAire": "Breathe out…",
     "respiracionFinal": "Well done! Do you feel better?",
-    "cicloContador": "Breath {n} of {total}",
-    "miSemana": "My week",
-    "semanaIntro": "This is how you have felt these days.",
-    "sinRegistro": "No record",
-    "hoy": "Today"
+    "cicloCounter": "Breath {n} of {total}",
+    "myWeek": "My week",
+    "weekIntro": "This is how you have felt these days.",
+    "withoutRegistro": "No record",
+    "today": "Today"
   }, 'en');
 })();

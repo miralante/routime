@@ -14,8 +14,8 @@
   var gameScreen = $('#gameScreen');
   var endScreen = $('#endScreen');
   var itemPictoEl = $('#itemPicto');
-  var itemWordEl = $('#itemPalabra');
-  var boxesEl = $('#cajas');
+  var itemWordEl = $('#itemWord');
+  var boxesEl = $('#boxes');
   var levelEl = $('#level');
 
   /* The round in play: where it starts in the run, how many items it has, its level. */
@@ -28,15 +28,15 @@
   /* Muestra la dificultad actual (número de cajas / sitios). */
   function renderLevel(level) {
     if (levelEl) {
-      var n = level.categorias.length;
-      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'sitio' : 'sitios');
+      var n = level.categories.length;
+      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'place' : 'places');
     }
   }
 
   /* Un único recorrido: nivel 1 y nivel 2, cada uno agrupado por sitio. */
   function catalog() {
     var out = [];
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       level.items.forEach(function (item) { out.push({ level: level, item: item }); });
     });
     return out;
@@ -45,7 +45,7 @@
   /* Cada ronda continúa donde terminó la anterior y da la vuelta al final. */
   function roundEntries(all, start) {
     var out = [];
-    for (var i = 0; i < bank().porRonda; i++) {
+    for (var i = 0; i < bank().porRound; i++) {
       out.push(all[(start + i) % all.length]);
     }
     return out;
@@ -80,25 +80,25 @@
       var item = entry.item;
       renderLevel(entry.level);
       itemPictoEl.textContent = item.picto;
-      itemWordEl.textContent = item.palabra;
+      itemWordEl.textContent = item.word;
       boxesEl.innerHTML = '';
       var boxes = [];
-      App.utils.shuffle(entry.level.categorias).forEach(function (categoria) {
+      App.utils.shuffle(entry.level.categories).forEach(function (category) {
         var row = document.createElement('div');
         row.className = 'row-box';
 
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn box';
-        btn.textContent = categoria;
+        btn.textContent = category;
         btn.addEventListener('click', function () {
           /* The hint is the same for every place; the explanation names the right one. */
-          play.attempt(categoria === item.categoria, {
+          play.attempt(category === item.category, {
             control: btn,
-            hint: App.i18n.t('pista'),
-            explanation: categoria === item.categoria
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.categoria + '.'
+            hint: App.i18n.t('hint'),
+            explanation: category === item.category
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.category + '.'
           });
         });
 

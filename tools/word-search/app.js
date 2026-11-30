@@ -17,7 +17,7 @@
   var repeatBtn = $('#btnRepeat');
   var pair = App.utils.pairStart(startScreen, gameScreen, [$('#topics')]);
   var topicsEl = $('#topics');
-  var levelEl = $('#dificultad');
+  var levelEl = $('#difficulty');
   var topicTitleEl = $('#topicTitle');
   var boardEl = $('#board');
   var wordListEl = $('#wordList');
@@ -340,7 +340,7 @@
     pair.leave(false);
     repeatBtn.classList.remove('hidden');
     App.feedback.celebrate(
-      App.i18n.t('core.roundComplete') + ' ' + t('transferencia'),
+      App.i18n.t('core.roundComplete') + ' ' + t('transfer'),
       null,
       window.ApptonomiaStars.line(progress.stars, {
         reached: App.i18n.t('core.starsReached'),

@@ -17,9 +17,9 @@
   'use strict';
 
   var $ = App.utils.$;
-  var textQuestionEl = $('#situacionTexto');
+  var textQuestionEl = $('#situationText');
   var optionsEl = $('#options');
-  var mochilaEl = $('#mochila');
+  var backpackEl = $('#backpack');
   var levelEl = $('#level');
   var currentLevel = null;
 
@@ -50,21 +50,21 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
       textQuestionEl.textContent = item.text;
       optionsEl.innerHTML = '';
       /* The kit of the round: the right things to do, as a list. */
-      mochilaEl.innerHTML = '';
+      backpackEl.innerHTML = '';
       var title = document.createElement('p');
       title.className = 'backpack-title';
-      title.textContent = App.i18n.t('mochilaTitulo');
-      mochilaEl.appendChild(title);
+      title.textContent = App.i18n.t('backpackTitle');
+      backpackEl.appendChild(title);
       var empty = document.createElement('p');
       empty.className = 'backpack-empty';
-      empty.textContent = App.i18n.t('mochilaVacia');
-      mochilaEl.appendChild(empty);
+      empty.textContent = App.i18n.t('backpackEmpty');
+      backpackEl.appendChild(empty);
       var buttons = [];
       App.utils.shuffle(item.options.map(function (opt, i) {
         return { text: opt, isCorrect: i === item.correct };
@@ -80,14 +80,14 @@
             var chip = document.createElement('span');
             chip.className = 'backpack-item';
             chip.textContent = op.text;
-            mochilaEl.appendChild(chip);
+            backpackEl.appendChild(chip);
           }
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: App.i18n.t('pista') + '"' + item.text + '"',
+            hint: App.i18n.t('hint') + '"' + item.text + '"',
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.options[item.correct] + '.'
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
           });
         });
         optionsEl.appendChild(btn);
@@ -98,7 +98,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

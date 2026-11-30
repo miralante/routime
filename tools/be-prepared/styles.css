@@ -1,6 +1,6 @@
 /* Before the Emergency — tool-specific styles.
    Shared styles live in assets/css/.
-   Acento del módulo Autonomía y hogar (verde --mod-secuencia). */
+   Accent for the module "Autonomy and home" (green --mod-secuencia). */
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
@@ -21,14 +21,14 @@
 .card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
 .card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
 
-/* ---- Actividad 1: ¿Lo tengo ya? (motor de quiz) ---- */
+/* ---- Activity 1: do I have it already? (quiz engine) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
 
 
 .question-prompt { color: var(--color-texto-suave); }
 
-/* ---- Actividad 2: mi lista en casa (checklist) ---- */
+/* ---- Activity 2: my home list (checklist) ---- */
 
 .stack-checklist {
   display: flex;

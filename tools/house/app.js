@@ -140,18 +140,18 @@
     /* Agrupadas por tema, en el orden de DATA.<locale>.themes. Las tareas
        añadidas por la persona van al final, en su propio grupo. */
     var groups = Object.keys(DATOS.themes).map(function (topic) {
-      return { nombre: DATOS.themes[topic], tareas: available.filter(function (t) { return t.tema === topic; }) };
+      return { nombre: DATOS.themes[topic], tasks: available.filter(function (t) { return t.tema === topic; }) };
     });
-    var sinTema = available.filter(function (t) { return !t.tema || !DATOS.themes[t.tema]; });
-    if (sinTema.length) groups.push({ nombre: App.i18n.t('themeUser'), tareas: sinTema });
+    var withoutTopic = available.filter(function (t) { return !t.tema || !DATOS.themes[t.tema]; });
+    if (withoutTopic.length) groups.push({ nombre: App.i18n.t('themeUser'), tasks: withoutTopic });
     groups.forEach(function (g) {
-      if (!g.tareas.length) return;
+      if (!g.tasks.length) return;
       var cabecera = document.createElement('li');
       cabecera.className = 'theme-title';
       cabecera.setAttribute('role', 'presentation');
       cabecera.textContent = g.nombre;
       sourceList.appendChild(cabecera);
-      g.tareas.forEach(function (t) { sourceList.appendChild(createRow(t, 'source')); });
+      g.tasks.forEach(function (t) { sourceList.appendChild(createRow(t, 'source')); });
     });
 
     /* Destination: the user's planned order, top to bottom. */
@@ -505,8 +505,8 @@
 
   function endRound() {
     App.utils.showEnd(gameScreen, endScreen);
-    $('#resumenFinal').textContent = App.i18n.t('core.roundComplete');
-    $('#transferencia').textContent = App.i18n.t('transferencia');
+    $('#summaryFinal').textContent = App.i18n.t('core.roundComplete');
+    $('#transfer').textContent = App.i18n.t('transfer');
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

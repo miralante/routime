@@ -262,7 +262,7 @@
   min-width: 200px;
 }
 
-#btnGuardarListaCrear:disabled {
+#btnSaveListCrear:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

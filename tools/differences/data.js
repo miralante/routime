@@ -14,8 +14,8 @@
 const ESCENAS = [
     {
       id: 'cocina',
-      nombreKey: 'escenaCocina',
-      objetos: [
+      nameKey: 'sceneCocina',
+      objects: [
         { celda: 0, picto: '🍎' },
         { celda: 1, picto: '🍌' },
         { celda: 2, picto: '🍇' },
@@ -28,16 +28,16 @@ const ESCENAS = [
         { celda: 14, picto: '🧂' }
       ],
       diferencias: [
-        { celda: 0, pictoDerecha: '🍊' },
-        { celda: 5, pictoDerecha: '🥐' },
-        { celda: 9, pictoDerecha: '🍵' },
-        { celda: 14, pictoDerecha: '🌶️' }
+        { celda: 0, pictoRight: '🍊' },
+        { celda: 5, pictoRight: '🥐' },
+        { celda: 9, pictoRight: '🍵' },
+        { celda: 14, pictoRight: '🌶️' }
       ]
     },
     {
       id: 'parque',
-      nombreKey: 'escenaParque',
-      objetos: [
+      nameKey: 'sceneParque',
+      objects: [
         { celda: 0, picto: '🌳' },
         { celda: 2, picto: '🌸' },
         { celda: 3, picto: '🐦' },
@@ -50,16 +50,16 @@ const ESCENAS = [
         { celda: 15, picto: '☀️' }
       ],
       diferencias: [
-        { celda: 0, pictoDerecha: '🌲' },
-        { celda: 3, pictoDerecha: '🦆' },
-        { celda: 10, pictoDerecha: '🐝' },
-        { celda: 15, pictoDerecha: '🌤️' }
+        { celda: 0, pictoRight: '🌲' },
+        { celda: 3, pictoRight: '🦆' },
+        { celda: 10, pictoRight: '🐝' },
+        { celda: 15, pictoRight: '🌤️' }
       ]
     },
     {
       id: 'dormitorio',
-      nombreKey: 'escenaDormitorio',
-      objetos: [
+      nameKey: 'sceneDormitorio',
+      objects: [
         { celda: 1, picto: '🛏️' },
         { celda: 2, picto: '🧸' },
         { celda: 4, picto: '📚' },
@@ -72,15 +72,15 @@ const ESCENAS = [
         { celda: 15, picto: '💡' }
       ],
       diferencias: [
-        { celda: 2, pictoDerecha: '⚽' },
-        { celda: 4, pictoDerecha: '✏️' },
-        { celda: 6, pictoDerecha: '🚪' },
-        { celda: 11, pictoDerecha: '📅' }
+        { celda: 2, pictoRight: '⚽' },
+        { celda: 4, pictoRight: '✏️' },
+        { celda: 6, pictoRight: '🚪' },
+        { celda: 11, pictoRight: '📅' }
       ]
     }
 ];
 
 const DATA = {
-  es: { porRonda: 3, escenas: ESCENAS },
-  en: { porRonda: 3, escenas: ESCENAS }
+  es: { porRound: 3, escenas: ESCENAS },
+  en: { porRound: 3, escenas: ESCENAS }
 };

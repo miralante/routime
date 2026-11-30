@@ -11,10 +11,10 @@
   'use strict';
 
   var $ = App.utils.$;
-  var situationPictoEl = $('#situacionPicto');
-  var situationTextEl = $('#situacionTexto');
+  var situationPictoEl = $('#situationPicto');
+  var situationTextEl = $('#situationText');
   var optionsEl = $('#options');
-  var mochilaEl = $('#mochila');
+  var backpackEl = $('#backpack');
   var levelEl = $('#level');
   var currentLevel = null;
 
@@ -44,26 +44,26 @@
     items: function (progress) {
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
-      levelEl.textContent = currentLevel.nombre;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      levelEl.textContent = currentLevel.name;
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
       situationPictoEl.textContent = item.picto;
-      situationTextEl.textContent = item.situacion;
+      situationTextEl.textContent = item.situation;
       optionsEl.innerHTML = '';
       /* What the person is wearing for this weather: the right clothes go in the list. */
-      mochilaEl.innerHTML = '';
+      backpackEl.innerHTML = '';
       var title = document.createElement('p');
       title.className = 'backpack-title';
-      title.textContent = App.i18n.t('mochilaTitulo');
-      mochilaEl.appendChild(title);
+      title.textContent = App.i18n.t('backpackTitle');
+      backpackEl.appendChild(title);
       var empty = document.createElement('p');
       empty.className = 'backpack-empty';
-      empty.textContent = App.i18n.t('mochilaVacia');
-      mochilaEl.appendChild(empty);
+      empty.textContent = App.i18n.t('backpackEmpty');
+      backpackEl.appendChild(empty);
       var buttons = [];
-      App.utils.shuffle(item.opciones.map(function (opt, i) {
-        return { texto: opt, isCorrect: i === item.correcta };
+      App.utils.shuffle(item.options.map(function (opt, i) {
+        return { texto: opt, isCorrect: i === item.correct };
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -76,14 +76,14 @@
             var chip = document.createElement('span');
             chip.className = 'backpack-item';
             chip.textContent = op.texto;
-            mochilaEl.appendChild(chip);
+            backpackEl.appendChild(chip);
           }
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: App.i18n.t('pista') + '"' + item.situacion + '"',
+            hint: App.i18n.t('hint') + '"' + item.situation + '"',
             explanation: op.isCorrect
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.opciones[item.correcta] + '.'
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
           });
         });
         optionsEl.appendChild(btn);
@@ -94,8 +94,8 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      $('#endSummary').textContent = '\n' + App.i18n.t('proximoNivel', { n: Math.min(play.progress.roundsCompleted + 1, bank().niveles.length) });
-      var transferEl = $('#transferencia');
+      $('#endSummary').textContent = '\n' + App.i18n.t('proximoLevel', { n: Math.min(play.progress.roundsCompleted + 1, bank().niveles.length) });
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

@@ -25,14 +25,14 @@
     <!-- Start screen -->
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" id="instruccion" data-i18n="instruccion">Mira los dos dibujos. Toca en el de la derecha lo que es distinto.</p>
+        <p class="instruction-text" id="instruction" data-i18n="instruction">Mira los dos dibujos. Toca en el de la derecha lo que es distinto.</p>
       </div>
-      <button type="button" class="btn" id="btnEmpezar" data-i18n="empezar">Empezar</button>
+      <button type="button" class="btn" id="btnStart" data-i18n="start">Empezar</button>
     </section>
 
     <!-- Game screen -->
     <section id="gameScreen" class="hidden stack-list">
-      <p class="scene-title centered" id="escenaTitulo"></p>
+      <p class="scene-title centered" id="sceneTitle"></p>
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText"></span>
@@ -40,26 +40,26 @@
 
       <div class="scenes">
         <div class="panel-scene">
-          <p class="panel-tag" data-i18n="etiquetaIgual">Igual</p>
-          <div class="grid" id="rejillaIzquierda" data-i18n-aria="ariaOriginal" aria-label="Dibujo original"></div>
+          <p class="panel-tag" data-i18n="labelIgual">Igual</p>
+          <div class="grid" id="gridLeft" data-i18n-aria="ariaOriginal" aria-label="Dibujo original"></div>
         </div>
         <div class="panel-scene">
-          <p class="panel-tag" data-i18n="etiquetaBusca">Busca lo distinto</p>
-          <div class="grid" id="rejillaDerecha" data-i18n-aria="ariaDistinto" aria-label="Toca lo que es distinto"></div>
+          <p class="panel-tag" data-i18n="labelBusca">Busca lo distinto</p>
+          <div class="grid" id="gridRight" data-i18n-aria="ariaDistinto" aria-label="Toca lo que es distinto"></div>
         </div>
       </div>
 
-      <p class="counter centered" id="contador" aria-live="polite"></p>
+      <p class="counter centered" id="counter" aria-live="polite"></p>
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="siguienteEscena" data-i18n-aria="siguienteEscenaAria">→</button>
+      <button type="button" class="btn hidden" id="btnNext" data-i18n="nextScene" data-i18n-aria="siguienteEscenaAria">→</button>
     </section>
 
     <!-- End screen -->
     <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="emoji-large" aria-hidden="true">🎉</div>
-      <h2 data-i18n="rondaCompletadaTitulo">¡Ronda completada!</h2>
-      <p id="resumenFinal"></p>
-      <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>
+      <h2 data-i18n="roundCompletadaTitle">¡Ronda completada!</h2>
+      <p id="summaryFinal"></p>
+      <p id="transfer" class="transferencia" data-i18n="transfer"></p>
       <button type="button" class="btn" id="btnRepeat" data-i18n="core.playAgain">Jugar otra vez</button>
     </section>
     </main>

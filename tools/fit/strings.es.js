@@ -8,27 +8,27 @@
 
   App.i18n.register({
     "title": "🕹️ Encaja la Pieza",
-    "instruccion": "Mueve y gira la pieza hasta que esté encima de su hueco. Después bájala.",
-    "instruccionNivel": " Primero elige el nivel.",
-    "elegirNivel": "Elige el nivel",
-    "veces": "veces",
-    "btnJugar": "¡Jugar!",
-    "pieza": "pieza",
-    "piezas": "piezas",
-    "enJuego": "Lleva la pieza hasta su hueco.",
+    "instruction": "Mueve y gira la pieza hasta que esté encima de su hueco. Después bájala.",
+    "instructionLevel": " Primero elige el nivel.",
+    "chooseLevel": "Elige el nivel",
+    "times": "veces",
+    "btnPlay": "¡Jugar!",
+    "piece": "pieza",
+    "pieces": "piezas",
+    "enGame": "Lleva la pieza hasta su hueco.",
     "encajada": "🎉 ¡La pieza encaja! Fila completa.",
-    "pistaForma": "🤔 Mira el hueco. ¿Tiene la misma forma que la pieza? Muévela o gírala.",
+    "hintForma": "🤔 Mira el hueco. ¿Tiene la misma forma que la pieza? Muévela o gírala.",
     "huecoMarcado": "💡 El hueco está marcado. Lleva la pieza justo encima y bájala.",
     "autoEncaje": "La pieza encaja así. Ya está colocada.",
-    "resumenFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "proximoNivel": "Siguiente paso: {n}",
+    "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
+    "proximoLevel": "Siguiente step: {n}",
     "btnMenu": "Volver al inicio",
-    "ariaIzquierda": "Mover la pieza a la izquierda",
-    "ariaDerecha": "Mover la pieza a la derecha",
+    "ariaLeft": "Mover la pieza a la izquierda",
+    "ariaRight": "Mover la pieza a la derecha",
     "ariaGirar": "Girar la pieza",
-    "ariaBajar": "Bajar la pieza",
-    "ariaTablero": "Tablero de las piezas"
+    "ariaDown": "Bajar la pieza",
+    "ariaBoard": "Tablero de las piezas"
   ,
-  "transferencia": "Esto te ayuda a encajar piezas y a organizar cosas por su forma."
+  "transfer": "Esto te ayuda a encajar piezas y a organizar cosas por su forma."
 }, 'es');
 })();

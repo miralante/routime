@@ -8,16 +8,16 @@
 (function () {
   'use strict';
 
-  var TOOL_ID = 'parejas';
+  var TOOL_ID = 'pairs';
   var $ = App.utils.$;
 
   var gameScreen = $('#gameScreen');
   var startScreen = $('#startScreen');
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
   var endScreen = $('#endScreen');
-  var boardEl = $('#tablero');
-  var counterEl = $('#contador');
-  var levelEl = $('#dificultad');
+  var boardEl = $('#board');
+  var counterEl = $('#counter');
+  var levelEl = $('#difficulty');
   var feedbackEl = $('#feedback');
   var starsEl = $('#stars');
 
@@ -35,7 +35,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank().niveles; }
+    levels: function () { return bank().levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
@@ -52,7 +52,7 @@
   /* Muestra la dificultad current (número de parejas) */
   function renderLevel() {
     if (levelEl) {
-      levelEl.textContent = currentLevel.parejas + ' ' + App.i18n.t('parejas');
+      levelEl.textContent = currentLevel.pairs + ' ' + App.i18n.t('pairs');
     }
   }
 
@@ -68,16 +68,16 @@
     feedbackEl.className = 'feedback';
 
     /* Pick random symbols and duplicate them (pictograms, language-agnostic) */
-    var simbolos = App.utils.shuffle(bank().simbolos).slice(0, currentLevel.parejas);
-    var cartas = App.utils.shuffle(simbolos.concat(simbolos));
+    var simbolos = App.utils.shuffle(bank().simbolos).slice(0, currentLevel.pairs);
+    var cards = App.utils.shuffle(simbolos.concat(simbolos));
 
     boardEl.style.gridTemplateColumns = 'repeat(' + currentLevel.columnas + ', 1fr)';
     boardEl.innerHTML = '';
-    cartas.forEach(function (simbolo) {
+    cards.forEach(function (simbolo) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'carta';
-      btn.setAttribute('aria-label', App.i18n.t('cartaTapada'));
+      btn.setAttribute('aria-label', App.i18n.t('cardTapada'));
       btn.dataset.simbolo = simbolo;
       btn.textContent = '❓';
       btn.addEventListener('click', function () { reveal(btn); });
@@ -88,41 +88,41 @@
     renderStars();
   }
 
-  function reveal(carta) {
+  function reveal(card) {
     if (bloqueado) return;
-    if (carta.classList.contains('discovered') || carta === primera) return;
+    if (card.classList.contains('discovered') || card === primera) return;
 
-    carta.textContent = carta.dataset.simbolo;
-    carta.classList.add('view');
-    carta.setAttribute('aria-label', App.i18n.t('cartaConSimbolo').replace('{picto}', carta.dataset.simbolo));
+    card.textContent = card.dataset.simbolo;
+    card.classList.add('view');
+    card.setAttribute('aria-label', App.i18n.t('cardWithSimbolo').replace('{picto}', card.dataset.simbolo));
 
     if (!primera) {
-      primera = carta;
+      primera = card;
       return;
     }
 
     /* Segunda carta */
-    if (primera.dataset.simbolo === carta.dataset.simbolo) {
+    if (primera.dataset.simbolo === card.dataset.simbolo) {
       primera.classList.add('discovered');
-      carta.classList.add('discovered');
+      card.classList.add('discovered');
       primera.disabled = true;
-      carta.disabled = true;
+      card.disabled = true;
       primera = null;
       encontradas += 1;
       renderCounter();
       App.feedback.success(feedbackEl);
-      if (encontradas === currentLevel.parejas) finish();
+      if (encontradas === currentLevel.pairs) finish();
     } else {
       bloqueado = true;
       App.feedback.encourage(feedbackEl);
       var p = primera;
       setTimeout(function () {
         p.textContent = '❓';
-        carta.textContent = '❓';
+        card.textContent = '❓';
         p.classList.remove('view');
-        carta.classList.remove('view');
-        p.setAttribute('aria-label', App.i18n.t('cartaTapada'));
-        carta.setAttribute('aria-label', App.i18n.t('cartaTapada'));
+        card.classList.remove('view');
+        p.setAttribute('aria-label', App.i18n.t('cardTapada'));
+        card.setAttribute('aria-label', App.i18n.t('cardTapada'));
         primera = null;
         bloqueado = false;
       }, 1500);
@@ -137,10 +137,10 @@
     pair.leave(false);
     gameScreen.classList.add('hidden');
     endScreen.classList.remove('hidden');
-    $('#resumenFinal').textContent = '';
-    $('#resumenFinal').textContent += '\n' + App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank().niveles.length) });
-    $('#transferencia').textContent = '';
-    App.feedback.celebrate(App.i18n.t('celebrarTexto'));
+    $('#summaryFinal').textContent = '';
+    $('#summaryFinal').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().levels.length) });
+    $('#transfer').textContent = '';
+    App.feedback.celebrate(App.i18n.t('celebrarText'));
   }
 
   /* Events */

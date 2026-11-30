@@ -15,7 +15,7 @@
     "roundsCount": "rounds",
     "wordsCount": "words",
     "part": "Part",
-    "noRondasForTier": "There are no rounds for this level in this block. Try another level.",
+    "noRoundsForTier": "There are no rounds for this level in this block. Try another level.",
     "done": "✔ Done",
     "definitionLabel": "Means:",
     "exampleLabel": "For example:",
@@ -31,6 +31,6 @@
     "matchRight": "✅ Well done! That pair is right.",
     "chooseAnotherBlock": "Pick another block",
     "finalSummary": "You earned {n} stars this round. You now have {total} stars in total.",
-    "transferencia": "Now you can remember words by topic better. It will help you talk about cooking, clothes, family and other everyday topics."
+    "transfer": "Now you can remember words by topic better. It will help you talk about cooking, clothes, family and other everyday topics."
   }, 'en');
 })();

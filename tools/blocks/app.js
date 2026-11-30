@@ -50,24 +50,24 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank().niveles; }
+    levels: function () { return bank().levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  function colorName(c) { return bank().colores[c]; }
+  function colorName(c) { return bank().colors[c]; }
 
   /* Renders the level selection buttons. */
   function renderLevels() {
     if (!levelsEl) return;
     levelsEl.innerHTML = '';
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-level';
-      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.descripcion + '</small>';
+      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.description + '</small>';
       btn.addEventListener('click', function () { selectLevel(level); });
       levelsEl.appendChild(btn);
     });
@@ -83,7 +83,7 @@
   }
 
   function renderProgress() {
-    var perRound = bank().porRonda;
+    var perRound = bank().porRound;
     progressFill.style.width = ((modelIdx / perRound) * 100) + '%';
     progressText.textContent = (modelIdx + 1) + ' / ' + perRound;
   }
@@ -249,7 +249,7 @@
   }
 
   function next() {
-    if (modelIdx >= bank().porRonda) {
+    if (modelIdx >= bank().porRound) {
       endRound();
     } else {
       newModel();

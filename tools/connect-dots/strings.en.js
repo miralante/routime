@@ -26,6 +26,6 @@
     "shape_star10": "a bright star",
     "transfer": "Now your hand follows a sequence of numbers with precision. It will help you write, draw and follow step-by-step instructions."
   ,
-  "transferencia": "This helps you follow number and stroke sequences on paper."
+  "transfer": "This helps you follow number and stroke sequences on paper."
 }, 'en');
 })();

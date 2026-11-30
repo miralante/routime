@@ -26,13 +26,13 @@
     <!-- Pantalla: name -->
     <section id="nameScreen" class="hidden stack-list">
       <div class="row centered-row">
-        <p class="instruction-text" id="textoNombre" data-i18n="saludoInicial">¡Hola, futuro músico! 🎵 ¿Cómo te llamas?</p>
+        <p class="instruction-text" id="textName" data-i18n="saludoInicial">¡Hola, futuro músico! 🎵 ¿Cómo te llamas?</p>
       </div>
-      <input id="inputNombre" class="input-name" type="text" maxlength="15" autocomplete="off" spellcheck="false" data-i18n-aria="tuNombreAria" aria-label="Tu name">
+      <input id="inputName" class="input-name" type="text" maxlength="15" autocomplete="off" spellcheck="false" data-i18n-aria="tuNombreAria" aria-label="Tu name">
       <div class="row centered-row">
-        <button type="button" class="btn btn-piano" id="btnGuardarNombre" data-i18n="vamos">✅ ¡Vamos!</button>
+        <button type="button" class="btn btn-piano" id="btnSaveName" data-i18n="vamos">✅ ¡Vamos!</button>
       </div>
-      <p class="feedback" id="avisoNombre" aria-live="polite"></p>
+      <p class="feedback" id="noticeName" aria-live="polite"></p>
     </section>
 
     <!-- Screen: main menu -->
@@ -40,51 +40,51 @@
       <div class="row centered-row">
         <h2 id="saludo" data-i18n="saludoMusico">¡Hola, músico!</h2>
       </div>
-      <p class="instruction-text centered" data-i18n="elegirModo">Elige cómo quieres tocar 🎶</p>
-      <div class="cards-grid" id="menuJuegos">
+      <p class="instruction-text centered" data-i18n="chooseMode">Elige cómo quieres tocar 🎶</p>
+      <div class="cards-grid" id="menuGames">
         <button type="button" class="card-tile-mode piano-card" data-modo="libre">
           <span class="pictogram" aria-hidden="true">🎶</span>
-          <span class="name" data-i18n="modoLibreNombre">Toca libre</span>
-          <span class="detail" data-i18n="modoLibreDetalle">Explora las notas y crea melodías.</span>
+          <span class="name" data-i18n="modeFreeName">Toca libre</span>
+          <span class="detail" data-i18n="modeFreeDetalle">Explora las notas y crea melodías.</span>
           <span class="done"></span>
         </button>
         <button type="button" class="card-tile-mode piano-card" data-modo="seguir">
           <span class="pictogram" aria-hidden="true">🎯</span>
-          <span class="name" data-i18n="modoSeguirNombre">Sigue la melodía</span>
-          <span class="detail" data-i18n="modoSeguirDetalle">Repite la canción que oyes.</span>
+          <span class="name" data-i18n="modeSeguirName">Sigue la melodía</span>
+          <span class="detail" data-i18n="modeSeguirDetalle">Repite la canción que oyes.</span>
           <span class="done"></span>
         </button>
         <button type="button" class="card-tile-mode piano-card" data-modo="simon">
           <span class="pictogram" aria-hidden="true">🔮</span>
-          <span class="name" data-i18n="modoSimonNombre">Simón dice</span>
-          <span class="detail" data-i18n="modoSimonDetalle">Memoriza y repite la secuencia.</span>
+          <span class="name" data-i18n="modeSimonName">Simón dice</span>
+          <span class="detail" data-i18n="modeSimonDetalle">Memoriza y repite la secuencia.</span>
           <span class="done"></span>
         </button>
         <button type="button" class="card-tile-mode piano-card" data-modo="canciones">
           <span class="pictogram" aria-hidden="true">🎤</span>
-          <span class="name" data-i18n="modoCancionesNombre">Canciones</span>
-          <span class="detail" data-i18n="modoCancionesDetalle">Aprende canciones famosas.</span>
+          <span class="name" data-i18n="modeCancionesName">Canciones</span>
+          <span class="detail" data-i18n="modeCancionesDetalle">Aprende canciones famosas.</span>
           <span class="done"></span>
         </button>
         <button type="button" class="card-tile-mode piano-card" data-modo="compositor">
           <span class="pictogram" aria-hidden="true">✍️</span>
-          <span class="name" data-i18n="modoCompositorNombre">Compositor</span>
-          <span class="detail" data-i18n="modoCompositorDetalle">Crea tu propia canción.</span>
+          <span class="name" data-i18n="modeCompositorName">Compositor</span>
+          <span class="detail" data-i18n="modeCompositorDetalle">Crea tu propia canción.</span>
           <span class="done"></span>
         </button>
       </div>
       <div class="row centered-row">
-        <button type="button" class="btn btn-secondary" id="btnCambiarNombre" data-i18n="miNombre">✏️ Mi name</button>
+        <button type="button" class="btn btn-secondary" id="btnCambiarName" data-i18n="myName">✏️ Mi name</button>
       </div>
     </section>
 
     <!-- Pantalla: piano libre -->
     <section id="freeScreen" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnSalirLibre" data-i18n="menu">← Menú</button>
-        <h2 class="title-game" data-i18n="modoLibreNombre">Toca libre</h2>
+        <button type="button" class="btn btn-secondary" id="btnExitFree" data-i18n="menu">← Menú</button>
+        <h2 class="title-game" data-i18n="modeFreeName">Toca libre</h2>
       </div>
-      <p class="instruction-text centered" id="instruccionLibre" data-i18n="instruccionLibre">¡Toca las teclas de tu teclado como si fuera un piano! 🎹</p>
+      <p class="instruction-text centered" id="instructionFree" data-i18n="instructionFree">¡Toca las teclas de tu teclado como si fuera un piano! 🎹</p>
 
       <!-- Piano visual: teclas reales (button), no decorativas -->
       <div class="piano-visual" id="pianoVisual">
@@ -109,22 +109,22 @@
       <div class="note-current" id="notaActual" aria-hidden="true"></div>
 
       <div class="controls-piano">
-        <button type="button" class="btn btn-piano" id="btnOctavaMenos" data-i18n="octavaMenosBtn">◀️ Octava</button>
-        <button type="button" class="btn btn-piano" id="btnOctavaMas" data-i18n="octavaMasBtn">Octava ▶️</button>
+        <button type="button" class="btn btn-piano" id="btnOctavaLess" data-i18n="octavaLessBtn">◀️ Octava</button>
+        <button type="button" class="btn btn-piano" id="btnOctavaMore" data-i18n="octavaMoreBtn">Octava ▶️</button>
         <button type="button" class="btn btn-piano" id="btnGrabando" data-i18n="grabando">🔴 Grabando</button>
         <button type="button" class="btn btn-piano hidden" id="btnReproducirGrabacion" data-i18n="reproducirGrabacionBtn">▶️ Escuchar grabación</button>
       </div>
 
-      <div class="feedback" id="feedbackLibre" aria-live="polite"></div>
+      <div class="feedback" id="feedbackFree" aria-live="polite"></div>
     </section>
 
     <!-- Screen: follow the melody -->
     <section id="followScreen" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnSalirSeguir" data-i18n="menu">← Menú</button>
-        <h2 class="title-game" data-i18n="seguirHeaderTitulo">Sigue la melodía</h2>
+        <button type="button" class="btn btn-secondary" id="btnExitSeguir" data-i18n="menu">← Menú</button>
+        <h2 class="title-game" data-i18n="seguirHeaderTitle">Sigue la melodía</h2>
       </div>
-      <p class="instruction-text centered" id="instruccionSeguir" data-i18n="instruccionSeguirDefault">Escucha la melodía y repítela.</p>
+      <p class="instruction-text centered" id="instructionSeguir" data-i18n="instructionSeguirDefault">Escucha la melodía y repítela.</p>
 
       <div class="piano-visual piano-game" id="pianoSeguir">
         <div class="octave">
@@ -146,7 +146,7 @@
       </div>
 
       <div class="melodia-visual" id="melodiaVisual"></div>
-      <div class="progress-game" id="progresoJuego"></div>
+      <div class="progress-game" id="progressGame"></div>
       <div class="feedback" id="feedbackSeguir" aria-live="polite"></div>
 
       <div class="row centered-row">
@@ -157,10 +157,10 @@
     <!-- Screen: Simon says -->
     <section id="simonScreen" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnSalirSimon" data-i18n="menu">← Menú</button>
-        <h2 class="title-game" data-i18n="simonHeaderTitulo">🔮 Simón dice</h2>
+        <button type="button" class="btn btn-secondary" id="btnExitSimon" data-i18n="menu">← Menú</button>
+        <h2 class="title-game" data-i18n="simonHeaderTitle">🔮 Simón dice</h2>
       </div>
-      <p class="instruction-text centered" id="instruccionSimon" data-i18n="instruccionSimon">Observa la secuencia y repítela.</p>
+      <p class="instruction-text centered" id="instructionSimon" data-i18n="instructionSimon">Observa la secuencia y repítela.</p>
 
       <div class="simon-board" id="simonBoard">
         <button type="button" class="simon-key verde" data-note="C" data-key="a" data-i18n-aria="notaDo" aria-label="Nota Do"></button>
@@ -170,7 +170,7 @@
       </div>
 
       <div class="score-simon">
-        <span id="nivelSimon">Nivel: 1</span>
+        <span id="levelSimon">Nivel: 1</span>
         <span id="puntosSimon">Puntos: 0</span>
       </div>
 
@@ -180,18 +180,18 @@
     <!-- Pantalla: canciones -->
     <section id="songsScreen" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnSalirCanciones" data-i18n="menu">← Menú</button>
-        <h2 class="title-game" data-i18n="cancionesHeaderTitulo">Canciones</h2>
+        <button type="button" class="btn btn-secondary" id="btnExitCanciones" data-i18n="menu">← Menú</button>
+        <h2 class="title-game" data-i18n="cancionesHeaderTitle">Canciones</h2>
       </div>
-      <p class="instruction-text" data-i18n="elegirCancion">Elige una canción para aprender 🎤</p>
-      <div class="grid-songs" id="listaCanciones"></div>
+      <p class="instruction-text" data-i18n="chooseCancion">Elige una canción para aprender 🎤</p>
+      <div class="grid-songs" id="listCanciones"></div>
     </section>
 
     <!-- Pantalla: compositor -->
     <section id="composerScreen" class="hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnSalirCompositor" data-i18n="menu">← Menú</button>
-        <h2 class="title-game" data-i18n="compositorHeaderTitulo">✍️ Compositor</h2>
+        <button type="button" class="btn btn-secondary" id="btnExitCompositor" data-i18n="menu">← Menú</button>
+        <h2 class="title-game" data-i18n="compositorHeaderTitle">✍️ Compositor</h2>
       </div>
       <p class="instruction-text centered" data-i18n="crearMelodia">Crea tu propia melodía. ¡Sé creativo!</p>
 
@@ -214,23 +214,23 @@
         </div>
       </div>
 
-      <div class="sequence-current" id="secuenciaCompositor">
+      <div class="sequence-current" id="sequenceCompositor">
         <p class="placeholder-text" data-i18n="placeholderInicial">Toca notas para añadir...</p>
       </div>
 
       <div class="controls-composer">
         <button type="button" class="btn btn-piano" id="btnReproducirComp" data-i18n="reproducirCompBtn">▶️ Reproducir</button>
-        <button type="button" class="btn btn-piano" id="btnBorrarComp" data-i18n="borrarCompBtn">🗑️ Borrar</button>
-        <button type="button" class="btn btn-piano" id="btnGuardarComp" data-i18n="guardarCompBtn">💾 Guardar</button>
+        <button type="button" class="btn btn-piano" id="btnDeleteComp" data-i18n="deleteCompBtn">🗑️ Borrar</button>
+        <button type="button" class="btn btn-piano" id="btnSaveComp" data-i18n="saveCompBtn">💾 Guardar</button>
       </div>
 
       <!-- Name the song: replaces the native prompt(), hidden until Save is tapped -->
       <div class="name-song hidden stack-list" id="nombrarCancion">
-        <label for="inputNombreCancion" class="instruction-text" data-i18n="promptNombreCancion">¿Cómo quieres llamar a tu canción?</label>
-        <input id="inputNombreCancion" class="input-name-song" type="text" maxlength="30" autocomplete="off" data-i18n-aria="nombreCancionAria" aria-label="Nombre de la canción">
+        <label for="inputNombreCancion" class="instruction-text" data-i18n="promptNameCancion">¿Cómo quieres llamar a tu canción?</label>
+        <input id="inputNameCancion" class="input-name-song" type="text" maxlength="30" autocomplete="off" data-i18n-aria="nombreCancionAria" aria-label="Nombre de la canción">
         <div class="row centered-row">
-          <button type="button" class="btn btn-piano" id="btnConfirmarGuardar" data-i18n="confirmarGuardarBtn">✅ Guardar</button>
-          <button type="button" class="btn btn-secondary" id="btnCancelarGuardar" data-i18n="cancelarBtn">❌ Cancelar</button>
+          <button type="button" class="btn btn-piano" id="btnConfirmarSave" data-i18n="confirmarSaveBtn">✅ Guardar</button>
+          <button type="button" class="btn btn-secondary" id="btnCancelarSave" data-i18n="cancelarBtn">❌ Cancelar</button>
         </div>
       </div>
 

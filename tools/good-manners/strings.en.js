@@ -3,17 +3,17 @@
   App.i18n.register({
     title: 'Good Manners',
     instruction: 'Listen to the situation. Choose the polite phrase.',
-    nivel: {
+    level: {
       nivel1: 'Easy: simple words',
       nivel2: 'Medium: in context',
       nivel3: 'Hard: complex situations'
     },
-    situacion: {
+    situation: {
       dentista: 'At the dentist',
-      comida: 'At dinner',
+      lunch: 'At dinner',
       regalo: 'Receiving a gift',
-      tienda: 'In a shop',
-      puerta: 'At the door',
+      shop: 'In a shop',
+      door: 'At the door',
       parada_bus: 'At the bus stop',
       manana_casa: 'Morning at home',
       colegio_llegada: 'Arriving at school',
@@ -38,23 +38,23 @@
       calle_parada: 'Crossing the street',
       piscina: 'At the swimming pool'
     },
-    mensaje: {
+    message: {
       medicamento: 'Here is your medicine.',
-      comida: 'Here is your food.',
+      lunch: 'Here is your food.',
       regalo: 'This is for you. A gift!',
       ayuda_tienda: 'Can I help you find something?',
-      paso: 'I need to pass.',
+      step: 'I need to pass.',
       acerca: 'Excuse me, can I pass?',
-      manana: 'Good morning. Time to get up.',
+      morning: 'Good morning. Time to get up.',
       saludar: 'Good morning, class!',
       despedida_tarde: 'I have to go home.',
-      dormir: 'Time to sleep.',
+      sleep: 'Time to sleep.',
       llegada_visita: 'I\'ve come to visit!',
       viaje: 'I\'m going on a trip. Goodbye!',
       pedido: 'What would you like?',
       escaleras: 'These stairs are hard for me.',
       libro: 'I can help you find a book.',
-      juego: 'We are playing together.',
+      game: 'We are playing together.',
       pass: 'Can you pass me the bread?',
       banco: 'Can I sit here?',
       medicina: 'Here is your medication.',
@@ -66,9 +66,9 @@
       pastel: 'Here is cake for everyone!',
       hasta_manana: 'See you tomorrow!',
       paso_calle: 'Excuse me, I need to pass.',
-      turno: 'Wait your turn.'
+      turn: 'Wait your turn.'
     },
-    opcion: {
+    option: {
       gracias: 'Thank you.',
       por_favor: 'Please.',
       buenos_dias: 'Good morning.',
@@ -77,7 +77,7 @@
       hasta_luego: 'See you later.',
       hola: 'Hello.',
       ceder_paso: 'Of course. Go ahead, please.',
-      ayuda: 'I\'ll help you.',
+      help: 'I\'ll help you.',
       puedo_jugar: 'Can I play with you?',
       disculpa: 'Excuse me.',
       entendido: 'OK. I understand.',
@@ -87,21 +87,21 @@
     },
     feedback: {
       correct: 'Very good! That is the correct answer.',
-      pista: 'Think about the phrase people use when they want to be polite.',
-      explicacion: 'That is the right way to be polite in this situation. Great!'
+      hint: 'Think about the phrase people use when they want to be polite.',
+      explanation: 'That is the right way to be polite in this situation. Great!'
     },
-    respuestaCorrecta: 'The correct answer is:',
+    answerCorrect: 'The correct answer is:',
     fin_ronda: 'Round finished. Very good.',
     siguiente_nivel: 'You are ready for the next level.',
     queDices: 'What do you say?',
-    rondaTerminada: 'Round finished!',
+    roundTerminada: 'Round finished!',
     total: 'Total:',
-    estrella: 'star',
-    estrellas: 'stars',
+    star: 'star',
+    stars: 'stars',
     excelente: 'Excellent!',
-    contexto: 'You are in a situation with another person. You have to choose what to say or do so they feel good.',
-    pista: '🤔 Think how you would like people to talk to you, and what you would say.',
-    explicacion: '✅ That is polite. People feel comfortable when you treat them this way.',
-    transferencia: 'This will help you get along with family, friends and at school: kind words always help.'
+    context: 'You are in a situation with another person. You have to choose what to say or do so they feel good.',
+    hint: '🤔 Think how you would like people to talk to you, and what you would say.',
+    explanation: '✅ That is polite. People feel comfortable when you treat them this way.',
+    transfer: 'This will help you get along with family, friends and at school: kind words always help.'
   }, 'en');
 })();

@@ -17,23 +17,23 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 3,
+    porRound: 3,
     filas: 4,
     columnas: 4,
-    niveles: [
-      { id: 1, name: 'Nivel 1', descripcion: 'Camino libre', obstaculos: 0 },
-      { id: 2, name: 'Nivel 2', descripcion: 'Con 3 árboles', obstaculos: 3 },
-      { id: 3, name: 'Nivel 3', descripcion: 'Con 5 árboles', obstaculos: 5 }
+    levels: [
+      { id: 1, name: 'Nivel 1', description: 'Camino libre', obstaculos: 0 },
+      { id: 2, name: 'Nivel 2', description: 'Con 3 árboles', obstaculos: 3 },
+      { id: 3, name: 'Nivel 3', description: 'Con 5 árboles', obstaculos: 5 }
     ]
   },
   en: {
-    porRonda: 3,
+    porRound: 3,
     filas: 4,
     columnas: 4,
-    niveles: [
-      { id: 1, name: 'Level 1', descripcion: 'Open path', obstaculos: 0 },
-      { id: 2, name: 'Level 2', descripcion: 'With 3 trees', obstaculos: 3 },
-      { id: 3, name: 'Level 3', descripcion: 'With 5 trees', obstaculos: 5 }
+    levels: [
+      { id: 1, name: 'Level 1', description: 'Open path', obstaculos: 0 },
+      { id: 2, name: 'Level 2', description: 'With 3 trees', obstaculos: 3 },
+      { id: 3, name: 'Level 3', description: 'With 5 trees', obstaculos: 5 }
     ]
   }
 };

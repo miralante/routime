@@ -15,8 +15,8 @@
   var $ = App.utils.$;
   var levelEl = $('#level');
   var itemPictoEl = $('#itemPicto');
-  var itemTaskEl = $('#itemTarea');
-  var listsDayEl = $('#listasDia');
+  var itemTaskEl = $('#itemTask');
+  var listsDayEl = $('#listsDay');
   var currentLevel = null;
   var currentItem = null;
   var playApi = null;
@@ -35,7 +35,7 @@
   function paintColumnsEmpty() {
     listsDayEl.innerHTML = '';
     listsEl = {};
-    bank().momentos.forEach(function (timeOfDay) {
+    bank().moments.forEach(function (timeOfDay) {
       var column = document.createElement('div');
       column.className = 'column-day';
 
@@ -51,27 +51,27 @@
       column.appendChild(btnBox);
       column.appendChild(list);
       listsDayEl.appendChild(column);
-      listsEl[timeOfDay] = { lista: list, boton: btnBox };
+      listsEl[timeOfDay] = { lista: list, button: btnBox };
     });
   }
 
-  function answer(btn, momentoElegido) {
+  function answer(btn, momentElegido) {
     var item = currentItem;
-    var isCorrect = momentoElegido === item.timeOfDay;
+    var isCorrect = momentElegido === item.timeOfDay;
     if (isCorrect) addAList(item);
     playApi.attempt(isCorrect, {
       control: btn,
-      hint: App.i18n.t('pista'),
+      hint: App.i18n.t('hint'),
       explanation: isCorrect
-        ? App.i18n.t('explicacionCorrecta')
-        : App.i18n.t('explicacionIncorrectaA') + item.timeOfDay + '.'
+        ? App.i18n.t('explanationCorrect')
+        : App.i18n.t('explanationIncorrectaA') + item.timeOfDay + '.'
     });
   }
 
   function addAList(item) {
     var destino = listsEl[item.timeOfDay];
     var li = document.createElement('li');
-    li.textContent = item.picto + ' ' + item.tarea;
+    li.textContent = item.picto + ' ' + item.task;
     destino.lista.appendChild(li);
   }
 
@@ -95,13 +95,13 @@
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
       paintColumnsEmpty();
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
       playApi = play;
       currentItem = item;
       itemPictoEl.textContent = item.picto;
-      itemTaskEl.textContent = item.tarea;
+      itemTaskEl.textContent = item.task;
       var boxes = App.utils.$$('.btn.box', listsDayEl);
       /* The boxes persist for the whole round. A correct answer on the previous
          task hides the other boxes and marks the right one aria-disabled
@@ -117,7 +117,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

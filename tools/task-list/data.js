@@ -17,13 +17,13 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 5,
-    niveles: [
+    porRound: 5,
+    levels: [
       {
         id: 1,
         name: 'Nivel 1',
-        descripcion: '3 tareas',
-        estrellas: 1,
+        description: '3 tareas',
+        stars: 1,
         listas: [
           { name: 'Tu mañana antes de salir', items: [
             { picto: '👕', text: 'Vestirte' },
@@ -70,8 +70,8 @@ const DATA = {
       {
         id: 2,
         name: 'Nivel 2',
-        descripcion: '4 tareas',
-        estrellas: 2,
+        description: '4 tareas',
+        stars: 2,
         listas: [
           { name: 'Antes de salir a trabajar', items: [
             { picto: '⏰', text: 'Despertarte con la alarma' },
@@ -125,19 +125,19 @@ const DATA = {
       {
         id: 3,
         name: 'Nivel 3',
-        descripcion: 'Crea tu lista',
-        estrellas: 1,
-        listasLibres: true      }
+        description: 'Crea tu lista',
+        stars: 1,
+        listsFree: true      }
     ]
   },
   en: {
-    porRonda: 5,
-    niveles: [
+    porRound: 5,
+    levels: [
       {
         id: 1,
         name: 'Level 1',
-        descripcion: '3 tasks',
-        estrellas: 1,
+        description: '3 tasks',
+        stars: 1,
         listas: [
           { name: 'Your morning before leaving', items: [
             { picto: '👕', text: 'Get dressed' },
@@ -184,8 +184,8 @@ const DATA = {
       {
         id: 2,
         name: 'Level 2',
-        descripcion: '4 tasks',
-        estrellas: 2,
+        description: '4 tasks',
+        stars: 2,
         listas: [
           { name: 'Before leaving for work', items: [
             { picto: '⏰', text: 'Wake up to the alarm' },
@@ -240,9 +240,9 @@ const DATA = {
       {
         id: 3,
         name: 'Level 3',
-        descripcion: 'Create your list',
-        estrellas: 1,
-        listasLibres: true
+        description: 'Create your list',
+        stars: 1,
+        listsFree: true
       }
     ]
   }

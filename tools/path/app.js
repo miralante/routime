@@ -58,7 +58,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank().niveles; }
+    levels: function () { return bank().levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
@@ -72,7 +72,7 @@
   }
 
   function renderProgress() {
-    var perRound = bank().porRonda;
+    var perRound = bank().porRound;
     progressFill.style.width = ((pathIdx / perRound) * 100) + '%';
     progressText.textContent = (pathIdx + 1) + ' / ' + perRound;
   }
@@ -81,11 +81,11 @@
   function renderLevels() {
     if (!levelsEl) return;
     levelsEl.innerHTML = '';
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-level';
-      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.descripcion + '</small>';
+      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.description + '</small>';
       btn.addEventListener('click', function () { selectLevel(level); });
       levelsEl.appendChild(btn);
     });
@@ -211,7 +211,7 @@
   }
 
   function next() {
-    if (pathIdx >= bank().porRonda) {
+    if (pathIdx >= bank().porRound) {
       endRound();
     } else {
       newPath();
@@ -224,11 +224,11 @@
     save();
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
-    $('#endSummary').textContent = App.i18n.t('resumenFinal', {
+    $('#endSummary').textContent = App.i18n.t('summaryFinal', {
       n: roundHits,
       total: progress.stars
     });
-    App.i18n.applyTo('#transferencia');
+    App.i18n.applyTo('#transfer');
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

@@ -20,7 +20,7 @@
   var quizScreen = $('#quizScreen');
   var endScreen = $('#endScreen');
   var starsEl = $('#stars');
-  var levelEl = $('#dificultad');
+  var levelEl = $('#difficulty');
 
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
@@ -64,7 +64,7 @@
   function renderLevel() {
     if (levelEl) {
       var count = currentLevel.words.length;
-      levelEl.textContent = count + ' ' + (count === 1 ? t('palabra') : t('palabras'));
+      levelEl.textContent = count + ' ' + (count === 1 ? t('word') : t('words'));
     }
   }
 
@@ -237,8 +237,8 @@
     pair.leave(false);
     show(endScreen);
     $('#finalSummary').textContent = '';
-    $('#resumenFinal').textContent = App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank().length) });
-    $('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().length) });
+    $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

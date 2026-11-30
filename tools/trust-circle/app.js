@@ -20,8 +20,8 @@
   var $ = App.utils.$;
   var gameScreen = $('#gameScreen');
   var endScreen = $('#endScreen');
-  var situationPictoEl = $('#situacionPicto');
-  var situationTextEl = $('#situacionTexto');
+  var situationPictoEl = $('#situationPicto');
+  var situationTextEl = $('#situationText');
   var optionsEl = $('#options');
   var levelEl = $('#level');
 
@@ -36,7 +36,7 @@
      lista tal como está escrita en data.js. */
   function catalog() {
     var out = [];
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       level.items.forEach(function (item) { out.push({ level: level, item: item }); });
     });
     return out;
@@ -45,14 +45,14 @@
   /* Cada ronda toma los items seguidos desde donde quedó la anterior. */
   function roundEntries(all, start) {
     var out = [];
-    for (var i = 0; i < bank().porRonda; i++) {
+    for (var i = 0; i < bank().porRound; i++) {
       out.push(all[(start + i) % all.length]);
     }
     return out;
   }
 
   function renderLevel(level) {
-    if (levelEl) levelEl.textContent = level.nombre + ' · ' + level.descripcion;
+    if (levelEl) levelEl.textContent = level.name + ' · ' + level.description;
   }
 
   App.activityPlay({ collect: true,
@@ -61,8 +61,8 @@
     autoStart: false,
     pairedStart: true,
     ui: {
-      start: '#pantallaIntro',
-      play: '#btnContinuarIntro',
+      start: '#screenIntro',
+      play: '#btnContinueIntro',
       game: '#gameScreen',
       end: '#endScreen',
       feedback: '#feedback',
@@ -88,11 +88,11 @@
       var item = entry.item;
       renderLevel(entry.level);
       situationPictoEl.textContent = item.picto;
-      situationTextEl.textContent = item.situacion;
+      situationTextEl.textContent = item.situation;
       optionsEl.innerHTML = '';
       var buttons = [];
-      App.utils.shuffle(item.opciones.map(function (opt, i) {
-        return { texto: opt, isCorrect: i === item.correcta, index: i };
+      App.utils.shuffle(item.options.map(function (opt, i) {
+        return { texto: opt, isCorrect: i === item.correct, index: i };
       })).forEach(function (op) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -102,8 +102,8 @@
           /* The hint is specific to the option chosen; the explanation is the item's own. */
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: '🤔 ' + item.pistas[op.index],
-            explanation: item.explicacion
+            hint: '🤔 ' + item.hints[op.index],
+            explanation: item.explanation
           });
         });
         optionsEl.appendChild(btn);
@@ -118,9 +118,9 @@
       play.progress.position = (roundStart + roundSize) % catalog().length;
       play.progress.completed[roundLevelId] = (play.progress.completed[roundLevelId] || 0) + 1;
       play.save();
-      /* Esta herramienta ya no trae bloque de "transferencia". Se escribe
+      /* Esta herramienta ya no trae bloque de "transfer". Se escribe
          solo si el elemento existe, como el resto de guardas de este fichero. */
-      var transferEl = $('#transferencia');
+      var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }
   });

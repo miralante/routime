@@ -17,9 +17,9 @@ const DATA = {
         picto: '😊',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
-        mensaje: 'Estás contento. ¡Qué bien!',
+        message: 'Estás contento. ¡Qué bien!',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'Disfruta este momento. Puedes contárselo a alguien que quieres.'
         }
       },
@@ -29,9 +29,9 @@ const DATA = {
         picto: '😢',
         color: '#1B6CA8',
         colorSuave: '#E3EEF6',
-        mensaje: 'Estás triste. No pasa nada. A veces nos sentimos así.',
+        message: 'Estás triste. No pasa nada. A veces nos sentimos así.',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'Puedes hablar con alguien de confianza. También puedes hacer algo que te guste.'
         }
       },
@@ -41,9 +41,9 @@ const DATA = {
         picto: '😠',
         color: '#C05621',
         colorSuave: '#F9EBE2',
-        mensaje: 'Estás enfadado. Es normal enfadarse a veces.',
+        message: 'Estás enfadado. Es normal enfadarse a veces.',
         sugerencia: {
-          tipo: 'respiracion',
+          type: 'respiracion',
           text: 'Vamos a respirar despacio. Te ayudará a calmarte.'
         }
       },
@@ -53,9 +53,9 @@ const DATA = {
         picto: '😨',
         color: '#6B3FA0',
         colorSuave: '#EFE8F7',
-        mensaje: 'Estás asustado. Tranquilo, estás a salvo.',
+        message: 'Estás asustado. Tranquilo, estás a salvo.',
         sugerencia: {
-          tipo: 'respiracion',
+          type: 'respiracion',
           text: 'Vamos a respirar despacio. El miedo se hace más pequeño.'
         }
       },
@@ -65,9 +65,9 @@ const DATA = {
         picto: '😴',
         color: '#4A4A68',
         colorSuave: '#EDEDF2',
-        mensaje: 'Estás cansado. Tu cuerpo te pide descanso.',
+        message: 'Estás cansado. Tu cuerpo te pide descanso.',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'Puedes descansar un rato. Beber agua también ayuda.'
         }
       },
@@ -77,14 +77,14 @@ const DATA = {
         picto: '😌',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
-        mensaje: 'Estás tranquilo. Qué sensación tan agradable.',
+        message: 'Estás tranquilo. Qué sensación tan agradable.',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'Aprovecha esta calma para hacer algo que te guste.'
         }
       }
     ],
-    dias: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
+    days: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
   },
   en: {
     emociones: [
@@ -94,9 +94,9 @@ const DATA = {
         picto: '😊',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
-        mensaje: 'You are happy. That is great!',
+        message: 'You are happy. That is great!',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'Enjoy this moment. You can tell someone you love about it.'
         }
       },
@@ -106,9 +106,9 @@ const DATA = {
         picto: '😢',
         color: '#1B6CA8',
         colorSuave: '#E3EEF6',
-        mensaje: 'You are sad. That is okay. Sometimes we feel this way.',
+        message: 'You are sad. That is okay. Sometimes we feel this way.',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'You can talk to someone you trust. You can also do something you like.'
         }
       },
@@ -118,9 +118,9 @@ const DATA = {
         picto: '😠',
         color: '#C05621',
         colorSuave: '#F9EBE2',
-        mensaje: 'You are angry. It is normal to feel angry sometimes.',
+        message: 'You are angry. It is normal to feel angry sometimes.',
         sugerencia: {
-          tipo: 'respiracion',
+          type: 'respiracion',
           text: 'Let’s breathe slowly. It will help you feel calm.'
         }
       },
@@ -130,9 +130,9 @@ const DATA = {
         picto: '😨',
         color: '#6B3FA0',
         colorSuave: '#EFE8F7',
-        mensaje: 'You are scared. Don’t worry, you are safe.',
+        message: 'You are scared. Don’t worry, you are safe.',
         sugerencia: {
-          tipo: 'respiracion',
+          type: 'respiracion',
           text: 'Let’s breathe slowly. Fear becomes smaller.'
         }
       },
@@ -142,9 +142,9 @@ const DATA = {
         picto: '😴',
         color: '#4A4A68',
         colorSuave: '#EDEDF2',
-        mensaje: 'You are tired. Your body needs rest.',
+        message: 'You are tired. Your body needs rest.',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'You can rest for a while. Drinking water also helps.'
         }
       },
@@ -154,13 +154,13 @@ const DATA = {
         picto: '😌',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
-        mensaje: 'You are calm. What a nice feeling.',
+        message: 'You are calm. What a nice feeling.',
         sugerencia: {
-          tipo: 'text',
+          type: 'text',
           text: 'Enjoy this calm feeling. Do something you like.'
         }
       }
     ],
-    dias: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
   }
 };

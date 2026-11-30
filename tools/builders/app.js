@@ -28,17 +28,17 @@
   var startScreen = $('#startScreen');
   var gameScreen = $('#gameScreen');
   var endScreen = $('#endScreen');
-  var pair = App.utils.pairStart(startScreen, gameScreen, [$('#btnModoLibre'), $('#btnModoPlantilla'), $('#selectorTamano'), $('#selectorPlantilla')]);
+  var pair = App.utils.pairStart(startScreen, gameScreen, [$('#btnModeFree'), $('#btnModePlantilla'), $('#selectorTamano'), $('#selectorPlantilla')]);
   var grid = $('#cuadricula');
-  var blocksEl = $('#bloques');
+  var blocksEl = $('#blocks');
   var feedbackEl = $('#feedback');
   var starsEl = $('#stars');
-  var counterBlocks = $('#contadorBloques');
-  var buildTitle = $('#construccionTitulo');
+  var counterBlocks = $('#counterBlocks');
+  var buildTitle = $('#construccionTitle');
   var selectorTemplate = $('#selectorPlantilla');
   var selectorSize = $('#selectorTamano');
-  var viewThumb = $('#vistaMiniatura');
-  var btnLimpiarTodo = $('#btnLimpiarTodo');
+  var viewThumb = $('#viewMiniatura');
+  var btnLimpiarAll = $('#btnLimpiarAll');
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -53,7 +53,7 @@
   var cells = [];                 /* elementos .cell en orden row*cols+col */
   var gridState = [];              /* matriz de null | id de bloque */
   var enPartida = false;
-  var pistasListo = 0;             /* pulsaciones de ¡Listo! con modelo incompleto */
+  var hintsListo = 0;             /* pulsaciones de ¡Listo! con modelo incompleto */
   var timeoutLimpiar = null;
   var confirmandoLimpiar = false;
 
@@ -129,8 +129,8 @@
     });
   }
 
-  $('#btnModoLibre').addEventListener('click', showSelectorSize);
-  $('#btnModoPlantilla').addEventListener('click', showSelectorTemplate);
+  $('#btnModeFree').addEventListener('click', showSelectorSize);
+  $('#btnModePlantilla').addEventListener('click', showSelectorTemplate);
 
   /* ------------------------------------------------------------
      CUADRÍCULA
@@ -153,7 +153,7 @@
         cell.dataset.col = j;
 
         if (templateCurrent && templateCurrent.matriz[i] && templateCurrent.matriz[i][j]) {
-          cell.dataset.bloquePlantilla = templateCurrent.matriz[i][j];
+          cell.dataset.blockPlantilla = templateCurrent.matriz[i][j];
         }
 
         cell.addEventListener('click', makeClickCell);
@@ -197,15 +197,15 @@
     if (blockId) {
       cell.classList.add('with-block', 'block-' + blockId);
       cell.setAttribute('aria-label',
-        App.i18n.t('celdaConBloque').replace('{bloque}', nameBlock(blockId)));
-    } else if (cell.dataset.bloquePlantilla) {
+        App.i18n.t('cellWithBlock').replace('{bloque}', nameBlock(blockId)));
+    } else if (cell.dataset.blockPlantilla) {
       /* Ghost: the target block dimmed, to show which one goes here */
-      cell.classList.add('ghost', 'block-' + cell.dataset.bloquePlantilla);
+      cell.classList.add('ghost', 'block-' + cell.dataset.blockPlantilla);
       cell.setAttribute('aria-label',
-        App.i18n.t('celdaFantasma').replace('{bloque}', nameBlock(cell.dataset.bloquePlantilla)));
+        App.i18n.t('cellFantasma').replace('{bloque}', nameBlock(cell.dataset.blockPlantilla)));
     } else {
       cell.classList.add('sin-block');
-      cell.setAttribute('aria-label', App.i18n.t('celdaVacia'));
+      cell.setAttribute('aria-label', App.i18n.t('cellEmpty'));
     }
   }
 
@@ -227,7 +227,7 @@
   /* ------------------------------------------------------------
      MODO PLANTILLA: fantasmas y compleción automática
      ------------------------------------------------------------ */
-  function casillasQueFaltan() {
+  function squaresQueFaltan() {
     var faltan = [];
     for (var i = 0; i < rows(); i++) {
       for (var j = 0; j < cols(); j++) {
@@ -242,7 +242,7 @@
 
   function checkTemplate() {
     if (!enPartida) return;
-    if (casillasQueFaltan().length === 0) {
+    if (squaresQueFaltan().length === 0) {
       enPartida = false;
       /* Short pause so the last placed block can be seen */
       setTimeout(function () { finishBuild(); }, 600);
@@ -254,7 +254,7 @@
      ------------------------------------------------------------ */
   function createPaletteBlocks() {
     blocksEl.innerHTML = '';
-    DATA.bloques.forEach(function (block) {
+    DATA.blocks.forEach(function (block) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'block-btn block-' + block.id;
@@ -265,15 +265,15 @@
       btn.addEventListener('click', function () { selectBlock(block, btn); });
       blocksEl.appendChild(btn);
     });
-    selectBlock(DATA.bloques[0], blocksEl.querySelector('.block-btn'));
+    selectBlock(DATA.blocks[0], blocksEl.querySelector('.block-btn'));
   }
 
   function selectBlock(block, btn) {
     blockSelected = block;
     modeErase = false;
     $('#btnErase').classList.remove('mode-delete-active');
-    var botones = blocksEl.querySelectorAll('.block-btn');
-    botones.forEach(function (b) {
+    var buttons = blocksEl.querySelectorAll('.block-btn');
+    buttons.forEach(function (b) {
       b.classList.remove('selected');
       b.setAttribute('aria-checked', 'false');
     });
@@ -289,8 +289,8 @@
     if (modeErase) {
       blockSelected = null;
       $('#btnErase').classList.add('mode-delete-active');
-      var botones = blocksEl.querySelectorAll('.block-btn');
-      botones.forEach(function (b) {
+      var buttons = blocksEl.querySelectorAll('.block-btn');
+      buttons.forEach(function (b) {
         b.classList.remove('selected');
         b.setAttribute('aria-checked', 'false');
       });
@@ -302,19 +302,19 @@
   /* Two-step confirmation on the button itself (same pattern as
      /settings/), instead of the browser's native confirm() (not
      translated and outside the app's style). */
-  btnLimpiarTodo.addEventListener('click', function () {
+  btnLimpiarAll.addEventListener('click', function () {
     if (!confirmandoLimpiar) {
       confirmandoLimpiar = true;
-      btnLimpiarTodo.textContent = App.i18n.t('confirmLimpiar');
+      btnLimpiarAll.textContent = App.i18n.t('confirmLimpiar');
       timeoutLimpiar = setTimeout(function () {
         confirmandoLimpiar = false;
-        btnLimpiarTodo.textContent = App.i18n.t('btnLimpiarTodo');
+        btnLimpiarAll.textContent = App.i18n.t('btnLimpiarAll');
       }, 5000);
       return;
     }
     clearTimeout(timeoutLimpiar);
     confirmandoLimpiar = false;
-    btnLimpiarTodo.textContent = App.i18n.t('btnLimpiarTodo');
+    btnLimpiarAll.textContent = App.i18n.t('btnLimpiarAll');
     clearGrid();
   });
 
@@ -334,7 +334,7 @@
   function startGameFree() {
     modeCurrent = 'libre';
     templateCurrent = null;
-    buildTitle.textContent = App.i18n.t('construccionLibre');
+    buildTitle.textContent = App.i18n.t('construccionFree');
     startGame();
   }
 
@@ -342,14 +342,14 @@
     modeCurrent = 'plantilla';
     templateCurrent = template;
     buildTitle.textContent =
-      App.i18n.t('plantillaActiva').replace('{name}', App.i18n.t(template.name));
+      App.i18n.t('plantillaActive').replace('{name}', App.i18n.t(template.name));
     startGame();
   }
 
   function startGame() {
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
-    pistasListo = 0;
+    hintsListo = 0;
     enPartida = true;
     startScreen.classList.add('hidden');
     endScreen.classList.add('hidden');
@@ -378,15 +378,15 @@
     }
 
     if (modeCurrent === 'plantilla') {
-      var faltan = casillasQueFaltan();
+      var faltan = squaresQueFaltan();
       if (faltan.length > 0) {
         /* Modelo sin finish: pista, nunca reproche. 1ª vez text;
            2ª además se marcan las casillas que faltan. */
-        pistasListo += 1;
+        hintsListo += 1;
         App.feedback.encourage(feedbackEl);
-        var clave = pistasListo === 1 ? 'pistaPlantilla1' : 'pistaPlantilla2';
-        feedbackEl.textContent = App.i18n.t(clave);
-        if (pistasListo >= 2) {
+        var key = hintsListo === 1 ? 'hintPlantilla1' : 'hintPlantilla2';
+        feedbackEl.textContent = App.i18n.t(key);
+        if (hintsListo >= 2) {
           faltan.forEach(function (c) { c.classList.add('attention'); });
         }
         return;
@@ -412,10 +412,10 @@
     createViewThumb();
 
     var summary = modeCurrent === 'plantilla'
-      ? App.i18n.t('resumenPlantilla').replace('{n}', numBlocks)
-      : App.i18n.t('resumenLibre').replace('{n}', numBlocks);
-    $('#resumenFinal').textContent = '';
-$('#transferencia').textContent = '';
+      ? App.i18n.t('summaryPlantilla').replace('{n}', numBlocks)
+      : App.i18n.t('summaryFree').replace('{n}', numBlocks);
+    $('#summaryFinal').textContent = '';
+$('#transfer').textContent = '';
 
     pair.leave(false);
 
@@ -423,7 +423,7 @@ $('#transferencia').textContent = '';
     endScreen.classList.remove('hidden');
 
     App.feedback.success(feedbackEl);
-    App.feedback.celebrate(App.i18n.t('finalTitulo'));
+    App.feedback.celebrate(App.i18n.t('finalTitle'));
   }
 
   function createViewThumb() {

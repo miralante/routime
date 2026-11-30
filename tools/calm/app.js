@@ -42,11 +42,11 @@
   function renderLevels() {
     if (!levelsEl) return;
     levelsEl.innerHTML = '';
-    bank().niveles.forEach(function (level) {
+    bank().levels.forEach(function (level) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-level';
-      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.descripcion + '</small>';
+      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.description + '</small>';
       btn.addEventListener('click', function () { startSession(level); });
       levelsEl.appendChild(btn);
     });
@@ -98,11 +98,11 @@
     pair.leave(false);
     sessionScreen.classList.add('hidden');
     endScreen.classList.remove('hidden');
-    $('#endSummary').textContent = App.i18n.t('resumenFinal', {
+    $('#endSummary').textContent = App.i18n.t('summaryFinal', {
       n: progress.stars,
-      palabra: progress.stars === 1 ? App.i18n.t('estrellaSingular') : App.i18n.t('estrellaPlural')
+      word: progress.stars === 1 ? App.i18n.t('starSingular') : App.i18n.t('starPlural')
     });
-    App.i18n.applyTo('#transferencia');
+    App.i18n.applyTo('#transfer');
     App.feedback.celebrate(App.i18n.t('celebrarMsg'));
   }
 
@@ -115,7 +115,7 @@
   var btnEndSession = $('#btnEndSession');
   if (btnEndSession) btnEndSession.addEventListener('click', stopEarly);
   var btnRepeat = $('#repeatBtn');
-  if (btnRepeat) btnRepeat.addEventListener('click', function () { startSession(currentLevel || bank().niveles[0]); });
+  if (btnRepeat) btnRepeat.addEventListener('click', function () { startSession(currentLevel || bank().levels[0]); });
   var btnOtherLevel = $('#btnOtherLevel');
   if (btnOtherLevel) btnOtherLevel.addEventListener('click', function () {
     App.utils.goMenu();
@@ -126,5 +126,5 @@
   renderLevels();
   // Iniciar directamente la actividad
   $('#startScreen').classList.remove('hidden');
-  $('#btnPlay').addEventListener('click', function () { startSession(bank().niveles[0]); });
+  $('#btnPlay').addEventListener('click', function () { startSession(bank().levels[0]); });
 })();

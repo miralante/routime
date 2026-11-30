@@ -42,7 +42,7 @@
   var levelBasedOnProgress = glue.levelFromProgress;
 
   function renderLevel() {
-    var el = $('#dificultad');
+    var el = $('#difficulty');
     if (el) {
       var count = bank.roundSize;
       el.textContent = count + ' ' + (count === 1 ? App.i18n.t('caso') : App.i18n.t('casos'));
@@ -171,9 +171,9 @@
     save();
     paintStars();
     $('#endText').textContent = '';
-    $('#resumenFinal').textContent = '';
-    $('#resumenFinal').textContent = App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank.levels.length) });
-    $('#transferencia').textContent = '';
+    $('#summaryFinal').textContent = '';
+    $('#summaryFinal').textContent = App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank.levels.length) });
+    $('#transfer').textContent = '';
     pair.leave(false);
     showScreen('endScreen');
     $('#endHeading').focus();

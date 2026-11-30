@@ -23,7 +23,7 @@
   var startScreen = $('#startScreen');
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
   var endScreen = $('#endScreen');
-  var modeloEl = $('#modeloFigura');
+  var modeloEl = $('#modeloShape');
   var questionEl = $('#question');
   var optionsEl = $('#options');
   var feedbackEl = $('#feedback');
@@ -47,14 +47,14 @@
   var roundHits = 0;
   var solved = false;
   var attempts = 0;
-  var botonCorrecto = null;
+  var buttonCorrect = null;
   var itemCurrent = null;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank().niveles; }
+    levels: function () { return bank().levels; }
   });
   var save = glue.save;
   var renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
@@ -65,13 +65,13 @@
   /* Muestra la dificultad actual (etiqueta del nivel). */
   function renderLevel() {
     if (levelEl) {
-      levelEl.textContent = currentLevel.nombre;
+      levelEl.textContent = currentLevel.name;
     }
   }
 
   function startGame() {
     currentLevel = levelBasedOnProgress();
-    items = App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+    items = App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     idx = 0;
     roundHits = 0;
     endScreen.classList.add('hidden');
@@ -82,31 +82,31 @@
   }
 
   function renderProgress() {
-    var perRound = bank().porRonda;
+    var perRound = bank().porRound;
     progressFill.style.width = ((idx / perRound) * 100) + '%';
     progressText.textContent = '';
   }
 
   /* Builds the item's 3 options based on the level's type.
      Each option: { contenido, clase, isCorrect, esLetra } */
-  function construirOpciones(item) {
-    if (currentLevel.tipo === 'giro') {
+  function construirOptions(item) {
+    if (currentLevel.type === 'giro') {
       return App.utils.shuffle([
-        { contenido: item.picto, clase: App.utils.shuffle(GIROS)[0], isCorrect: true },
-        { contenido: item.distractores[0], clase: App.utils.shuffle(GIROS)[0], isCorrect: false },
-        { contenido: item.distractores[1], clase: App.utils.shuffle(GIROS)[0], isCorrect: false }
+        { content: item.picto, clase: App.utils.shuffle(GIROS)[0], isCorrect: true },
+        { content: item.distractores[0], clase: App.utils.shuffle(GIROS)[0], isCorrect: false },
+        { content: item.distractores[1], clase: App.utils.shuffle(GIROS)[0], isCorrect: false }
       ]);
     }
-    if (currentLevel.tipo === 'espejo') {
+    if (currentLevel.type === 'espejo') {
       return App.utils.shuffle([
-        { contenido: item.picto, clase: 't-espejoH', isCorrect: true },
-        { contenido: item.picto, clase: '', isCorrect: false },
-        { contenido: item.picto, clase: 't-espejoV', isCorrect: false }
+        { content: item.picto, clase: 't-espejoH', isCorrect: true },
+        { content: item.picto, clase: '', isCorrect: false },
+        { content: item.picto, clase: 't-espejoV', isCorrect: false }
       ]);
     }
     /* letras */
-    return App.utils.shuffle(item.opciones.map(function (letter, i) {
-      return { contenido: letter, clase: '', isCorrect: i === item.correcta, esLetra: true };
+    return App.utils.shuffle(item.options.map(function (letter, i) {
+      return { content: letter, clase: '', isCorrect: i === item.correct, esLetter: true };
     }));
   }
 
@@ -115,30 +115,30 @@
     itemCurrent = item;
     solved = false;
     attempts = 0;
-    botonCorrecto = null;
+    buttonCorrect = null;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     explanationWrap.classList.add('hidden');
     explanationEl.textContent = '';
     btnNext.classList.add('hidden');
 
-    var esLetras = currentLevel.tipo === 'letras';
-    modeloEl.textContent = esLetras ? item.modelo : item.picto;
-    modeloEl.classList.toggle('letter', esLetras);
-    var tipoCap = currentLevel.tipo.charAt(0).toUpperCase() + currentLevel.tipo.slice(1);
-    questionEl.textContent = App.i18n.t('pregunta' + tipoCap);
+    var esLetters = currentLevel.type === 'letras';
+    modeloEl.textContent = esLetters ? item.modelo : item.picto;
+    modeloEl.classList.toggle('letter', esLetters);
+    var typeCap = currentLevel.type.charAt(0).toUpperCase() + currentLevel.type.slice(1);
+    questionEl.textContent = App.i18n.t('pregunta' + typeCap);
 
     optionsEl.innerHTML = '';
-    construirOpciones(item).forEach(function (op, i) {
+    construirOptions(item).forEach(function (op, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option-figure';
-      btn.setAttribute('aria-label', App.i18n.t('ariaOpcion').replace('{n}', i + 1));
+      btn.setAttribute('aria-label', App.i18n.t('ariaOption').replace('{n}', i + 1));
       var span = document.createElement('span');
-      span.className = 'figure ' + op.clase + (op.esLetra ? ' letter' : '');
-      span.textContent = op.contenido;
+      span.className = 'figure ' + op.clase + (op.esLetter ? ' letter' : '');
+      span.textContent = op.content;
       btn.appendChild(span);
-      if (op.isCorrect) botonCorrecto = btn;
+      if (op.isCorrect) buttonCorrect = btn;
       btn.addEventListener('click', function () { answer(btn, op.isCorrect); });
       optionsEl.appendChild(btn);
     });
@@ -148,8 +148,8 @@
   }
 
   function keyType(prefijo) {
-    var tipoCap = currentLevel.tipo.charAt(0).toUpperCase() + currentLevel.tipo.slice(1);
-    return prefijo + tipoCap;
+    var typeCap = currentLevel.type.charAt(0).toUpperCase() + currentLevel.type.slice(1);
+    return prefijo + typeCap;
   }
 
   function answer(btn, isCorrect) {
@@ -179,9 +179,9 @@
       } else {
         /* Segundo fallo → se marca la correcta y se explica */
         var text = App.i18n.t(keyType('mal'));
-        if (currentLevel.tipo === 'letras') text = text.replace('{letra}', itemCurrent.opciones[itemCurrent.correcta]);
+        if (currentLevel.type === 'letras') text = text.replace('{letra}', itemCurrent.options[itemCurrent.correct]);
         explanationEl.textContent = text;
-        if (botonCorrecto) botonCorrecto.classList.add('suggested');
+        if (buttonCorrect) buttonCorrect.classList.add('suggested');
       }
       explanationWrap.classList.remove('hidden');
       App.feedback.lockUntilAck(App.utils.$$('#options .option-figure'), explanationWrap);
@@ -190,7 +190,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= bank().porRonda) {
+    if (idx >= bank().porRound) {
       endRound();
     } else {
       render();
@@ -204,15 +204,15 @@
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
     $('#endSummary').textContent = '';
-    $('#endSummary').textContent += '\n' + App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank().niveles.length) });
-if ($('#transferencia')) $('#transferencia').textContent = '';
+    $('#endSummary').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().levels.length) });
+if ($('#transfer')) $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
   /* Events */
   btnNext.addEventListener('click', next);
   $('#repeatBtn').addEventListener('click', function () { startGame(); });
-  $('#btnPregunta').addEventListener('click', function () {
+  $('#btnQuestion').addEventListener('click', function () {
     if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(questionEl.textContent);
   });
 

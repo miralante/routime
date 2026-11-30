@@ -17,12 +17,12 @@ const POOL = [
 ];
 
 const NIVELES = [
-  { id: 1, nombreKey: 'nivel1', descripcionKey: 'descripcion4', estrellas: 1, cantidad: 4 },
-  { id: 2, nombreKey: 'nivel2', descripcionKey: 'descripcion5', estrellas: 2, cantidad: 5 },
-  { id: 3, nombreKey: 'nivel3', descripcionKey: 'descripcion6', estrellas: 3, cantidad: 6 }
+  { id: 1, nameKey: 'nivel1', descriptionKey: 'descripcion4', stars: 1, cantidad: 4 },
+  { id: 2, nameKey: 'nivel2', descriptionKey: 'descripcion5', stars: 2, cantidad: 5 },
+  { id: 3, nameKey: 'nivel3', descriptionKey: 'descripcion6', stars: 3, cantidad: 6 }
 ];
 
 const DATA = {
-  es: { porRonda: 6, pool: POOL, niveles: NIVELES },
-  en: { porRonda: 6, pool: POOL, niveles: NIVELES }
+  es: { porRound: 6, pool: POOL, levels: NIVELES },
+  en: { porRound: 6, pool: POOL, levels: NIVELES }
 };

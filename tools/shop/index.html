@@ -25,47 +25,47 @@
     <!-- Menu: one card per activity (app.js opens the levels of the card's activity) -->
     <section id="menuScreen" class="stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" data-i18n="instruccion">Pulsa Jugar para empezar.</p>
+        <p class="instruction-text" data-i18n="instruction">Pulsa Jugar para empezar.</p>
       </div>
       <div class="stack centered">
-        <button type="button" class="card-tile-activity" data-actividad="tienda">
+        <button type="button" class="card-tile-activity" data-actividad="shop">
           <span class="pictogram" aria-hidden="true">🛒</span>
-          <span class="name" data-i18n="menuTienda">Una compra</span>
-          <span class="detail" data-i18n="menuTiendaDetalle">De principio a fin: mira, paga y revisa.</span>
+          <span class="name" data-i18n="menuShop">Una compra</span>
+          <span class="detail" data-i18n="menuShopDetalle">De principio a fin: mira, paga y revisa.</span>
         </button>
-        <button type="button" class="card-tile-activity" data-actividad="quedame">
+        <button type="button" class="card-tile-activity" data-actividad="keep">
           <span class="pictogram" aria-hidden="true">🧾</span>
-          <span class="name" data-i18n="menuQuedame">¿Qué me queda?</span>
-          <span class="detail" data-i18n="menuQuedameDetalle">Vas comprando. Calcula lo que te queda.</span>
+          <span class="name" data-i18n="menuKeep">¿Qué me queda?</span>
+          <span class="detail" data-i18n="menuKeepDetalle">Vas comprando. Calcula lo que te queda.</span>
         </button>
         <button type="button" class="card-tile-activity" data-actividad="mucho">
           <span class="pictogram" aria-hidden="true">⚖️</span>
           <span class="name" data-i18n="menuMucho">¿Mucho o poco?</span>
           <span class="detail" data-i18n="menuMuchoDetalle">¿Es un precio normal para lo que es?</span>
         </button>
-        <button type="button" class="card-tile-activity" data-actividad="paga">
+        <button type="button" class="card-tile-activity" data-actividad="pay">
           <span class="pictogram" aria-hidden="true">📅</span>
-          <span class="name" data-i18n="menuPaga">Mi paga semanal</span>
-          <span class="detail" data-i18n="menuPagaDetalle">Reparte tu paga de la semana.</span>
+          <span class="name" data-i18n="menuPay">Mi paga semanal</span>
+          <span class="detail" data-i18n="menuPayDetalle">Reparte tu paga de la semana.</span>
         </button>
-        <button type="button" class="card-tile-activity" data-actividad="fiar">
+        <button type="button" class="card-tile-activity" data-actividad="credit">
           <span class="pictogram" aria-hidden="true">🕵️</span>
-          <span class="name" data-i18n="menuFiar">¿Es de fiar?</span>
-          <span class="detail" data-i18n="menuFiarDetalle">Gangas que parecen demasiado buenas.</span>
+          <span class="name" data-i18n="menuCredit">¿Es de fiar?</span>
+          <span class="detail" data-i18n="menuCreditDetalle">Gangas que parecen demasiado buenas.</span>
         </button>
       </div>
     </section>
 
     <!-- Levels of the activity chosen in the menu -->
-    <section id="pantallaNiveles" class="hidden stack-list centered">
-      <p id="instruccionActividad" class="instruction-text"></p>
-      <h2 data-i18n="elegirNivel">Elige el nivel</h2>
-      <div id="niveles" class="stack centered"></div>
-      <button type="button" class="btn btn-secondary" id="btnVolverMenuNiveles" data-i18n="volverMenu">← Menú</button>
+    <section id="screenLevels" class="hidden stack-list centered">
+      <p id="instructionActivity" class="instruction-text"></p>
+      <h2 data-i18n="chooseLevel">Elige el nivel</h2>
+      <div id="levels" class="stack centered"></div>
+      <button type="button" class="btn btn-secondary" id="btnBackMenuLevels" data-i18n="backMenu">← Menú</button>
     </section>
 
     <!-- Quiz activities: what is left, how much, the allowance, is it trustworthy -->
-    <section id="pantallaJuegoQuiz" class="hidden stack-list centered">
+    <section id="screenGameQuiz" class="hidden stack-list centered">
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressQuizFill"></div>
         <span class="progress-text" id="progressQuizText"></span>
@@ -73,7 +73,7 @@
       <div class="card centered stack">
         <p id="enunciadoQuiz" class="prompt"></p>
       </div>
-      <div class="table-money" id="mesaDinero"></div>
+      <div class="table-money" id="mesaMoney"></div>
       <div class="options stack" id="optionsQuiz"></div>
       <div class="feedback" id="feedbackQuiz" aria-live="polite"></div>
       <div class="row explanation hidden" id="explanationQuizWrap">
@@ -83,27 +83,27 @@
     </section>
 
     <!-- The purchase: 3 steps (does it fit? pay? is the change right?) -->
-    <section id="pantallaJuegoTienda" class="hidden stack-list centered">
+    <section id="screenGameShop" class="hidden stack-list centered">
       <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressTiendaFill"></div>
-        <span class="progress-text" id="progressTiendaText"></span>
+        <div class="progress-fill" id="progressShopFill"></div>
+        <span class="progress-text" id="progressShopText"></span>
       </div>
       <div class="card centered stack" id="cartelProducto">
-        <span class="product" id="productoTienda"></span>
-        <span class="price" id="precioTienda"></span>
+        <span class="product" id="productoShop"></span>
+        <span class="price" id="priceShop"></span>
       </div>
-      <p id="enunciadoTienda" class="prompt"></p>
-      <div class="table-money" id="mesaTienda"></div>
-      <div class="zone-payment" id="zonaPago">
-        <div class="table-money counter" id="mostrador"></div>
-        <p class="total" id="totalMostrador"></p>
+      <p id="enunciadoShop" class="prompt"></p>
+      <div class="table-money" id="mesaShop"></div>
+      <div class="zone-payment" id="zonePayment">
+        <div class="table-money counter" id="counter"></div>
+        <p class="total" id="totalCounter"></p>
       </div>
-      <div class="actions-shop stack" id="accionesTienda"></div>
-      <div class="feedback" id="feedbackTienda" aria-live="polite"></div>
-      <div class="row explanation hidden" id="explanationTiendaWrap">
-        <p id="explanationTienda" aria-live="polite"></p>
+      <div class="actions-shop stack" id="actionsShop"></div>
+      <div class="feedback" id="feedbackShop" aria-live="polite"></div>
+      <div class="row explanation hidden" id="explanationShopWrap">
+        <p id="explanationShop" aria-live="polite"></p>
       </div>
-      <button type="button" class="btn hidden" id="btnContinuarTienda" data-i18n="btnContinuar">Continuar</button>
+      <button type="button" class="btn hidden" id="btnContinueShop" data-i18n="btnContinue">Continuar</button>
     </section>
 
     <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
@@ -111,8 +111,8 @@
       <h2>Ronda completada!</h2>
       <p id="endSummary"></p>
       <button type="button" class="btn" id="repeatBtn">Jugar otra vez</button>
-      <button type="button" class="btn btn-secondary" id="btnOtroNivelFinal" data-i18n="btnOtroNivel">Elegir otro nivel</button>
-      <button type="button" class="btn btn-secondary" id="btnVolverMenuFinal" data-i18n="volverMenu">← Menú</button>
+      <button type="button" class="btn btn-secondary" id="btnOtherLevelFinal" data-i18n="btnOtherLevel">Elegir otro nivel</button>
+      <button type="button" class="btn btn-secondary" id="btnBackMenuFinal" data-i18n="backMenu">← Menú</button>
     </section>
     </main>
     <footer data-suite-footer data-suite-base="../../"></footer>

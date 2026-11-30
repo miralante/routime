@@ -39,19 +39,19 @@ body { transition: background 0.5s ease; }
 .btn-emotion .pictogram { font-size: 64px; }
 .btn-emotion .name { font-size: var(--texto-base); font-weight: 700; }
 
-#btnSemana { align-self: center; margin-top: var(--espacio-grande); }
+#btnWeek { align-self: center; margin-top: var(--espacio-grande); }
 
 /* Respuesta */
 .pictogram-large { font-size: 110px; }
 
-#pantallaRespuesta .btn { align-self: center; min-width: 280px; }
+#screenAnswer .btn { align-self: center; min-width: 280px; }
 
 /* Breathing: circle that grows and shrinks (4 s per phase).
    Positioned absolutely so expansion doesn't push the text down. */
 #circuloRespiracion {
   position: absolute;
   left: 50%;
-  /* Centre the circle in the 220px band above the text (#pantallaRespiracion padding-top).
+  /* Centre the circle in the 220px band above the text (#screenRespiracion padding-top).
      At full growth (1.8x, 216px) it stays inside that band and never covers the text. */
   top: 110px;
   transform: translateX(-50%) translateY(-50%);
@@ -64,12 +64,12 @@ body { transition: background 0.5s ease; }
   z-index: 0;
 }
 
-#textoRespiracion {
+#textRespiracion {
   position: relative;
   z-index: 1;
 }
 
-#pantallaRespiracion {
+#screenRespiracion {
   position: relative;
   padding-top: 220px;  /* space for the absolute circle */
   padding-bottom: 48px;
@@ -78,7 +78,7 @@ body { transition: background 0.5s ease; }
 #circuloRespiracion.grow { transform: translateX(-50%) translateY(-50%) scale(1.8); }
 #circuloRespiracion.shrink { transform: translateX(-50%) translateY(-50%) scale(1); }
 
-#pantallaRespiracion .btn { align-self: center; min-width: 280px; margin-top: 48px; }
+#screenRespiracion .btn { align-self: center; min-width: 280px; margin-top: 48px; }
 
 /* Mi semana */
 .day-week {
@@ -95,7 +95,7 @@ body { transition: background 0.5s ease; }
 .day-week .pictogram { font-size: 40px; }
 .day-week .name { color: var(--color-texto-suave); }
 
-#pantallaSemana .btn { align-self: center; min-width: 280px; 
+#screenWeek .btn { align-self: center; min-width: 280px; 
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;

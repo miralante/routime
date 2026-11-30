@@ -15,10 +15,10 @@
   var startScreen = $('#startScreen');
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
   var endScreen = $('#endScreen');
-  var stageTextEl = $('#etapaTexto');
-  var objetosEl = $('#objetos');
-  var zonaBotonEl = $('#zonaBoton');
-  var zoneQuestionEl = $('#zonaPregunta');
+  var stageTextEl = $('#etapaText');
+  var objectsEl = $('#objects');
+  var zoneButtonEl = $('#zoneButton');
+  var zoneQuestionEl = $('#zoneQuestion');
   var optionsEl = $('#options');
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
@@ -48,7 +48,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank.niveles; }
+    levels: function () { return bank.levels; }
   });
   var save = glue.save;
 
@@ -61,7 +61,7 @@
   function renderLevel() {
     if (levelEl) {
       var n = currentLevel.cantidad;
-      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'objeto' : 'objetos');
+      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'object' : 'objects');
     }
   }
 
@@ -77,7 +77,7 @@
   }
 
   function renderProgress() {
-    progressFill.style.width = ((idx / bank.porRonda) * 100) + '%';
+    progressFill.style.width = ((idx / bank.porRound) * 100) + '%';
     progressText.textContent = '';
   }
 
@@ -92,23 +92,23 @@
     btnNext.classList.add('hidden');
     btnReady.classList.remove('hidden');
     zoneQuestionEl.classList.add('hidden');
-    zonaBotonEl.classList.remove('hidden');
+    zoneButtonEl.classList.remove('hidden');
     stageTextEl.textContent = App.i18n.t('etapaRecuerda');
 
     sceneCurrent = App.utils.shuffle(bank.pool).slice(0, currentLevel.cantidad);
-    pintarObjetos(sceneCurrent);
+    pintarObjects(sceneCurrent);
 
     renderProgress();
     renderStars();
   }
 
-  function pintarObjetos(list) {
-    objetosEl.innerHTML = '';
+  function pintarObjects(list) {
+    objectsEl.innerHTML = '';
     list.forEach(function (picto) {
       var div = document.createElement('div');
       div.className = 'object' + (picto ? '' : ' empty');
       div.textContent = picto || '';
-      objetosEl.appendChild(div);
+      objectsEl.appendChild(div);
     });
   }
 
@@ -118,8 +118,8 @@
     faltante = sceneCurrent[i];
     var alongGap = sceneCurrent.slice();
     alongGap[i] = null;
-    stageTextEl.textContent = App.i18n.t('pregunta');
-    pintarObjetos(alongGap);
+    stageTextEl.textContent = App.i18n.t('question');
+    pintarObjects(alongGap);
     btnReady.classList.add('hidden');
     /* The scene stays on screen: its empty slot is the gap the object goes into. */
     zoneQuestionEl.classList.remove('hidden');
@@ -139,7 +139,7 @@
       btn.type = 'button';
       btn.className = 'btn-option option-pictogram';
       btn.textContent = op.picto;
-      btn.setAttribute('aria-label', App.i18n.t('ariaObjeto'));
+      btn.setAttribute('aria-label', App.i18n.t('ariaObject'));
       btn.setAttribute('aria-pressed', 'false');
       btn.addEventListener('click', function () { pickObject(btn, op.isCorrect); });
       optionsEl.appendChild(btn);
@@ -155,7 +155,7 @@
 
   function bindGap(i) {
     gapIdx = i;
-    var slot = objetosEl.querySelectorAll('.object')[i];
+    var slot = objectsEl.querySelectorAll('.object')[i];
     if (!slot) return;
     slot.setAttribute('role', 'button');
     slot.setAttribute('tabindex', '0');
@@ -200,8 +200,8 @@
 
   function showExplanation(isCorrect) {
     var text = isCorrect
-      ? App.i18n.t('explicacionCorrecta')
-      : App.i18n.t('explicacionIncorrectaA') + faltante;
+      ? App.i18n.t('explanationCorrect')
+      : App.i18n.t('explanationIncorrectaA') + faltante;
     explanationEl.textContent = text;
     explanationWrap.classList.remove('hidden');
   }
@@ -210,7 +210,7 @@
      the person is encouraged to think again. Only on the second
      mistake is what was missing stated (showExplanation). */
   function showHint() {
-    explanationEl.textContent = App.i18n.t('pista');
+    explanationEl.textContent = App.i18n.t('hint');
     explanationWrap.classList.remove('hidden');
   }
 
@@ -220,7 +220,7 @@
       showExplanation(isCorrect);
       solved = true;
       /* The scene is complete again: the object goes back into its gap. */
-      pintarObjetos(sceneCurrent);
+      pintarObjects(sceneCurrent);
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option'));
       App.feedback.success(feedbackEl);
@@ -245,7 +245,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= bank.porRonda) {
+    if (idx >= bank.porRound) {
       endRound();
     } else {
       render();
@@ -259,8 +259,8 @@
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
     $('#endSummary').textContent = '';
-    $('#endSummary').textContent += '\n' + App.i18n.t('proximoNivel', { n: Math.min(progress.roundsCompleted + 1, bank.niveles.length) });
-    App.feedback.celebrate(App.i18n.t('rondaCompletadaTitulo'));
+    $('#endSummary').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank.levels.length) });
+    App.feedback.celebrate(App.i18n.t('roundCompletadaTitle'));
   }
 
   /* Events */

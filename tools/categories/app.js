@@ -11,7 +11,7 @@
 
   var $ = App.utils.$;
   var levelEl = $('#level');
-  var itemEl = $('#categoriaPrompt');
+  var itemEl = $('#categoryPrompt');
   var boxesEl = $('#options');
   var currentLevel = null;
 
@@ -42,24 +42,24 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRonda);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
-      itemEl.textContent = item.picto + ' ' + item.palabra;
+      itemEl.textContent = item.picto + ' ' + item.word;
       boxesEl.innerHTML = '';
       var boxes = [];
-      App.utils.shuffle(currentLevel.categorias).forEach(function (categoria) {
+      App.utils.shuffle(currentLevel.categories).forEach(function (category) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn btn-option box';
-        btn.textContent = categoria;
+        btn.textContent = category;
         btn.addEventListener('click', function () {
-          play.attempt(categoria === item.categoria, {
+          play.attempt(category === item.category, {
             control: btn,
-            hint: App.i18n.t('pista'),
-            explanation: categoria === item.categoria
-              ? App.i18n.t('explicacionCorrecta')
-              : App.i18n.t('explicacionIncorrectaA') + item.categoria + '.'
+            hint: App.i18n.t('hint'),
+            explanation: category === item.category
+              ? App.i18n.t('explanationCorrect')
+              : App.i18n.t('explanationIncorrectaA') + item.category + '.'
           });
         });
         boxesEl.appendChild(btn);
@@ -70,7 +70,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      if ($('#transferencia')) $('#transferencia').textContent = '';
+      if ($('#transfer')) $('#transfer').textContent = '';
     }
   });
 

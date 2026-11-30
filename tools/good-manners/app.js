@@ -20,7 +20,7 @@
     var saved = App.storage.get('good-manners');
     if (saved) {
       /* Same keys that saveProgress writes. */
-      state.accumulatedStars = saved.estrellas || 0;
+      state.accumulatedStars = saved.stars || 0;
       state.completedRounds = saved.completados || 0;
     }
   }
@@ -42,7 +42,7 @@
     var levelsContainer = document.createElement('div');
     levelsContainer.className = 'stack-list centered';
 
-    DATA.niveles.forEach(function (lvl, idx) {
+    DATA.levels.forEach(function (lvl, idx) {
       var btnEl = document.createElement('button');
       btnEl.className = 'btn btn-level';
       btnEl.setAttribute('data-i18n', lvl.name);
@@ -73,9 +73,9 @@
     state.showingFeedback = false;
 
     // Get scenarios for this level
-    var lvl = DATA.niveles[state.currentLevel];
-    var levelSituations = DATA.situaciones.filter(function (s) {
-      return s.nivel === (state.currentLevel + 1);
+    var lvl = DATA.levels[state.currentLevel];
+    var levelSituations = DATA.situations.filter(function (s) {
+      return s.level === (state.currentLevel + 1);
     });
 
     // Shuffle and pick one
@@ -117,8 +117,8 @@
 
     var headingContext = document.createElement('h3');
     headingContext.className = 'context-title';
-    headingContext.setAttribute('data-i18n', 'situacion.' + state.currentSituation.contexto.split('.')[1]);
-    headingContext.textContent = App.i18n.t(state.currentSituation.contexto);
+    headingContext.setAttribute('data-i18n', 'situation.' + state.currentSituation.context.split('.')[1]);
+    headingContext.textContent = App.i18n.t(state.currentSituation.context);
     ctx.appendChild(headingContext);
 
     var message = document.createElement('div');
@@ -180,7 +180,7 @@
     var feedbackZone = App.utils.$('#feedback');
     feedbackZone.classList.remove('hidden');
     var optionBtns = App.utils.$$('.btn-option', App.utils.$('#app'));
-    var isCorrect = optionKey === state.currentSituation.correcta;
+    var isCorrect = optionKey === state.currentSituation.correct;
 
     if (isCorrect) {
       // Correct answer
@@ -193,8 +193,8 @@
         state.completedRounds++;
         saveProgress();
 
-        var lvl = DATA.niveles[state.currentLevel];
-        if (state.completedRounds >= lvl.maxSituaciones) {
+        var lvl = DATA.levels[state.currentLevel];
+        if (state.completedRounds >= lvl.maxSituations) {
           showCompletion();
         } else {
           state.showingFeedback = false;
@@ -206,7 +206,7 @@
       btnEl.classList.add('error');
       btnEl.disabled = true;
       App.feedback.encourage(feedbackZone);
-      feedbackZone.textContent = App.i18n.t('pista');
+      feedbackZone.textContent = App.i18n.t('hint');
       App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
         state.showingFeedback = false;
       });
@@ -214,17 +214,17 @@
       // Second attempt: show explanation and correct answer
       btnEl.classList.add('error');
       App.feedback.encourage(feedbackZone);
-      feedbackZone.textContent = App.i18n.t('pista');
+      feedbackZone.textContent = App.i18n.t('hint');
       App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
-        var explanation = App.i18n.t('respuestaCorrecta') + ' ' + App.i18n.t(state.currentSituation.correcta);
+        var explanation = App.i18n.t('answerCorrect') + ' ' + App.i18n.t(state.currentSituation.correct);
         feedbackZone.textContent = explanation;
         feedbackZone.classList.remove('hidden');
         App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
           state.completedRounds++;
           saveProgress();
 
-          var lvl = DATA.niveles[state.currentLevel];
-          if (state.completedRounds >= lvl.maxSituaciones) {
+          var lvl = DATA.levels[state.currentLevel];
+          if (state.completedRounds >= lvl.maxSituations) {
             showCompletion();
           } else {
             state.attempts = 0;
@@ -243,12 +243,12 @@
 
     var heading = document.createElement('h1');
     heading.className = 'title-celebration';
-    heading.textContent = App.i18n.t('rondaTerminada');
+    heading.textContent = App.i18n.t('roundTerminada');
     app.appendChild(heading);
 
     var starsEl = document.createElement('div');
     starsEl.className = 'stars-celebration';
-    var lvl = DATA.niveles[state.currentLevel];
+    var lvl = DATA.levels[state.currentLevel];
     var starsEarned = 1 + state.currentLevel; // Level 1 = 1 star, Level 2 = 2 stars, Level 3 = 3 stars
     state.accumulatedStars += starsEarned;
 
@@ -258,8 +258,8 @@
     app.appendChild(starsEl);
 
     var text = document.createElement('p');
-    var palabraEstrellas = App.i18n.t(state.accumulatedStars === 1 ? 'estrella' : 'estrellas');
-    text.textContent = App.i18n.t('total') + ' ' + state.accumulatedStars + ' ' + palabraEstrellas;
+    var wordStars = App.i18n.t(state.accumulatedStars === 1 ? 'star' : 'stars');
+    text.textContent = App.i18n.t('total') + ' ' + state.accumulatedStars + ' ' + wordStars;
     app.appendChild(text);
 
     var btns = document.createElement('div');
@@ -283,7 +283,7 @@
 
   function saveProgress() {
     var saved = {
-      estrellas: state.accumulatedStars,
+      stars: state.accumulatedStars,
       completados: state.completedRounds
     };
     App.storage.set('good-manners', saved);

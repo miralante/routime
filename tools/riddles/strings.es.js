@@ -8,9 +8,9 @@
 
   App.i18n.register({
     "title": "🧩 Adivinanzas",
-    "instruccion": "Lee la adivinanza. Después elige qué es.",
-    "pregunta": "¿Qué es?",
-    "resumenFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "transferencia": "Las adivinanzas entrenan la atención: fijarte en cada pista y pensar antes de responder te sirve para leer avisos, instrucciones y conversaciones."
+    "instruction": "Lee la adivinanza. Después elige qué es.",
+    "question": "¿Qué es?",
+    "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
+    "transfer": "Las adivinanzas entrenan la atención: fijarte en cada pista y pensar antes de responder te sirve para leer avisos, instrucciones y conversaciones."
   }, 'es');
 })();

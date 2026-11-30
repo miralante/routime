@@ -39,13 +39,13 @@
     starsEl: function () { return starsEl; }
   });
   var save = glue.save, renderStars = glue.paintStars;
-  function datos() { return DATA[App.i18n.locale()] || DATA.es; }
+  function data() { return DATA[App.i18n.locale()] || DATA.es; }
   function azar(list) { return list[Math.floor(Math.random() * list.length)]; }
   function minuscula(name) { return name.charAt(0).toLowerCase() + name.slice(1); }
 
   /* ---- Pantallas ---- */
-  var SCREENS = ['menuScreen', 'pantallaNiveles', 'pantallaJuegoQuiz',
-    'pantallaJuegoTienda', 'endScreen'];
+  var SCREENS = ['menuScreen', 'screenLevels', 'screenGameQuiz',
+    'screenGameShop', 'endScreen'];
   function show(id) {
     SCREENS.forEach(function (p) { $('#' + p).classList.add('hidden'); });
     $('#' + id).classList.remove('hidden');
@@ -73,14 +73,14 @@
   var explanationQuizEl = $('#explanationQuiz');
   var btnNextQuiz = $('#btnNextQuiz');
 
-  var activityCurrent = 'tienda';
+  var activityCurrent = 'shop';
   var levelQ = null;
   var instanceQ = null;
   var idxQ = 0;
   var hitsQ = 0;
   var attemptsQ = 0;
   var resueltoQ = false;
-  var opcionBotones = [];
+  var optionButtons = [];
 
   function cfgCurrent() { return ACTIVIDADES[activityCurrent]; }
 
@@ -90,13 +90,13 @@
   }
 
   function paintTableQuiz(pieces) {
-    var tableEl = $('#mesaDinero');
+    var tableEl = $('#mesaMoney');
     App.dinero.pintarFichas(tableEl, pieces);
     tableEl.classList.toggle('hidden', !pieces || !pieces.length);
   }
 
   function paintProgressQuiz() {
-    var total = datos().porRonda;
+    var total = data().porRound;
     $('#progressQuizFill').style.width = (idxQ / total * 100) + '%';
     $('#progressQuizText').textContent = '';
   }
@@ -106,7 +106,7 @@
     idxQ = 0;
     hitsQ = 0;
     if (cfgCurrent().alIniciar) cfgCurrent().alIniciar();
-    show('pantallaJuegoQuiz');
+    show('screenGameQuiz');
     renderQuiz();
   }
 
@@ -125,7 +125,7 @@
     paintTableQuiz(cfg.mesa ? cfg.mesa(instanceQ) : null);
 
     optionsQuizEl.innerHTML = '';
-    opcionBotones = [];
+    optionButtons = [];
     if (cfg.keypad) {
       buildKeypad();
     } else {
@@ -136,7 +136,7 @@
         btn.textContent = op.text;
         btn.addEventListener('click', function () { answerQuiz(btn, op); });
         optionsQuizEl.appendChild(btn);
-        opcionBotones.push({ btn: btn, op: op });
+        optionButtons.push({ btn: btn, op: op });
       });
     }
 
@@ -144,15 +144,15 @@
     renderStars();
   }
 
-  function solveQuiz(bien) {
+  function solveQuiz(ok) {
     var cfg = cfgCurrent();
     resueltoQ = true;
-    opcionBotones.forEach(function (par) {
+    optionButtons.forEach(function (par) {
       par.btn.disabled = true;
       if (par.op.correcta) par.btn.classList.add('correct');
     });
     if (keypadDisplay) keypadKeys.forEach(function (key) { key.disabled = true; });
-    showTextQuiz(cfg.explicacion(instanceQ, bien));
+    showTextQuiz(cfg.explanation(instanceQ, ok));
     btnNextQuiz.classList.remove('hidden');
     btnNextQuiz.focus();
   }
@@ -176,8 +176,8 @@
     btn.disabled = true;
     App.feedback.encourage(feedbackQuizEl);
     if (attemptsQ === 1) {
-      showTextQuiz(cfgCurrent().pista(instanceQ));
-      App.feedback.lockUntilAck(opcionBotones.map(function (p) { return p.btn; }), explanationQuizWrap);
+      showTextQuiz(cfgCurrent().hint(instanceQ));
+      App.feedback.lockUntilAck(optionButtons.map(function (p) { return p.btn; }), explanationQuizWrap);
     } else {
       solveQuiz(false);
     }
@@ -273,7 +273,7 @@
     paintKeypad();
     App.feedback.encourage(feedbackQuizEl);
     if (attemptsQ === 1) {
-      showTextQuiz(cfgCurrent().pista(instanceQ));
+      showTextQuiz(cfgCurrent().hint(instanceQ));
       App.feedback.lockUntilAck(keypadKeys, explanationQuizWrap);
     } else {
       solveQuiz(false);
@@ -282,7 +282,7 @@
 
   function nextQuiz() {
     idxQ += 1;
-    if (idxQ >= datos().porRonda) endRound(hitsQ, levelQ);
+    if (idxQ >= data().porRound) endRound(hitsQ, levelQ);
     else renderQuiz();
   }
 
@@ -290,45 +290,45 @@
      Quiz activities configuration
      ============================================================ */
   var balanceQ = 0;      /* "What's left?": running balance of the sequence */
-  var gastoIdxQ = 0;
+  var expenseIdxQ = 0;
   var week = null;   /* Weekly allowance: {saldo, objetivo, dia} */
 
   var ACTIVIDADES = {
 
     /* --- "What's left?" — chained subtraction of real expenses --- */
-    quedame: {
+    keep: {
       esQuiz: true,
       /* The amount left is typed on a keypad: the answer is built, not picked. */
       keypad: true,
       correctCents: function (instance) { return instance.queda; },
-      instruccion: 'instruccionQuedame',
-      progresoClave: 'completadosQuedame',
-      resumen: 'resumenQuedame',
-      niveles: function () { return datos().importe.niveles; },
-      alIniciar: function () { balanceQ = 0; gastoIdxQ = 0; },
+      instruction: 'instructionKeep',
+      progressKey: 'completadosQuedame',
+      summary: 'summaryKeep',
+      levels: function () { return data().importe.levels; },
+      alIniciar: function () { balanceQ = 0; expenseIdxQ = 0; },
       generar: function (level) {
         /* Every 3 expenses a new sequence starts with a bill. */
         var candidatos = [];
         var filtrar = function () {
-          return datos().productos.filter(function (p) {
-            return p.bucket === level.id && p.precioCent < balanceQ;
+          return data().productos.filter(function (p) {
+            return p.bucket === level.id && p.priceCent < balanceQ;
           });
         };
-        if (gastoIdxQ % 3 === 0) balanceQ = azar([1000, 2000]);
+        if (expenseIdxQ % 3 === 0) balanceQ = azar([1000, 2000]);
         candidatos = filtrar();
         if (!candidatos.length) {
           /* Less left than the cheapest product: new bill. */
           balanceQ = azar([1000, 2000]);
           candidatos = filtrar();
         }
-        gastoIdxQ += 1;
+        expenseIdxQ += 1;
         var product = azar(candidatos);
-        var queda = balanceQ - product.precioCent;
+        var queda = balanceQ - product.priceCent;
         var instance = {
           saldo: balanceQ,
           picto: product.picto,
           name: product.name,
-          gasto: product.precioCent,
+          expense: product.priceCent,
           queda: queda,
           importes: App.utils.shuffle([queda].concat(distractoresDe(queda, level.paso)))
         };
@@ -336,10 +336,10 @@
         return instance;
       },
       enunciado: function (instance) {
-        return instance.picto + ' ' + App.i18n.t('enunciadoQuedame')
+        return instance.picto + ' ' + App.i18n.t('enunciadoKeep')
           .replace('{saldo}', formatear(instance.saldo))
           .replace('{name}', minuscula(instance.name))
-          .replace('{gasto}', formatear(instance.gasto));
+          .replace('{gasto}', formatear(instance.expense));
       },
       mesa: function (instance) { return descomponer(instance.saldo); },
       options: function (instance) {
@@ -347,12 +347,12 @@
           return { text: formatear(cent), correcta: cent === instance.queda };
         });
       },
-      pista: function () { return App.i18n.t('pistaQuedame'); },
-      explicacion: function (instance, bien) {
-        return App.i18n.t(bien ? 'explicacionQuedameBien' : 'explicacionQuedameCasi')
+      hint: function () { return App.i18n.t('hintKeep'); },
+      explanation: function (instance, ok) {
+        return App.i18n.t(ok ? 'explanationKeepOk' : 'explanationKeepAlmost')
           .replace('{saldo}', formatear(instance.saldo))
           .replace('{name}', instance.name)
-          .replace('{gasto}', formatear(instance.gasto))
+          .replace('{gasto}', formatear(instance.expense))
           .replace('{queda}', formatear(instance.queda));
       }
     },
@@ -360,20 +360,20 @@
     /* --- ¿Mucho o poco? — sentido del precio --- */
     mucho: {
       esQuiz: true,
-      instruccion: 'instruccionMucho',
-      progresoClave: 'completadosMucho',
-      resumen: 'resumenMucho',
-      niveles: function () { return datos().mucho.niveles; },
+      instruction: 'instructionMucho',
+      progressKey: 'completadosMucho',
+      summary: 'summaryMucho',
+      levels: function () { return data().mucho.levels; },
       generar: function (level) {
-        var product = azar(datos().productos);
-        var esBien = Math.random() < 0.5;
-        var shown = esBien ? product.precioCent : product.precioCent * level.mult;
+        var product = azar(data().productos);
+        var esOk = Math.random() < 0.5;
+        var shown = esOk ? product.priceCent : product.priceCent * level.mult;
         return {
           picto: product.picto,
           name: product.name,
-          ref: product.precioCent,
+          ref: product.priceCent,
           mostrado: shown,
-          esBien: esBien
+          esOk: esOk
         };
       },
       enunciado: function (instance) {
@@ -385,15 +385,15 @@
       /* Two options in fixed order (rule 11: max 3). */
       options: function (instance) {
         return [
-          { text: App.i18n.t('estaBien'), correcta: instance.esBien },
-          { text: App.i18n.t('esDemasiado'), correcta: !instance.esBien }
+          { text: App.i18n.t('thisOk'), correcta: instance.esOk },
+          { text: App.i18n.t('esDemasiado'), correcta: !instance.esOk }
         ];
       },
-      pista: function (instance) {
-        return App.i18n.t('pistaMucho').replace('{name}', minuscula(instance.name));
+      hint: function (instance) {
+        return App.i18n.t('hintMucho').replace('{name}', minuscula(instance.name));
       },
-      explicacion: function (instance) {
-        return App.i18n.t(instance.esBien ? 'explicacionMuchoBien' : 'explicacionMuchoMal')
+      explanation: function (instance) {
+        return App.i18n.t(instance.esOk ? 'explanationMuchoOk' : 'explanationMuchoWrong')
           .replace('{name}', minuscula(instance.name))
           .replace('{ref}', formatear(instance.ref))
           .replace('{mostrado}', formatear(instance.mostrado));
@@ -401,65 +401,65 @@
     },
 
     /* --- Weekly allowance — budgeting with a goal --- */
-    paga: {
+    pay: {
       esQuiz: true,
-      instruccion: 'instruccionPaga',
-      progresoClave: 'completadosPaga',
-      resumen: 'resumenPaga',
-      niveles: function () { return datos().importe.niveles; },
+      instruction: 'instruccionPaga',
+      progressKey: 'completadosPaga',
+      summary: 'resumenPaga',
+      levels: function () { return data().importe.levels; },
       alIniciar: function () { week = null; },
       generar: function (level) {
-        if (!week || week.dia >= 6) {
+        if (!week || week.day >= 6) {
           /* New week: 20 € allowance and Saturday's goal from the
              level's bucket (so the calculations respect rule 13). */
-          var objetivos = datos().productos.filter(function (p) {
-            return p.bucket === level.id && p.precioCent >= 300 && p.precioCent <= 1000;
+          var objectives = data().productos.filter(function (p) {
+            return p.bucket === level.id && p.priceCent >= 300 && p.priceCent <= 1000;
           });
-          week = { saldo: 2000, objetivo: azar(objetivos), dia: 0 };
+          week = { saldo: 2000, objective: azar(objectives), day: 0 };
         }
-        week.dia += 1;
+        week.day += 1;
         var instance;
-        if (week.dia === 6) {
+        if (week.day === 6) {
           /* Saturday: the reward. It always fits by construction
              (only bought if there's still enough for the goal). */
           instance = {
-            dia: week.dia,
+            day: week.day,
             saldo: week.saldo,
-            picto: week.objetivo.picto,
-            name: week.objetivo.name,
-            precio: week.objetivo.precioCent,
-            objetivo: week.objetivo,
+            picto: week.objective.picto,
+            name: week.objective.name,
+            precio: week.objective.priceCent,
+            objective: week.objective,
             esSabado: true,
             sePuede: true,
-            quedaria: week.saldo - week.objetivo.precioCent
+            quedaria: week.saldo - week.objective.priceCent
           };
         } else {
-          var tentaciones = datos().productos.filter(function (p) {
-            return p.bucket === level.id && p.precioCent < week.saldo && p !== week.objetivo;
+          var tentaciones = data().productos.filter(function (p) {
+            return p.bucket === level.id && p.priceCent < week.saldo && p !== week.objective;
           });
           var product = azar(tentaciones);
-          var sePuede = (week.saldo - product.precioCent) >= week.objetivo.precioCent;
+          var sePuede = (week.saldo - product.priceCent) >= week.objective.priceCent;
           instance = {
-            dia: week.dia,
+            day: week.day,
             saldo: week.saldo,
             picto: product.picto,
             name: product.name,
-            precio: product.precioCent,
-            objetivo: week.objetivo,
+            precio: product.priceCent,
+            objective: week.objective,
             esSabado: false,
             sePuede: sePuede,
-            quedaria: week.saldo - product.precioCent
+            quedaria: week.saldo - product.priceCent
           };
           /* The balance ALWAYS evolves based on the correct action:
              failing never ruins the week (rule 5). */
-          if (sePuede) week.saldo -= product.precioCent;
+          if (sePuede) week.saldo -= product.priceCent;
         }
         return instance;
       },
       enunciado: function (instance) {
-        var key = instance.esSabado ? 'enunciadoPagaSabado' : 'enunciadoPagaDia';
+        var key = instance.esSabado ? 'enunciadoPaySabado' : 'enunciadoPayDay';
         return instance.picto + ' ' + App.i18n.t(key)
-          .replace('{dia}', App.i18n.t('dia' + instance.dia))
+          .replace('{dia}', App.i18n.t('dia' + instance.day))
           .replace('{saldo}', formatear(instance.saldo))
           .replace('{name}', minuscula(instance.name))
           .replace('{precio}', formatear(instance.precio));
@@ -467,59 +467,59 @@
       mesa: function (instance) { return descomponer(instance.saldo); },
       options: function (instance) {
         return [
-          { text: App.i18n.t('si'), correcta: instance.sePuede },
+          { text: App.i18n.t('if'), correcta: instance.sePuede },
           { text: App.i18n.t('no'), correcta: !instance.sePuede }
         ];
       },
-      pista: function (instance) {
-        return App.i18n.t('pistaPaga').replace('{objetivo}', minuscula(instance.objetivo.name));
+      hint: function (instance) {
+        return App.i18n.t('hintPay').replace('{objetivo}', minuscula(instance.objective.name));
       },
-      explicacion: function (instance) {
+      explanation: function (instance) {
         if (instance.esSabado) {
-          return App.i18n.t('explicacionPagaSabado')
+          return App.i18n.t('explanationPaySabado')
             .replace('{saldo}', formatear(instance.saldo))
             .replace('{name}', minuscula(instance.name))
             .replace('{precio}', formatear(instance.precio))
             .replace('{queda}', formatear(instance.quedaria));
         }
-        return App.i18n.t(instance.sePuede ? 'explicacionPagaSi' : 'explicacionPagaNo')
+        return App.i18n.t(instance.sePuede ? 'explanationPayIf' : 'explanationPayNo')
           .replace('{saldo}', formatear(instance.saldo))
           .replace('{name}', minuscula(instance.name))
           .replace('{precio}', formatear(instance.precio))
           .replace('{queda}', formatear(instance.quedaria))
-          .replace('{objetivo}', minuscula(instance.objetivo.name))
-          .replace('{precioObjetivo}', formatear(instance.objetivo.precioCent));
+          .replace('{objetivo}', minuscula(instance.objective.name))
+          .replace('{precioObjetivo}', formatear(instance.objective.priceCent));
       }
     },
 
     /* --- ¿Es de fiar? — gangas sospechosas (antesala de estafas) --- */
-    fiar: {
+    credit: {
       esQuiz: true,
-      instruccion: 'instruccionFiar',
-      progresoClave: 'completadosFiar',
-      resumen: 'resumenFiar',
-      niveles: function () { return datos().fiar.niveles; },
+      instruction: 'instructionCredit',
+      progressKey: 'completadosFiar',
+      summary: 'summaryCredit',
+      levels: function () { return data().credit.levels; },
       generar: function (level) {
         /* Solo productos con referencia alta: la ganga se tiene
            que VER (≥ 4,50 €). */
-        var candidatos = datos().productos.filter(function (p) { return p.precioCent >= 450; });
+        var candidatos = data().productos.filter(function (p) { return p.priceCent >= 450; });
         var product = azar(candidatos);
         var esFiable = Math.random() < 0.5;
-        var shown = product.precioCent;
+        var shown = product.priceCent;
         if (!esFiable) {
-          shown = Math.max(5, Math.round(product.precioCent / level.div / 5) * 5);
+          shown = Math.max(5, Math.round(product.priceCent / level.div / 5) * 5);
         }
         return {
           picto: product.picto,
           name: product.name,
-          ref: product.precioCent,
+          ref: product.priceCent,
           mostrado: shown,
           esFiable: esFiable,
           contexto: 1 + Math.floor(Math.random() * 3)
         };
       },
       enunciado: function (instance) {
-        return instance.picto + ' ' + App.i18n.t('enunciadoFiar')
+        return instance.picto + ' ' + App.i18n.t('enunciadoCredit')
           .replace('{contexto}', App.i18n.t('contextoFiar' + instance.contexto))
           .replace('{name}', minuscula(instance.name))
           .replace('{precio}', formatear(instance.mostrado));
@@ -527,15 +527,15 @@
       mesa: function () { return null; },
       options: function (instance) {
         return [
-          { text: App.i18n.t('pareceFiar'), correcta: instance.esFiable },
+          { text: App.i18n.t('pareceCredit'), correcta: instance.esFiable },
           { text: App.i18n.t('sospechoso'), correcta: !instance.esFiable }
         ];
       },
-      pista: function (instance) {
-        return App.i18n.t('pistaFiar').replace('{name}', minuscula(instance.name));
+      hint: function (instance) {
+        return App.i18n.t('hintCredit').replace('{name}', minuscula(instance.name));
       },
-      explicacion: function (instance) {
-        return App.i18n.t(instance.esFiable ? 'explicacionFiarBien' : 'explicacionFiarMal')
+      explanation: function (instance) {
+        return App.i18n.t(instance.esFiable ? 'explanationCreditOk' : 'explanationCreditWrong')
           .replace('{name}', instance.name)
           .replace('{ref}', formatear(instance.ref))
           .replace('{mostrado}', formatear(instance.mostrado));
@@ -543,36 +543,36 @@
     },
 
     /* --- Una compra — motor propio de 3 steps --- */
-    tienda: {
+    shop: {
       esQuiz: false,
-      instruccion: 'instruccionTienda',
-      progresoClave: 'completadosTienda',
-      resumen: 'resumenTienda',
-      niveles: function () { return datos().importe.niveles; }
+      instruction: 'instructionShop',
+      progressKey: 'completadosTienda',
+      summary: 'summaryShop',
+      levels: function () { return data().importe.levels; }
     }
   };
 
   /* ============================================================
      Menú, niveles y final (compartidos)
      ============================================================ */
-  function abrirActividad(id) {
+  function abrirActivity(id) {
     activityCurrent = id;
     var cfg = cfgCurrent();
-    $('#instruccionActividad').textContent = '';
+    $('#instructionActivity').textContent = '';
     renderLevels();
-    show('pantallaNiveles');
+    show('screenLevels');
   }
 
   function renderLevels() {
     var cfg = cfgCurrent();
-    var cont = $('#niveles');
+    var cont = $('#levels');
     cont.innerHTML = '';
-    cfg.niveles().forEach(function (n) {
+    cfg.levels().forEach(function (n) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-level';
-      var veces = progress[cfg.progresoClave][n.id] || 0;
-      btn.innerHTML = n.name + ' — ' + n.descripcion ;
+      var times = progress[cfg.progressKey][n.id] || 0;
+      btn.innerHTML = n.name + ' — ' + n.description ;
 
       btn.addEventListener('click', function () {
         if (cfg.esQuiz) startRoundQuiz(n);
@@ -584,11 +584,11 @@
 
   function endRound(hits, level) {
     var cfg = cfgCurrent();
-    progress[cfg.progresoClave][level.id] = (progress[cfg.progresoClave][level.id] || 0) + 1;
+    progress[cfg.progressKey][level.id] = (progress[cfg.progressKey][level.id] || 0) + 1;
     save();
-    var total = cfg.esQuiz ? datos().porRonda : datos().porRondaTienda;
+    var total = cfg.esQuiz ? data().porRound : data().porRoundShop;
     $('#endSummary').textContent = App.i18n.t('roundSummary').replace('{hits}', hits).replace('{total}', total);
-if ($('#transferencia')) $('#transferencia').textContent = '';
+if ($('#transfer')) $('#transfer').textContent = '';
     show('endScreen');
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
@@ -596,75 +596,75 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
   /* ============================================================
      Una compra — motor de 3 steps
      ============================================================ */
-  var enunciadoTiendaEl = $('#enunciadoTienda');
-  var tableShopEl = $('#mesaTienda');
-  var mostradorEl = $('#mostrador');
-  var zonePayEl = $('#zonaPago');
-  var accionesTiendaEl = $('#accionesTienda');
-  var feedbackShopEl = $('#feedbackTienda');
-  var explanationShopWrap = $('#explanationTiendaWrap');
-  var explanationShopEl = $('#explanationTienda');
-  var btnContinuarTienda = $('#btnContinuarTienda');
+  var enunciadoShopEl = $('#enunciadoShop');
+  var tableShopEl = $('#mesaShop');
+  var counterEl = $('#counter');
+  var zonePayEl = $('#zonePayment');
+  var actionsShopEl = $('#actionsShop');
+  var feedbackShopEl = $('#feedbackShop');
+  var explanationShopWrap = $('#explanationShopWrap');
+  var explanationShopEl = $('#explanationShop');
+  var btnContinueShop = $('#btnContinueShop');
 
   var levelT = null;
   var purchaseIdx = 0;
   var hitsT = 0;
   var purchase = null;         /* state of the purchase in progress */
   var attemptsStep = 0;
-  var alContinuar = null;    /* what to do when Continue is tapped */
+  var alContinue = null;    /* what to do when Continue is tapped */
 
-  function generarCompra(level) {
-    var bucket = datos().productos.filter(function (p) { return p.bucket === level.id; });
+  function generarShopping(level) {
+    var bucket = data().productos.filter(function (p) { return p.bucket === level.id; });
     var llega = Math.random() < 0.5;
     var product, alternativo, total;
     if (llega) {
       product = azar(bucket);
       alternativo = null;
-      total = product.precioCent + azar([0, 100, 200, 500]);
+      total = product.priceCent + azar([0, 100, 200, 500]);
     } else {
       /* The wallet isn't enough for 'producto', but is enough for a
          cheaper one (frustration-free resolution). */
-      var ordenados = bucket.slice().sort(function (a, b) { return a.precioCent - b.precioCent; });
+      var ordenados = bucket.slice().sort(function (a, b) { return a.priceCent - b.priceCent; });
       product = azar(ordenados.slice(1));
-      var baratos = ordenados.filter(function (x) { return x.precioCent < product.precioCent; });
+      var baratos = ordenados.filter(function (x) { return x.priceCent < product.priceCent; });
       alternativo = azar(baratos);
-      var gap = product.precioCent - alternativo.precioCent;
+      var gap = product.priceCent - alternativo.priceCent;
       /* Better with some leftover: this way the change step is
          also practiced in the "not enough" branch. */
       var extras = [level.paso, 100, 200].filter(function (e) { return e < gap; });
-      total = alternativo.precioCent + (extras.length ? azar(extras) : 0);
+      total = alternativo.priceCent + (extras.length ? azar(extras) : 0);
     }
     return {
       producto: product,
       alternativo: alternativo,
       llega: llega,
       monedero: App.utils.shuffle(descomponer(total)),
-      enMostrador: [],
+      enCounter: [],
       pagado: 0,
-      cambioBueno: 0,
-      cambioMostrado: [],
-      cambioEsBien: true,
-      fallo: false
+      changeBueno: 0,
+      changeMostrado: [],
+      changeEsOk: true,
+      miss: false
     };
   }
 
   function totalMonedero() {
     return purchase.monedero.reduce(function (s, c) { return s + c; }, 0);
   }
-  function totalMostrador() {
-    return purchase.enMostrador.reduce(function (s, c) { return s + c; }, 0);
+  function totalCounter() {
+    return purchase.enCounter.reduce(function (s, c) { return s + c; }, 0);
   }
 
   function paintProgressShop() {
-    var total = datos().porRondaTienda;
-    $('#progressTiendaFill').style.width = (purchaseIdx / total * 100) + '%';
-    $('#progressTiendaText').textContent = '';
+    var total = data().porRoundShop;
+    $('#progressShopFill').style.width = (purchaseIdx / total * 100) + '%';
+    $('#progressShopText').textContent = '';
   }
 
   /* The sign shows the product being bought: its picture, and its name and price. */
   function paintSign() {
-    $('#productoTienda').textContent = purchase.producto.picto;
-    $('#precioTienda').textContent = purchase.producto.name + ' · ' + formatear(purchase.producto.precioCent);
+    $('#productoShop').textContent = purchase.producto.picto;
+    $('#priceShop').textContent = purchase.producto.name + ' · ' + formatear(purchase.producto.priceCent);
     $('#cartelProducto').classList.remove('hidden');
   }
 
@@ -673,8 +673,8 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     feedbackShopEl.className = 'feedback';
     explanationShopWrap.classList.add('hidden');
     explanationShopEl.textContent = '';
-    btnContinuarTienda.classList.add('hidden');
-    accionesTiendaEl.innerHTML = '';
+    btnContinueShop.classList.add('hidden');
+    actionsShopEl.innerHTML = '';
     attemptsStep = 0;
   }
 
@@ -683,22 +683,22 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     explanationShopWrap.classList.remove('hidden');
   }
 
-  function ofrecerContinuar(fn) {
-    alContinuar = fn;
-    accionesTiendaEl.innerHTML = '';
-    btnContinuarTienda.classList.remove('hidden');
-    btnContinuarTienda.focus();
+  function ofrecerContinue(fn) {
+    alContinue = fn;
+    actionsShopEl.innerHTML = '';
+    btnContinueShop.classList.remove('hidden');
+    btnContinueShop.focus();
   }
 
-  function botonesSiNo(alResponder) {
-    accionesTiendaEl.innerHTML = '';
-    [{ clave: 'si', valor: true }, { clave: 'no', valor: false }].forEach(function (op) {
+  function buttonsIfNo(alResponder) {
+    actionsShopEl.innerHTML = '';
+    [{ clave: 'if', value: true }, { clave: 'no', value: false }].forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option';
       btn.textContent = App.i18n.t(op.clave);
-      btn.addEventListener('click', function () { alResponder(btn, op.valor); });
-      accionesTiendaEl.appendChild(btn);
+      btn.addEventListener('click', function () { alResponder(btn, op.value); });
+      actionsShopEl.appendChild(btn);
     });
   }
 
@@ -706,12 +706,12 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     levelT = level;
     purchaseIdx = 0;
     hitsT = 0;
-    show('pantallaJuegoTienda');
+    show('screenGameShop');
     newerPurchase();
   }
 
   function newerPurchase() {
-    purchase = generarCompra(levelT);
+    purchase = generarShopping(levelT);
     paintProgressShop();
     renderStars();
     montarPaso1();
@@ -726,23 +726,23 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     tableShopEl.classList.remove('hidden');
     var text = App.i18n.t('paso1Enunciado')
       .replace('{name}', purchase.producto.name)
-      .replace('{precio}', formatear(purchase.producto.precioCent));
-    enunciadoTiendaEl.textContent = text;
-    botonesSiNo(responderPaso1);
+      .replace('{precio}', formatear(purchase.producto.priceCent));
+    enunciadoShopEl.textContent = text;
+    buttonsIfNo(responderPaso1);
   }
 
-  function resolverPaso1() {
+  function resolvePaso1() {
     var key = purchase.llega ? 'explicaLlega' : 'explicaNoLlega';
     var text = App.i18n.t(key)
       .replace('{total}', formatear(totalMonedero()))
-      .replace('{precio}', formatear(purchase.producto.precioCent));
+      .replace('{precio}', formatear(purchase.producto.priceCent));
     if (!purchase.llega) {
       text += ' ' + App.i18n.t('resolucionNoLlega')
         .replace('{name}', minuscula(purchase.alternativo.name))
-        .replace('{precio}', formatear(purchase.alternativo.precioCent));
+        .replace('{precio}', formatear(purchase.alternativo.priceCent));
     }
     showTextShop(text);
-    ofrecerContinuar(function () {
+    ofrecerContinue(function () {
       if (!purchase.llega) {
         purchase.producto = purchase.alternativo;   /* eliges lo barato */
       }
@@ -750,22 +750,22 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     });
   }
 
-  function responderPaso1(btn, dijoSi) {
-    if (dijoSi === purchase.llega) {
+  function responderPaso1(btn, dijoIf) {
+    if (dijoIf === purchase.llega) {
       App.feedback.success(feedbackShopEl);
-      resolverPaso1();
+      resolvePaso1();
       return;
     }
     attemptsStep += 1;
-    purchase.fallo = true;
+    purchase.miss = true;
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackShopEl);
     if (attemptsStep === 1) {
-      showTextShop(App.i18n.t('pistaPaso1'));
-      App.feedback.lockUntilAck(App.utils.$$('.btn-option', accionesTiendaEl), explanationShopWrap);
+      showTextShop(App.i18n.t('hintPaso1'));
+      App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
     } else {
-      resolverPaso1();
+      resolvePaso1();
     }
   }
 
@@ -773,17 +773,17 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
   function montarPaso2() {
     clearStepShop();
     paintSign();
-    enunciadoTiendaEl.textContent = App.i18n.t('paso2Enunciado')
-      .replace('{precio}', formatear(purchase.producto.precioCent));
+    enunciadoShopEl.textContent = App.i18n.t('paso2Enunciado')
+      .replace('{precio}', formatear(purchase.producto.priceCent));
     zonePayEl.classList.remove('hidden');
     paintPay();
-    var btnPagar = document.createElement('button');
-    btnPagar.type = 'button';
-    btnPagar.className = 'btn';
-    btnPagar.textContent = App.i18n.t('btnPagar');
-    btnPagar.addEventListener('click', pagar);
-    accionesTiendaEl.innerHTML = '';
-    accionesTiendaEl.appendChild(btnPagar);
+    var btnPay = document.createElement('button');
+    btnPay.type = 'button';
+    btnPay.className = 'btn';
+    btnPay.textContent = App.i18n.t('btnPay');
+    btnPay.addEventListener('click', pay);
+    actionsShopEl.innerHTML = '';
+    actionsShopEl.appendChild(btnPay);
   }
 
   /* El monedero y el mostrador: tocar una ficha la mueve al otro
@@ -795,31 +795,31 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
       btn.setAttribute('aria-label', ariaMoney(cent));
       btn.addEventListener('click', function () {
         purchase.monedero.splice(i, 1);
-        purchase.enMostrador.push(cent);
+        purchase.enCounter.push(cent);
         paintPay();
       });
       tableShopEl.appendChild(btn);
     });
-    mostradorEl.innerHTML = '';
-    purchase.enMostrador.forEach(function (cent, i) {
+    counterEl.innerHTML = '';
+    purchase.enCounter.forEach(function (cent, i) {
       var btn = createCard(cent, true);
-      btn.setAttribute('aria-label', App.i18n.t('ariaQuitarDelMostrador').replace('{d}', ariaMoney(cent)));
+      btn.setAttribute('aria-label', App.i18n.t('ariaRemoveDelCounter').replace('{d}', ariaMoney(cent)));
       btn.addEventListener('click', function () {
-        purchase.enMostrador.splice(i, 1);
+        purchase.enCounter.splice(i, 1);
         purchase.monedero.push(cent);
         paintPay();
       });
-      mostradorEl.appendChild(btn);
+      counterEl.appendChild(btn);
     });
-    $('#totalMostrador').textContent = '';
+    $('#totalCounter').textContent = '';
   }
 
-  function pagar() {
-    var price = purchase.producto.precioCent;
-    var puesto = totalMostrador();
+  function pay() {
+    var price = purchase.producto.priceCent;
+    var puesto = totalCounter();
     if (puesto < price) {
       attemptsStep += 1;
-      purchase.fallo = true;
+      purchase.miss = true;
       App.feedback.encourage(feedbackShopEl);
       var text = attemptsStep === 1 ? App.i18n.t('faltaDinero1') :
         App.i18n.t('faltaDinero2').replace('{dif}', hablado(price - puesto));
@@ -827,12 +827,12 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
       return;
     }
     purchase.pagado = puesto;
-    purchase.cambioBueno = puesto - price;
+    purchase.changeBueno = puesto - price;
     App.feedback.success(feedbackShopEl);
-    if (purchase.cambioBueno === 0) {
+    if (purchase.changeBueno === 0) {
       /* Pago justo: no hay cambio que revisar. */
-      showTextShop(App.i18n.t('pagoJusto'));
-      ofrecerContinuar(finishPurchase);
+      showTextShop(App.i18n.t('paymentJusto'));
+      ofrecerContinue(finishPurchase);
       return;
     }
     montarPaso3();
@@ -844,61 +844,61 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     $('#cartelProducto').classList.add('hidden');
     zonePayEl.classList.add('hidden');
 
-    purchase.cambioEsBien = Math.random() < 0.5;
-    var shown = purchase.cambioBueno;
-    if (!purchase.cambioEsBien) {
+    purchase.changeEsOk = Math.random() < 0.5;
+    var shown = purchase.changeBueno;
+    if (!purchase.changeEsOk) {
       var deltas = App.utils.shuffle([levelT.paso, -levelT.paso, 100, -100]);
       for (var k = 0; k < deltas.length; k++) {
-        var m = purchase.cambioBueno + deltas[k];
-        if (m > 0 && m !== purchase.cambioBueno) { shown = m; break; }
+        var m = purchase.changeBueno + deltas[k];
+        if (m > 0 && m !== purchase.changeBueno) { shown = m; break; }
       }
-      purchase.cambioEsBien = shown === purchase.cambioBueno;
+      purchase.changeEsOk = shown === purchase.changeBueno;
     }
-    purchase.cambioMostrado = descomponer(shown);
+    purchase.changeMostrado = descomponer(shown);
 
-    App.dinero.pintarFichas(tableShopEl, purchase.cambioMostrado);
+    App.dinero.pintarFichas(tableShopEl, purchase.changeMostrado);
     tableShopEl.classList.remove('hidden');
-    enunciadoTiendaEl.textContent = App.i18n.t('paso3Enunciado')
+    enunciadoShopEl.textContent = App.i18n.t('paso3Enunciado')
       .replace('{pagado}', formatear(purchase.pagado))
-      .replace('{precio}', formatear(purchase.producto.precioCent));
-    botonesSiNo(responderPaso3);
+      .replace('{precio}', formatear(purchase.producto.priceCent));
+    buttonsIfNo(responderPaso3);
   }
 
-  function resolverPaso3() {
-    var shown = purchase.cambioMostrado.reduce(function (s, c) { return s + c; }, 0);
-    var text = App.i18n.t(purchase.cambioEsBien ? 'explicaCambioBien' : 'explicaCambioMal')
-      .replace('{bueno}', formatear(purchase.cambioBueno))
+  function resolvePaso3() {
+    var shown = purchase.changeMostrado.reduce(function (s, c) { return s + c; }, 0);
+    var text = App.i18n.t(purchase.changeEsOk ? 'explicaChangeOk' : 'explicaChangeWrong')
+      .replace('{bueno}', formatear(purchase.changeBueno))
       .replace('{mostrado}', formatear(shown));
-    text += ' ' + App.i18n.t(purchase.cambioEsBien ? 'resolucionCambioBien' : 'resolucionCambioMal');
-    if (!purchase.cambioEsBien) {
+    text += ' ' + App.i18n.t(purchase.changeEsOk ? 'resolucionChangeOk' : 'resolucionChangeWrong');
+    if (!purchase.changeEsOk) {
       /* El dependiente lo corrige a la vista. */
-      App.dinero.pintarFichas(tableShopEl, descomponer(purchase.cambioBueno));
+      App.dinero.pintarFichas(tableShopEl, descomponer(purchase.changeBueno));
     }
     showTextShop(text);
-    ofrecerContinuar(finishPurchase);
+    ofrecerContinue(finishPurchase);
   }
 
-  function responderPaso3(btn, dijoSi) {
-    if (dijoSi === purchase.cambioEsBien) {
+  function responderPaso3(btn, dijoIf) {
+    if (dijoIf === purchase.changeEsOk) {
       App.feedback.success(feedbackShopEl);
-      resolverPaso3();
+      resolvePaso3();
       return;
     }
     attemptsStep += 1;
-    purchase.fallo = true;
+    purchase.miss = true;
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackShopEl);
     if (attemptsStep === 1) {
-      showTextShop(App.i18n.t('pistaPaso3'));
-      App.feedback.lockUntilAck(App.utils.$$('.btn-option', accionesTiendaEl), explanationShopWrap);
+      showTextShop(App.i18n.t('hintPaso3'));
+      App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
     } else {
-      resolverPaso3();
+      resolvePaso3();
     }
   }
 
   function finishPurchase() {
-    if (!purchase.fallo) {
+    if (!purchase.miss) {
       hitsT += 1;
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star();
@@ -906,17 +906,17 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
       renderStars();
     }
     purchaseIdx += 1;
-    if (purchaseIdx >= datos().porRondaTienda) endRound(hitsT, levelT);
+    if (purchaseIdx >= data().porRoundShop) endRound(hitsT, levelT);
     else newerPurchase();
   }
 
   /* ---- Eventos ---- */
   App.utils.$$('.card-tile-activity').forEach(function (btn) {
-    btn.addEventListener('click', function () { abrirActividad(btn.getAttribute('data-actividad')); });
+    btn.addEventListener('click', function () { abrirActivity(btn.getAttribute('data-actividad')); });
   });
-  var btnBackMenuLevels = $('#btnVolverMenuNiveles');
+  var btnBackMenuLevels = $('#btnBackMenuLevels');
   if (btnBackMenuLevels) btnBackMenuLevels.addEventListener('click', function () { show('menuScreen'); });
-  var btnBackMenuFinal = $('#btnVolverMenuFinal');
+  var btnBackMenuFinal = $('#btnBackMenuFinal');
   if (btnBackMenuFinal) btnBackMenuFinal.addEventListener('click', function () { show('menuScreen'); });
 
   btnNextQuiz.addEventListener('click', nextQuiz);
@@ -925,22 +925,22 @@ if ($('#transferencia')) $('#transferencia').textContent = '';
     if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(enunciadoQuizEl.textContent);
   });
 
-  btnContinuarTienda.addEventListener('click', function () {
-    var fn = alContinuar;
-    alContinuar = null;
+  btnContinueShop.addEventListener('click', function () {
+    var fn = alContinue;
+    alContinue = null;
     if (fn) fn();
   });
-  var btnEnunciadoTienda = $('#btnEnunciadoTienda');
-  if (btnEnunciadoTienda) btnEnunciadoTienda.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(enunciadoTiendaEl.textContent);
+  var btnEnunciadoShop = $('#btnEnunciadoShop');
+  if (btnEnunciadoShop) btnEnunciadoShop.addEventListener('click', function () {
+    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(enunciadoShopEl.textContent);
   });
 
   $('#repeatBtn').addEventListener('click', function () {
     if (cfgCurrent().esQuiz) startRoundQuiz(levelQ);
     else startRoundShop(levelT);
   });
-  var btnOtherLevelFinal = $('#btnOtroNivelFinal');
-  if (btnOtherLevelFinal) btnOtherLevelFinal.addEventListener('click', function () { abrirActividad(activityCurrent); });
+  var btnOtherLevelFinal = $('#btnOtherLevelFinal');
+  if (btnOtherLevelFinal) btnOtherLevelFinal.addEventListener('click', function () { abrirActivity(activityCurrent); });
 
   renderStars();
 })();

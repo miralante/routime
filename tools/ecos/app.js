@@ -36,7 +36,7 @@
   var idx = 0;
   var roundHits = 0;
   var sequence = [];
-  var posicionEsperada = 0;
+  var positionEsperada = 0;
   var reproduciendo = false;
 
   /* Sonido: un tono por color, Web Audio. Falla en silencio. */
@@ -65,7 +65,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return bank().niveles; }
+    levels: function () { return bank().levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
@@ -93,18 +93,18 @@
   }
 
   function renderProgress() {
-    progressFill.style.width = ((idx / bank().porRonda) * 100) + '%';
+    progressFill.style.width = ((idx / bank().porRound) * 100) + '%';
     progressText.textContent = '';
   }
 
   function paintPads() {
     padsEl.innerHTML = '';
     padsEl.className = 'options stack grid-pads';
-    bank().colores.forEach(function (c) {
+    bank().colors.forEach(function (c) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pad pad-' + c.id;
-      btn.textContent = App.i18n.t(c.nombreKey);
+      btn.textContent = App.i18n.t(c.nameKey);
       btn.dataset.id = c.id;
       btn.addEventListener('click', function () { tapPad(c.id, btn); });
       padsEl.appendChild(btn);
@@ -114,7 +114,7 @@
   function newerSequence() {
     sequence = [];
     for (var i = 0; i < currentLevel.longitud; i++) {
-      sequence.push(bank().colores[Math.floor(Math.random() * bank().colores.length)].id);
+      sequence.push(bank().colors[Math.floor(Math.random() * bank().colors.length)].id);
     }
   }
 
@@ -123,7 +123,7 @@
     feedbackEl.className = 'feedback';
     btnNext.classList.add('hidden');
     newerSequence();
-    posicionEsperada = 0;
+    positionEsperada = 0;
     renderProgress();
     renderStars();
     playSequence();
@@ -139,13 +139,13 @@
       function step() {
         if (i >= sequence.length) {
           reproduciendo = false;
-          stageTextEl.textContent = App.i18n.t('etapaTuTurno');
+          stageTextEl.textContent = App.i18n.t('etapaYourTurn');
           App.utils.$$('.pad').forEach(function (p) { p.disabled = false; });
           return;
         }
         var color = sequence[i];
         var pad = padsEl.querySelector('[data-id="' + color + '"]');
-        var frecuencia = bank().colores.filter(function (c) { return c.id === color; })[0].frecuencia;
+        var frecuencia = bank().colors.filter(function (c) { return c.id === color; })[0].frecuencia;
         pad.classList.add('active');
         tone(frecuencia, 0.35);
         setTimeout(function () {
@@ -159,20 +159,20 @@
 
   function tapPad(color, btn) {
     if (reproduciendo) return;
-    var frecuencia = bank().colores.filter(function (c) { return c.id === color; })[0].frecuencia;
+    var frecuencia = bank().colors.filter(function (c) { return c.id === color; })[0].frecuencia;
     tone(frecuencia, 0.2);
     btn.classList.add('active');
     setTimeout(function () { btn.classList.remove('active'); }, 200);
 
-    if (color === sequence[posicionEsperada]) {
-      posicionEsperada += 1;
-      if (posicionEsperada >= sequence.length) {
+    if (color === sequence[positionEsperada]) {
+      positionEsperada += 1;
+      if (positionEsperada >= sequence.length) {
         finishSequence();
       }
     } else {
       App.feedback.encourage(feedbackEl);
-      posicionEsperada = 0;
-      stageTextEl.textContent = App.i18n.t('etapaCasi');
+      positionEsperada = 0;
+      stageTextEl.textContent = App.i18n.t('etapaAlmost');
       /* The pads stay locked until «Entendido»; then the sequence plays again. */
       reproduciendo = true;
       App.feedback.waitAck(feedbackEl, function () {
@@ -196,7 +196,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= bank().porRonda) {
+    if (idx >= bank().porRound) {
       endRound();
     } else {
       render();
@@ -209,7 +209,7 @@
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
     $('#endSummary').textContent = '';
-    App.feedback.celebrate(App.i18n.t('rondaCompletadaTitulo'));
+    App.feedback.celebrate(App.i18n.t('roundCompletadaTitle'));
   }
 
   /* Events */

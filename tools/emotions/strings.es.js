@@ -8,20 +8,20 @@
 
   App.i18n.register({
     "title": "¿Cómo me siento?",
-    "pregunta": "¿Cómo te sientes hoy?",
-    "ariaPregunta": "Escuchar la pregunta",
-    "verSemana": "📅 Ver mi semana",
-    "ariaOirRespuesta": "Escuchar el mensaje",
+    "question": "¿Cómo te sientes hoy?",
+    "ariaQuestion": "Escuchar la pregunta",
+    "seeWeek": "📅 Ver mi semana",
+    "ariaOirAnswer": "Escuchar el mensaje",
     "respirarDespacio": "🫁 Respirar despacio",
-    "volver": "Volver",
+    "back": "Volver",
     "terminar": "Terminar",
     "cogeAire": "Coge aire…",
     "sueltaAire": "Suelta el aire…",
     "respiracionFinal": "¡Muy bien! ¿Estás mejor?",
-    "cicloContador": "Respiración {n} de {total}",
-    "miSemana": "Mi semana",
-    "semanaIntro": "Así te has sentido estos días.",
-    "sinRegistro": "Sin registro",
-    "hoy": "Hoy"
+    "cicloCounter": "Respiración {n} de {total}",
+    "myWeek": "Mi semana",
+    "weekIntro": "Así te has sentido estos días.",
+    "withoutRegistro": "Sin registro",
+    "today": "Hoy"
   }, 'es');
 })();

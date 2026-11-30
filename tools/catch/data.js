@@ -5,7 +5,7 @@
    eye-hand coordination), objetivos (emoji variety = motivation) }
    ============================================================ */
 const DATA = {
-  toquesPorRonda: 10,
+  toquesPorRound: 10,
   tamano: 64,
-  objetivos: ['⚽', '🎈', '⭐', '🍎', '🐥', '🌸', '🚗', '🐟', '🎁', '🦋']
+  objectives: ['⚽', '🎈', '⭐', '🍎', '🐥', '🌸', '🚗', '🐟', '🎁', '🦋']
 };

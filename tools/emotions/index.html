@@ -22,37 +22,37 @@
     <main class="suite-body">
 
     <!-- Emotion selection -->
-    <section id="pantallaSeleccion" class="stack-list centered">
+    <section id="screenSelection" class="stack-list centered">
       <div class="row centered-row">
-        <h2 id="pregunta" data-i18n="pregunta">¿Cómo te sientes hoy?</h2>
+        <h2 id="question" data-i18n="question">¿Cómo te sientes hoy?</h2>
       </div>
       <div id="emociones" class="grid-emotions"></div>
-      <button type="button" class="btn btn-secondary" id="btnSemana" data-i18n="verSemana">📅 Ver mi semana</button>
+      <button type="button" class="btn btn-secondary" id="btnWeek" data-i18n="seeWeek">📅 Ver mi semana</button>
     </section>
 
     <!-- Respuesta adaptada -->
-    <section id="pantallaRespuesta" class="hidden centered stack-list" aria-live="polite">
-      <div class="pictogram-large" id="respuestaPicto" aria-hidden="true"></div>
-      <h2 id="respuestaMensaje"></h2>
-      <p id="respuestaSugerencia"></p>
+    <section id="screenAnswer" class="hidden centered stack-list" aria-live="polite">
+      <div class="pictogram-large" id="answerPicto" aria-hidden="true"></div>
+      <h2 id="answerMessage"></h2>
+      <p id="answerSugerencia"></p>
       <button type="button" class="btn hidden" id="btnRespirar" data-i18n="respirarDespacio">🫁 Respirar despacio</button>
-      <button type="button" class="btn btn-secondary" id="btnVolverSeleccion" data-i18n="volver">Volver</button>
+      <button type="button" class="btn btn-secondary" id="btnBackSelection" data-i18n="back">Volver</button>
     </section>
 
     <!-- Breathing exercise -->
-    <section id="pantallaRespiracion" class="hidden centered stack-list">
+    <section id="screenRespiracion" class="hidden centered stack-list">
       <div id="circuloRespiracion" aria-hidden="true"></div>
-      <h2 id="textoRespiracion" aria-live="polite" data-i18n="cogeAire">Coge aire…</h2>
+      <h2 id="textRespiracion" aria-live="polite" data-i18n="cogeAire">Coge aire…</h2>
       <p id="ciclosRespiracion"></p>
-      <button type="button" class="btn btn-secondary" id="btnSalirRespiracion" data-i18n="terminar">Terminar</button>
+      <button type="button" class="btn btn-secondary" id="btnExitRespiracion" data-i18n="terminar">Terminar</button>
     </section>
 
     <!-- Mi semana -->
-    <section id="pantallaSemana" class="hidden centered stack-list">
-      <h2 data-i18n="miSemana">Mi semana</h2>
-      <p data-i18n="semanaIntro">Así te has sentido estos días.</p>
-      <div id="listaSemana" class="stack-list"></div>
-      <button type="button" class="btn btn-secondary" id="btnVolverDeSemana" data-i18n="volver">Volver</button>
+    <section id="screenWeek" class="hidden centered stack-list">
+      <h2 data-i18n="myWeek">Mi semana</h2>
+      <p data-i18n="weekIntro">Así te has sentido estos días.</p>
+      <div id="listWeek" class="stack-list"></div>
+      <button type="button" class="btn btn-secondary" id="btnBackDeWeek" data-i18n="back">Volver</button>
     </section>
     </main>
     <footer data-suite-footer data-suite-base="../../"></footer>

@@ -25,27 +25,27 @@
     <!-- Start screen -->
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" id="instruccion" data-i18n="instruccion">Busca las dos cartas iguales. Toca una carta para verla.</p>
+        <p class="instruction-text" id="instruction" data-i18n="instruction">Busca las dos cartas iguales. Toca una carta para verla.</p>
       </div>
       <button type="button" class="btn btn-primary" id="btnPlay">
-        <span data-i18n="btnJugar">¡Jugar!</span>
+        <span data-i18n="btnPlay">¡Jugar!</span>
       </button>
     </section>
 
     <!-- Game screen -->
     <section id="gameScreen" class="hidden stack-list">
-      <p class="counter centered" id="contador" aria-live="polite"></p>
-      <p class="difficulty centered" id="dificultad" aria-live="polite"></p>
-      <div id="tablero" data-i18n-aria="tableroAria" aria-label="Tablero de cartas"></div>
+      <p class="counter centered" id="counter" aria-live="polite"></p>
+      <p class="difficulty centered" id="difficulty" aria-live="polite"></p>
+      <div id="board" data-i18n-aria="tableroAria" aria-label="Tablero de cartas"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
     </section>
 
     <!-- End screen -->
     <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="emoji-large" aria-hidden="true">🎉</div>
-      <h2 data-i18n="finalTitulo">¡Lo has conseguido!</h2>
-      <p id="resumenFinal"></p>
-      <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>
+      <h2 data-i18n="finalTitle">¡Lo has conseguido!</h2>
+      <p id="summaryFinal"></p>
+      <p id="transfer" class="transferencia" data-i18n="transfer"></p>
       <button type="button" class="btn" id="btnRepeat" data-i18n="core.playAgain">Jugar otra vez</button>
     </section>
     </main>

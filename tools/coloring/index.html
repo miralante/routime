@@ -25,9 +25,9 @@
     <!-- Start screen -->
     <section id="startScreen" class="stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" id="instruccion" data-i18n="instruccion">Elige un dibujo. Después, elige un color y toca una zona para pintarla.</p>
+        <p class="instruction-text" id="instruction" data-i18n="instruction">Elige un dibujo. Después, elige un color y toca una zona para pintarla.</p>
       </div>
-      <h2 data-i18n="tituloElegirDibujo">Elige un dibujo</h2>
+      <h2 data-i18n="titleChooseDrawing">Elige un dibujo</h2>
       <div class="cards-grid" id="drawings"></div>
     </section>
 
@@ -39,7 +39,7 @@
         <svg id="canvas" viewBox="0 0 100 100" data-i18n-aria="lienzoAria" aria-label="Dibujo para colorear"></svg>
       </div>
 
-      <div class="stack-colores" id="colors"></div>
+      <div class="stack-colors" id="colors"></div>
 
       <div class="row centered-row actions">
         <button type="button" class="btn" id="btnDone" data-i18n="btnTerminado">✔ He terminado</button>
@@ -51,10 +51,10 @@
     <!-- End screen -->
     <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
       <div class="emoji-large" aria-hidden="true">🎉</div>
-      <h2 data-i18n="finalTitulo">¡Qué bonito!</h2>
+      <h2 data-i18n="finalTitle">¡Qué bonito!</h2>
       <p id="summary"></p>
-      <p id="transferencia" class="transferencia" data-i18n="transferencia"></p>
-      <button type="button" class="btn" id="btnAnotherDrawing" data-i18n="otroDibujo">Pintar otro dibujo</button>
+      <p id="transfer" class="transferencia" data-i18n="transfer"></p>
+      <button type="button" class="btn" id="btnAnotherDrawing" data-i18n="otherDrawing">Pintar otro dibujo</button>
     </section>
     </main>
     <footer data-suite-footer data-suite-base="../../"></footer>

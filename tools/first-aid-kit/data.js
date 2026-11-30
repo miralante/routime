@@ -19,13 +19,13 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRonda: 8,
+    porRound: 8,
     niveles: [
       {
         id: 1,
         name: 'Nivel 1',
-        descripcion: 'Cuidarme en casa',
-        estrellas: 1,
+        description: 'Cuidarme en casa',
+        stars: 1,
         items: [
           { text: 'Te has hecho un arañazo pequeño en la rodilla y no sangra mucho.', options: ['Lavar la herida con agua y poner una tirita', 'Tocarla con las manos sucias', 'No hacer nada'], correct: 0 },
           { text: 'Te has dado un golpe leve y te duele un poco el brazo.', options: ['Ponerte un poco de frío en la zona un rato', 'Frotarte muy fuerte para "que se pase"', 'No decir nada aunque duela'], correct: 0 },
@@ -44,8 +44,8 @@ const DATA = {
       {
         id: 2,
         name: 'Nivel 2',
-        descripcion: 'Cuándo pedir ayuda',
-        estrellas: 2,
+        description: 'Cuándo pedir ayuda',
+        stars: 2,
         items: [
           { text: 'Te has cortado con un cuchillo y la sangre no para de salir.', options: ['Decírselo enseguida a una persona de confianza', 'Ponerte un trapo y no decir nada', 'Intentar coserlo tú mismo'], correct: 0 },
           { text: 'Te has caído fuerte y te duele mucho el brazo; no puedes moverlo.', options: ['Decírselo a una persona de confianza y no mover el brazo', 'Intentar moverlo muy fuerte para "que se quite"', 'Tomar una medicina tú solo'], correct: 0 },
@@ -64,13 +64,13 @@ const DATA = {
     ]
   },
   en: {
-    porRonda: 8,
+    porRound: 8,
     niveles: [
       {
         id: 1,
         name: 'Level 1',
-        descripcion: 'Looking after myself at home',
-        estrellas: 1,
+        description: 'Looking after myself at home',
+        stars: 1,
         items: [
           { text: 'You have a small scratch on your knee and it does not bleed much.', options: ['Wash the wound with water and put on a plaster', 'Touch it with dirty hands', 'Do nothing'], correct: 0 },
           { text: 'You have had a small bump and your arm hurts a little.', options: ['Put something cold on the spot for a while', 'Rub it very hard to "make it go away"', 'Say nothing even though it hurts'], correct: 0 },
@@ -89,8 +89,8 @@ const DATA = {
       {
         id: 2,
         name: 'Level 2',
-        descripcion: 'When to ask for help',
-        estrellas: 2,
+        description: 'When to ask for help',
+        stars: 2,
         items: [
           { text: 'You have cut yourself with a knife and the bleeding will not stop.', options: ['Tell a trusted person straight away', 'Put a cloth on it and say nothing', 'Try to stitch it yourself'], correct: 0 },
           { text: 'You have fallen badly, your arm hurts a lot and you cannot move it.', options: ['Tell a trusted person and do not move the arm', 'Try to move it very hard to "loosen it up"', 'Take a medicine by yourself'], correct: 0 },

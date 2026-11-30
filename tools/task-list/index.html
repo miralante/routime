@@ -24,10 +24,10 @@
 
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction-text" data-i18n="instruccion">Pon las tareas del día en su orden lógico: primero lo que va antes.</p>
+        <p class="instruction-text" data-i18n="instruction">Pon las tareas del día en su orden lógico: primero lo que va antes.</p>
       </div>
       <button type="button" class="btn btn-primary" id="btnPlay">
-        <span data-i18n="btnJugar">Jugar!</span>
+        <span data-i18n="btnPlay">Jugar!</span>
       </button>
     </section>
 
@@ -35,21 +35,21 @@
 
       <div class="create-screen hidden" id="createScreen">
         <!-- Step 1: the name of the list, and the lists already saved -->
-        <div id="panelNombre">
+        <div id="panelName">
           <h3>Crear tu lista</h3>
-          <input type="text" id="inputNombreListaCrear" placeholder-text="Nombre de la lista" />
-          <button type="button" class="btn" id="btnEmpezarCrear">Empezar</button>
+          <input type="text" id="inputNameListCrear" placeholder-text="Nombre de la lista" />
+          <button type="button" class="btn" id="btnStartCrear">Empezar</button>
           <div id="savedLists" class="saved-lists"></div>
         </div>
         <!-- Step 2: the items of the list -->
         <div id="panelEditor" class="hidden">
           <input type="text" id="inputNuevoItemCrear" placeholder-text="Nuevo item" />
-          <button type="button" class="btn btn-secondary" id="btnAnadirItemCrear">Anadir</button>
-          <div id="itemsListaCrear" class="items-create"></div>
-          <p id="progresoListaCrear"></p>
-          <button type="button" class="btn" id="btnGuardarListaCrear">Guardar</button>
-          <button type="button" class="btn btn-secondary" id="btnVaciarListaCrear">Vaciar</button>
-          <button type="button" class="btn btn-secondary" id="btnMisListas">Mis listas</button>
+          <button type="button" class="btn btn-secondary" id="btnAddItemCrear">Anadir</button>
+          <div id="itemsListCrear" class="items-create"></div>
+          <p id="progressListCrear"></p>
+          <button type="button" class="btn" id="btnSaveListCrear">Guardar</button>
+          <button type="button" class="btn btn-secondary" id="btnClearListCrear">Vaciar</button>
+          <button type="button" class="btn btn-secondary" id="btnMisLists">Mis listas</button>
         </div>
       </div>
       <div class="progress-bar" data-suite-progress>
@@ -58,12 +58,12 @@
         <span class="difficulty" id="level"></span>
       </div>
       <div class="card centered stack">
-        <h3 id="listaTitulo" class="list-title"></h3>
-        <div id="secuencia" class="sequence-row"></div>
+        <h3 id="listTitle" class="list-title"></h3>
+        <div id="sequence" class="sequence-row"></div>
         <div id="disponibles" class="available-row"></div>
         <div class="create-controls">
-          <button type="button" class="btn btn-secondary" id="btnSubirItemCrear">Subir</button>
-          <button type="button" class="btn btn-secondary" id="btnBajarItemCrear">Bajar</button>
+          <button type="button" class="btn btn-secondary" id="btnUpItemCrear">Subir</button>
+          <button type="button" class="btn btn-secondary" id="btnDownItemCrear">Bajar</button>
         </div>
         <p id="feedbackCrear" class="feedback"></p>
       </div>

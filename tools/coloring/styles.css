@@ -63,7 +63,7 @@
 
 .zone:hover { opacity: 0.85; }
 
-.stack-colores {
+.stack-colors {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
