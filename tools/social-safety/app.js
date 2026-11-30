@@ -82,7 +82,7 @@
     solved = false;
     attempts = 0;
     $('#caseGroup').textContent = entry.level.name + ' · ' + entry.level.groups[item.group];
-    $('#caseIcon').textContent = item.picto;
+    $('#caseIcon').textContent = item.pictogram;
     $('#caseText').textContent = item.situation;
     $('#feedback').textContent = '';
     $('#feedback').className = 'feedback';

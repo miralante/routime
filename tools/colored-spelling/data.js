@@ -28,36 +28,36 @@ var DATA = {
       id: 'level1',
       name: 'Nivel 1 · Mayúsculas y palabra',
       sentences: [
-        { picto: '🧒', correct: 'EL NINO JUEGA EN EL PARQUE' },
-        { picto: '🐶', correct: 'MI PERRO SE LLAMA LUNA' },
-        { picto: '☀️', correct: 'HOY ES UN DIA MUY BONITO' },
-        { picto: '🏠', correct: 'MI CASA ES GRANDE Y BLANCA' },
-        { picto: '🐱', correct: 'EL GATO BEBE AGUA FRESCA' },
-        { picto: '🍎', correct: 'YO COMO UNA MANZANA ROJA' }
+        { pictogram: '🧒', correct: 'EL NINO JUEGA EN EL PARQUE' },
+        { pictogram: '🐶', correct: 'MI PERRO SE LLAMA LUNA' },
+        { pictogram: '☀️', correct: 'HOY ES UN DIA MUY BONITO' },
+        { pictogram: '🏠', correct: 'MI CASA ES GRANDE Y BLANCA' },
+        { pictogram: '🐱', correct: 'EL GATO BEBE AGUA FRESCA' },
+        { pictogram: '🍎', correct: 'YO COMO UNA MANZANA ROJA' }
       ]
     },
     {
       id: 'level2',
       name: 'Nivel 2 · Letras que se confunden',
       sentences: [
-        { picto: '🌳', correct: 'EL ARBOL TIENE MUCHAS HOJAS' },
-        { picto: '☕', correct: 'BEBE UNA TAZA DE CAFE CALIENTE' },
-        { picto: '🚌', correct: 'EL AUTOBUS LLEGA A LAS OCHO' },
-        { picto: '🦒', correct: 'LA JIRAFA ES MUY ALTA' },
-        { picto: '🐘', correct: 'EL ELEFANTE GRIS CAMINA DESPACIO' },
-        { picto: '🌙', correct: 'POR LA NOCHE CIELO ES OSCURO' }
+        { pictogram: '🌳', correct: 'EL ARBOL TIENE MUCHAS HOJAS' },
+        { pictogram: '☕', correct: 'BEBE UNA TAZA DE CAFE CALIENTE' },
+        { pictogram: '🚌', correct: 'EL AUTOBUS LLEGA A LAS OCHO' },
+        { pictogram: '🦒', correct: 'LA JIRAFA ES MUY ALTA' },
+        { pictogram: '🐘', correct: 'EL ELEFANTE GRIS CAMINA DESPACIO' },
+        { pictogram: '🌙', correct: 'POR LA NOCHE CIELO ES OSCURO' }
       ]
     },
     {
       id: 'level3',
       name: 'Nivel 3 · H muda y reglas',
       sentences: [
-        { picto: '🥚', correct: 'EL HUEVO ESTA EN LA NEVERA' },
-        { picto: '🏨', correct: 'EL HOTEL ESTA CERCA DEL MAR' },
-        { picto: '⏰', correct: 'YA ES HORA DE LEVANTARSE' },
-        { picto: '🗼', correct: 'LA TORRE ES MUY ALTA Y ANCHA' },
-        { picto: '🍞', correct: 'EL PAN ESTA RICO Y TIENE QUESO' },
-        { picto: '📚', correct: 'EL LIBRO HABLA DE UNA HADA PEQUENA' }
+        { pictogram: '🥚', correct: 'EL HUEVO ESTA EN LA NEVERA' },
+        { pictogram: '🏨', correct: 'EL HOTEL ESTA CERCA DEL MAR' },
+        { pictogram: '⏰', correct: 'YA ES HORA DE LEVANTARSE' },
+        { pictogram: '🗼', correct: 'LA TORRE ES MUY ALTA Y ANCHA' },
+        { pictogram: '🍞', correct: 'EL PAN ESTA RICO Y TIENE QUESO' },
+        { pictogram: '📚', correct: 'EL LIBRO HABLA DE UNA HADA PEQUENA' }
       ]
     }
   ],
@@ -66,36 +66,36 @@ var DATA = {
       id: 'level1',
       name: 'Level 1 · Capital letters and words',
       sentences: [
-        { picto: '🧒', correct: 'THE KID PLAYS IN THE PARK' },
-        { picto: '🐶', correct: 'MY DOG IS CALLED LUNA' },
-        { picto: '☀️', correct: 'TODAY IS A VERY NICE DAY' },
-        { picto: '🏠', correct: 'MY HOUSE IS BIG AND WHITE' },
-        { picto: '🐱', correct: 'THE CAT DRINKS FRESH WATER' },
-        { picto: '🍎', correct: 'I EAT A RED APPLE' }
+        { pictogram: '🧒', correct: 'THE KID PLAYS IN THE PARK' },
+        { pictogram: '🐶', correct: 'MY DOG IS CALLED LUNA' },
+        { pictogram: '☀️', correct: 'TODAY IS A VERY NICE DAY' },
+        { pictogram: '🏠', correct: 'MY HOUSE IS BIG AND WHITE' },
+        { pictogram: '🐱', correct: 'THE CAT DRINKS FRESH WATER' },
+        { pictogram: '🍎', correct: 'I EAT A RED APPLE' }
       ]
     },
     {
       id: 'level2',
       name: 'Level 2 · Tricky letter pairs',
       sentences: [
-        { picto: '🪁', correct: 'I FLY A KITE IN THE SKY' },
-        { picto: '📞', correct: 'I CALL MY GRANDMA ON THE PHONE' },
-        { picto: '🐘', correct: 'THE ELEPHANT EATS GREEN LEAVES' },
-        { picto: '🏙️', correct: 'THE CITY IS FULL OF BRIGHT LIGHTS' },
-        { picto: '🐍', correct: 'THE LONG SNAKE SLEEPS ALL DAY' },
-        { picto: '🕯️', correct: 'WE LIGHT ONE CANDLE AT NIGHT' }
+        { pictogram: '🪁', correct: 'I FLY A KITE IN THE SKY' },
+        { pictogram: '📞', correct: 'I CALL MY GRANDMA ON THE PHONE' },
+        { pictogram: '🐘', correct: 'THE ELEPHANT EATS GREEN LEAVES' },
+        { pictogram: '🏙️', correct: 'THE CITY IS FULL OF BRIGHT LIGHTS' },
+        { pictogram: '🐍', correct: 'THE LONG SNAKE SLEEPS ALL DAY' },
+        { pictogram: '🕯️', correct: 'WE LIGHT ONE CANDLE AT NIGHT' }
       ]
     },
     {
       id: 'level3',
       name: 'Level 3 · Silent letters and doubles',
       sentences: [
-        { picto: '🔪', correct: 'I USE A KNIFE TO CUT THE BREAD' },
-        { picto: '⏰', correct: 'ONE HOUR HAS SIXTY MINUTES' },
-        { picto: '🐰', correct: 'THE WHITE RABBIT RUNS IN THE GARDEN' },
-        { picto: '🪜', correct: 'I CLIMB THE LONG LADDER SLOWLY' },
-        { picto: '🐝', correct: 'THE LITTLE BEE MAKES SWEET HONEY' },
-        { picto: '☀️', correct: 'SUMMER IS WARM AND THE DAYS ARE LONG' }
+        { pictogram: '🔪', correct: 'I USE A KNIFE TO CUT THE BREAD' },
+        { pictogram: '⏰', correct: 'ONE HOUR HAS SIXTY MINUTES' },
+        { pictogram: '🐰', correct: 'THE WHITE RABBIT RUNS IN THE GARDEN' },
+        { pictogram: '🪜', correct: 'I CLIMB THE LONG LADDER SLOWLY' },
+        { pictogram: '🐝', correct: 'THE LITTLE BEE MAKES SWEET HONEY' },
+        { pictogram: '☀️', correct: 'SUMMER IS WARM AND THE DAYS ARE LONG' }
       ]
     }
   ]

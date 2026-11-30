@@ -24,22 +24,22 @@ const DATA = {
   es: {
     porRound: 3,
     referencias: [
-      { picto: '🌳', el: 'el árbol', del: 'del árbol' },
-      { picto: '🏠', el: 'la casa', del: 'de la casa' },
-      { picto: '⛰️', el: 'la montaña', del: 'de la montaña' },
-      { picto: '🏰', el: 'el castillo', del: 'del castillo' },
-      { picto: '🌻', el: 'el girasol', del: 'del girasol' },
-      { picto: '⛺', el: 'la tienda', del: 'de la tienda' }
+      { pictogram: '🌳', el: 'el árbol', del: 'del árbol' },
+      { pictogram: '🏠', el: 'la casa', del: 'de la casa' },
+      { pictogram: '⛰️', el: 'la montaña', del: 'de la montaña' },
+      { pictogram: '🏰', el: 'el castillo', del: 'del castillo' },
+      { pictogram: '🌻', el: 'el girasol', del: 'del girasol' },
+      { pictogram: '⛺', el: 'la tienda', del: 'de la tienda' }
     ],
     personajes: [
-      { picto: '🐕', el: 'el perro' },
-      { picto: '🐈', el: 'el gato' },
-      { picto: '👧', el: 'la niña' },
-      { picto: '👦', el: 'el niño' },
-      { picto: '🐰', el: 'el conejo' },
-      { picto: '🦆', el: 'el pato' },
-      { picto: '⭐', el: 'la estrella' },
-      { picto: '⚽', el: 'la pelota' }
+      { pictogram: '🐕', el: 'el perro' },
+      { pictogram: '🐈', el: 'el gato' },
+      { pictogram: '👧', el: 'la niña' },
+      { pictogram: '👦', el: 'el niño' },
+      { pictogram: '🐰', el: 'el conejo' },
+      { pictogram: '🦆', el: 'el pato' },
+      { pictogram: '⭐', el: 'la estrella' },
+      { pictogram: '⚽', el: 'la pelota' }
     ],
     levels: [
       { id: 1, name: 'Nivel 1', description: '2 personajes', ordenes: 2 },
@@ -50,22 +50,22 @@ const DATA = {
   en: {
     porRound: 3,
     referencias: [
-      { picto: '🌳', el: 'the tree', del: 'the tree' },
-      { picto: '🏠', el: 'the house', del: 'the house' },
-      { picto: '⛰️', el: 'the mountain', del: 'the mountain' },
-      { picto: '🏰', el: 'the castle', del: 'the castle' },
-      { picto: '🌻', el: 'the sunflower', del: 'the sunflower' },
-      { picto: '⛺', el: 'the tent', del: 'the tent' }
+      { pictogram: '🌳', el: 'the tree', del: 'the tree' },
+      { pictogram: '🏠', el: 'the house', del: 'the house' },
+      { pictogram: '⛰️', el: 'the mountain', del: 'the mountain' },
+      { pictogram: '🏰', el: 'the castle', del: 'the castle' },
+      { pictogram: '🌻', el: 'the sunflower', del: 'the sunflower' },
+      { pictogram: '⛺', el: 'the tent', del: 'the tent' }
     ],
     personajes: [
-      { picto: '🐕', el: 'the dog' },
-      { picto: '🐈', el: 'the cat' },
-      { picto: '👧', el: 'the girl' },
-      { picto: '👦', el: 'the boy' },
-      { picto: '🐰', el: 'the rabbit' },
-      { picto: '🦆', el: 'the duck' },
-      { picto: '⭐', el: 'the star' },
-      { picto: '⚽', el: 'the ball' }
+      { pictogram: '🐕', el: 'the dog' },
+      { pictogram: '🐈', el: 'the cat' },
+      { pictogram: '👧', el: 'the girl' },
+      { pictogram: '👦', el: 'the boy' },
+      { pictogram: '🐰', el: 'the rabbit' },
+      { pictogram: '🦆', el: 'the duck' },
+      { pictogram: '⭐', el: 'the star' },
+      { pictogram: '⚽', el: 'the ball' }
     ],
     levels: [
       { id: 1, name: 'Level 1', description: '2 characters', ordenes: 2 },

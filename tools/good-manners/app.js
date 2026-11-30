@@ -121,14 +121,14 @@
     headingContext.textContent = App.i18n.t(state.currentSituation.context);
     ctx.appendChild(headingContext);
 
-    var message = document.createElement('div');
-    message.className = 'message-dialogs';
+    var messageValue = document.createElement('div');
+    messageValue.className = 'message-dialogs';
     var messageText = document.createElement('p');
-    messageText.setAttribute('data-i18n', state.currentSituation.mensaje);
-    messageText.textContent = App.i18n.t(state.currentSituation.mensaje);
-    message.appendChild(messageText);
+    messageText.setAttribute('data-i18n', state.currentSituation.message);
+    messageText.textContent = App.i18n.t(state.currentSituation.message);
+    messageValue.appendChild(messageText);
 
-    ctx.appendChild(message);
+    ctx.appendChild(messageValue);
     app.appendChild(ctx);
 
     // Question

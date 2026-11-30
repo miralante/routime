@@ -30,7 +30,7 @@
   var ultimoRemitente = null;     /* who sent the last bubble (group chats show names) */
   var NOMBRES_GRUPO = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
   /* A group has several people writing; a chat with one person does not. */
-  function esGroup(contacto) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contacto); }
+  function esGroup(contact) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contact); }
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -48,25 +48,25 @@
     var cont = $('#listChats');
     cont.innerHTML = '';
     /* "My rules" is the first card, in place of a button below the list */
-    var rules = document.createElement('button');
-    rules.type = 'button';
-    rules.className = 'chat-card';
-    rules.innerHTML =
+    var rulesValue = document.createElement('button');
+    rulesValue.type = 'button';
+    rulesValue.className = 'chat-card';
+    rulesValue.innerHTML =
       '<span class="pictogram" aria-hidden="true">📜</span>' +
       '<span class="name">' + App.i18n.t('rulesTitle') + '</span>' +
       '<span class="done"></span>';
-    rules.addEventListener('click', function () {
+    rulesValue.addEventListener('click', function () {
       paintRules();
       showScreen('screenRules');
     });
-    cont.appendChild(rules);
+    cont.appendChild(rulesValue);
     DATOS.escenarios.forEach(function (esc) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chat-card';
       var done = progress.completed[esc.id] ? '⭐' : '';
       b.innerHTML =
-        '<span class="pictogram" aria-hidden="true">' + esc.picto + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + esc.pictogram + '</span>' +
         '<span class="name">' + esc.title + '</span>' +
         '<span class="done">' + done + '</span>';
       b.addEventListener('click', function () { abrirChat(esc); });
@@ -85,11 +85,11 @@
   function paintRules() {
     var cont = $('#listRules');
     cont.innerHTML = '';
-    DATOS.normas.forEach(function (n) {
+    DATOS.rules.forEach(function (n) {
       var row = document.createElement('div');
       row.className = 'rule';
       var text = document.createElement('p');
-      text.textContent = n.picto + ' ' + n.text;
+      text.textContent = n.pictogram + ' ' + n.text;
       row.appendChild(text);
       cont.appendChild(row);
     });
@@ -168,7 +168,7 @@
 
   /* In a group, each message comes from the next member; never the same one twice in a row. */
   function nextRemitente() {
-    if (!scenario.group) return scenario.contacto;
+    if (!scenario.group) return scenario.contact;
     var n = scenario.names.length;
     var name = scenario.names[scenario.emisor % n];
     scenario.emisor += 1;
@@ -235,14 +235,14 @@
        (cases); ONE is played at random so the script can't be
        memorized. The star (progress.completed) is still per group. */
     var v = esc.variantes[Math.floor(Math.random() * esc.variantes.length)];
-    scenario = { id: esc.id, contacto: v.contacto, relacion: v.relacion, steps: v.steps, regla: v.regla };
+    scenario = { id: esc.id, contact: v.contact, relacion: v.relacion, steps: v.steps, regla: v.regla };
     idx = 0;
     despuesDeAnswer = false;
-    scenario.group = esGroup(v.contacto);
+    scenario.group = esGroup(v.contact);
     scenario.names = App.utils.shuffle(NOMBRES_GRUPO).slice(0, 3);
     scenario.emisor = 0;
     ultimoRemitente = null;
-    $('#chatAlias').textContent = v.contacto;
+    $('#chatAlias').textContent = v.contact;
     $('#chatBadge').textContent = v.relacion;
     $('#chatMessages').innerHTML = '';
     $('#reglaFinal').classList.add('hidden');

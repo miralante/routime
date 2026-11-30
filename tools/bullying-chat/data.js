@@ -40,10 +40,10 @@ const DATA = {
       {
         id: 'insultos',
         title: 'Me insultan en el chat',
-        picto: '😞',
+        pictogram: '😞',
         variantes: [
           {
-            contacto: 'Grupo 5ºB',
+            contact: 'Grupo 5ºB',
             relacion: 'Grupo de tu clase',
             steps: [
               { type: 'msg', text: 'Alguien del grupo escribe: "Eres tonto 🙄, no sabes hacer nada bien."' },
@@ -71,7 +71,7 @@ notice: 'Borrarlo no hace que pare. Es mejor guardarlo y contarlo, para que una 
             regla: 'Si alguien te insulta muchas veces en un chat, no es una broma: es acoso. Cuéntaselo siempre a una persona de confianza. Nunca es tu culpa.'
           },
           {
-            contacto: 'Compañeros del taller',
+            contact: 'Compañeros del taller',
             relacion: 'Compañeros de tu taller',
             steps: [
               { type: 'msg', text: 'En el grupo del taller alguien escribe: "Ya llegó el lento 🐢. ¿Hoy también vas a tardar mil horas?"' },
@@ -98,7 +98,7 @@ notice: 'Dejar de mirar el grupo te aísla del trabajo, y la burla sigue. Contar
             regla: 'Un mote que te hace daño y se repite es acoso, aunque digan que es broma. Pide que paren y cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Chat de clase',
+            contact: 'Chat de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'Escribes un mensaje en el grupo y alguien contesta: "Jajaja mirad cómo escribe 😂, no sabe ni hacer una frase."' },
@@ -126,7 +126,7 @@ notice: 'No tienes que pedir perdón por aprender a tu ritmo. Quien se burla es 
             regla: 'Reírse de cómo habla o escribe una persona es acoso. Cada persona aprende a su ritmo, y eso está bien. Cuéntalo.'
           },
           {
-            contacto: 'Iker_Clase',
+            contact: 'Iker_Clase',
             relacion: 'Un compañero de tu clase',
             steps: [
               { type: 'msg', text: 'Cada vez que jugáis online te escribe: "Eres malísimo. Vete del juego, nadie te quiere aquí."' },
@@ -158,10 +158,10 @@ notice: 'Si obedeces a una amenaza, vendrán más. Contarlo es lo que las corta.
       {
         id: 'exclusion',
         title: 'Me echan del grupo',
-        picto: '🚫',
+        pictogram: '🚫',
         variantes: [
           {
-            contacto: 'Amigos del cole',
+            contact: 'Amigos del cole',
             relacion: 'Amigos de tu clase',
             steps: [
               { type: 'msg', text: 'Ves un mensaje: "Hemos hecho un grupo nuevo sin ti, no le digáis nada."' },
@@ -188,7 +188,7 @@ notice: 'No tienes que rogar para que te traten bien. Cuéntaselo a alguien de c
             regla: 'Que te excluyan a propósito de un grupo también es una forma de acoso. Cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Grupo Cumple',
+            contact: 'Grupo Cumple',
             relacion: 'Amigas de tu clase',
             steps: [
               { type: 'msg', text: 'En el grupo hablan de un cumpleaños: "Vamos todas el sábado a la fiesta de Sara 🎂. Bueno, todas menos una… ya sabéis quién 😏"' },
@@ -215,7 +215,7 @@ notice: 'Responder con desprecio alarga la pelea. Contarlo a una persona de conf
             regla: 'Dejar fuera a alguien a propósito y reírse encima es acoso. No supliques: cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Compañeros del taller',
+            contact: 'Compañeros del taller',
             relacion: 'Compañeros de tu taller',
             steps: [
               { type: 'context', text: 'Descubres que hay un grupo del taller donde avisan de los descansos y los planes… y nunca te han metido.' },
@@ -242,7 +242,7 @@ notice: 'No has hecho nada malo al preguntar. Quien excluye es quien actúa mal.
             regla: 'Dejarte fuera de los grupos donde se avisan las cosas del trabajo o la clase también es exclusión. Cuéntalo.'
           },
           {
-            contacto: 'Equipo del juego',
+            contact: 'Equipo del juego',
             relacion: 'Compañeros que conoces del cole',
             steps: [
               { type: 'msg', text: 'Cada vez que entras a jugar, te expulsan de la partida: "Uy, se ha vuelto a caer. 😂"' },
@@ -274,10 +274,10 @@ notice: 'Aguantar en silencio no hace que pare. Mereces jugar como todos los dem
       {
         id: 'rumores',
         title: 'Están contando mentiras de mí',
-        picto: '🗯️',
+        pictogram: '🗯️',
         variantes: [
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'Una compañera escribe: "He oído que hizo algo horrible 😱. ¿Os lo cuento?"' },
@@ -305,7 +305,7 @@ notice: 'Evitar ir a clase no resuelve el problema. Una persona de confianza pue
             regla: 'Los rumores falsos también hacen daño. No es tu culpa que los cuenten. Cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'Alguien escribe en el grupo: "Chicos, ¿sabéis quién está colado por alguien de clase? 👀 ¡Lo digo yo para que se rían todos! 😂"' },
@@ -332,7 +332,7 @@ notice: 'Salir sin contarlo te deja fuera de tu grupo y el problema sigue. Conta
             regla: 'Tus sentimientos son privados. Airearlos en un grupo para reírse es acoso. Cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Antiguo amigo',
+            contact: 'Antiguo amigo',
             relacion: 'Un amigo de tu clase',
             steps: [
               { type: 'context', text: 'Le contaste un secreto a un amigo. Hoy ves que lo ha contado en el grupo grande, con risas.' },
@@ -359,7 +359,7 @@ notice: 'Proteger a quien te ha hecho daño no te protege a ti. Cuéntaselo a un
             regla: 'Contar el secreto de otra persona para reírse es una traición, no una broma. Si te lo hacen, cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Grupo 6ºA',
+            contact: 'Grupo 6ºA',
             relacion: 'Compañeros de otra clase',
             steps: [
               { type: 'msg', text: 'En un grupo escriben: "Fue él quien rompió la ventana del gimnasio 🪟. Mañana se lo decimos al profe."' },
@@ -392,10 +392,10 @@ notice: 'Aceptar una culpa que no es tuya no te dará paz: pedirán más. La ver
       {
         id: 'foto',
         title: 'Se ríen de una foto mía',
-        picto: '📸',
+        pictogram: '📸',
         variantes: [
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'Alguien comparte una foto tuya en la que sales mal, y escribe: "Mirad qué cara 😂😂"' },
@@ -423,7 +423,7 @@ notice: 'No tienes que desaparecer tú. Una persona de confianza puede ayudar a 
             regla: 'Compartir una foto tuya para reírse de ti no está bien, aunque digan que es broma. Cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Grupo del comedor',
+            contact: 'Grupo del comedor',
             relacion: 'Compañeros de tu cole',
             steps: [
               { type: 'context', text: 'Alguien te hizo una foto en el comedor sin que te dieras cuenta, comiendo con la boca llena.' },
@@ -451,7 +451,7 @@ notice: 'Pedirlo tú solo a cada uno es agotador y no suele funcionar. Una perso
             regla: 'Nadie puede hacerte fotos sin permiso ni compartirlas para reírse de ti. Guarda las pruebas y cuéntalo.'
           },
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'context', text: 'Han hecho un sticker con tu cara y lo usan en el grupo para burlarse cada día.' },
@@ -478,7 +478,7 @@ notice: 'No es falta de humor: es que se ríen DE ti, no CONTIGO. Esa diferencia
             regla: 'Si una "broma" con tu imagen no te hace gracia a ti, no es una broma: es burla. Cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Compañero de clase',
+            contact: 'Compañero de clase',
             relacion: 'Un compañero de tu clase',
             steps: [
               { type: 'msg', text: 'Te manda una foto vergonzosa de otra compañera: "Pásala al grupo grande, ¡es buenísima! 😂"' },
@@ -505,7 +505,7 @@ notice: 'Ceder a la insistencia hace daño a otra persona. Decir que no ya es ay
             regla: 'No reenvíes fotos que se burlan de alguien: reenviar también es acosar. Avisa a la persona y cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Grupo del cole',
+            contact: 'Grupo del cole',
             relacion: 'Compañeros de tu cole',
             steps: [
               { type: 'msg', text: '"Mándanos una foto tuya con caras raras 📸, es para un meme del grupo. Todos lo han hecho."' },
@@ -537,10 +537,10 @@ notice: 'Esa "una tonta" puede reaparecer dentro de años. Las fotos enviadas no
       {
         id: 'amenaza',
         title: 'Me amenazan en un chat',
-        picto: '😨',
+        pictogram: '😨',
         variantes: [
           {
-            contacto: 'Compañero de clase',
+            contact: 'Compañero de clase',
             relacion: 'Un compañero de tu clase',
             steps: [
               { type: 'msg', text: '"Mañana en el patio vas a ver lo que te espera 😠."' },
@@ -567,7 +567,7 @@ notice: 'Cuando alguien te pide guardar en secreto algo que te asusta, siempre h
             regla: 'Si alguien te amenaza, cuéntaselo enseguida a una persona de confianza, aunque te pidan que no lo hagas. Si no tienes a quién contárselo, también puedes denunciarlo en tu centro o en la policía.'
           },
           {
-            contacto: 'Compañero de clase',
+            contact: 'Compañero de clase',
             relacion: 'Un compañero de tu clase',
             steps: [
               { type: 'msg', text: '"Pásame los deberes hechos todos los días. Si no, ya sabes lo que te pasará."' },
@@ -594,7 +594,7 @@ notice: 'Si los borras, será tu palabra contra la suya. Guárdalos y cuéntalo.
             regla: 'Obligarte con amenazas a hacer los deberes de otro es abuso. No cedas: guarda los mensajes y cuéntalo hoy. Si no tienes a quién contárselo, también puedes denunciarlo en tu centro.'
           },
           {
-            contacto: 'Chico de otra clase',
+            contact: 'Chico de otra clase',
             relacion: 'Un chico de otra clase',
             steps: [
               { type: 'msg', text: '"Mañana me traes tu dinero del recreo. Si no, te espero a la salida."' },
@@ -621,7 +621,7 @@ notice: 'El silencio te deja solo con el miedo. Contarlo pone a las personas de 
             regla: 'Si alguien te pide dinero con amenazas, no pagues: cuéntaselo hoy mismo a un profesor y a una persona de confianza.'
           },
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'Viste cómo unos compañeros se metían con otro. Ahora te escriben: "Como cuentes lo que viste, serás el siguiente."' },
@@ -653,10 +653,10 @@ notice: 'No tienes que tragar con nada. Hay personas cuyo trabajo es exactamente
       {
         id: 'testigo',
         title: 'Me piden que moleste a otro',
-        picto: '👀',
+        pictogram: '👀',
         variantes: [
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'Un compañero escribe en el grupo: "Vamos a meternos todos con él 😈. Escribidle algo feo."' },
@@ -683,7 +683,7 @@ notice: 'Seguir la corriente hace daño a otra persona. Puedes no participar y c
             regla: 'Si ves que están acosando a alguien, no participes. Contárselo a una persona de confianza ayuda a proteger a esa persona.'
           },
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'En el grupo se están riendo de una compañera con mensajes crueles. Te escriben: "Tú también, pon un emoji de risa por lo menos."' },
@@ -710,7 +710,7 @@ notice: 'Puede que no se le pase sola. Un mensaje tuyo y avisar a una persona de
             regla: 'Un emoji de risa en una burla también es participar. Apoya en privado a quien lo sufre y cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Tu mejor amigo',
+            contact: 'Tu mejor amigo',
             relacion: 'Tu mejor amigo',
             steps: [
               { type: 'msg', text: 'Tu mejor amigo te escribe: "Unos de clase se meten conmigo todos los días. No se lo digas a nadie, me da vergüenza."' },
@@ -737,7 +737,7 @@ notice: 'Dejarlo estar significa que siga sufriendo cada día. Contarlo es la sa
             regla: 'Si un amigo te cuenta que le acosan y te pide secreto, ayudarle es acompañarle a contarlo. Ese secreto no se guarda.'
           },
           {
-            contacto: 'Grupo de clase',
+            contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
             steps: [
               { type: 'msg', text: 'Llega una encuesta al grupo: "Vota: ¿quién es el más feo de la clase? 😂"' },
@@ -767,14 +767,14 @@ notice: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo
       }
     ],
 
-    normas: [
-      { picto: '😞', text: 'Si te insultan muchas veces en un chat, no es una broma: es acoso. Cuéntaselo a una persona de confianza.' },
-      { picto: '🚫', text: 'Que te excluyan a propósito de un grupo también es acoso. Cuéntaselo a una persona de confianza.' },
-      { picto: '🗯️', text: 'Los rumores falsos hacen daño. No es tu culpa. Cuéntaselo a una persona de confianza.' },
-      { picto: '📸', text: 'Compartir una foto tuya para reírse no está bien, aunque digan que es broma. Y reenviar burlas también es acosar.' },
-      { picto: '😨', text: 'Si alguien te amenaza, cuéntaselo enseguida a una persona de confianza, aunque te pidan que no lo hagas.' },
-      { picto: '👀', text: 'Si ves que acosan a alguien, no participes. Contarlo ayuda a proteger a esa persona.' },
-      { picto: '🛡️', text: 'Si un chat te hace sentir mal: para, guarda los mensajes y cuéntaselo a una persona de confianza. Pedir ayuda siempre está bien.' }
+    rules: [
+      { pictogram: '😞', text: 'Si te insultan muchas veces en un chat, no es una broma: es acoso. Cuéntaselo a una persona de confianza.' },
+      { pictogram: '🚫', text: 'Que te excluyan a propósito de un grupo también es acoso. Cuéntaselo a una persona de confianza.' },
+      { pictogram: '🗯️', text: 'Los rumores falsos hacen daño. No es tu culpa. Cuéntaselo a una persona de confianza.' },
+      { pictogram: '📸', text: 'Compartir una foto tuya para reírse no está bien, aunque digan que es broma. Y reenviar burlas también es acosar.' },
+      { pictogram: '😨', text: 'Si alguien te amenaza, cuéntaselo enseguida a una persona de confianza, aunque te pidan que no lo hagas.' },
+      { pictogram: '👀', text: 'Si ves que acosan a alguien, no participes. Contarlo ayuda a proteger a esa persona.' },
+      { pictogram: '🛡️', text: 'Si un chat te hace sentir mal: para, guarda los mensajes y cuéntaselo a una persona de confianza. Pedir ayuda siempre está bien.' }
     ]
   },
 
@@ -783,10 +783,10 @@ notice: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo
       {
         id: 'insultos',
         title: "I'm being insulted in the chat",
-        picto: '😞',
+        pictogram: '😞',
         variantes: [
           {
-            contacto: 'Class Group 5B',
+            contact: 'Class Group 5B',
             relacion: 'Your class group chat',
             steps: [
               { type: 'msg', text: 'Someone in the group writes: "You\'re stupid 🙄, you can\'t do anything right."' },
@@ -812,7 +812,7 @@ notice: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo
             regla: "If someone insults you many times in a chat, it's not a joke: it's bullying. Always tell a trusted person. It is never your fault."
           },
           {
-            contacto: 'Workshop mates',
+            contact: 'Workshop mates',
             relacion: 'Colleagues from your workshop',
             steps: [
               { type: 'msg', text: 'In the workshop group someone writes: "Here comes the slow one 🐢. Going to take a thousand hours again today?"' },
@@ -839,7 +839,7 @@ notice: 'Not looking at the group cuts you off from work, and the mocking contin
             regla: 'A nickname that hurts you and gets repeated is bullying, even if they call it a joke. Ask them to stop and tell someone you trust.'
           },
           {
-            contacto: 'Class chat',
+            contact: 'Class chat',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'You write a message in the group and someone replies: "Haha look how he writes 😂, he can\'t even make a sentence."' },
@@ -867,7 +867,7 @@ notice: 'You do not have to apologise for learning at your own pace. Whoever moc
             regla: 'Laughing at how a person speaks or writes is bullying. Everyone learns at their own pace, and that is okay. Tell someone.'
           },
           {
-            contacto: 'Iker_Class',
+            contact: 'Iker_Class',
             relacion: 'A classmate of yours',
             steps: [
               { type: 'msg', text: 'Every time you play online he writes: "You\'re terrible. Leave the game, nobody wants you here."' },
@@ -899,10 +899,10 @@ notice: 'If you obey a threat, more will come. Telling is what cuts them short.'
       {
         id: 'exclusion',
         title: "I'm being left out of the group",
-        picto: '🚫',
+        pictogram: '🚫',
         variantes: [
           {
-            contacto: 'School friends',
+            contact: 'School friends',
             relacion: 'Friends from your class',
             steps: [
               { type: 'msg', text: 'You see a message: "We made a new group without you, don\'t tell them anything."' },
@@ -928,7 +928,7 @@ notice: 'You do not have to beg to be treated well. Tell someone you trust.' }
             regla: 'Being deliberately left out of a group is also a form of bullying. Tell a trusted person.'
           },
           {
-            contacto: 'Birthday Group',
+            contact: 'Birthday Group',
             relacion: 'Girls from your class',
             steps: [
               { type: 'msg', text: 'In the group they discuss a birthday: "We\'re all going on Saturday. Well, all except one… you know who. 😏"' },
@@ -955,7 +955,7 @@ notice: 'Replying with scorn stretches the fight. Telling a trusted person can a
             regla: 'Leaving someone out on purpose and laughing about it is bullying. Do not beg: tell someone you trust.'
           },
           {
-            contacto: 'Workshop mates',
+            contact: 'Workshop mates',
             relacion: 'Colleagues from your workshop',
             steps: [
               { type: 'context', text: 'You discover there is a workshop group where they announce breaks and plans… and you were never added.' },
@@ -982,7 +982,7 @@ notice: 'You did nothing wrong by asking. Whoever excludes is the one acting wro
             regla: 'Being left out of the groups where class or work news is shared is also exclusion. Tell someone.'
           },
           {
-            contacto: 'Game team',
+            contact: 'Game team',
             relacion: 'Schoolmates you know',
             steps: [
               { type: 'msg', text: 'Every time you join the game, they kick you out of the match: "Oops, he crashed again. 😂"' },
@@ -1014,10 +1014,10 @@ notice: 'Holding it in silence does not make it stop. You deserve to play like e
       {
         id: 'rumores',
         title: 'People are spreading lies about me',
-        picto: '🗯️',
+        pictogram: '🗯️',
         variantes: [
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'A classmate writes: "I heard they did something awful 😱. Should I tell everyone?"' },
@@ -1043,7 +1043,7 @@ notice: 'Holding it in silence does not make it stop. You deserve to play like e
             regla: 'False rumors hurt too. It is not your fault that people spread them. Tell a trusted person.'
           },
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'Someone writes in the group: "Guys, do you know who has a crush on someone in class? 👀 I\'m going to say it so everyone can laugh! 😂"' },
@@ -1070,7 +1070,7 @@ notice: 'Leaving without telling puts you out of your own group and the problem 
             regla: 'Your feelings are private. Airing them in a group for laughs is bullying. Tell a trusted person.'
           },
           {
-            contacto: 'Former friend',
+            contact: 'Former friend',
             relacion: 'A friend from your class',
             steps: [
               { type: 'context', text: 'You told a friend a secret. Today you see he shared it in the big group, with laughter.' },
@@ -1097,7 +1097,7 @@ notice: 'Protecting the person who hurt you does not protect you. Tell a trusted
             regla: "Sharing another person's secret for laughs is a betrayal, not a joke. If it happens to you, tell a trusted person."
           },
           {
-            contacto: 'Group 6A',
+            contact: 'Group 6A',
             relacion: 'Students from another class',
             steps: [
               { type: 'msg', text: 'In a group they write: "He\'s the one who broke the gym window 🪟. Tomorrow we\'re telling the teacher."' },
@@ -1130,10 +1130,10 @@ notice: 'Accepting blame that is not yours will not bring peace: they will ask f
       {
         id: 'foto',
         title: "They're laughing at a photo of me",
-        picto: '📸',
+        pictogram: '📸',
         variantes: [
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'Someone shares an unflattering photo of you and writes: "Look at this face 😂😂"' },
@@ -1160,7 +1160,7 @@ notice: 'You do not have to disappear. A trusted person can help get the photo t
             regla: "Sharing a photo of you to laugh at you is not okay, even if they call it a joke. Tell a trusted person."
           },
           {
-            contacto: 'Lunchroom group',
+            contact: 'Lunchroom group',
             relacion: 'Schoolmates of yours',
             steps: [
               { type: 'context', text: 'Someone took a photo of you in the lunchroom without you noticing, eating with your mouth full.' },
@@ -1188,7 +1188,7 @@ notice: 'Asking each one alone is exhausting and rarely works. A trusted person 
             regla: 'Nobody may take photos of you without permission or share them to mock you. Save the proof and tell someone.'
           },
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'context', text: 'They made a sticker with your face and use it in the group to mock you every day.' },
@@ -1215,7 +1215,7 @@ notice: 'It is not a lack of humour: they laugh AT you, not WITH you. That diffe
             regla: 'If a "joke" with your image is not funny to you, it is not a joke: it is mockery. Tell a trusted person.'
           },
           {
-            contacto: 'Classmate',
+            contact: 'Classmate',
             relacion: 'A classmate of yours',
             steps: [
               { type: 'msg', text: 'He sends you an embarrassing photo of another classmate: "Send it to the big group, it\'s brilliant! 😂"' },
@@ -1242,7 +1242,7 @@ notice: 'Giving in to insistence hurts another person. Saying no already helps h
             regla: 'Never forward photos that mock someone: forwarding is bullying too. Warn the person and tell a trusted person.'
           },
           {
-            contacto: 'School group',
+            contact: 'School group',
             relacion: 'Schoolmates of yours',
             steps: [
               { type: 'msg', text: '"Send us a photo of yourself making silly faces 📸, it\'s for a group meme. Everyone has done it."' },
@@ -1274,10 +1274,10 @@ notice: 'That "one silly one" can reappear years later. Sent photos can never tr
       {
         id: 'amenaza',
         title: "I'm being threatened in a chat",
-        picto: '😨',
+        pictogram: '😨',
         variantes: [
           {
-            contacto: 'Classmate',
+            contact: 'Classmate',
             relacion: 'A classmate of yours',
             steps: [
               { type: 'msg', text: '"Tomorrow at break you\'ll see what\'s coming to you 😠."' },
@@ -1303,7 +1303,7 @@ notice: 'Threatening them back can make things worse. Tell a trusted person righ
             regla: "If someone threatens you, tell a trusted person right away, even if they ask you not to. If you have no one to tell, you can also report it at school or to the police."
           },
           {
-            contacto: 'Classmate',
+            contact: 'Classmate',
             relacion: 'A classmate of yours',
             steps: [
               { type: 'msg', text: '"Send me your finished homework every day. If not, you know what will happen to you."' },
@@ -1330,7 +1330,7 @@ notice: 'If you delete them, it will be your word against his. Save them and tel
             regla: "Forcing you with threats to do someone else's homework is abuse. Don't give in: save the messages and tell today. If you have no one to tell, you can also report it at school."
           },
           {
-            contacto: 'Boy from another class',
+            contact: 'Boy from another class',
             relacion: 'A boy from another class',
             steps: [
               { type: 'msg', text: '"Tomorrow you bring me your break money. If not, I\'ll be waiting for you outside."' },
@@ -1357,7 +1357,7 @@ notice: 'Silence leaves you alone with the fear. Telling puts the trusted people
             regla: 'If someone demands money with threats, do not pay: tell a teacher and a trusted person today.'
           },
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'You saw some classmates picking on another student. Now they message you: "If you tell what you saw, you\'ll be next."' },
@@ -1389,10 +1389,10 @@ notice: 'You do not have to swallow anything. There are trusted people whose exa
       {
         id: 'testigo',
         title: "I'm asked to pick on someone else",
-        picto: '👀',
+        pictogram: '👀',
         variantes: [
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'A classmate writes in the group: "Let\'s all pick on him 😈. Write something mean."' },
@@ -1419,7 +1419,7 @@ notice: 'Going along with it still hurts another person. You can choose not to j
             regla: "If you see someone being bullied, don't join in. Telling a trusted person helps protect that person."
           },
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'The group is laughing at a girl with cruel messages. They write to you: "You too, at least add a laughing emoji."' },
@@ -1446,7 +1446,7 @@ notice: 'She may not get over it alone. A message from you and an informed trust
             regla: 'A laughing emoji on mockery is joining in too. Support the person privately and tell a trusted person.'
           },
           {
-            contacto: 'Your best friend',
+            contact: 'Your best friend',
             relacion: 'Your best friend',
             steps: [
               { type: 'msg', text: 'Your best friend writes: "Some kids from class pick on me every day. Don\'t tell anyone, I\'m embarrassed."' },
@@ -1473,7 +1473,7 @@ notice: 'Letting it be means he keeps suffering every day. Telling is the way ou
             regla: 'If a friend tells you they are being bullied and asks for secrecy, helping means going with them to tell. That secret must not be kept.'
           },
           {
-            contacto: 'Class group',
+            contact: 'Class group',
             relacion: 'Classmates from your class',
             steps: [
               { type: 'msg', text: 'A poll arrives in the group: "Vote: who is the ugliest in class? 😂"' },
@@ -1503,14 +1503,14 @@ notice: 'Every hour that passes, more people vote and more harm is done. Alertin
       }
     ],
 
-    normas: [
-      { picto: '😞', text: "If someone insults you many times in a chat, it's not a joke: it's bullying. Tell a trusted person." },
-      { picto: '🚫', text: 'Being deliberately left out of a group is also bullying. Tell a trusted person.' },
-      { picto: '🗯️', text: 'False rumors hurt too. It is not your fault. Tell a trusted person.' },
-      { picto: '📸', text: "Sharing a photo of you to laugh at you is not okay, even if they call it a joke. Forwarding mockery is bullying too." },
-      { picto: '😨', text: 'If someone threatens you, tell a trusted person right away, even if they ask you not to.' },
-      { picto: '👀', text: "If you see someone being bullied, don't join in. Telling someone helps protect that person." },
-      { picto: '🛡️', text: 'If a chat makes you feel bad: stop, save the messages and tell a trusted person. Asking for help is always okay.' }
+    rules: [
+      { pictogram: '😞', text: "If someone insults you many times in a chat, it's not a joke: it's bullying. Tell a trusted person." },
+      { pictogram: '🚫', text: 'Being deliberately left out of a group is also bullying. Tell a trusted person.' },
+      { pictogram: '🗯️', text: 'False rumors hurt too. It is not your fault. Tell a trusted person.' },
+      { pictogram: '📸', text: "Sharing a photo of you to laugh at you is not okay, even if they call it a joke. Forwarding mockery is bullying too." },
+      { pictogram: '😨', text: 'If someone threatens you, tell a trusted person right away, even if they ask you not to.' },
+      { pictogram: '👀', text: "If you see someone being bullied, don't join in. Telling someone helps protect that person." },
+      { pictogram: '🛡️', text: 'If a chat makes you feel bad: stop, save the messages and tell a trusted person. Asking for help is always okay.' }
     ]
   }
 };

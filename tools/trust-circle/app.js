@@ -87,7 +87,7 @@
     mount: function (entry, play) {
       var item = entry.item;
       renderLevel(entry.level);
-      situationPictoEl.textContent = item.picto;
+      situationPictoEl.textContent = item.pictogram;
       situationTextEl.textContent = item.situation;
       optionsEl.innerHTML = '';
       var buttons = [];

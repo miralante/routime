@@ -92,16 +92,16 @@
   function construirOptions(item) {
     if (currentLevel.type === 'giro') {
       return App.utils.shuffle([
-        { content: item.picto, clase: App.utils.shuffle(GIROS)[0], isCorrect: true },
+        { content: item.pictogram, clase: App.utils.shuffle(GIROS)[0], isCorrect: true },
         { content: item.distractores[0], clase: App.utils.shuffle(GIROS)[0], isCorrect: false },
         { content: item.distractores[1], clase: App.utils.shuffle(GIROS)[0], isCorrect: false }
       ]);
     }
     if (currentLevel.type === 'espejo') {
       return App.utils.shuffle([
-        { content: item.picto, clase: 't-espejoH', isCorrect: true },
-        { content: item.picto, clase: '', isCorrect: false },
-        { content: item.picto, clase: 't-espejoV', isCorrect: false }
+        { content: item.pictogram, clase: 't-espejoH', isCorrect: true },
+        { content: item.pictogram, clase: '', isCorrect: false },
+        { content: item.pictogram, clase: 't-espejoV', isCorrect: false }
       ]);
     }
     /* letras */
@@ -123,7 +123,7 @@
     btnNext.classList.add('hidden');
 
     var esLetters = currentLevel.type === 'letras';
-    modeloEl.textContent = esLetters ? item.modelo : item.picto;
+    modeloEl.textContent = esLetters ? item.modelo : item.pictogram;
     modeloEl.classList.toggle('letter', esLetters);
     var typeCap = currentLevel.type.charAt(0).toUpperCase() + currentLevel.type.slice(1);
     questionEl.textContent = App.i18n.t('pregunta' + typeCap);

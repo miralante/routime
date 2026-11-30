@@ -34,10 +34,10 @@ const DATA = {
       {
         id: 'fotos',
         title: 'Me piden una foto',
-        picto: '📷',
+        pictogram: '📷',
         variantes: [
           {
-            contacto: 'Leo_23',
+            contact: 'Leo_23',
             steps: [
               { type: 'msg', text: 'Hola 👋. Jugamos ayer al juego de coches. ¿Te acuerdas de mí?' },
               { type: 'msg', text: 'Me caes muy bien 😊. ¿Me mandas una foto tuya?' },
@@ -73,7 +73,7 @@ notice: 'No pasa nada si deja de hablarte. Enfadarse y meter prisa es otra tramp
             regla: 'Tus fotos son tuyas. No las envíes a personas que no conoces. Si alguien insiste, cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Nico_Playa',
+            contact: 'Nico_Playa',
             steps: [
               { type: 'msg', text: 'Mira, te mando una foto mía en la piscina. 😎' },
               { type: 'msg', text: 'Ahora te toca a ti. Mándame una tuya en bañador.' },
@@ -100,7 +100,7 @@ notice: 'No tienes que demostrar nada mandando fotos. Quien te presiona así no 
             regla: 'Las fotos en bañador o ropa interior son privadas. No se mandan a nadie, aunque la otra persona mande las suyas primero.'
           },
           {
-            contacto: 'Vera_Directo',
+            contact: 'Vera_Directo',
             steps: [
               { type: 'msg', text: '¡Hola! ¿Hacemos una videollamada ahora mismo?' },
               { type: 'msg', text: 'Enciende la cámara 📹, quiero verte.' },
@@ -127,7 +127,7 @@ notice: 'Cuando alguien dice "nadie se va a enterar", es señal de trampa. Para 
             regla: 'Con personas que no conoces, la cámara siempre apagada. Si insisten, cuelga y cuéntalo.'
           },
           {
-            contacto: 'Sin_Nombre',
+            contact: 'Sin_Nombre',
             steps: [
               { type: 'msg', text: 'Tengo una foto tuya que me pasó un amigo.' },
               { type: 'msg', text: 'Si no me mandas otra, se la enseño a todo el mundo.' },
@@ -154,7 +154,7 @@ notice: 'Callar deja el problema en tus manos. Esto lo tiene que arreglar una pe
             regla: 'Si alguien te amenaza con una foto, no obedezcas: cuéntaselo enseguida a una persona de confianza. Si no tienes a quién contárselo, también puedes denunciarlo a la policía. Tú no tienes la culpa.'
           },
           {
-            contacto: 'Chico_Guapo',
+            contact: 'Chico_Guapo',
             steps: [
               { type: 'msg', text: 'Hola. Me gustas mucho. ¿Me mandas una foto íntima tuya?' },
               { type: 'eleccion', options: [
@@ -194,10 +194,10 @@ notice: 'Callar no te protege, solo protege a quien chantajea. Una persona de co
       {
         id: 'datos',
         title: 'Me preguntan dónde vivo',
-        picto: '🏠',
+        pictogram: '🏠',
         variantes: [
           {
-            contacto: 'Marta_Fan',
+            contact: 'Marta_Fan',
             steps: [
               { type: 'msg', text: '¡Hola! Me encanta tu foto de perfil 😍. ¿Cómo te llamas de verdad?' },
               { type: 'eleccion', options: [
@@ -232,7 +232,7 @@ notice: 'Con tu teléfono te pueden llamar y escribir cuando quieran. No lo des.
             regla: 'Tus datos son tuyos: nombre completo, dirección, teléfono y colegio. No los des en internet.'
           },
           {
-            contacto: 'Sorteo_Escolar',
+            contact: 'Sorteo_Escolar',
             steps: [
               { type: 'msg', text: '¡Hola! Hacemos un sorteo entre estudiantes de tu zona. 🎓' },
               { type: 'msg', text: 'Para participar, escribe tu nombre completo, tu colegio y tu clase.' },
@@ -259,7 +259,7 @@ notice: 'La prisa es la trampa. Nadie pierde nada por comprobar antes con su fam
             regla: 'Los formularios y sorteos que llegan por chat pidiendo datos son casi siempre falsos. Compruébalo antes con una persona de confianza o tu colegio.'
           },
           {
-            contacto: 'Rutas_Amigos',
+            contact: 'Rutas_Amigos',
             steps: [
               { type: 'msg', text: '¡Hola! Estoy haciendo un mapa de amigos del barrio. 🗺️' },
               { type: 'msg', text: '¿A qué hora sales de casa por la mañana? ¿Y por dónde vas al cole?' },
@@ -286,7 +286,7 @@ notice: 'La parada también dice dónde estás cada día. No hay dato "pequeño"
             regla: 'Tus horarios y tu camino al colegio o al trabajo son datos secretos. Nadie de internet los necesita.'
           },
           {
-            contacto: 'Juego_Verifica',
+            contact: 'Juego_Verifica',
             steps: [
               { type: 'msg', text: 'Para seguir jugando debes verificar tu edad. ✅' },
               { type: 'msg', text: 'Manda una foto de tu DNI o del carnet de tu familiar.' },
@@ -318,10 +318,10 @@ notice: 'Te meten miedo para que no pienses. Para, respira y pregunta a una pers
       {
         id: 'premio',
         title: 'Un premio sorpresa',
-        picto: '🎁',
+        pictogram: '🎁',
         variantes: [
           {
-            contacto: 'Premios_Ya',
+            contact: 'Premios_Ya',
             steps: [
               { type: 'msg', text: '🎉 ¡Enhorabuena! Has ganado un teléfono nuevo.' },
               { type: 'msg', text: 'Para enviarte el premio, dame los números de la tarjeta del banco de tu familia.' },
@@ -348,7 +348,7 @@ notice: 'Las prisas son una trampa. Quieren que no pienses. Tú puedes parar y p
             regla: 'Si te regalan algo a cambio de datos o dinero, es un engaño. Para, no contestes y avisa a una persona de confianza.'
           },
           {
-            contacto: 'Soporte_Envios',
+            contact: 'Soporte_Envios',
             steps: [
               { type: 'msg', text: 'Tu paquete está retenido. 📦 Te acabamos de mandar un código por SMS.' },
               { type: 'msg', text: 'Dime el código para entregarte el paquete.' },
@@ -375,7 +375,7 @@ notice: 'Piensa primero si habías pedido algo. Los mensajes de paquetes sorpres
             regla: 'Los códigos que llegan por SMS son secretos: abren tus cuentas. No se los des a nadie, diga lo que diga.'
           },
           {
-            contacto: 'Mega_Sorteo',
+            contact: 'Mega_Sorteo',
             steps: [
               { type: 'msg', text: '🥳 ¡Eres el visitante 1.000.000! Has ganado una tablet.' },
               { type: 'msg', text: 'Solo tienes que pagar 1 euro de gastos de envío con una tarjeta.' },
@@ -402,7 +402,7 @@ notice: 'Nadie te está quitando nada, porque no hay tablet. Es un truco para qu
             regla: 'Un premio de verdad nunca te pide dinero, ni siquiera "un euro de envío". Si hay que pagar, es un engaño.'
           },
           {
-            contacto: 'Conciertos_VIP',
+            contact: 'Conciertos_VIP',
             steps: [
               { type: 'msg', text: '🎤 ¡Entradas GRATIS para tu cantante favorito!' },
               { type: 'msg', text: 'Reenvía este mensaje a 10 amigos y escribe tu correo para recibirlas.' },
@@ -434,10 +434,10 @@ notice: '"Tus amigos ya lo tienen" es mentira para presionarte. Compruébalo pre
       {
         id: 'secreto',
         title: 'Un secreto raro',
-        picto: '🤫',
+        pictogram: '🤫',
         variantes: [
           {
-            contacto: 'Dani_Guay',
+            contact: 'Dani_Guay',
             steps: [
               { type: 'msg', text: 'Hola. Eres muy especial. Me gusta mucho hablar contigo.' },
               { type: 'msg', text: 'Esto es nuestro secreto, ¿vale? No le digas a nadie que hablamos.' },
@@ -464,7 +464,7 @@ notice: 'Contar lo que te pasa nunca es malo. Las personas de confianza te ayuda
             regla: 'Los secretos de internet no se guardan. Cuéntaselo siempre a una persona de confianza, como un profesor…'
           },
           {
-            contacto: 'Tu_Amigo_Nuevo',
+            contact: 'Tu_Amigo_Nuevo',
             steps: [
               { type: 'msg', text: 'Este chat tiene mucha gente. 😕 Hablemos mejor en otra aplicación más privada.' },
               { type: 'msg', text: 'Bájate esta otra app y hablamos allí, donde nadie nos vea.' },
@@ -491,7 +491,7 @@ notice: 'La "sorpresa" es el anzuelo. Nada bueno necesita una app escondida para
             regla: 'Si alguien quiere llevarte a otra app "más privada" o "donde nadie os vea", es una señal de alarma. No cambies y cuéntalo.'
           },
           {
-            contacto: 'Mister_X',
+            contact: 'Mister_X',
             steps: [
               { type: 'msg', text: 'Te voy a contar cosas geniales. Pero tienes que borrar los mensajes después de leerlos.' },
               { type: 'eleccion', options: [
@@ -517,7 +517,7 @@ notice: '"Los mayores no lo entenderían" significa "los mayores me pararían". 
             regla: 'No borres conversaciones que te hagan sentir raro: son la prueba que ayuda a las personas de confianza a protegerte.'
           },
           {
-            contacto: 'Rober_Bici',
+            contact: 'Rober_Bici',
             steps: [
               { type: 'msg', text: 'Si tu familia pregunta con quién hablas, di que soy un compañero de clase. 😉' },
               { type: 'eleccion', options: [
@@ -548,10 +548,10 @@ notice: 'No hay mentiras "pequeñas" sobre con quién hablas. Es la puerta a men
       {
         id: 'quedar',
         title: 'Quiere quedar conmigo',
-        picto: '📍',
+        pictogram: '📍',
         variantes: [
           {
-            contacto: 'Sara_Juegos',
+            contact: 'Sara_Juegos',
             steps: [
               { type: 'msg', text: '¡Hola otra vez! Ya hablamos mucho, ¿no? Somos casi amigos.' },
               { type: 'msg', text: '¿Quedamos mañana en el parque? Ven sin decir nada a nadie.' },
@@ -578,7 +578,7 @@ notice: 'El regalo es una trampa para que vayas. Cuéntaselo a una persona de co
             regla: 'Nunca quedes con alguien que solo conoces por internet. Si te lo pide, cuéntaselo a una persona de confianza.'
           },
           {
-            contacto: 'Cachorros_Adopta',
+            contact: 'Cachorros_Adopta',
             steps: [
               { type: 'msg', text: '¡Mi perra ha tenido cachorros! 🐶 Son adorables.' },
               { type: 'msg', text: 'Ven a mi casa a verlos cuando quieras. Puedes elegir uno.' },
@@ -605,7 +605,7 @@ notice: '"Gratis" y "solo un momento" son las palabras de las trampas. Nunca vay
             regla: 'Nunca vayas a casa de alguien que conociste por internet, dé igual lo que ofrezca. Enséñale el chat a una persona de confianza.'
           },
           {
-            contacto: 'Casi_Vecino',
+            contact: 'Casi_Vecino',
             steps: [
               { type: 'msg', text: 'Creo que vivimos cerca. Te he visto alguna vez por el barrio. 😊' },
               { type: 'msg', text: 'Mañana te recojo a la salida de tu cole y te acompaño a casa.' },
@@ -637,10 +637,10 @@ notice: 'Nunca digas a nadie de internet a qué hora sales. Cuéntale esta conve
       {
         id: 'contrasena',
         title: 'Me piden mi contraseña',
-        picto: '🔑',
+        pictogram: '🔑',
         variantes: [
           {
-            contacto: 'Ayuda_Del_Juego',
+            contact: 'Ayuda_Del_Juego',
             steps: [
               { type: 'msg', text: 'Hola. Somos la ayuda del juego. Hay un problema con tu cuenta.' },
               { type: 'msg', text: 'Dinos tu contraseña para arreglarlo.' },
@@ -667,7 +667,7 @@ notice: 'Te asustan para que obedezcas. Es una trampa. Para y pide ayuda.' }
             regla: 'Tu contraseña es solo tuya. No la des a nadie. La ayuda de verdad nunca te la pide.'
           },
           {
-            contacto: 'Mario_Pro',
+            contact: 'Mario_Pro',
             steps: [
               { type: 'msg', text: '¡Ese nivel es dificilísimo! Yo te lo paso en 5 minutos. 🎮' },
               { type: 'msg', text: 'Déjame tu cuenta: dime tu usuario y tu contraseña.' },
@@ -694,7 +694,7 @@ notice: 'No es lo normal: es lo que dicen para que se la des. Ningún gamer de v
             regla: 'Las cuentas no se prestan a nadie: quien entra puede cambiarte la contraseña y quedársela. Los niveles se pasan jugando.'
           },
           {
-            contacto: 'Monedas_Gratis',
+            contact: 'Monedas_Gratis',
             steps: [
               { type: 'msg', text: '💰 ¡Consigue 10.000 monedas GRATIS para tu juego!' },
               { type: 'msg', text: 'Entra en este enlace y escribe tu usuario y contraseña.' },
@@ -726,10 +726,10 @@ notice: 'Esos comentarios los escribió la misma persona que quiere tu contrase�
       {
         id: 'dinero',
         title: 'Me piden dinero',
-        picto: '💶',
+        pictogram: '💶',
         variantes: [
           {
-            contacto: 'Alex_Colega',
+            contact: 'Alex_Colega',
             steps: [
               { type: 'msg', text: '¡Necesito tu ayuda! Es una emergencia. 😭' },
               { type: 'msg', text: 'Cómprame una tarjeta regalo y mándame los números. Te lo devuelvo mañana.' },
@@ -756,7 +756,7 @@ notice: 'Cuando alguien no quiere que preguntes, es porque preguntando se descub
             regla: 'No mandes dinero ni números de tarjetas regalo a nadie de internet. Ante una "emergencia", avisa a una persona de confianza.'
           },
           {
-            contacto: 'Numero_Nuevo',
+            contact: 'Numero_Nuevo',
             steps: [
               { type: 'msg', text: '¡Hola! Soy tu primo 👋. Este es mi número nuevo 📱, el otro se me rompió.' },
               { type: 'msg', text: 'Necesito que me pases dinero urgente. Luego te explico.' },
@@ -783,7 +783,7 @@ notice: 'La "sorpresa" es para que no compruebes nada. Tu primo de verdad no te 
             regla: 'Si un "familiar" escribe desde un número nuevo pidiendo dinero, comprueba primero llamando a su número de siempre.'
           },
           {
-            contacto: 'Salva_Animales',
+            contact: 'Salva_Animales',
             steps: [
               { type: 'msg', text: '🐱 Ayúdanos a salvar gatitos enfermos. Mira qué fotos tan tristes.' },
               { type: 'msg', text: 'Dona ahora: solo necesitamos los números de una tarjeta.' },
@@ -810,7 +810,7 @@ notice: 'El dinero no iría a ningún gatito. Si quieres ayudar animales, tu fam
             regla: 'Las donaciones por chat con fotos tristes suelen ser engaños. Si quieres ayudar, hazlo con tu familia en sitios oficiales.'
           },
           {
-            contacto: 'Conocido_de_un_Amigo',
+            contact: 'Conocido_de_un_Amigo',
             steps: [
               { type: 'msg', text: '¡Hola! Soy amigo de Marta, me habló de ti. ¡Qué bien conectamos, parece que nos conocemos de toda la vida! 😊' },
               { type: 'msg', text: 'Oye, como ya somos superamigos, ¿me dejas 20€ hasta el finde? Confía en mí.' },
@@ -841,15 +841,15 @@ notice: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos 
     ],
 
     rules: [
-      { picto: '📷', text: 'Tus fotos son tuyas. No las envíes a personas que no conoces.' },
-      { picto: '🏠', text: 'No des tus datos: nombre completo, dirección, teléfono, colegio ni horarios.' },
-      { picto: '🎁', text: 'Si te regalan algo a cambio de datos o dinero, es un engaño.' },
-      { picto: '🤫', text: 'Los secretos de internet no se guardan. Cuéntalos a una persona de confianza.' },
-      { picto: '📍', text: 'Nunca quedes con alguien que solo conoces por internet.' },
-      { picto: '🔑', text: 'Tu contraseña y los códigos del SMS son solo tuyos. No los des a nadie.' },
-      { picto: '💶', text: 'No mandes dinero ni tarjetas regalo a nadie de internet. Pregunta antes a una persona de confianza.' },
-      { picto: '🧭', text: 'Unos días chateando no convierten a alguien en tu amigo. La confianza se gana con tiempo.' },
-      { picto: '🛡️', text: 'Si un chat te hace sentir mal: para, bloquea y cuéntalo. Pedir ayuda siempre está bien.' }
+      { pictogram: '📷', text: 'Tus fotos son tuyas. No las envíes a personas que no conoces.' },
+      { pictogram: '🏠', text: 'No des tus datos: nombre completo, dirección, teléfono, colegio ni horarios.' },
+      { pictogram: '🎁', text: 'Si te regalan algo a cambio de datos o dinero, es un engaño.' },
+      { pictogram: '🤫', text: 'Los secretos de internet no se guardan. Cuéntalos a una persona de confianza.' },
+      { pictogram: '📍', text: 'Nunca quedes con alguien que solo conoces por internet.' },
+      { pictogram: '🔑', text: 'Tu contraseña y los códigos del SMS son solo tuyos. No los des a nadie.' },
+      { pictogram: '💶', text: 'No mandes dinero ni tarjetas regalo a nadie de internet. Pregunta antes a una persona de confianza.' },
+      { pictogram: '🧭', text: 'Unos días chateando no convierten a alguien en tu amigo. La confianza se gana con tiempo.' },
+      { pictogram: '🛡️', text: 'Si un chat te hace sentir mal: para, bloquea y cuéntalo. Pedir ayuda siempre está bien.' }
     ]
   },
 
@@ -858,10 +858,10 @@ notice: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos 
       {
         id: 'fotos',
         title: 'Someone asks for a photo',
-        picto: '📷',
+        pictogram: '📷',
         variantes: [
           {
-            contacto: 'Jamie_23',
+            contact: 'Jamie_23',
             steps: [
               { type: 'msg', text: 'Hi 👋. We played the car game yesterday. Do you remember me?' },
               { type: 'msg', text: 'I like you a lot 😊. Can you send me a photo of yourself?' },
@@ -895,7 +895,7 @@ notice: 'This person wants you to feel bad so you send a photo. That is a trick.
             regla: "Your photos are yours. Don't send them to people you don't know. If someone insists, tell someone you trust."
           },
           {
-            contacto: 'Nico_Beach',
+            contact: 'Nico_Beach',
             steps: [
               { type: 'msg', text: "Look, here's a photo of me at the pool. 😎" },
               { type: 'msg', text: 'Now your turn. Send me one of you in your swimsuit.' },
@@ -922,7 +922,7 @@ notice: 'You do not have to prove anything by sending photos. Someone who pressu
             regla: 'Photos in swimsuits or underwear are private. They are never sent to anyone, even if the other person sends theirs first.'
           },
           {
-            contacto: 'Vera_Live',
+            contact: 'Vera_Live',
             steps: [
               { type: 'msg', text: 'Hi! Shall we do a video call right now?' },
               { type: 'msg', text: 'Turn on your camera 📹, I want to see you.' },
@@ -949,7 +949,7 @@ notice: 'When someone says "nobody will know", it is a sign of a trap. Stop and 
             regla: 'With people you do not know, the camera stays off. If they insist, hang up and tell someone.'
           },
           {
-            contacto: 'No_Name',
+            contact: 'No_Name',
             steps: [
               { type: 'msg', text: 'I have a photo of you that a friend gave me.' },
               { type: 'msg', text: "If you don't send me another one, I'll show it to everyone." },
@@ -976,7 +976,7 @@ notice: 'Staying quiet leaves the problem in your hands. A trusted person must f
             regla: 'If someone threatens you with a photo, do not obey: tell a trusted person right away. If you have no one to tell, you can also report it to the police. It is not your fault.'
           },
           {
-            contacto: 'Nice_Guy',
+            contact: 'Nice_Guy',
             steps: [
               { type: 'msg', text: 'Hi. I really like you. Can you send me an intimate photo of yourself?' },
               { type: 'eleccion', options: [
@@ -1016,10 +1016,10 @@ notice: 'Staying quiet does not protect you, it only protects the person blackma
       {
         id: 'datos',
         title: 'They ask where I live',
-        picto: '🏠',
+        pictogram: '🏠',
         variantes: [
           {
-            contacto: 'Alex_Fan',
+            contact: 'Alex_Fan',
             steps: [
               { type: 'msg', text: "Hi! I love your profile picture. What's your real name?" },
               { type: 'eleccion', options: [
@@ -1053,7 +1053,7 @@ notice: 'With your phone number, someone can call or message you whenever they w
             regla: "Your information is yours: full name, address, phone number, and school. Don't share it online."
           },
           {
-            contacto: 'School_Raffle',
+            contact: 'School_Raffle',
             steps: [
               { type: 'msg', text: 'Hi! We are running a raffle for students in your area. 🎓' },
               { type: 'msg', text: 'To take part, write your full name, your school and your class.' },
@@ -1080,7 +1080,7 @@ notice: 'The rush is the trick. Nobody loses anything by checking with their fam
             regla: 'Forms and raffles that arrive by chat asking for details are almost always fake. Check with a trusted person or your school first.'
           },
           {
-            contacto: 'Friend_Routes',
+            contact: 'Friend_Routes',
             steps: [
               { type: 'msg', text: 'Hi! I am making a map of friends in the neighbourhood. 🗺️' },
               { type: 'msg', text: 'What time do you leave home in the morning? And which way do you walk to school?' },
@@ -1107,7 +1107,7 @@ notice: 'The bus stop also says where you are every day. No detail about your ro
             regla: 'Your schedule and your route to school or work are secret. Nobody online needs them.'
           },
           {
-            contacto: 'Game_Verify',
+            contact: 'Game_Verify',
             steps: [
               { type: 'msg', text: 'To keep playing you must verify your age. ✅' },
               { type: 'msg', text: "Send a photo of your ID card or a family member's." },
@@ -1139,10 +1139,10 @@ notice: 'They scare you so you stop thinking. Stop, breathe, and ask a trusted p
       {
         id: 'premio',
         title: 'A surprise prize',
-        picto: '🎁',
+        pictogram: '🎁',
         variantes: [
           {
-            contacto: 'PrizesNow',
+            contact: 'PrizesNow',
             steps: [
               { type: 'msg', text: "🎉 Congratulations! You've won a new phone." },
               { type: 'msg', text: "To send you the prize, give me your family's bank card numbers." },
@@ -1169,7 +1169,7 @@ notice: 'Rushing you is a trick. They want you to stop thinking. You can stop an
             regla: "If someone offers you a gift in exchange for information or money, it's a trick. Stop, don't reply, and tell a trusted person."
           },
           {
-            contacto: 'Delivery_Support',
+            contact: 'Delivery_Support',
             steps: [
               { type: 'msg', text: 'Your parcel is on hold. 📦 We just sent you a code by SMS.' },
               { type: 'msg', text: 'Tell me the code so we can deliver your parcel.' },
@@ -1196,7 +1196,7 @@ notice: 'Think first about whether you ordered anything. Surprise parcel message
             regla: 'Codes that arrive by SMS are secret: they open your accounts. Never give them to anyone, whatever they say.'
           },
           {
-            contacto: 'Mega_Raffle',
+            contact: 'Mega_Raffle',
             steps: [
               { type: 'msg', text: '🥳 You are visitor 1,000,000! You have won a tablet.' },
               { type: 'msg', text: 'You only need to pay 1 euro of shipping with a card.' },
@@ -1223,7 +1223,7 @@ notice: 'Nobody is taking anything, because there is no tablet. It is a trick to
             regla: 'A real prize never asks for money, not even "one euro of shipping". If you must pay, it is a scam.'
           },
           {
-            contacto: 'VIP_Concerts',
+            contact: 'VIP_Concerts',
             steps: [
               { type: 'msg', text: '🎤 FREE tickets for your favourite singer!' },
               { type: 'msg', text: 'Forward this message to 10 friends and write your email to receive them.' },
@@ -1255,10 +1255,10 @@ notice: '"Your friends already have it" is a lie to pressure you. Check by askin
       {
         id: 'secreto',
         title: 'A strange secret',
-        picto: '🤫',
+        pictogram: '🤫',
         variantes: [
           {
-            contacto: 'Sam_Cool',
+            contact: 'Sam_Cool',
             steps: [
               { type: 'msg', text: "Hi. You're really special. I love talking with you." },
               { type: 'msg', text: "This is our secret, okay? Don't tell anyone we talk." },
@@ -1285,7 +1285,7 @@ notice: 'Telling someone what is happening is never wrong. People you trust can 
             regla: 'Online secrets should not be kept. Always tell someone you trust, such as a teacher…'
           },
           {
-            contacto: 'Your_New_Friend',
+            contact: 'Your_New_Friend',
             steps: [
               { type: 'msg', text: 'This chat has too many people. 😕 Let’s talk on another, more private app.' },
               { type: 'msg', text: 'Download this other app and we can talk there, where nobody sees us.' },
@@ -1312,7 +1312,7 @@ notice: 'The "surprise" is the bait. Nothing good needs a hidden app to be told.
             regla: 'If someone wants to move you to a "more private" app "where nobody sees you", that is a warning sign. Do not switch, and tell someone.'
           },
           {
-            contacto: 'Mister_X',
+            contact: 'Mister_X',
             steps: [
               { type: 'msg', text: 'I am going to tell you great things. But you must delete the messages after reading them.' },
               { type: 'eleccion', options: [
@@ -1338,7 +1338,7 @@ notice: '"Grown-ups wouldn\'t understand" means "grown-ups would stop me". Tell 
             regla: 'Never delete conversations that make you feel strange: they are the proof that helps trusted people protect you.'
           },
           {
-            contacto: 'Robbie_Bike',
+            contact: 'Robbie_Bike',
             steps: [
               { type: 'msg', text: 'If your family asks who you are talking to, say I am a classmate. 😉' },
               { type: 'eleccion', options: [
@@ -1369,10 +1369,10 @@ notice: 'There are no "tiny" lies about who you talk to. It is the door to bigge
       {
         id: 'quedar',
         title: 'They want to meet me',
-        picto: '📍',
+        pictogram: '📍',
         variantes: [
           {
-            contacto: 'Sara_Games',
+            contact: 'Sara_Games',
             steps: [
               { type: 'msg', text: "Hi again! We've talked a lot, right? We're almost friends." },
               { type: 'msg', text: 'Want to meet tomorrow at the park? Come without telling anyone.' },
@@ -1399,7 +1399,7 @@ notice: 'The gift is a trick to get you to go. Tell a trusted person.' }
             regla: 'Never meet someone you only know from the internet. If they ask you to, tell a trusted person.'
           },
           {
-            contacto: 'Puppy_Adopt',
+            contact: 'Puppy_Adopt',
             steps: [
               { type: 'msg', text: 'My dog had puppies! 🐶 They are adorable.' },
               { type: 'msg', text: 'Come to my house to see them whenever you want. You can pick one.' },
@@ -1426,7 +1426,7 @@ notice: '"Free" and "just a moment" are the words of traps. Never go to a strang
             regla: "Never go to the house of someone you met online, whatever they offer. Show the chat to a trusted person."
           },
           {
-            contacto: 'Almost_Neighbour',
+            contact: 'Almost_Neighbour',
             steps: [
               { type: 'msg', text: 'I think we live close by. I have seen you around the neighbourhood. 😊' },
               { type: 'msg', text: 'Tomorrow I will pick you up after school and walk you home.' },
@@ -1458,10 +1458,10 @@ notice: 'Never tell anyone online what time you finish. Tell a trusted person ab
       {
         id: 'contrasena',
         title: 'They ask for my password',
-        picto: '🔑',
+        pictogram: '🔑',
         variantes: [
           {
-            contacto: 'GameHelpDesk',
+            contact: 'GameHelpDesk',
             steps: [
               { type: 'msg', text: "Hi. We're the game's help team. There's a problem with your account." },
               { type: 'msg', text: 'Tell us your password so we can fix it.' },
@@ -1488,7 +1488,7 @@ notice: 'They are scaring you so you will obey. It is a trick. Stop and ask for 
             regla: 'Your password is only yours. Do not give it to anyone. Real help never asks for it.'
           },
           {
-            contacto: 'Mario_Pro',
+            contact: 'Mario_Pro',
             steps: [
               { type: 'msg', text: 'That level is so hard! I can beat it for you in 5 minutes. 🎮' },
               { type: 'msg', text: 'Lend me your account: tell me your username and password.' },
@@ -1515,7 +1515,7 @@ notice: 'It is not normal: it is what they say so you hand it over. No real game
             regla: 'Accounts are never lent to anyone: whoever gets in can change your password and keep it. Levels are beaten by playing.'
           },
           {
-            contacto: 'Free_Coins',
+            contact: 'Free_Coins',
             steps: [
               { type: 'msg', text: '💰 Get 10,000 FREE coins for your game!' },
               { type: 'msg', text: 'Open this link and type your username and password.' },
@@ -1547,10 +1547,10 @@ notice: 'Those comments were written by the person who wants your password. They
       {
         id: 'dinero',
         title: 'They ask me for money',
-        picto: '💶',
+        pictogram: '💶',
         variantes: [
           {
-            contacto: 'Alex_Mate',
+            contact: 'Alex_Mate',
             steps: [
               { type: 'msg', text: 'I need your help! It is an emergency. 😭' },
               { type: 'msg', text: 'Buy me a gift card and send me the numbers. I will pay you back tomorrow.' },
@@ -1577,7 +1577,7 @@ notice: 'When someone does not want you to ask, it is because asking uncovers th
             regla: 'Never send money or gift card numbers to anyone online. If there is an "emergency", tell a trusted person.'
           },
           {
-            contacto: 'New_Number',
+            contact: 'New_Number',
             steps: [
               { type: 'msg', text: 'Hi! 👋 It is your cousin. This is my new number 📱, the old one broke.' },
               { type: 'msg', text: 'I need you to send me money urgently. I will explain later.' },
@@ -1604,7 +1604,7 @@ notice: 'The "surprise" is so you check nothing. Your real cousin would never as
             regla: 'If a "family member" writes from a new number asking for money, first check by calling their usual number.'
           },
           {
-            contacto: 'Save_Animals',
+            contact: 'Save_Animals',
             steps: [
               { type: 'msg', text: '🐱 Help us save sick kittens. Look at these sad photos.' },
               { type: 'msg', text: 'Donate now: we just need the numbers of a card.' },
@@ -1631,7 +1631,7 @@ notice: 'The money would never reach any kitten. If you want to help animals, yo
             regla: 'Chat donations with sad photos are usually scams. If you want to help, do it with your family on official sites.'
           },
           {
-            contacto: 'Friend_of_a_Friend',
+            contact: 'Friend_of_a_Friend',
             steps: [
               { type: 'msg', text: 'Hi! I am a friend of Marta, she told me about you. We connect so well, feels like we have known each other forever! 😊' },
               { type: 'msg', text: 'Hey, since we are already best friends, can you lend me 20€ until the weekend? Trust me.' },
@@ -1661,15 +1661,15 @@ notice: 'Giving in so they do not get upset is exactly what they are counting on
     ],
 
     rules: [
-      { picto: '📷', text: "Your photos are yours. Don't send them to people you don't know." },
-      { picto: '🏠', text: "Don't share your information: full name, address, phone number, school or schedule." },
-      { picto: '🎁', text: "If someone offers you a gift in exchange for information or money, it's a trick." },
-      { picto: '🤫', text: 'Online secrets should not be kept. Tell someone you trust.' },
-      { picto: '📍', text: 'Never meet someone you only know from the internet.' },
-      { picto: '🔑', text: 'Your password and SMS codes are yours alone. Do not give them to anyone.' },
-      { picto: '💶', text: 'Never send money or gift cards to anyone online. Ask a trusted person first.' },
-      { picto: '🧭', text: 'A few days of chatting does not make someone your friend. Trust is earned over time.' },
-      { picto: '🛡️', text: 'If a chat makes you feel bad: stop, block, and tell someone. Asking for help is always okay.' }
+      { pictogram: '📷', text: "Your photos are yours. Don't send them to people you don't know." },
+      { pictogram: '🏠', text: "Don't share your information: full name, address, phone number, school or schedule." },
+      { pictogram: '🎁', text: "If someone offers you a gift in exchange for information or money, it's a trick." },
+      { pictogram: '🤫', text: 'Online secrets should not be kept. Tell someone you trust.' },
+      { pictogram: '📍', text: 'Never meet someone you only know from the internet.' },
+      { pictogram: '🔑', text: 'Your password and SMS codes are yours alone. Do not give them to anyone.' },
+      { pictogram: '💶', text: 'Never send money or gift cards to anyone online. Ask a trusted person first.' },
+      { pictogram: '🧭', text: 'A few days of chatting does not make someone your friend. Trust is earned over time.' },
+      { pictogram: '🛡️', text: 'If a chat makes you feel bad: stop, block, and tell someone. Asking for help is always okay.' }
     ]
   }
 };

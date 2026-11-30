@@ -101,7 +101,7 @@
     var item = itemsQueHago[idxQ];
     resueltoQ = false;
     attemptsQ = 0;
-    situationPictoEl.textContent = item.picto;
+    situationPictoEl.textContent = item.pictogram;
     situationTextEl.textContent = item.situation;
     feedbackQEl.textContent = '';
     feedbackQEl.className = 'feedback';
@@ -110,14 +110,14 @@
     btnNextWhatToDo.classList.add('hidden');
     optionsQEl.innerHTML = '';
 
-    var options = App.utils.shuffle(item.opciones.map(function (opt, i) {
-      return { texto: opt, isCorrect: i === item.correct };
+    var optionsValue = App.utils.shuffle(item.options.map(function (opt, i) {
+      return { text: opt, isCorrect: i === item.correct };
     }));
-    options.forEach(function (op) {
+    optionsValue.forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option';
-      btn.textContent = op.texto;
+      btn.textContent = op.text;
       btn.addEventListener('click', function () { responderQueHago(btn, op.isCorrect, item); });
       optionsQEl.appendChild(btn);
     });
@@ -127,10 +127,10 @@
   }
 
   function showExplanationQ(isCorrect, item) {
-    var text = isCorrect
+    var textValue = isCorrect
       ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectaA') + item.opciones[item.correct] + '.';
-    explanationQEl.textContent = text;
+      : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.';
+    explanationQEl.textContent = textValue;
     explanationQWrap.classList.remove('hidden');
   }
 
@@ -227,9 +227,9 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn task-btn';
-      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
-        '<span class="task-text">' + p.item.texto + '</span>';
-      btn.setAttribute('aria-label', App.i18n.t('ariaStep') + ': ' + p.item.texto);
+      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.pictogram + '</span>' +
+        '<span class="task-text">' + p.item.text + '</span>';
+      btn.setAttribute('aria-label', App.i18n.t('ariaStep') + ': ' + p.item.text);
       btn.addEventListener('click', function () { tapO(p.orden, btn); });
       disponiblesEl.appendChild(btn);
     });
@@ -244,8 +244,8 @@
       var div = document.createElement('div');
       div.className = 'slot' + (item ? ' full' : '');
       if (item) {
-        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.picto + '</span>' +
-          '<span class="task-text">' + item.texto + '</span>';
+        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.pictogram + '</span>' +
+          '<span class="task-text">' + item.text + '</span>';
       } else {
         div.textContent = String(i + 1);
       }

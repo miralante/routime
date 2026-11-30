@@ -165,7 +165,7 @@
 
   function render() {
     var item = items[idx];
-    sentencePicto.textContent = item.picto;
+    sentencePicto.textContent = item.pictogram;
     hintLine.innerHTML = '';
     // paints the hint letter by letter (may include spaces)
     var hint = buildHint(item.correct);

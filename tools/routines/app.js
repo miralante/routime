@@ -17,7 +17,6 @@
   var freeListScreen = $('#freeListScreen');
   var routinesList = $('#routinesList');
   var stepsList = $('#stepsList');
-  var orderList = $('#orderList');
   var routineTitle = $('#routineTitle');
   var orderTitle = $('#orderTitle');
   var progressFill = $('#progressFill');
@@ -121,11 +120,11 @@
 
       var media = document.createElement('div');
       media.className = 'routine-card-media';
-      var picto = document.createElement('span');
-      picto.className = 'pictogram';
-      picto.setAttribute('aria-hidden', 'true');
-      picto.textContent = routine.picto;
-      media.appendChild(picto);
+      var pictogram = document.createElement('span');
+      pictogram.className = 'pictogram';
+      pictogram.setAttribute('aria-hidden', 'true');
+      pictogram.textContent = routine.pictogram;
+      media.appendChild(pictogram);
 
       var cardBody = document.createElement('div');
       cardBody.className = 'routine-card-body';
@@ -271,11 +270,11 @@
 
     var media = document.createElement('div');
     media.className = 'routine-card-media';
-    var picto = document.createElement('span');
-    picto.className = 'pictogram';
-    picto.setAttribute('aria-hidden', 'true');
-    picto.textContent = '📝';
-    media.appendChild(picto);
+    var pictogram = document.createElement('span');
+    pictogram.className = 'pictogram';
+    pictogram.setAttribute('aria-hidden', 'true');
+    pictogram.textContent = '📝';
+    media.appendChild(pictogram);
 
     var cardBody = document.createElement('div');
     cardBody.className = 'routine-card-body';
@@ -312,7 +311,7 @@
     menuScreen.classList.add('hidden');
     freeListScreen.classList.add('hidden');
     routineScreen.classList.remove('hidden');
-    routineTitle.textContent = routine.picto + ' ' + routine.name;
+    routineTitle.textContent = routine.pictogram + ' ' + routine.name;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     renderSteps();
@@ -329,15 +328,15 @@
         (done[i] ? ' done' : '') +
         (i === current ? ' current' : '');
 
-      var picto = (typeof step.picto === 'string' && /^\.{1,2}\//.test(step.picto))
-        ? '<img class="pictogram" src="' + step.picto + '" alt="" aria-hidden="true" loading="lazy" decoding="async">'
-        : '<span class="pictogram" aria-hidden="true">' + step.picto + '</span>';
+      var pictogram = (typeof step.pictogram === 'string' && /^\.{1,2}\//.test(step.pictogram))
+        ? '<img class="pictogram" src="' + step.pictogram + '" alt="" aria-hidden="true" loading="lazy" decoding="async">'
+        : '<span class="pictogram" aria-hidden="true">' + step.pictogram + '</span>';
       var text = '<span class="text">' + escapeHtml(step.text) + '</span>';
       var doneBtn = '<button type="button" class="btn btn-done"' +
         (i === current ? '' : ' disabled') + '>' +
         App.i18n.t('btnDone') + '</button>';
 
-      li.innerHTML = picto + text + (done[i] ? '<span class="check" aria-label="' + App.i18n.t('ariaStepDone') + '">✔</span>' : doneBtn);
+      li.innerHTML = pictogram + text + (done[i] ? '<span class="check" aria-label="' + App.i18n.t('ariaStepDone') + '">✔</span>' : doneBtn);
 
       var btnDone = li.querySelector('.btn-done');
       if (btnDone) {
@@ -423,7 +422,7 @@
     endScreen.classList.add('hidden');
     freeListScreen.classList.add('hidden');
     orderScreen.classList.remove('hidden');
-    orderTitle.textContent = App.i18n.t('orderTitle').replace('{name}', routine.picto + ' ' + routine.name);
+    orderTitle.textContent = App.i18n.t('orderTitle').replace('{name}', routine.pictogram + ' ' + routine.name);
     orderFeedback.textContent = '';
     orderFeedback.className = 'feedback';
     renderOrder();
@@ -458,11 +457,11 @@
           'aria-label',
           App.i18n.t('ariaSlotFilled').replace('{n}', i + 1).replace('{text}', step.text)
         );
-        var picto = document.createElement('span');
-        picto.className = 'slot-pictogram';
-        picto.setAttribute('aria-hidden', 'true');
-        picto.textContent = step.picto;
-        li.appendChild(picto);
+        var pictogram = document.createElement('span');
+        pictogram.className = 'slot-pictogram';
+        pictogram.setAttribute('aria-hidden', 'true');
+        pictogram.textContent = step.pictogram;
+        li.appendChild(pictogram);
         var text = document.createElement('span');
         text.className = 'slot-text';
         text.textContent = step.text;
@@ -505,7 +504,7 @@
       var p = document.createElement('span');
       p.className = 'step-available-pictogram';
       p.setAttribute('aria-hidden', 'true');
-      p.textContent = step.picto;
+      p.textContent = step.pictogram;
       btn.appendChild(p);
       var t = document.createElement('span');
       t.className = 'step-available-text';
@@ -939,9 +938,9 @@
         openRoutine({
           id: 'lista-' + i,
           name: savedList.name,
-          picto: '📝',
+          pictogram: '📝',
           steps: savedList.items.map(function (text) {
-            return { picto: '✅', text: text };
+            return { pictogram: '✅', text: text };
           })
         });
       });

@@ -20,8 +20,8 @@
 
   /* The level follows the rounds completed: each completed round moves up one level. */
   function levelFor(progress) {
-    var levels = bank().niveles;
-    return levels[Math.min(progress.roundsCompleted || 0, levels.length - 1)];
+    var levelsValue = bank().levels;
+    return levelsValue[Math.min(progress.roundsCompleted || 0, levelsValue.length - 1)];
   }
 
   App.activityPlay({ collect: true,

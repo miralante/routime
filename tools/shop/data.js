@@ -34,9 +34,9 @@
 /* Shared amounts ladder (rule 13: the only variable is the
    granularity; 'paso' is the multiple in cents, in bucket). */
 const NIVELES_IMPORTE = [
-  { id: 1, paso: 100 },
-  { id: 2, paso: 50 },
-  { id: 3, paso: 10 }
+  { id: 1, step: 100 },
+  { id: 2, step: 50 },
+  { id: 3, step: 10 }
 ];
 
 /* Ladder of 'Much or little?': the obvious excess. */
@@ -64,32 +64,32 @@ function levelDePrice(cent) {
 /* ▶ Product bank with realistic reference prices. */
 const PRODUCTOS = [
   /* Level 1 — whole-number prices */
-  { picto: '🥛', clave: 'leche', precio: 1 },
-  { picto: '📓', clave: 'cuaderno', precio: 2 },
-  { picto: '🧢', clave: 'gorra', precio: 6 },
-  { picto: '⚽', clave: 'balon', precio: 8 },
-  { picto: '📕', clave: 'libro', precio: 10 },
-  { picto: '🎒', clave: 'backpack', precio: 15 },
-  { picto: '🎮', clave: 'videojuego', precio: 25 },
-  { picto: '👟', clave: 'zapatillas', precio: 35 },
+  { pictogram: '🥛', key: 'leche', price: 1 },
+  { pictogram: '📓', key: 'cuaderno', price: 2 },
+  { pictogram: '🧢', key: 'gorra', price: 6 },
+  { pictogram: '⚽', key: 'balon', price: 8 },
+  { pictogram: '📕', key: 'libro', price: 10 },
+  { pictogram: '🎒', key: 'backpack', price: 15 },
+  { pictogram: '🎮', key: 'videojuego', price: 25 },
+  { pictogram: '👟', key: 'zapatillas', price: 35 },
   /* Level 2 — prices ending in ,50 */
-  { picto: '🍪', clave: 'galletas', precio: 1.50 },
-  { picto: '🧃', clave: 'zumo', precio: 2.50 },
-  { picto: '🍦', clave: 'helado', precio: 2.50 },
-  { picto: '🥪', clave: 'bocadillo', precio: 3.50 },
-  { picto: '🧴', clave: 'gel', precio: 4.50 },
-  { picto: '☕', clave: 'taza', precio: 5.50 },
-  { picto: '🧸', clave: 'peluche', precio: 7.50 },
+  { pictogram: '🍪', key: 'galletas', price: 1.50 },
+  { pictogram: '🧃', key: 'zumo', price: 2.50 },
+  { pictogram: '🍦', key: 'helado', price: 2.50 },
+  { pictogram: '🥪', key: 'bocadillo', price: 3.50 },
+  { pictogram: '🧴', key: 'gel', price: 4.50 },
+  { pictogram: '☕', key: 'taza', price: 5.50 },
+  { pictogram: '🧸', key: 'peluche', price: 7.50 },
   /* Level 3 — prices with tenths */
-  { picto: '✏️', clave: 'sacapuntas', precio: 0.60 },
-  { picto: '🍬', clave: 'caramelos', precio: 0.70 },
-  { picto: '🍎', clave: 'manzana', precio: 0.90 },
-  { picto: '🥐', clave: 'cruasan', precio: 1.10 },
-  { picto: '🥖', clave: 'barraPan', precio: 1.20 },
-  { picto: '🍫', clave: 'chocolatina', precio: 1.80 },
-  { picto: '🔋', clave: 'pilas', precio: 2.60 },
-  { picto: '🧴', clave: 'champu', precio: 3.90 },
-  { picto: '🧣', clave: 'bufanda', precio: 6.90 }
+  { pictogram: '✏️', key: 'sacapuntas', price: 0.60 },
+  { pictogram: '🍬', key: 'caramelos', price: 0.70 },
+  { pictogram: '🍎', key: 'manzana', price: 0.90 },
+  { pictogram: '🥐', key: 'cruasan', price: 1.10 },
+  { pictogram: '🥖', key: 'barraPan', price: 1.20 },
+  { pictogram: '🍫', key: 'chocolatina', price: 1.80 },
+  { pictogram: '🔋', key: 'pilas', price: 2.60 },
+  { pictogram: '🧴', key: 'champu', price: 3.90 },
+  { pictogram: '🧣', key: 'bufanda', price: 6.90 }
 ];
 
 /* Name of each product, per language (key -> name). */
@@ -134,12 +134,12 @@ function construirShop(loc) {
   var prefijo = loc === 'en' ? 'Level ' : 'Nivel ';
 
   var productos = PRODUCTOS.map(function (p) {
-    var cent = Math.round(p.precio * 100);
-    return { picto: p.picto, name: names[p.clave] || p.clave, priceCent: cent, bucket: levelDePrice(cent) };
+    var cent = Math.round(p.price * 100);
+    return { pictogram: p.pictogram, name: names[p.key] || p.key, priceCent: cent, bucket: levelDePrice(cent) };
   });
 
   var importe = NIVELES_IMPORTE.map(function (n) {
-    return { id: n.id, name: prefijo + n.id, description: txt.importe[n.id], paso: n.paso };
+    return { id: n.id, name: prefijo + n.id, description: txt.importe[n.id], step: n.step };
   });
 
   var mucho = MUCHO_BASE.map(function (n) {

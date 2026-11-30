@@ -35,7 +35,6 @@
   var progressText = $('#progressText');
   var starsEl = $('#stars');
   var levelEl = $('#level');
-  var levelsEl = $('#levels');
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -52,7 +51,7 @@
   var inGame = false;
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
-  function rows() { return bank().filas; }
+  function rowsValue() { return bank().rows; }
   function cols() { return bank().columnas; }
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -78,18 +77,6 @@
   }
 
   /* Renders the level selection buttons. */
-  function renderLevels() {
-    if (!levelsEl) return;
-    levelsEl.innerHTML = '';
-    bank().levels.forEach(function (level) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-level';
-      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.description + '</small>';
-      btn.addEventListener('click', function () { selectLevel(level); });
-      levelsEl.appendChild(btn);
-    });
-  }
 
   function selectLevel(level) {
     currentLevel = level;
@@ -102,7 +89,7 @@
 
   /* ---- Generation with a guaranteed solution (BFS) ---- */
   function hasPath(from, to, blocked) {
-    var total = rows() * cols();
+    var total = rowsValue() * cols();
     var visited = {};
     var queue = [from];
     visited[from] = true;
@@ -112,7 +99,7 @@
       var r = Math.floor(current / cols());
       var c = current % cols();
       [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(function (v) {
-        if (v[0] < 0 || v[0] >= rows() || v[1] < 0 || v[1] >= cols()) return;
+        if (v[0] < 0 || v[0] >= rowsValue() || v[1] < 0 || v[1] >= cols()) return;
         var i = v[0] * cols() + v[1];
         if (visited[i] || blocked.indexOf(i) !== -1) return;
         visited[i] = true;
@@ -129,7 +116,7 @@
   }
 
   function newPath() {
-    var total = rows() * cols();
+    var total = rowsValue() * cols();
     var all = [];
     for (var i = 0; i < total; i++) all.push(i);
     /* Retry until we get a solvable board */
@@ -160,7 +147,7 @@
   function renderBoard() {
     boardEl.style.gridTemplateColumns = 'repeat(' + cols() + ', 1fr)';
     boardEl.innerHTML = '';
-    var total = rows() * cols();
+    var total = rowsValue() * cols();
     for (var i = 0; i < total; i++) {
       var div = document.createElement('div');
       div.className = 'cell';
@@ -176,7 +163,7 @@
     var mv = MOVES[direction];
     var r = Math.floor(turtle / cols()) + mv.dr;
     var c = (turtle % cols()) + mv.dc;
-    if (r < 0 || r >= rows() || c < 0 || c >= cols()) {
+    if (r < 0 || r >= rowsValue() || c < 0 || c >= cols()) {
       statusEl.textContent = App.i18n.t('choqueBorde');
       App.feedback.encourage(feedbackEl);
       return;
@@ -255,12 +242,10 @@
   if ($('#repeatBtn')) $('#repeatBtn').addEventListener('click', function () { startGame(); });
   if ($('#btnOtherLevel')) $('#btnOtherLevel').addEventListener('click', function () {
     endScreen.classList.add('hidden');
-    renderLevels();
   });
 
   /* Init */
   renderStars();
-  renderLevels();
   // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });

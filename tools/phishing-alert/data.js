@@ -14,10 +14,10 @@ var DATA = {
       {
         id: 'phishing',
         title: 'Phishing: correos falsos',
-        picto: '📧',
+        pictogram: '📧',
         variantes: [
           {
-            contacto: 'soporte@banco-seguro.net',
+            contact: 'soporte@banco-seguro.net',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Asunto: Su cuenta ha sido bloqueada. Urgente.' },
@@ -45,7 +45,7 @@ var DATA = {
             regla: 'Tu banco nunca te pide datos por enlace en un correo. Ante la duda, llama tú primero al número oficial.'
           },
           {
-            contacto: 'amazon@compras-seguras.org',
+            contact: 'amazon@compras-seguras.org',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Asunto: ¡Ha habido un problema con su pedido #8472918!' },
@@ -73,7 +73,7 @@ var DATA = {
             regla: 'Amazon y otras tiendas comunican problemas solo desde su app o web. Nunca desde enlaces de correos.'
           },
           {
-            contacto: 'info@dhl-entregas.com',
+            contact: 'info@dhl-entregas.com',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Asunto: Su paquete no ha podido ser entregado.' },
@@ -101,7 +101,7 @@ var DATA = {
             regla: 'Las empresas de mensajería no cobran por reprogramar entregas por enlaces de correos. Gestiona siempre desde la web oficial o la app.'
           },
           {
-            contacto: 'helpdesk@microsoft-365.online',
+            contact: 'helpdesk@microsoft-365.online',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Asunto: Su suscripción a Microsoft 365 caduca hoy.' },
@@ -133,10 +133,10 @@ var DATA = {
       {
         id: 'enlaces',
         title: 'Enlaces sospechosos',
-        picto: '🔗',
+        pictogram: '🔗',
         variantes: [
           {
-            contacto: 'Desconocido',
+            contact: 'Desconocido',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'Mensaje de un número desconocido: "¿Mira si sales en esta foto?" + enlace: bit.ly/photo-album-2024' },
@@ -163,7 +163,7 @@ var DATA = {
             regla: 'Los enlaces de desconocidos son peligrosos. No hagas clic y consúltalo con alguien de confianza.'
           },
           {
-            contacto: 'Desconocido',
+            contact: 'Desconocido',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'De un número desconocido: "Tienes un paquete sin recoger." + enlace: tinyurl.com/paq-pending' },
@@ -190,7 +190,7 @@ var DATA = {
             regla: 'Las empresas de paquetería no envían enlaces por SMS de desconocidos. Consulta siempre el envío en su web o en su app.'
           },
           {
-            contacto: 'Amigo en WeChat',
+            contact: 'Amigo en WeChat',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'Mensaje de un amigo: "¡Es mi nueva tienda, haz clic para votarme!" + enlace: goo.gl/vote2024' },
@@ -221,10 +221,10 @@ var DATA = {
       {
         id: 'adjuntos',
         title: 'Archivos adjuntos peligrosos',
-        picto: '📎',
+        pictogram: '📎',
         variantes: [
           {
-            contacto: 'Remitente desconocido',
+            contact: 'Remitente desconocido',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'De: invoice-pdf@company-billing.net' },
@@ -252,7 +252,7 @@ var DATA = {
             regla: 'Los archivos .exe y otros ejecutables de un correo son virus. No los abras; bórralos directamente.'
           },
           {
-            contacto: 'info@celebrity-news-daily.com',
+            contact: 'info@celebrity-news-daily.com',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Asunto: ¡Exclusiva! ¡Se filtran fotos privadas de un famoso! Haga clic para ver: celebrity-photos.zip' },
@@ -279,7 +279,7 @@ var DATA = {
             regla: 'Los adjuntos con contenido tentador en correos de desconocidos suelen ser virus. No dejes que la curiosidad te gane. Mantente alerta.'
           },
           {
-            contacto: 'hr@company-payroll.net',
+            contact: 'hr@company-payroll.net',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Asunto: Detalle de su nómina - Adjunto: salary-March-2024.xlsx.exe' },
@@ -310,10 +310,10 @@ var DATA = {
       {
         id: 'contrasenas',
         title: 'Protección de contraseñas',
-        picto: '🔐',
+        pictogram: '🔐',
         variantes: [
           {
-            contacto: 'Desconocido',
+            contact: 'Desconocido',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'Mensaje de texto recibido: "Su cuenta de Netflix ha sido suspendida. Haga clic en el enlace para reactivarla: netflix.com.verify-login.com"' },
@@ -340,7 +340,7 @@ var DATA = {
             regla: 'Entra siempre en tus cuentas desde la app o la web oficial. No inicies sesión desde enlaces de SMS o correos.'
           },
           {
-            contacto: 'Desconocido',
+            contact: 'Desconocido',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Asunto: Su Apple ID ha sido bloqueado.' },
@@ -370,14 +370,14 @@ var DATA = {
         ]
       }
     ],
-    normas: [
-      { picto: '📧', text: 'Los bancos y empresas nunca piden datos por enlace en un correo.' },
-      { picto: '🔗', text: 'No hagas clic en enlaces de correos o mensajes de desconocidos.' },
-      { picto: '📎', text: 'No abras archivos adjuntos de correos de desconocidos, sobre todo si son .exe, .zip o .scr.' },
-      { picto: '🔐', text: 'Las contraseñas se escriben solo en la web oficial, nunca en enlaces de correos.' },
-      { picto: '📱', text: 'Si alguien te pide datos personales por chat, es motivo para desconfiar.' },
-      { picto: '⏰', text: 'La urgencia es una herramienta de los ladrones para que actúes sin pensar.' },
-      { picto: '✅', text: 'Ante la duda, pregunta a una persona de confianza antes de hacer clic.' }
+    rules: [
+      { pictogram: '📧', text: 'Los bancos y empresas nunca piden datos por enlace en un correo.' },
+      { pictogram: '🔗', text: 'No hagas clic en enlaces de correos o mensajes de desconocidos.' },
+      { pictogram: '📎', text: 'No abras archivos adjuntos de correos de desconocidos, sobre todo si son .exe, .zip o .scr.' },
+      { pictogram: '🔐', text: 'Las contraseñas se escriben solo en la web oficial, nunca en enlaces de correos.' },
+      { pictogram: '📱', text: 'Si alguien te pide datos personales por chat, es motivo para desconfiar.' },
+      { pictogram: '⏰', text: 'La urgencia es una herramienta de los ladrones para que actúes sin pensar.' },
+      { pictogram: '✅', text: 'Ante la duda, pregunta a una persona de confianza antes de hacer clic.' }
     ]
   },
 
@@ -386,10 +386,10 @@ var DATA = {
       {
         id: 'phishing',
         title: 'Phishing: fake emails',
-        picto: '📧',
+        pictogram: '📧',
         variantes: [
           {
-            contacto: 'support@yourbank-secure.net',
+            contact: 'support@yourbank-secure.net',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Subject: Your account has been blocked. Urgent.' },
@@ -417,7 +417,7 @@ var DATA = {
             regla: 'Your bank never asks for data via a link in an email. When in doubt, call the official number yourself.'
           },
           {
-            contacto: 'amazon@secure-shopping.org',
+            contact: 'amazon@secure-shopping.org',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Subject: There was a problem with your order #8472918!' },
@@ -445,7 +445,7 @@ var DATA = {
             regla: 'Amazon and other shops communicate problems only from their app or website. Never from links in emails.'
           },
           {
-            contacto: 'info@dhl-delivery.com',
+            contact: 'info@dhl-delivery.com',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Subject: Your package could not be delivered.' },
@@ -473,7 +473,7 @@ var DATA = {
             regla: 'Delivery companies do not charge to reschedule deliveries via email links. Always manage from the official website or app.'
           },
           {
-            contacto: 'helpdesk@microsoft-365.online',
+            contact: 'helpdesk@microsoft-365.online',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Subject: Your Microsoft 365 subscription expires today.' },
@@ -505,10 +505,10 @@ var DATA = {
       {
         id: 'enlaces',
         title: 'Suspicious links',
-        picto: '🔗',
+        pictogram: '🔗',
         variantes: [
           {
-            contacto: 'Unknown',
+            contact: 'Unknown',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'Message from unknown number: "See if this photo has you in it?" + link: bit.ly/photo-album-2024' },
@@ -535,7 +535,7 @@ var DATA = {
             regla: 'Links from strangers are dangerous. Do not click. Talk to someone you trust.'
           },
           {
-            contacto: 'Unknown',
+            contact: 'Unknown',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'From unknown number: "You have an unclaimed package." + link: tinyurl.com/paq-pending' },
@@ -562,7 +562,7 @@ var DATA = {
             regla: 'Delivery companies do not send links via unknown texts. Always check on the official website or app.'
           },
           {
-            contacto: 'WeChat Friend',
+            contact: 'WeChat Friend',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'Friend sends: "This is my new shop, click to vote for me!" + link: goo.gl/vote2024' },
@@ -593,10 +593,10 @@ var DATA = {
       {
         id: 'adjuntos',
         title: 'Dangerous attachments',
-        picto: '📎',
+        pictogram: '📎',
         variantes: [
           {
-            contacto: 'Unknown Sender',
+            contact: 'Unknown Sender',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'From: invoice-pdf@company-billing.net' },
@@ -624,7 +624,7 @@ var DATA = {
             regla: 'Email attachments that are .exe and other executable files are viruses. Do not open them. Delete directly.'
           },
           {
-            contacto: 'info@celebrity-news-daily.com',
+            contact: 'info@celebrity-news-daily.com',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Subject: Exclusive! Celebrity private photos leaked! Click to view: celebrity-photos.zip' },
@@ -651,7 +651,7 @@ var DATA = {
             regla: 'Attachments with tempting content in emails from strangers are almost always viruses. Do not let curiosity take over. Stay vigilant.'
           },
           {
-            contacto: 'hr@company-payroll.net',
+            contact: 'hr@company-payroll.net',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Subject: Your payslip details - Attachment: salary-March-2024.xlsx.exe' },
@@ -682,10 +682,10 @@ var DATA = {
       {
         id: 'contrasenas',
         title: 'Password protection',
-        picto: '🔐',
+        pictogram: '🔐',
         variantes: [
           {
-            contacto: 'Unknown',
+            contact: 'Unknown',
             type: 'mensaje',
             steps: [
               { type: 'msg', text: 'Text message received: "Your Netflix account has been suspended. Click to reactivate: netflix.com.verify-login.com"' },
@@ -712,7 +712,7 @@ var DATA = {
             regla: 'Always log in to accounts from the official app or website. Do not log in via links in texts or emails.'
           },
           {
-            contacto: 'Unknown',
+            contact: 'Unknown',
             type: 'correo',
             steps: [
               { type: 'msg', text: 'Subject: Your Apple ID has been locked.' },
@@ -742,14 +742,14 @@ var DATA = {
         ]
       }
     ],
-    normas: [
-      { picto: '📧', text: 'Banks and companies never ask for details via a link in an email.' },
-      { picto: '🔗', text: 'Do not click links in emails or messages from strangers.' },
-      { picto: '📎', text: 'Do not open attachments from unknown senders, especially .exe, .zip or .scr files.' },
-      { picto: '🔐', text: 'Passwords are typed only on the official website, never in email links.' },
-      { picto: '📱', text: 'If someone asks for personal details via chat, it is a reason to be suspicious.' },
-      { picto: '⏰', text: 'Urgency is a tool scammers use to make you act without thinking.' },
-      { picto: '✅', text: 'When in doubt, ask a trusted person before clicking.' }
+    rules: [
+      { pictogram: '📧', text: 'Banks and companies never ask for details via a link in an email.' },
+      { pictogram: '🔗', text: 'Do not click links in emails or messages from strangers.' },
+      { pictogram: '📎', text: 'Do not open attachments from unknown senders, especially .exe, .zip or .scr files.' },
+      { pictogram: '🔐', text: 'Passwords are typed only on the official website, never in email links.' },
+      { pictogram: '📱', text: 'If someone asks for personal details via chat, it is a reason to be suspicious.' },
+      { pictogram: '⏰', text: 'Urgency is a tool scammers use to make you act without thinking.' },
+      { pictogram: '✅', text: 'When in doubt, ask a trusted person before clicking.' }
     ]
   }
 };

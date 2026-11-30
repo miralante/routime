@@ -25,24 +25,24 @@
   'use strict';
 
   var GIRO = [
-    { picto: '✈️', distractores: ['🚁', '🚗'] },
-    { picto: '🚗', distractores: ['🚌', '🚲'] },
-    { picto: '🐘', distractores: ['🐕', '🐄'] },
-    { picto: '🦆', distractores: ['🐦', '🐔'] },
-    { picto: '🐟', distractores: ['🐬', '🦈'] },
-    { picto: '🔑', distractores: ['🔧', '✏️'] },
-    { picto: '✏️', distractores: ['🖊️', '🔑'] },
-    { picto: '👟', distractores: ['🥾', '🧦'] },
-    { picto: '🚲', distractores: ['🛵', '🚗'] },
-    { picto: '🐢', distractores: ['🐊', '🦎'] },
-    { picto: '🚌', distractores: ['🚗', '🚚'] },
-    { picto: '☕', distractores: ['🍺', '🥤'] }
+    { pictogram: '✈️', distractores: ['🚁', '🚗'] },
+    { pictogram: '🚗', distractores: ['🚌', '🚲'] },
+    { pictogram: '🐘', distractores: ['🐕', '🐄'] },
+    { pictogram: '🦆', distractores: ['🐦', '🐔'] },
+    { pictogram: '🐟', distractores: ['🐬', '🦈'] },
+    { pictogram: '🔑', distractores: ['🔧', '✏️'] },
+    { pictogram: '✏️', distractores: ['🖊️', '🔑'] },
+    { pictogram: '👟', distractores: ['🥾', '🧦'] },
+    { pictogram: '🚲', distractores: ['🛵', '🚗'] },
+    { pictogram: '🐢', distractores: ['🐊', '🦎'] },
+    { pictogram: '🚌', distractores: ['🚗', '🚚'] },
+    { pictogram: '☕', distractores: ['🍺', '🥤'] }
   ];
 
   var ESPEJO = [
-    { picto: '✈️' }, { picto: '🚗' }, { picto: '🐘' }, { picto: '🦆' },
-    { picto: '🐟' }, { picto: '🔑' }, { picto: '✏️' }, { picto: '👟' },
-    { picto: '🚲' }, { picto: '🐢' }, { picto: '🛵' }, { picto: '☕' }
+    { pictogram: '✈️' }, { pictogram: '🚗' }, { pictogram: '🐘' }, { pictogram: '🦆' },
+    { pictogram: '🐟' }, { pictogram: '🔑' }, { pictogram: '✏️' }, { pictogram: '👟' },
+    { pictogram: '🚲' }, { pictogram: '🐢' }, { pictogram: '🛵' }, { pictogram: '☕' }
   ];
 
   var LETRAS = [

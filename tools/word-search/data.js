@@ -28,28 +28,28 @@ var DATA = {
         id: 'animals',
         name: 'Animales',
         description: 'Palabras de animales',
-        picto: '🐶',
+        pictogram: '🐶',
         words: ['Perro', 'Gato', 'Vaca', 'León', 'Oso', 'Mono', 'Oveja', 'Ratón', 'Conejo', 'Pájaro', 'Caballo', 'Gallina']
       },
       {
         id: 'food',
         name: 'Comida',
         description: 'Palabras de comida',
-        picto: '🍎',
+        pictogram: '🍎',
         words: ['Pan', 'Sopa', 'Queso', 'Leche', 'Pizza', 'Pollo', 'Arroz', 'Huevo', 'Sandía', 'Helado', 'Galleta', 'Manzana']
       },
       {
         id: 'home',
         name: 'La casa',
         description: 'Palabras de la casa',
-        picto: '🏠',
+        pictogram: '🏠',
         words: ['Mesa', 'Cama', 'Sofá', 'Silla', 'Llave', 'Plato', 'Espejo', 'Puerta', 'Cocina', 'Ventana', 'Lámpara', 'Armario']
       },
       {
         id: 'school',
         name: 'El colegio',
         description: 'Palabras del colegio',
-        picto: '🎒',
+        pictogram: '🎒',
         words: ['Goma', 'Aula', 'Lápiz', 'Libro', 'Papel', 'Clase', 'Patio', 'Recreo', 'Mochila', 'Pizarra', 'Tijeras', 'Libreta']
       }
     ]
@@ -60,28 +60,28 @@ var DATA = {
         id: 'animals',
         name: 'Animals',
         description: 'Animal words',
-        picto: '🐶',
+        pictogram: '🐶',
         words: ['Dog', 'Cat', 'Cow', 'Lion', 'Bear', 'Fish', 'Horse', 'Sheep', 'Mouse', 'Rabbit', 'Monkey', 'Bird']
       },
       {
         id: 'food',
         name: 'Food',
         description: 'Food words',
-        picto: '🍎',
+        pictogram: '🍎',
         words: ['Bread', 'Milk', 'Soup', 'Cheese', 'Pizza', 'Rice', 'Egg', 'Apple', 'Cookie', 'Melon', 'Banana', 'Chicken']
       },
       {
         id: 'home',
         name: 'The home',
         description: 'Home words',
-        picto: '🏠',
+        pictogram: '🏠',
         words: ['Table', 'Chair', 'Bed', 'Sofa', 'Door', 'Lamp', 'Key', 'Plate', 'Mirror', 'Window', 'Kitchen', 'Garden']
       },
       {
         id: 'school',
         name: 'School',
         description: 'School words',
-        picto: '🎒',
+        pictogram: '🎒',
         words: ['Book', 'Glue', 'Pen', 'Pencil', 'Paper', 'Class', 'Board', 'Ruler', 'Eraser', 'Recess', 'Teacher', 'Crayon']
       }
     ]

@@ -98,14 +98,14 @@
     osc.stop(now + (duracion || 0.5));
   }
 
-  function reproducirMelodia(sequence, callback) {
+  function reproducirMelodia(sequenceValue, callback) {
     var i = 0;
     function next() {
-      if (i >= sequence.length) {
+      if (i >= sequenceValue.length) {
         if (callback) callback();
         return;
       }
-      var item = sequence[i];
+      var item = sequenceValue[i];
       tapNote(item.nota, item.duracion || 0.4);
       iluminarKey(item.nota, 300);
       i++;
@@ -296,11 +296,11 @@
   });
 
   /* ---------- Simon says ---------- */
-  var simon = { secuencia: [], level: 1, puntos: 0, turnJugador: false, idxJugador: 0 };
+  var simon = { sequence: [], level: 1, puntos: 0, turnJugador: false, idxJugador: 0 };
 
   function goSimon() {
     showScreen('pantallaSimon');
-    simon.secuencia = [];
+    simon.sequence = [];
     simon.level = 1;
     simon.puntos = 0;
     actualizarSimonUI();
@@ -314,7 +314,7 @@
 
   function iniciarSimon() {
     var notas = ['C', 'E', 'G', 'B'];
-    simon.secuencia.push(notas[Math.floor(Math.random() * notas.length)]);
+    simon.sequence.push(notas[Math.floor(Math.random() * notas.length)]);
     showFeedback('feedbackSimon', App.i18n.t('observaSequence'), '');
     reproducirSimon();
   }
@@ -322,14 +322,14 @@
   function reproducirSimon() {
     var i = 0;
     function next() {
-      if (i >= simon.secuencia.length) {
+      if (i >= simon.sequence.length) {
         simon.turnJugador = false;
         simon.idxJugador = 0;
         showFeedback('feedbackSimon', App.i18n.t('yourTurn'), '');
         simon.turnJugador = true;
         return;
       }
-      var nota = simon.secuencia[i];
+      var nota = simon.sequence[i];
       tapNote(nota, 0.3);
       var el = document.querySelector('.simon-key[data-note="' + nota + '"]');
       if (el) {
@@ -352,12 +352,12 @@
       setTimeout(function () { el.classList.remove('lit'); }, 300);
     }
 
-    if (nota === simon.secuencia[simon.idxJugador]) {
+    if (nota === simon.sequence[simon.idxJugador]) {
       simon.idxJugador++;
       simon.puntos += 10;
       actualizarSimonUI();
 
-      if (simon.idxJugador >= simon.secuencia.length) {
+      if (simon.idxJugador >= simon.sequence.length) {
         simon.turnJugador = false;
         simon.level++;
         showFeedback('feedbackSimon', App.i18n.t('correct'), 'success');
@@ -365,7 +365,7 @@
 
         /* The praise stays until «Entendido»; then the next sequence starts. */
         App.feedback.waitAck($('#feedbackSimon'), function () {
-          simon.secuencia.push(['C', 'E', 'G', 'B'][Math.floor(Math.random() * 4)]);
+          simon.sequence.push(['C', 'E', 'G', 'B'][Math.floor(Math.random() * 4)]);
           showFeedback('feedbackSimon', App.i18n.t('observaNext'), '');
           reproducirSimon();
           actualizarSimonUI();
@@ -411,7 +411,7 @@
   function renderProgressSeguir() {
     var el = $('#progressGame');
     el.innerHTML = '';
-    seguir.melodia.secuencia.forEach(function (_, i) {
+    seguir.melodia.sequence.forEach(function (_, i) {
       var dot = document.createElement('div');
       dot.className = 'progress-dot' + (i < seguir.idx ? ' done' : (i === seguir.idx && seguir.esperando ? ' current' : ''));
       el.appendChild(dot);
@@ -419,7 +419,7 @@
   }
 
   $('#btnReproducir').addEventListener('click', function () {
-    var seq = seguir.melodia.secuencia.map(function (n) { return { nota: n, duracion: 0.4 }; });
+    var seq = seguir.melodia.sequence.map(function (n) { return { nota: n, duracion: 0.4 }; });
     reproducirMelodia(seq, function () {
       showFeedback('feedbackSeguir', App.i18n.t('nowRepitela'), '');
       seguir.esperando = true;
@@ -462,7 +462,7 @@
     $('#instructionFree').textContent = '';
 
     // Play the song
-    var seq = cancion.secuencia.map(function (n) { return { nota: n, duracion: 0.35 }; });
+    var seq = cancion.sequence.map(function (n) { return { nota: n, duracion: 0.35 }; });
     showFeedback('feedbackFree', App.i18n.t('escuchando'), '');
     reproducirMelodia(seq, function () {
       showFeedback('feedbackFree', App.i18n.t('nowYourRepite'), 'success');
@@ -473,11 +473,11 @@
   $('#btnExitCanciones').addEventListener('click', goMenu);
 
   /* ---------- Compositor ---------- */
-  var compositor = { secuencia: [] };
+  var compositor = { sequence: [] };
 
   function goCompositor() {
     showScreen('pantallaCompositor');
-    compositor.secuencia = [];
+    compositor.sequence = [];
     $('#nombrarCancion').classList.add('hidden');
     renderCompositor();
     renderCancionesGuardadas();
@@ -486,13 +486,13 @@
   function renderCompositor() {
     var el = $('#sequenceCompositor');
     el.innerHTML = '';
-    if (compositor.secuencia.length === 0) {
+    if (compositor.sequence.length === 0) {
       var p = document.createElement('p');
       p.className = 'placeholder-text';
       p.textContent = App.i18n.t('placeholderEmpty');
       el.appendChild(p);
     } else {
-      compositor.secuencia.forEach(function (item) {
+      compositor.sequence.forEach(function (item) {
         var div = document.createElement('div');
         div.className = 'note-secondary';
         var name = document.createElement('span');
@@ -566,18 +566,18 @@
   });
 
   $('#btnReproducirComp').addEventListener('click', function () {
-    if (compositor.secuencia.length === 0) {
+    if (compositor.sequence.length === 0) {
       showFeedback('feedbackComp', App.i18n.t('tocaNotasFirst'), 'encourage');
       return;
     }
-    var seq = compositor.secuencia.map(function (n) { return { nota: n.nota, duracion: 0.35 }; });
+    var seq = compositor.sequence.map(function (n) { return { nota: n.nota, duracion: 0.35 }; });
     reproducirMelodia(seq, function () {
       showFeedback('feedbackComp', App.i18n.t('bonitaMelodia'), 'success');
     });
   });
 
   $('#btnDeleteComp').addEventListener('click', function () {
-    compositor.secuencia = [];
+    compositor.sequence = [];
     renderCompositor();
     showFeedback('feedbackComp', App.i18n.t('borrado'), '');
   });
@@ -585,7 +585,7 @@
   /* Save song: own on-screen input instead of native prompt()
      (no audio, no Easy Read, breaks the app's whole style). */
   $('#btnSaveComp').addEventListener('click', function () {
-    if (compositor.secuencia.length === 0) {
+    if (compositor.sequence.length === 0) {
       showFeedback('feedbackComp', App.i18n.t('tocaNotasFirst'), 'encourage');
       return;
     }
@@ -600,10 +600,10 @@
     var name = $('#inputNameCancion').value.trim().slice(0, 30) || App.i18n.t('promptNameDefault');
     state.canciones.push({
       name: name,
-      notas: compositor.secuencia.map(function (n) { return n.nota; })
+      notas: compositor.sequence.map(function (n) { return n.nota; })
     });
     save();
-    compositor.secuencia = [];
+    compositor.sequence = [];
     $('#nombrarCancion').classList.add('hidden');
     renderCompositor();
     renderCancionesGuardadas();
@@ -636,7 +636,7 @@
       var nota = TECLAS_NOTAS[key];
       if (nota) {
         tapNote(nota, 0.5);
-        compositor.secuencia.push({ nota: nota, tecla: key.toUpperCase() });
+        compositor.sequence.push({ nota: nota, tecla: key.toUpperCase() });
         renderCompositor();
         return;
       }
@@ -655,10 +655,10 @@
     if (!screenElement('pantallaSeguir').classList.contains('hidden') && !seguir.esperando) {
       var notaSeguir = TECLAS_NOTAS[key];
       if (notaSeguir) {
-        if (notaSeguir === seguir.melodia.secuencia[seguir.idx]) {
+        if (notaSeguir === seguir.melodia.sequence[seguir.idx]) {
           seguir.idx++;
           renderProgressSeguir();
-          if (seguir.idx >= seguir.melodia.secuencia.length) {
+          if (seguir.idx >= seguir.melodia.sequence.length) {
             seguir.esperando = true;
             showFeedback('feedbackSeguir', App.i18n.t('perfecto'), 'success');
             premiar('seguir');
@@ -693,7 +693,7 @@
 
     // Compositor
     if (!screenElement('pantallaCompositor').classList.contains('hidden')) {
-      compositor.secuencia.push({ nota: nota, tecla: key.dataset.key.toUpperCase() });
+      compositor.sequence.push({ nota: nota, tecla: key.dataset.key.toUpperCase() });
       renderCompositor();
     } else if (!screenElement('pantallaLibre').classList.contains('hidden')) {
       state.sequenceActual = state.sequenceActual || [];

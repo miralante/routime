@@ -16,7 +16,7 @@
 const DATA = {
   es: {
     porRound: 8,
-    niveles: [
+    levels: [
       {
         id: 1,
         name: 'Nivel 1',
@@ -63,7 +63,7 @@ const DATA = {
   },
   en: {
     porRound: 8,
-    niveles: [
+    levels: [
       {
         id: 1,
         name: 'Level 1',

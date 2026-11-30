@@ -28,42 +28,42 @@ var DATA = {
       id: 'level1',
       name: 'Nivel 1 · Vocales',
       words: [
-        { picto: '🏠', word: 'CASA', blank: 1, options: ['A', 'E', 'O'] },
-        { picto: '🐶', word: 'PERRO', blank: 1, options: ['E', 'A', 'O'] },
-        { picto: '☀️', word: 'SOL', blank: 1, options: ['O', 'A', 'U'] },
-        { picto: '🌙', word: 'LUNA', blank: 1, options: ['U', 'A', 'O'] },
-        { picto: '🪑', word: 'MESA', blank: 1, options: ['E', 'A', 'I'] },
-        { picto: '📖', word: 'LIBRO', blank: 1, options: ['I', 'E', 'A'] },
-        { picto: '🌸', word: 'FLOR', blank: 2, options: ['O', 'A', 'E'] },
-        { picto: '👟', word: 'ZAPATO', blank: 1, options: ['A', 'E', 'O'] }
+        { pictogram: '🏠', word: 'CASA', blank: 1, options: ['A', 'E', 'O'] },
+        { pictogram: '🐶', word: 'PERRO', blank: 1, options: ['E', 'A', 'O'] },
+        { pictogram: '☀️', word: 'SOL', blank: 1, options: ['O', 'A', 'U'] },
+        { pictogram: '🌙', word: 'LUNA', blank: 1, options: ['U', 'A', 'O'] },
+        { pictogram: '🪑', word: 'MESA', blank: 1, options: ['E', 'A', 'I'] },
+        { pictogram: '📖', word: 'LIBRO', blank: 1, options: ['I', 'E', 'A'] },
+        { pictogram: '🌸', word: 'FLOR', blank: 2, options: ['O', 'A', 'E'] },
+        { pictogram: '👟', word: 'ZAPATO', blank: 1, options: ['A', 'E', 'O'] }
       ]
     },
     {
       id: 'level2',
       name: 'Nivel 2 · Letras que se confunden',
       words: [
-        { picto: '🐄', word: 'VACA', blank: 0, options: ['V', 'B', 'F'] },
-        { picto: '🌳', word: 'ÁRBOL', blank: 2, options: ['B', 'V', 'D'] },
-        { picto: '☁️', word: 'CIELO', blank: 0, options: ['C', 'S', 'Z'] },
-        { picto: '☕', word: 'TAZA', blank: 2, options: ['Z', 'C', 'S'] },
-        { picto: '🦒', word: 'JIRAFA', blank: 0, options: ['J', 'G', 'H'] },
-        { picto: '🧑‍🤝‍🧑', word: 'GENTE', blank: 0, options: ['G', 'J', 'H'] },
-        { picto: '🔑', word: 'LLAVE', blank: 1, options: ['L', 'Y', 'R'] },
-        { picto: '🥛', word: 'YOGUR', blank: 0, options: ['Y', 'LL', 'I'] }
+        { pictogram: '🐄', word: 'VACA', blank: 0, options: ['V', 'B', 'F'] },
+        { pictogram: '🌳', word: 'ÁRBOL', blank: 2, options: ['B', 'V', 'D'] },
+        { pictogram: '☁️', word: 'CIELO', blank: 0, options: ['C', 'S', 'Z'] },
+        { pictogram: '☕', word: 'TAZA', blank: 2, options: ['Z', 'C', 'S'] },
+        { pictogram: '🦒', word: 'JIRAFA', blank: 0, options: ['J', 'G', 'H'] },
+        { pictogram: '🧑‍🤝‍🧑', word: 'GENTE', blank: 0, options: ['G', 'J', 'H'] },
+        { pictogram: '🔑', word: 'LLAVE', blank: 1, options: ['L', 'Y', 'R'] },
+        { pictogram: '🥛', word: 'YOGUR', blank: 0, options: ['Y', 'LL', 'I'] }
       ]
     },
     {
       id: 'level3',
       name: 'Nivel 3 · H y letters dobles',
       words: [
-        { picto: '🏨', word: 'HOTEL', blank: 0, options: ['H', '—', 'J'] },
-        { picto: '🥚', word: 'HUEVO', blank: 0, options: ['H', '—', 'G'] },
-        { picto: '🕐', word: 'AHORA', blank: 1, options: ['H', '—', 'J'] },
-        { picto: '🦉', word: 'BÚHO', blank: 2, options: ['H', '—', 'J'] },
-        { picto: '🚗', word: 'CARRO', blank: 3, options: ['R', 'D', 'L'] },
-        { picto: '🧢', word: 'GORRA', blank: 3, options: ['R', 'D', 'L'] },
-        { picto: '🗼', word: 'TORRE', blank: 3, options: ['R', 'D', 'L'] },
-        { picto: '🏘️', word: 'BARRIO', blank: 3, options: ['R', 'D', 'L'] }
+        { pictogram: '🏨', word: 'HOTEL', blank: 0, options: ['H', '—', 'J'] },
+        { pictogram: '🥚', word: 'HUEVO', blank: 0, options: ['H', '—', 'G'] },
+        { pictogram: '🕐', word: 'AHORA', blank: 1, options: ['H', '—', 'J'] },
+        { pictogram: '🦉', word: 'BÚHO', blank: 2, options: ['H', '—', 'J'] },
+        { pictogram: '🚗', word: 'CARRO', blank: 3, options: ['R', 'D', 'L'] },
+        { pictogram: '🧢', word: 'GORRA', blank: 3, options: ['R', 'D', 'L'] },
+        { pictogram: '🗼', word: 'TORRE', blank: 3, options: ['R', 'D', 'L'] },
+        { pictogram: '🏘️', word: 'BARRIO', blank: 3, options: ['R', 'D', 'L'] }
       ]
     }
   ],
@@ -72,42 +72,42 @@ var DATA = {
       id: 'level1',
       name: 'Level 1 · Vowels',
       words: [
-        { picto: '🐱', word: 'CAT', blank: 1, options: ['A', 'E', 'O'] },
-        { picto: '🐶', word: 'DOG', blank: 1, options: ['O', 'A', 'E'] },
-        { picto: '☀️', word: 'SUN', blank: 1, options: ['U', 'A', 'O'] },
-        { picto: '🛏️', word: 'BED', blank: 1, options: ['E', 'A', 'I'] },
-        { picto: '📖', word: 'BOOK', blank: 1, options: ['O', 'A', 'E'] },
-        { picto: '🐟', word: 'FISH', blank: 1, options: ['I', 'E', 'A'] },
-        { picto: '🌙', word: 'MOON', blank: 1, options: ['O', 'A', 'E'] },
-        { picto: '👟', word: 'SHOE', blank: 2, options: ['O', 'A', 'E'] }
+        { pictogram: '🐱', word: 'CAT', blank: 1, options: ['A', 'E', 'O'] },
+        { pictogram: '🐶', word: 'DOG', blank: 1, options: ['O', 'A', 'E'] },
+        { pictogram: '☀️', word: 'SUN', blank: 1, options: ['U', 'A', 'O'] },
+        { pictogram: '🛏️', word: 'BED', blank: 1, options: ['E', 'A', 'I'] },
+        { pictogram: '📖', word: 'BOOK', blank: 1, options: ['O', 'A', 'E'] },
+        { pictogram: '🐟', word: 'FISH', blank: 1, options: ['I', 'E', 'A'] },
+        { pictogram: '🌙', word: 'MOON', blank: 1, options: ['O', 'A', 'E'] },
+        { pictogram: '👟', word: 'SHOE', blank: 2, options: ['O', 'A', 'E'] }
       ]
     },
     {
       id: 'level2',
       name: 'Level 2 · Tricky letter pairs',
       words: [
-        { picto: '🪁', word: 'KITE', blank: 0, options: ['K', 'C', 'Q'] },
-        { picto: '🕯️', word: 'CANDLE', blank: 0, options: ['C', 'K', 'S'] },
-        { picto: '🏙️', word: 'CITY', blank: 0, options: ['C', 'S', 'K'] },
-        { picto: '🐍', word: 'SNAKE', blank: 0, options: ['S', 'C', 'Z'] },
-        { picto: '🧌', word: 'GIANT', blank: 0, options: ['G', 'J', 'D'] },
-        { picto: '🧃', word: 'JUICE', blank: 0, options: ['J', 'G', 'D'] },
-        { picto: '📱', word: 'PHONE', blank: 0, options: ['P', 'F', 'B'] },
-        { picto: '🐘', word: 'ELEPHANT', blank: 3, options: ['P', 'F', 'B'] }
+        { pictogram: '🪁', word: 'KITE', blank: 0, options: ['K', 'C', 'Q'] },
+        { pictogram: '🕯️', word: 'CANDLE', blank: 0, options: ['C', 'K', 'S'] },
+        { pictogram: '🏙️', word: 'CITY', blank: 0, options: ['C', 'S', 'K'] },
+        { pictogram: '🐍', word: 'SNAKE', blank: 0, options: ['S', 'C', 'Z'] },
+        { pictogram: '🧌', word: 'GIANT', blank: 0, options: ['G', 'J', 'D'] },
+        { pictogram: '🧃', word: 'JUICE', blank: 0, options: ['J', 'G', 'D'] },
+        { pictogram: '📱', word: 'PHONE', blank: 0, options: ['P', 'F', 'B'] },
+        { pictogram: '🐘', word: 'ELEPHANT', blank: 3, options: ['P', 'F', 'B'] }
       ]
     },
     {
       id: 'level3',
       name: 'Level 3 · Silent letters and doubles',
       words: [
-        { picto: '🔪', word: 'KNIFE', blank: 0, options: ['K', '—', 'C'] },
-        { picto: '👍', word: 'THUMB', blank: 4, options: ['B', '—', 'P'] },
-        { picto: '⏰', word: 'HOUR', blank: 0, options: ['H', '—', 'W'] },
-        { picto: '🏝️', word: 'ISLAND', blank: 1, options: ['S', '—', 'Z'] },
-        { picto: '🐰', word: 'RABBIT', blank: 3, options: ['B', 'P', 'D'] },
-        { picto: '🪜', word: 'LADDER', blank: 3, options: ['D', 'T', 'B'] },
-        { picto: '🐱', word: 'KITTEN', blank: 3, options: ['T', 'D', 'P'] },
-        { picto: '☀️', word: 'SUMMER', blank: 3, options: ['M', 'N', 'B'] }
+        { pictogram: '🔪', word: 'KNIFE', blank: 0, options: ['K', '—', 'C'] },
+        { pictogram: '👍', word: 'THUMB', blank: 4, options: ['B', '—', 'P'] },
+        { pictogram: '⏰', word: 'HOUR', blank: 0, options: ['H', '—', 'W'] },
+        { pictogram: '🏝️', word: 'ISLAND', blank: 1, options: ['S', '—', 'Z'] },
+        { pictogram: '🐰', word: 'RABBIT', blank: 3, options: ['B', 'P', 'D'] },
+        { pictogram: '🪜', word: 'LADDER', blank: 3, options: ['D', 'T', 'B'] },
+        { pictogram: '🐱', word: 'KITTEN', blank: 3, options: ['T', 'D', 'P'] },
+        { pictogram: '☀️', word: 'SUMMER', blank: 3, options: ['M', 'N', 'B'] }
       ]
     }
   ]

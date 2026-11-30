@@ -133,7 +133,7 @@
     resolved = false;
     attempts = 0;
     selected = null;
-    wordPicto.textContent = item.picto;
+    wordPicto.textContent = item.pictogram;
     paintTiles(item, null);
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';

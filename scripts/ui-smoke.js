@@ -1721,8 +1721,8 @@ async function exerciseRoutimeSafeChat(page) {
         const locale = App.i18n.locale();
         const data = DATA[locale] || DATA.es;
         const alias = document.querySelector('#chatAlias').textContent;
-        const group = data.escenarios.find(item => item.variantes.some(v => v.contacto === alias));
-        const variant = group && group.variantes.find(v => v.contacto === alias);
+        const group = data.escenarios.find(item => item.variantes.some(v => v.contact === alias));
+        const variant = group && group.variantes.find(v => v.contact === alias);
         if (!variant) return { safe: '', wrong: '' };
         /* The step is found by the options that are on screen, not by the message before
            them: a message with quotes is shown in several bubbles, so the text of the

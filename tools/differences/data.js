@@ -16,66 +16,66 @@ const ESCENAS = [
       id: 'cocina',
       nameKey: 'sceneCocina',
       objects: [
-        { celda: 0, picto: '🍎' },
-        { celda: 1, picto: '🍌' },
-        { celda: 2, picto: '🍇' },
-        { celda: 4, picto: '🥕' },
-        { celda: 5, picto: '🍞' },
-        { celda: 7, picto: '🥛' },
-        { celda: 9, picto: '☕' },
-        { celda: 10, picto: '🍳' },
-        { celda: 13, picto: '🍽️' },
-        { celda: 14, picto: '🧂' }
+        { cell: 0, pictogram: '🍎' },
+        { cell: 1, pictogram: '🍌' },
+        { cell: 2, pictogram: '🍇' },
+        { cell: 4, pictogram: '🥕' },
+        { cell: 5, pictogram: '🍞' },
+        { cell: 7, pictogram: '🥛' },
+        { cell: 9, pictogram: '☕' },
+        { cell: 10, pictogram: '🍳' },
+        { cell: 13, pictogram: '🍽️' },
+        { cell: 14, pictogram: '🧂' }
       ],
       diferencias: [
-        { celda: 0, pictoRight: '🍊' },
-        { celda: 5, pictoRight: '🥐' },
-        { celda: 9, pictoRight: '🍵' },
-        { celda: 14, pictoRight: '🌶️' }
+        { cell: 0, pictoRight: '🍊' },
+        { cell: 5, pictoRight: '🥐' },
+        { cell: 9, pictoRight: '🍵' },
+        { cell: 14, pictoRight: '🌶️' }
       ]
     },
     {
       id: 'parque',
       nameKey: 'sceneParque',
       objects: [
-        { celda: 0, picto: '🌳' },
-        { celda: 2, picto: '🌸' },
-        { celda: 3, picto: '🐦' },
-        { celda: 5, picto: '⚽' },
-        { celda: 6, picto: '🎈' },
-        { celda: 8, picto: '🐿️' },
-        { celda: 10, picto: '🦋' },
-        { celda: 12, picto: '🌻' },
-        { celda: 13, picto: '🪑' },
-        { celda: 15, picto: '☀️' }
+        { cell: 0, pictogram: '🌳' },
+        { cell: 2, pictogram: '🌸' },
+        { cell: 3, pictogram: '🐦' },
+        { cell: 5, pictogram: '⚽' },
+        { cell: 6, pictogram: '🎈' },
+        { cell: 8, pictogram: '🐿️' },
+        { cell: 10, pictogram: '🦋' },
+        { cell: 12, pictogram: '🌻' },
+        { cell: 13, pictogram: '🪑' },
+        { cell: 15, pictogram: '☀️' }
       ],
       diferencias: [
-        { celda: 0, pictoRight: '🌲' },
-        { celda: 3, pictoRight: '🦆' },
-        { celda: 10, pictoRight: '🐝' },
-        { celda: 15, pictoRight: '🌤️' }
+        { cell: 0, pictoRight: '🌲' },
+        { cell: 3, pictoRight: '🦆' },
+        { cell: 10, pictoRight: '🐝' },
+        { cell: 15, pictoRight: '🌤️' }
       ]
     },
     {
       id: 'dormitorio',
       nameKey: 'sceneDormitorio',
       objects: [
-        { celda: 1, picto: '🛏️' },
-        { celda: 2, picto: '🧸' },
-        { celda: 4, picto: '📚' },
-        { celda: 6, picto: '🪟' },
-        { celda: 7, picto: '👕' },
-        { celda: 9, picto: '🧦' },
-        { celda: 11, picto: '⏰' },
-        { celda: 12, picto: '🖼️' },
-        { celda: 14, picto: '🪴' },
-        { celda: 15, picto: '💡' }
+        { cell: 1, pictogram: '🛏️' },
+        { cell: 2, pictogram: '🧸' },
+        { cell: 4, pictogram: '📚' },
+        { cell: 6, pictogram: '🪟' },
+        { cell: 7, pictogram: '👕' },
+        { cell: 9, pictogram: '🧦' },
+        { cell: 11, pictogram: '⏰' },
+        { cell: 12, pictogram: '🖼️' },
+        { cell: 14, pictogram: '🪴' },
+        { cell: 15, pictogram: '💡' }
       ],
       diferencias: [
-        { celda: 2, pictoRight: '⚽' },
-        { celda: 4, pictoRight: '✏️' },
-        { celda: 6, pictoRight: '🚪' },
-        { celda: 11, pictoRight: '📅' }
+        { cell: 2, pictoRight: '⚽' },
+        { cell: 4, pictoRight: '✏️' },
+        { cell: 6, pictoRight: '🚪' },
+        { cell: 11, pictoRight: '📅' }
       ]
     }
 ];

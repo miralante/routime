@@ -46,7 +46,7 @@
       btn.style.borderColor = emo.color;
       btn.style.background = emo.colorSuave;
       btn.innerHTML =
-        '<span class="pictogram" aria-hidden="true">' + emo.picto + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + emo.pictogram + '</span>' +
         '<span class="name" style="color:' + emo.color + '">' + emo.name + '</span>';
       btn.addEventListener('click', function () { select(emo); });
       cont.appendChild(btn);
@@ -151,7 +151,7 @@
       var nameDay = (i === 0) ? App.i18n.t('today') : DATOS.days[d.getDay()];
       row.innerHTML =
         '<span class="day">' + nameDay + '</span>' +
-        '<span class="pictogram" aria-hidden="true">' + (emo ? emo.picto : '·') + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + (emo ? emo.pictogram : '·') + '</span>' +
         '<span class="name">' + (emo ? emo.name : App.i18n.t('withoutRegistro')) + '</span>';
       cont.appendChild(row);
     }

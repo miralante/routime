@@ -18,7 +18,6 @@
   var textEl = $('#breathingText');
   var cyclesEl = $('#breathingCycles');
   var starsEl = $('#stars');
-  var levelsEl = $('#levels');
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -39,18 +38,6 @@
 
 
   /* Renders the level selection buttons. */
-  function renderLevels() {
-    if (!levelsEl) return;
-    levelsEl.innerHTML = '';
-    bank().levels.forEach(function (level) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-level';
-      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.description + '</small>';
-      btn.addEventListener('click', function () { startSession(level); });
-      levelsEl.appendChild(btn);
-    });
-  }
 
   function startSession(level) {
     currentLevel = level;
@@ -61,7 +48,7 @@
     renderStars();
 
     function step(inhale) {
-      if (cycle >= level.ciclos) {
+      if (cycle >= level.cycles) {
         endSession();
         return;
       }
@@ -123,7 +110,6 @@
 
   /* Init */
   renderStars();
-  renderLevels();
   // Start the activity directly
   $('#startScreen').classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startSession(bank().levels[0]); });

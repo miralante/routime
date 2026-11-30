@@ -21,8 +21,8 @@
 
   /* The level follows the rounds completed: each completed round moves up one level. */
   function levelFor(progress) {
-    var levels = bank().niveles;
-    return levels[Math.min(progress.roundsCompleted || 0, levels.length - 1)];
+    var levelsValue = bank().levels;
+    return levelsValue[Math.min(progress.roundsCompleted || 0, levelsValue.length - 1)];
   }
 
   App.activityPlay({
@@ -50,7 +50,7 @@
       return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
-      situationPictoEl.textContent = item.picto;
+      situationPictoEl.textContent = item.pictogram;
       situationTextEl.textContent = item.situation;
       optionsEl.innerHTML = '';
       /* The safe choices of the round, as a list: what the person would do to stay safe. */

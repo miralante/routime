@@ -79,7 +79,7 @@
     mount: function (entry, play) {
       var item = entry.item;
       renderLevel(entry.level);
-      itemPictoEl.textContent = item.picto;
+      itemPictoEl.textContent = item.pictogram;
       itemWordEl.textContent = item.word;
       boxesEl.innerHTML = '';
       var boxes = [];

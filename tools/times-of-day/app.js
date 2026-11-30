@@ -26,8 +26,8 @@
 
   /* The level follows the rounds completed: each completed round moves up one level. */
   function levelFor(progress) {
-    var levels = bank().niveles;
-    return levels[Math.min(progress.roundsCompleted || 0, levels.length - 1)];
+    var levelsValue = bank().levels;
+    return levelsValue[Math.min(progress.roundsCompleted || 0, levelsValue.length - 1)];
   }
 
   /* Builds the 3 empty columns (header + list) once per round; they fill in with
@@ -71,7 +71,7 @@
   function addAList(item) {
     var destino = listsEl[item.timeOfDay];
     var li = document.createElement('li');
-    li.textContent = item.picto + ' ' + item.task;
+    li.textContent = item.pictogram + ' ' + item.task;
     destino.lista.appendChild(li);
   }
 
@@ -100,7 +100,7 @@
     mount: function (item, play) {
       playApi = play;
       currentItem = item;
-      itemPictoEl.textContent = item.picto;
+      itemPictoEl.textContent = item.pictogram;
       itemTaskEl.textContent = item.task;
       var boxes = App.utils.$$('.btn.box', listsDayEl);
       /* The boxes persist for the whole round. A correct answer on the previous

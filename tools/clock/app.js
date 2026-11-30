@@ -397,7 +397,7 @@
 
   function renderSituation(p) {
     zoneQuestionEl.innerHTML = '<div class="timeOfDay-pictogram" aria-hidden="true">' +
-      p.timeOfDay.picto + '</div>';
+      p.timeOfDay.pictogram + '</div>';
     textQuestionEl.textContent = App.i18n.t('timeOfDay.' + p.timeOfDay.id + '.question');
     optionsEl.className = 'stack-list options-clock';
     App.utils.shuffle(p.options).forEach(function (op) {

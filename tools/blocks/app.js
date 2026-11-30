@@ -28,7 +28,6 @@
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
   var starsEl = $('#stars');
-  var levelsEl = $('#levels');
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -60,18 +59,6 @@
   function colorName(c) { return bank().colors[c]; }
 
   /* Renders the level selection buttons. */
-  function renderLevels() {
-    if (!levelsEl) return;
-    levelsEl.innerHTML = '';
-    bank().levels.forEach(function (level) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-level';
-      btn.innerHTML = '<strong>' + level.name + '</strong><br><small>' + level.description + '</small>';
-      btn.addEventListener('click', function () { selectLevel(level); });
-      levelsEl.appendChild(btn);
-    });
-  }
 
   /* Determines the level based on progress: each completed round raises one level. */
 
@@ -282,7 +269,6 @@
 
   /* Init */
   renderStars();
-  renderLevels();
   // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });

@@ -67,7 +67,7 @@
     $('#progressText').textContent = '';
 
     App.utils.shuffle(item.options.map(function (text, optionIndex) {
-      return { text: text, correct: optionIndex === item.correcta };
+      return { text: text, correct: optionIndex === item.correct };
     })).forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
@@ -83,9 +83,9 @@
     $('#explanationWrap').classList.remove('hidden');
   }
 
-  function answer(button, correct, item) {
+  function answer(button, correctValue, item) {
     if (solved) return;
-    if (!correct) {
+    if (!correctValue) {
       attempts += 1;
       var answerAfterHint = attempts > 1;
       button.classList.add('encourage');

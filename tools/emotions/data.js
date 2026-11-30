@@ -14,7 +14,7 @@ const DATA = {
       {
         id: 'contento',
         name: 'Contento',
-        picto: '😊',
+        pictogram: '😊',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
         message: 'Estás contento. ¡Qué bien!',
@@ -26,7 +26,7 @@ const DATA = {
       {
         id: 'triste',
         name: 'Triste',
-        picto: '😢',
+        pictogram: '😢',
         color: '#1B6CA8',
         colorSuave: '#E3EEF6',
         message: 'Estás triste. No pasa nada. A veces nos sentimos así.',
@@ -38,7 +38,7 @@ const DATA = {
       {
         id: 'enfadado',
         name: 'Enfadado',
-        picto: '😠',
+        pictogram: '😠',
         color: '#C05621',
         colorSuave: '#F9EBE2',
         message: 'Estás enfadado. Es normal enfadarse a veces.',
@@ -50,7 +50,7 @@ const DATA = {
       {
         id: 'asustado',
         name: 'Asustado',
-        picto: '😨',
+        pictogram: '😨',
         color: '#6B3FA0',
         colorSuave: '#EFE8F7',
         message: 'Estás asustado. Tranquilo, estás a salvo.',
@@ -62,7 +62,7 @@ const DATA = {
       {
         id: 'cansado',
         name: 'Cansado',
-        picto: '😴',
+        pictogram: '😴',
         color: '#4A4A68',
         colorSuave: '#EDEDF2',
         message: 'Estás cansado. Tu cuerpo te pide descanso.',
@@ -74,7 +74,7 @@ const DATA = {
       {
         id: 'tranquilo',
         name: 'Tranquilo',
-        picto: '😌',
+        pictogram: '😌',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
         message: 'Estás tranquilo. Qué sensación tan agradable.',
@@ -91,7 +91,7 @@ const DATA = {
       {
         id: 'contento',
         name: 'Happy',
-        picto: '😊',
+        pictogram: '😊',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
         message: 'You are happy. That is great!',
@@ -103,7 +103,7 @@ const DATA = {
       {
         id: 'triste',
         name: 'Sad',
-        picto: '😢',
+        pictogram: '😢',
         color: '#1B6CA8',
         colorSuave: '#E3EEF6',
         message: 'You are sad. That is okay. Sometimes we feel this way.',
@@ -115,7 +115,7 @@ const DATA = {
       {
         id: 'enfadado',
         name: 'Angry',
-        picto: '😠',
+        pictogram: '😠',
         color: '#C05621',
         colorSuave: '#F9EBE2',
         message: 'You are angry. It is normal to feel angry sometimes.',
@@ -127,7 +127,7 @@ const DATA = {
       {
         id: 'asustado',
         name: 'Scared',
-        picto: '😨',
+        pictogram: '😨',
         color: '#6B3FA0',
         colorSuave: '#EFE8F7',
         message: 'You are scared. Don’t worry, you are safe.',
@@ -139,7 +139,7 @@ const DATA = {
       {
         id: 'cansado',
         name: 'Tired',
-        picto: '😴',
+        pictogram: '😴',
         color: '#4A4A68',
         colorSuave: '#EDEDF2',
         message: 'You are tired. Your body needs rest.',
@@ -151,7 +151,7 @@ const DATA = {
       {
         id: 'tranquilo',
         name: 'Calm',
-        picto: '😌',
+        pictogram: '😌',
         color: '#2E7D32',
         colorSuave: '#E6F2E6',
         message: 'You are calm. What a nice feeling.',

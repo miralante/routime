@@ -8,16 +8,16 @@
 const DATA = {
   es: {
     levels: [
-      { id: 1, name: 'Sesión corta', description: '3 respiraciones', stars: 1, ciclos: 3 },
-      { id: 2, name: 'Sesión media', description: '5 respiraciones', stars: 2, ciclos: 5 },
-      { id: 3, name: 'Sesión larga', description: '8 respiraciones', stars: 3, ciclos: 8 }
+      { id: 1, name: 'Sesión corta', description: '3 respiraciones', stars: 1, cycles: 3 },
+      { id: 2, name: 'Sesión media', description: '5 respiraciones', stars: 2, cycles: 5 },
+      { id: 3, name: 'Sesión larga', description: '8 respiraciones', stars: 3, cycles: 8 }
     ]
   },
   en: {
     levels: [
-      { id: 1, name: 'Short session', description: '3 breaths', stars: 1, ciclos: 3 },
-      { id: 2, name: 'Medium session', description: '5 breaths', stars: 2, ciclos: 5 },
-      { id: 3, name: 'Long session', description: '8 breaths', stars: 3, ciclos: 8 }
+      { id: 1, name: 'Short session', description: '3 breaths', stars: 1, cycles: 3 },
+      { id: 2, name: 'Medium session', description: '5 breaths', stars: 2, cycles: 5 },
+      { id: 3, name: 'Long session', description: '8 breaths', stars: 3, cycles: 8 }
     ]
   }
 };

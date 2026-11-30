@@ -107,7 +107,7 @@
     var item = itemsKnowledge[indexS];
     solvedS = false;
     attemptsS = 0;
-    knowledgePictoEl.textContent = item.picto;
+    knowledgePictoEl.textContent = item.pictogram;
     knowledgeTextEl.textContent = item.question;
     feedbackSEl.textContent = '';
     feedbackSEl.className = 'feedback';
@@ -200,7 +200,7 @@
     activityCurrent = 'checklist';
     /* Deep-clone so we don't mutate the catalogue */
     itemsChecklist = bank().checklist.map(function (it) {
-      return { id: it.id, picto: it.picto, name: it.name, marked: !!progress.checklistMarked[it.id] };
+      return { id: it.id, pictogram: it.pictogram, name: it.name, marked: !!progress.checklistMarked[it.id] };
     });
     indexC = 0;
     hitsC = 0;

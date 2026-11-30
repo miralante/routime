@@ -39,12 +39,12 @@ var DATA = {
       { id: 3, name: 'Nivel 3', description: 'Y cuarto, menos cuarto', stars: 3, minutes: [0, 15, 30, 45] }
     ],
     moments: [
-      { id: 'breakfast', picto: '🥐', hour: 8 },
-      { id: 'school',  picto: '🏫', hour: 9 },
-      { id: 'lunch',   picto: '🍽️', hour: 14 },
-      { id: 'snack', picto: '🍪', hour: 17 },
-      { id: 'dinner',     picto: '🌙', hour: 21 },
-      { id: 'sleep',   picto: '😴', hour: 22 }
+      { id: 'breakfast', pictogram: '🥐', hour: 8 },
+      { id: 'school',  pictogram: '🏫', hour: 9 },
+      { id: 'lunch',   pictogram: '🍽️', hour: 14 },
+      { id: 'snack', pictogram: '🍪', hour: 17 },
+      { id: 'dinner',     pictogram: '🌙', hour: 21 },
+      { id: 'sleep',   pictogram: '😴', hour: 22 }
     ]
   },
   en: {
@@ -61,12 +61,12 @@ var DATA = {
       { id: 3, name: 'Level 3', description: 'Quarters past / to', stars: 3, minutes: [0, 15, 30, 45] }
     ],
     moments: [
-      { id: 'breakfast', picto: '🥐', hour: 8 },
-      { id: 'school',  picto: '🏫', hour: 9 },
-      { id: 'lunch',   picto: '🍽️', hour: 14 },
-      { id: 'snack', picto: '🍪', hour: 17 },
-      { id: 'dinner',     picto: '🌙', hour: 21 },
-      { id: 'sleep',   picto: '😴', hour: 22 }
+      { id: 'breakfast', pictogram: '🥐', hour: 8 },
+      { id: 'school',  pictogram: '🏫', hour: 9 },
+      { id: 'lunch',   pictogram: '🍽️', hour: 14 },
+      { id: 'snack', pictogram: '🍪', hour: 17 },
+      { id: 'dinner',     pictogram: '🌙', hour: 21 },
+      { id: 'sleep',   pictogram: '😴', hour: 22 }
     ]
   }
 };

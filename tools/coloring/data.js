@@ -17,7 +17,7 @@
    To extend: add a new drawing to the array and its names to strings.js (es and en).
    ============================================================ */
 const DATA = {
-  colores: [
+  colors: [
     { id: 'rojo', value: '#E53935' },
     { id: 'azul', value: '#1E88E5' },
     { id: 'verde', value: '#43A047' },
@@ -28,7 +28,7 @@ const DATA = {
   dibujos: [
     {
       id: 'casa',
-      picto: '🏠',
+      pictogram: '🏠',
       zones: [
         { id: 'techo', tag: 'polygon', attrs: { points: '20,50 50,15 80,50' } },
         { id: 'pared', tag: 'rect', attrs: { x: 25, y: 50, width: 50, height: 40 } },
@@ -39,7 +39,7 @@ const DATA = {
     },
     {
       id: 'flor',
-      picto: '🌸',
+      pictogram: '🌸',
       zones: [
         { id: 'petalos', tag: 'path', attrs: { d: 'M 37 29 A 13 13 0 1 1 63 29 A 13 13 0 1 1 37 29 M 52.2 40.1 A 13 13 0 1 1 78.2 40.1 A 13 13 0 1 1 52.2 40.1 M 46.4 57.9 A 13 13 0 1 1 72.4 57.9 A 13 13 0 1 1 46.4 57.9 M 27.6 57.9 A 13 13 0 1 1 53.6 57.9 A 13 13 0 1 1 27.6 57.9 M 21.8 40.1 A 13 13 0 1 1 47.8 40.1 A 13 13 0 1 1 21.8 40.1' } },
         { id: 'centro', tag: 'circle', attrs: { cx: 50, cy: 45, r: 9 } },
@@ -49,7 +49,7 @@ const DATA = {
     },
     {
       id: 'pez',
-      picto: '🐟',
+      pictogram: '🐟',
       zones: [
         { id: 'cuerpo', tag: 'ellipse', attrs: { cx: 45, cy: 50, rx: 30, ry: 18 } },
         { id: 'cola', tag: 'polygon', attrs: { points: '75,50 95,35 95,65' } },
@@ -59,7 +59,7 @@ const DATA = {
     },
     {
       id: 'coche',
-      picto: '🚗',
+      pictogram: '🚗',
       zones: [
         { id: 'cuerpo', tag: 'rect', attrs: { x: 15, y: 55, width: 70, height: 20, rx: 4 } },
         { id: 'cabina', tag: 'polygon', attrs: { points: '30,55 40,35 65,35 75,55' } },
@@ -70,7 +70,7 @@ const DATA = {
     },
     {
       id: 'taza',
-      picto: '☕',
+      pictogram: '☕',
       zones: [
         { id: 'cuerpo', tag: 'rect', attrs: { x: 20, y: 35, width: 50, height: 40, rx: 4 } },
         { id: 'cafe', tag: 'ellipse', attrs: { cx: 45, cy: 35, rx: 22, ry: 5 } },
@@ -80,7 +80,7 @@ const DATA = {
     },
     {
       id: 'camiseta',
-      picto: '👕',
+      pictogram: '👕',
       zones: [
         { id: 'cuerpo', tag: 'rect', attrs: { x: 35, y: 20, width: 30, height: 65 } },
         { id: 'mangaIzquierda', tag: 'polygon', attrs: { points: '35,20 20,30 25,48 35,38' } },
@@ -90,7 +90,7 @@ const DATA = {
     },
     {
       id: 'reloj',
-      picto: '🕐',
+      pictogram: '🕐',
       zones: [
         { id: 'esfera', tag: 'circle', attrs: { cx: 50, cy: 50, r: 35 } },
         { id: 'manecillaHora', tag: 'rect', attrs: { x: 48, y: 30, width: 4, height: 20, rx: 2 } },
@@ -100,7 +100,7 @@ const DATA = {
     },
     {
       id: 'cepillo',
-      picto: '🪥',
+      pictogram: '🪥',
       zones: [
         { id: 'mango', tag: 'rect', attrs: { x: 40, y: 40, width: 12, height: 50, rx: 4 } },
         { id: 'cabezal', tag: 'rect', attrs: { x: 35, y: 18, width: 22, height: 18, rx: 6 } },
@@ -109,7 +109,7 @@ const DATA = {
     },
     {
       id: 'paraguas',
-      picto: '☂️',
+      pictogram: '☂️',
       zones: [
         { id: 'tela', tag: 'path', attrs: { d: 'M 15 55 A 35 35 0 0 1 85 55 Z' } },
         { id: 'mango', tag: 'rect', attrs: { x: 47, y: 55, width: 6, height: 35, rx: 3 } },
@@ -118,7 +118,7 @@ const DATA = {
     },
     {
       id: 'zapato',
-      picto: '👟',
+      pictogram: '👟',
       zones: [
         { id: 'cuerpo', tag: 'polygon', attrs: { points: '15,70 15,55 25,45 45,40 70,45 85,55 85,70' } },
         { id: 'cordones', tag: 'rect', attrs: { x: 35, y: 48, width: 20, height: 14, rx: 2 } },

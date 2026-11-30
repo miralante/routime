@@ -94,7 +94,7 @@
     explanationSEl.textContent = '';
     if (btnNextSections) btnNextSections.classList.add('hidden');
 
-    itemPictoSEl.textContent = item.picto;
+    itemPictoSEl.textContent = item.pictogram;
     itemWordSEl.textContent = item.word;
 
     boxesSEl.innerHTML = '';
@@ -254,7 +254,7 @@
     explanationLEl.textContent = '';
     if (btnNextList) btnNextList.classList.add('hidden');
 
-    itemPictoLEl.textContent = item.picto;
+    itemPictoLEl.textContent = item.pictogram;
     itemWordLEl.textContent = item.word;
     App.utils.$$('.btn.box', listsDayEl).forEach(function (b) {
       b.disabled = false;
@@ -277,7 +277,7 @@
   function addAList(item) {
     var target = listsEl[item.timeOfDay];
     var li = document.createElement('li');
-    li.textContent = item.picto + ' ' + item.word;
+    li.textContent = item.pictogram + ' ' + item.word;
     target.list.appendChild(li);
   }
 

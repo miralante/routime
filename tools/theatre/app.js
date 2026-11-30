@@ -98,7 +98,7 @@
     ordenes = [];
     refs.forEach(function (ref, col) {
       var row = Math.random() < 0.5 ? 0 : 1;
-      slots[row * COLS + col] = { picto: ref.picto, name: ref.el, ref: ref, row: row };
+      slots[row * COLS + col] = { pictogram: ref.pictogram, name: ref.el, ref: ref, row: row };
     });
     columnsOrder.forEach(function (col, i) {
       var refSlot = slots[col] ? slots[col] : slots[COLS + col];
@@ -147,7 +147,7 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'place' + (slots[i] ? ' occupied' : '');
-        btn.textContent = slots[i] ? slots[i].picto : '';
+        btn.textContent = slots[i] ? slots[i].pictogram : '';
         btn.disabled = !insideScene || slots[i] !== null;
         btn.setAttribute('aria-label', ariaSlot(i));
         if (markGoal && i === slotGoal()) btn.classList.add('suggested');
@@ -171,7 +171,7 @@
   function paintOrder() {
     attempts = 0;
     var o = ordenes[idxOrder];
-    personajeEl.textContent = o.personaje.picto;
+    personajeEl.textContent = o.personaje.pictogram;
     consignaEl.textContent = textConsigna();
   }
 
@@ -179,7 +179,7 @@
     if (!insideScene || slots[i] !== null) return;
     var o = ordenes[idxOrder];
     if (i === slotGoal()) {
-      slots[i] = { picto: o.personaje.picto, name: o.personaje.el };
+      slots[i] = { pictogram: o.personaje.pictogram, name: o.personaje.el };
       App.feedback.success(feedbackEl);
       explanationEl.textContent = App.i18n.t('okPlace')
         .replace('{pers}', cap(o.personaje.el))

@@ -81,7 +81,7 @@
 
   function renderCard() {
     var card = DATA.cards[cardIdx];
-    cardPicto.textContent = card.picto;
+    cardPicto.textContent = card.pictogram;
     cardName.textContent = t('card.' + card.id + '.name');
     cardSituation.textContent = t('card.' + card.id + '.situation');
     cardNumber.textContent = t('numberLabel') + ' ' + DATA.number;
@@ -115,7 +115,7 @@
     DATA.cards.forEach(function (card) {
       var row = document.createElement('p');
       row.className = 'summary-row';
-      row.textContent = card.picto + ' ' + t('card.' + card.id + '.name') + ' → ' + DATA.number;
+      row.textContent = card.pictogram + ' ' + t('card.' + card.id + '.name') + ' → ' + DATA.number;
       summaryCard.appendChild(row);
     });
     var text = document.createElement('p');
@@ -150,7 +150,7 @@
     var item = quizItems[quizIdx];
     quizResolved = false;
     quizAttempts = 0;
-    quizPicto.textContent = item.picto;
+    quizPicto.textContent = item.pictogram;
     quizSituation.textContent = item.situation;
     quizFeedback.textContent = '';
     quizFeedback.className = 'feedback';

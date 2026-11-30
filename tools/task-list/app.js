@@ -46,7 +46,7 @@
 
   /* Round state */
   var currentLevel = null;
-  var lists = [];
+  var listsValue = [];
   var idx = 0;
   var roundHits = 0;
   var nextExpected = 0;
@@ -83,7 +83,7 @@
       abrirScreenCrear();
       return;
     }
-    lists = App.utils.shuffle(currentLevel.listas).slice(0, DATOS.porRound);
+    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.porRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -98,7 +98,7 @@
       abrirScreenCrear();
       return;
     }
-    lists = App.utils.shuffle(currentLevel.listas).slice(0, DATOS.porRound);
+    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.porRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -112,7 +112,7 @@
   }
 
   function render() {
-    var list = lists[idx];
+    var list = listsValue[idx];
     nextExpected = 0;
     slots = new Array(list.items.length).fill(null);
     feedbackEl.textContent = '';
@@ -129,7 +129,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn task-btn';
-      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
+      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.pictogram + '</span>' +
         '<span class="task-text">' + itemText(p.item) + '</span>';
       btn.setAttribute('aria-label', App.i18n.t('ariaTask') + ': ' + itemText(p.item));
       btn.addEventListener('click', function () { tap(p.orden, btn); });
@@ -142,12 +142,12 @@
 
   function paintSlots() {
     sequenceEl.innerHTML = '';
-    var list = lists[idx];
+    var list = listsValue[idx];
     slots.forEach(function (item, i) {
       var div = document.createElement('div');
       div.className = 'slot' + (item ? ' filled' : '');
       if (item) {
-        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.picto + '</span>' +
+        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.pictogram + '</span>' +
             '<span class="task-text">' + itemText(item) + '</span>';
       } else {
         div.textContent = String(i + 1);
@@ -157,7 +157,7 @@
   }
 
   function tap(order, btn) {
-    var list = lists[idx];
+    var list = listsValue[idx];
     if (order === nextExpected) {
       slots[order] = list.items[order];
       paintSlots();

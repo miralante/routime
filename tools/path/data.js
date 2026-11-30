@@ -18,7 +18,7 @@
 const DATA = {
   es: {
     porRound: 3,
-    filas: 4,
+    rows: 4,
     columnas: 4,
     levels: [
       { id: 1, name: 'Nivel 1', description: 'Camino libre', obstaculos: 0 },
@@ -28,7 +28,7 @@ const DATA = {
   },
   en: {
     porRound: 3,
-    filas: 4,
+    rows: 4,
     columnas: 4,
     levels: [
       { id: 1, name: 'Level 1', description: 'Open path', obstaculos: 0 },

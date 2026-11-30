@@ -139,10 +139,10 @@
     }
     /* Grouped by topic, in the order of DATA.<locale>.themes. The tasks
        added by the person go at the end, in their own group. */
-    var groups = Object.keys(DATOS.themes).map(function (topic) {
-      return { nombre: DATOS.themes[topic], tasks: available.filter(function (t) { return t.tema === topic; }) };
+    var groups = Object.keys(DATOS.themes).map(function (topicValue) {
+      return { nombre: DATOS.themes[topicValue], tasks: available.filter(function (t) { return t.topic === topicValue; }) };
     });
-    var withoutTopic = available.filter(function (t) { return !t.tema || !DATOS.themes[t.tema]; });
+    var withoutTopic = available.filter(function (t) { return !t.topic || !DATOS.themes[t.topic]; });
     if (withoutTopic.length) groups.push({ nombre: App.i18n.t('themeUser'), tasks: withoutTopic });
     groups.forEach(function (g) {
       if (!g.tasks.length) return;
@@ -171,11 +171,11 @@
     li.className = 'task-row';
     li.dataset.taskId = t.id;
 
-    var picto = document.createElement('span');
-    picto.className = 'row-pictogram';
-    picto.setAttribute('aria-hidden', 'true');
-    picto.textContent = t.picto || '\u2605';
-    li.appendChild(picto);
+    var pictogram = document.createElement('span');
+    pictogram.className = 'row-pictogram';
+    pictogram.setAttribute('aria-hidden', 'true');
+    pictogram.textContent = t.pictogram || '\u2605';
+    li.appendChild(pictogram);
 
     var name = document.createElement('button');
     name.type = 'button';
@@ -211,11 +211,11 @@
     number.setAttribute('aria-hidden', 'true');
     li.appendChild(number);
 
-    var picto = document.createElement('span');
-    picto.className = 'row-pictogram';
-    picto.setAttribute('aria-hidden', 'true');
-    picto.textContent = t.picto || '\u2605';
-    li.appendChild(picto);
+    var pictogram = document.createElement('span');
+    pictogram.className = 'row-pictogram';
+    pictogram.setAttribute('aria-hidden', 'true');
+    pictogram.textContent = t.pictogram || '\u2605';
+    li.appendChild(pictogram);
 
     var name = document.createElement('button');
     name.type = 'button';
@@ -335,20 +335,20 @@
       num.setAttribute('aria-hidden', 'true');
       li.appendChild(num);
 
-      var picto = document.createElement('button');
-      picto.type = 'button';
-      picto.className = 'step-pictogram';
-      picto.textContent = p;
-      picto.setAttribute('aria-label', App.i18n.t('addStepTap'));
-      picto.addEventListener('click', function () {
+      var pictogram = document.createElement('button');
+      pictogram.type = 'button';
+      pictogram.className = 'step-pictogram';
+      pictogram.textContent = p;
+      pictogram.setAttribute('aria-label', App.i18n.t('addStepTap'));
+      pictogram.addEventListener('click', function () {
         /* Cycle to next icon from the available pool — predictable. */
         var idx = AVAILABLE_ICONS.indexOf(p);
         var next = AVAILABLE_ICONS[(idx + 1) % AVAILABLE_ICONS.length];
         p = next;
-        picto.textContent = p;
+        pictogram.textContent = p;
         TEMPLATE_STEPS[i] = p;
       });
-      li.appendChild(picto);
+      li.appendChild(pictogram);
 
       templateSteps.appendChild(li);
     });
@@ -389,7 +389,7 @@
     var newTask = {
       id: id,
       name: name,
-      picto: chosenIcon,
+      pictogram: chosenIcon,
       steps: TEMPLATE_STEPS.slice(),
       user: true
     };
@@ -435,18 +435,18 @@
     feedbackEl.className = 'feedback';
     btnNext.classList.add('hidden');
     taskTitleEl.textContent = task.name;
-    if (taskPictoEl) taskPictoEl.textContent = task.picto || '';
+    if (taskPictoEl) taskPictoEl.textContent = task.pictogram || '';
 
     renderSlots();
 
     availableEl.innerHTML = '';
-    App.utils.shuffle(task.steps.map(function (picto, stepOrder) {
-      return { picto: picto, order: stepOrder };
+    App.utils.shuffle(task.steps.map(function (pictogram, stepOrder) {
+      return { pictogram: pictogram, order: stepOrder };
     })).forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn step';
-      btn.textContent = p.picto;
+      btn.textContent = p.pictogram;
       btn.setAttribute('aria-label', App.i18n.t('ariaStep'));
       btn.addEventListener('click', function () { tapStep(p.order, btn); });
       availableEl.appendChild(btn);
@@ -458,10 +458,10 @@
 
   function renderSlots() {
     sequenceEl.innerHTML = '';
-    slots.forEach(function (picto) {
+    slots.forEach(function (pictogram) {
       var div = document.createElement('div');
-      div.className = 'slot' + (picto ? ' filled' : '');
-      div.textContent = picto || '';
+      div.className = 'slot' + (pictogram ? ' filled' : '');
+      div.textContent = pictogram || '';
       sequenceEl.appendChild(div);
     });
   }

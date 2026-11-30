@@ -89,25 +89,25 @@
     missesSeguidos = 0;
     encontradas = {};
     differencesMap = {};
-    scene.diferencias.forEach(function (d) { differencesMap[d.celda] = d.pictoRight; });
+    scene.diferencias.forEach(function (d) { differencesMap[d.cell] = d.pictoRight; });
     totalDifferences = scene.diferencias.length;
 
     var cellsLeft = createGrid(gridLeftEl);
     var cellsRight = createGrid(gridRightEl);
 
     scene.objects.forEach(function (obj) {
-      cellsLeft[obj.celda].textContent = obj.picto;
-      cellsLeft[obj.celda].setAttribute('aria-hidden', 'true');
+      cellsLeft[obj.cell].textContent = obj.pictogram;
+      cellsLeft[obj.cell].setAttribute('aria-hidden', 'true');
 
-      var picto = differencesMap.hasOwnProperty(obj.celda) ? differencesMap[obj.celda] : obj.picto;
+      var pictogram = differencesMap.hasOwnProperty(obj.cell) ? differencesMap[obj.cell] : obj.pictogram;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'object-btn';
-      btn.textContent = picto;
+      btn.textContent = pictogram;
       btn.setAttribute('aria-label', App.i18n.t('ariaDrawing'));
-      btn.dataset.celda = obj.celda;
-      btn.addEventListener('click', function () { tap(obj.celda, btn); });
-      cellsRight[obj.celda].appendChild(btn);
+      btn.dataset.cell = obj.cell;
+      btn.addEventListener('click', function () { tap(obj.cell, btn); });
+      cellsRight[obj.cell].appendChild(btn);
     });
 
     paintProgressGlobal();
@@ -120,11 +120,11 @@
     counterEl.textContent = '';
   }
 
-  function tap(cell, btn) {
-    if (encontradas[cell]) return;
+  function tap(cellValue, btn) {
+    if (encontradas[cellValue]) return;
 
-    if (differencesMap.hasOwnProperty(cell)) {
-      encontradas[cell] = true;
+    if (differencesMap.hasOwnProperty(cellValue)) {
+      encontradas[cellValue] = true;
       btn.classList.add('found');
       btn.disabled = true;
       missesSeguidos = 0;
@@ -150,12 +150,12 @@
 
   /* Help without punishment: a soft blink on a difference not found yet */
   function showHelp() {
-    var pendientes = Object.keys(differencesMap).filter(function (cell) {
-      return !encontradas[cell];
+    var pendientes = Object.keys(differencesMap).filter(function (cellValue) {
+      return !encontradas[cellValue];
     });
     if (!pendientes.length) return;
-    var cell = pendientes[Math.floor(Math.random() * pendientes.length)];
-    var btn = gridRightEl.querySelector('[data-celda="' + cell + '"]');
+    var cellValue = pendientes[Math.floor(Math.random() * pendientes.length)];
+    var btn = gridRightEl.querySelector('[data-celda="' + cellValue + '"]');
     if (!btn) return;
     btn.classList.add('help');
     if (helpTimeout) clearTimeout(helpTimeout);

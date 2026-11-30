@@ -52,14 +52,14 @@
   }
 
   /* Amount distractors: close, different and positive. */
-  function distractoresDe(correct, step) {
+  function distractoresDe(correct, stepValue) {
     var list = [];
-    App.utils.shuffle([step, 100, step * 2]).forEach(function (d) {
+    App.utils.shuffle([stepValue, 100, stepValue * 2]).forEach(function (d) {
       [correct + d, correct - d].forEach(function (x) {
         if (x > 0 && x !== correct && list.indexOf(x) === -1 && list.length < 2) list.push(x);
       });
     });
-    while (list.length < 2) list.push(correct + (list.length + 1) * step);
+    while (list.length < 2) list.push(correct + (list.length + 1) * stepValue);
     return list;
   }
 
@@ -326,17 +326,17 @@
         var queda = balanceQ - product.priceCent;
         var instance = {
           saldo: balanceQ,
-          picto: product.picto,
+          pictogram: product.pictogram,
           name: product.name,
           expense: product.priceCent,
           queda: queda,
-          importes: App.utils.shuffle([queda].concat(distractoresDe(queda, level.paso)))
+          importes: App.utils.shuffle([queda].concat(distractoresDe(queda, level.step)))
         };
         balanceQ = queda;   /* the next expense starts from what is left */
         return instance;
       },
       enunciado: function (instance) {
-        return instance.picto + ' ' + App.i18n.t('enunciadoKeep')
+        return instance.pictogram + ' ' + App.i18n.t('enunciadoKeep')
           .replace('{saldo}', formatear(instance.saldo))
           .replace('{name}', minuscula(instance.name))
           .replace('{gasto}', formatear(instance.expense));
@@ -369,7 +369,7 @@
         var esOk = Math.random() < 0.5;
         var shown = esOk ? product.priceCent : product.priceCent * level.mult;
         return {
-          picto: product.picto,
+          pictogram: product.pictogram,
           name: product.name,
           ref: product.priceCent,
           mostrado: shown,
@@ -377,7 +377,7 @@
         };
       },
       enunciado: function (instance) {
-        return instance.picto + ' ' + App.i18n.t('enunciadoMucho')
+        return instance.pictogram + ' ' + App.i18n.t('enunciadoMucho')
           .replace('{name}', instance.name)
           .replace('{mostrado}', formatear(instance.mostrado));
       },
@@ -425,9 +425,9 @@
           instance = {
             day: week.day,
             saldo: week.saldo,
-            picto: week.objective.picto,
+            pictogram: week.objective.pictogram,
             name: week.objective.name,
-            precio: week.objective.priceCent,
+            price: week.objective.priceCent,
             objective: week.objective,
             esSabado: true,
             sePuede: true,
@@ -442,9 +442,9 @@
           instance = {
             day: week.day,
             saldo: week.saldo,
-            picto: product.picto,
+            pictogram: product.pictogram,
             name: product.name,
-            precio: product.priceCent,
+            price: product.priceCent,
             objective: week.objective,
             esSabado: false,
             sePuede: sePuede,
@@ -458,11 +458,11 @@
       },
       enunciado: function (instance) {
         var key = instance.esSabado ? 'enunciadoPaySabado' : 'enunciadoPayDay';
-        return instance.picto + ' ' + App.i18n.t(key)
+        return instance.pictogram + ' ' + App.i18n.t(key)
           .replace('{dia}', App.i18n.t('dia' + instance.day))
           .replace('{saldo}', formatear(instance.saldo))
           .replace('{name}', minuscula(instance.name))
-          .replace('{precio}', formatear(instance.precio));
+          .replace('{precio}', formatear(instance.price));
       },
       mesa: function (instance) { return descomponer(instance.saldo); },
       options: function (instance) {
@@ -479,13 +479,13 @@
           return App.i18n.t('explanationPaySabado')
             .replace('{saldo}', formatear(instance.saldo))
             .replace('{name}', minuscula(instance.name))
-            .replace('{precio}', formatear(instance.precio))
+            .replace('{precio}', formatear(instance.price))
             .replace('{queda}', formatear(instance.quedaria));
         }
         return App.i18n.t(instance.sePuede ? 'explanationPayIf' : 'explanationPayNo')
           .replace('{saldo}', formatear(instance.saldo))
           .replace('{name}', minuscula(instance.name))
-          .replace('{precio}', formatear(instance.precio))
+          .replace('{precio}', formatear(instance.price))
           .replace('{queda}', formatear(instance.quedaria))
           .replace('{objetivo}', minuscula(instance.objective.name))
           .replace('{precioObjetivo}', formatear(instance.objective.priceCent));
@@ -510,7 +510,7 @@
           shown = Math.max(5, Math.round(product.priceCent / level.div / 5) * 5);
         }
         return {
-          picto: product.picto,
+          pictogram: product.pictogram,
           name: product.name,
           ref: product.priceCent,
           mostrado: shown,
@@ -519,7 +519,7 @@
         };
       },
       enunciado: function (instance) {
-        return instance.picto + ' ' + App.i18n.t('enunciadoCredit')
+        return instance.pictogram + ' ' + App.i18n.t('enunciadoCredit')
           .replace('{contexto}', App.i18n.t('contextoFiar' + instance.contexto))
           .replace('{name}', minuscula(instance.name))
           .replace('{precio}', formatear(instance.mostrado));
@@ -631,7 +631,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
       var gap = product.priceCent - alternativo.priceCent;
       /* Better with some leftover: this way the change step is
          also practiced in the "not enough" branch. */
-      var extras = [level.paso, 100, 200].filter(function (e) { return e < gap; });
+      var extras = [level.step, 100, 200].filter(function (e) { return e < gap; });
       total = alternativo.priceCent + (extras.length ? azar(extras) : 0);
     }
     return {
@@ -663,7 +663,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
 
   /* The sign shows the product being bought: its picture, and its name and price. */
   function paintSign() {
-    $('#productoShop').textContent = purchase.producto.picto;
+    $('#productoShop').textContent = purchase.producto.pictogram;
     $('#priceShop').textContent = purchase.producto.name + ' · ' + formatear(purchase.producto.priceCent);
     $('#cartelProducto').classList.remove('hidden');
   }
@@ -692,11 +692,11 @@ if ($('#transfer')) $('#transfer').textContent = '';
 
   function buttonsIfNo(alResponder) {
     actionsShopEl.innerHTML = '';
-    [{ clave: 'if', value: true }, { clave: 'no', value: false }].forEach(function (op) {
+    [{ key: 'if', value: true }, { key: 'no', value: false }].forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option';
-      btn.textContent = App.i18n.t(op.clave);
+      btn.textContent = App.i18n.t(op.key);
       btn.addEventListener('click', function () { alResponder(btn, op.value); });
       actionsShopEl.appendChild(btn);
     });
@@ -815,19 +815,19 @@ if ($('#transfer')) $('#transfer').textContent = '';
   }
 
   function pay() {
-    var price = purchase.producto.priceCent;
+    var priceValue = purchase.producto.priceCent;
     var puesto = totalCounter();
-    if (puesto < price) {
+    if (puesto < priceValue) {
       attemptsStep += 1;
       purchase.miss = true;
       App.feedback.encourage(feedbackShopEl);
       var text = attemptsStep === 1 ? App.i18n.t('faltaDinero1') :
-        App.i18n.t('faltaDinero2').replace('{dif}', hablado(price - puesto));
+        App.i18n.t('faltaDinero2').replace('{dif}', hablado(priceValue - puesto));
       showTextShop(text);
       return;
     }
     purchase.pagado = puesto;
-    purchase.changeBueno = puesto - price;
+    purchase.changeBueno = puesto - priceValue;
     App.feedback.success(feedbackShopEl);
     if (purchase.changeBueno === 0) {
       /* Exact payment: no change to check. */
@@ -847,7 +847,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
     purchase.changeEsOk = Math.random() < 0.5;
     var shown = purchase.changeBueno;
     if (!purchase.changeEsOk) {
-      var deltas = App.utils.shuffle([levelT.paso, -levelT.paso, 100, -100]);
+      var deltas = App.utils.shuffle([levelT.step, -levelT.step, 100, -100]);
       for (var k = 0; k < deltas.length; k++) {
         var m = purchase.changeBueno + deltas[k];
         if (m > 0 && m !== purchase.changeBueno) { shown = m; break; }

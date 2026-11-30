@@ -23,14 +23,14 @@
   var btnDone = $('#btnDone');
   var starsEl = $('#stars');
   var drawings = DATA.drawings || DATA.dibujos || [];
-  var colors = DATA.colors || DATA.colores || [];
+  var colorsValue = DATA.colors || DATA.colors || [];
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
   if (typeof progress.drawingsPainted !== 'number') progress.drawingsPainted = 0;
 
   var currentDrawing = null;
-  var currentColor = colors[0];
+  var currentColor = colorsValue[0];
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -48,7 +48,7 @@
       btn.type = 'button';
       btn.className = 'card-tile card-tile-drawing';
       btn.innerHTML =
-        '<span class="pictogram" aria-hidden="true">' + d.picto + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + d.pictogram + '</span>' +
         '<span class="name">' + App.i18n.t('drawing.' + d.id) + '</span>';
       btn.addEventListener('click', function () { start(d); });
       container.appendChild(btn);
@@ -57,7 +57,7 @@
 
   function renderColors() {
     colorsEl.innerHTML = '';
-    colors.forEach(function (c) {
+    colorsValue.forEach(function (c) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'color-btn' + (c.id === currentColor.id ? ' selected' : '');

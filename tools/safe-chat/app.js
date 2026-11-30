@@ -28,7 +28,7 @@
   var ultimoRemitente = null;     /* who sent the last bubble (group chats show names) */
   var NOMBRES_GRUPO = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
   /* A group has several people writing; a chat with one person does not. */
-  function esGroup(contacto) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contacto); }
+  function esGroup(contact) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contact); }
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -51,7 +51,7 @@
       b.className = 'chat-card';
       var done = progress.completed[esc.id] ? '⭐' : '';
       b.innerHTML =
-        '<span class="pictogram" aria-hidden="true">' + esc.picto + '</span>' +
+        '<span class="pictogram" aria-hidden="true">' + esc.pictogram + '</span>' +
         '<span class="name">' + esc.title + '</span>' +
         '<span class="done">' + done + '</span>';
       b.addEventListener('click', function () { abrirChat(esc); });
@@ -74,7 +74,7 @@
       var row = document.createElement('div');
       row.className = 'rule';
       var text = document.createElement('p');
-      text.textContent = n.picto + ' ' + n.text;
+      text.textContent = n.pictogram + ' ' + n.text;
       row.appendChild(text);
       cont.appendChild(row);
     });
@@ -153,7 +153,7 @@
 
   /* In a group, each message comes from the next member; never the same one twice in a row. */
   function nextRemitente() {
-    if (!scenario.group) return scenario.contacto;
+    if (!scenario.group) return scenario.contact;
     var n = scenario.names.length;
     var name = scenario.names[scenario.emisor % n];
     scenario.emisor += 1;
@@ -220,14 +220,14 @@
        (cases); ONE is played at random so the script isn't memorized.
        The star (progress.completed) is still tracked per group. */
     var v = esc.variantes[Math.floor(Math.random() * esc.variantes.length)];
-    scenario = { id: esc.id, contacto: v.contacto, steps: v.steps, regla: v.regla };
+    scenario = { id: esc.id, contact: v.contact, steps: v.steps, regla: v.regla };
     idx = 0;
     despuesDeAnswer = false;
-    scenario.group = esGroup(v.contacto);
+    scenario.group = esGroup(v.contact);
     scenario.names = App.utils.shuffle(NOMBRES_GRUPO).slice(0, 3);
     scenario.emisor = 0;
     ultimoRemitente = null;
-    $('#chatAlias').textContent = v.contacto;
+    $('#chatAlias').textContent = v.contact;
     $('#chatMessages').innerHTML = '';
     $('#reglaFinal').classList.add('hidden');
     clearZoneAnswer();

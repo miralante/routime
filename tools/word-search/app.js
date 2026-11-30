@@ -12,13 +12,11 @@
   var $ = App.utils.$;
 
   var startScreen = $('#startScreen');
-  var levelsScreen = $('#levelsScreen');
   var gameScreen = $('#gameScreen');
   var repeatBtn = $('#btnRepeat');
   var pair = App.utils.pairStart(startScreen, gameScreen, [$('#topics')]);
   var topicsEl = $('#topics');
   var levelEl = $('#difficulty');
-  var topicTitleEl = $('#topicTitle');
   var boardEl = $('#board');
   var wordListEl = $('#wordList');
   var feedbackEl = $('#feedback');
@@ -57,7 +55,7 @@
   }
 
   function show(screen) {
-    [startScreen, levelsScreen, gameScreen].forEach(function (s) {
+    [startScreen, gameScreen].forEach(function (s) {
       if (s) s.classList.toggle('hidden', s !== screen);
     });
   }
@@ -70,7 +68,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-topic';
-      btn.innerHTML = '<span aria-hidden="true">' + tp.picto + '</span> ' + tp.name;
+      btn.innerHTML = '<span aria-hidden="true">' + tp.pictogram + '</span> ' + tp.name;
       btn.addEventListener('click', function () {
         topic = tp;
         if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(tp.name);

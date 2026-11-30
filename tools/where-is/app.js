@@ -26,8 +26,8 @@
 
   /* The level follows the rounds completed: each completed round moves up one level. */
   function levelFor(progress) {
-    var levels = bank().niveles;
-    return levels[Math.min(progress.roundsCompleted || 0, levels.length - 1)];
+    var levelsValue = bank().levels;
+    return levelsValue[Math.min(progress.roundsCompleted || 0, levelsValue.length - 1)];
   }
 
   /* Generates an item: the level's relation + 3 distinct objects.
@@ -86,7 +86,7 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'object';
-        btn.textContent = obj.picto;
+        btn.textContent = obj.pictogram;
         btn.setAttribute('aria-label', App.i18n.t('ariaObject').replace('{objeto}', obj.el));
         if (obj === item.objective) buttonObjective = btn;
         btn.addEventListener('click', function () {
@@ -121,7 +121,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      $('#endSummary').textContent = '\n' + App.i18n.t('proximoLevel', { n: Math.min(play.progress.roundsCompleted + 1, bank().niveles.length) });
+      $('#endSummary').textContent = '\n' + App.i18n.t('proximoLevel', { n: Math.min(play.progress.roundsCompleted + 1, bank().levels.length) });
     }
   });
 })();

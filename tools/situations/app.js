@@ -40,14 +40,14 @@
   });
   var save = glue.save, renderStars = glue.paintStars;
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
-  function keyOf(level, group) { return level.id + ':' + group; }
+  function keyOf(level, groupValue) { return level.id + ':' + groupValue; }
 
   // Situations of a sub-activity, in their teaching order. Each entry
   // stores its level to show it in the game header.
-  function itemsOf(level, group) {
+  function itemsOf(level, groupValue) {
     var out = [];
     level.items.forEach(function (item) {
-      if (item.grupo === group) out.push({ level: level, item: item });
+      if (item.group === groupValue) out.push({ level: level, item: item });
     });
     return out;
   }
@@ -71,22 +71,22 @@
 
       var grid = document.createElement('div');
       grid.className = 'cards-grid';
-      Object.keys(level.groups).forEach(function (group) {
-        var entries = itemsOf(level, group);
-        var done = progress.completed[keyOf(level, group)] || 0;
+      Object.keys(level.groups).forEach(function (groupValue) {
+        var entries = itemsOf(level, groupValue);
+        var done = progress.completed[keyOf(level, groupValue)] || 0;
 
         var card = document.createElement('button');
         card.type = 'button';
         card.className = 'card-tile-activity';
 
-        var picto = document.createElement('span');
-        picto.className = 'pictogram';
-        picto.setAttribute('aria-hidden', 'true');
-        picto.textContent = entries[0].item.picto;
+        var pictogram = document.createElement('span');
+        pictogram.className = 'pictogram';
+        pictogram.setAttribute('aria-hidden', 'true');
+        pictogram.textContent = entries[0].item.pictogram;
 
         var name = document.createElement('span');
         name.className = 'name';
-        name.textContent = level.groups[group];
+        name.textContent = level.groups[groupValue];
 
         var detalle = document.createElement('span');
         detalle.className = 'detail';
@@ -96,11 +96,11 @@
         marca.className = 'brand';
         marca.textContent = done ? '✅ ' + done : '';
 
-        card.appendChild(picto);
+        card.appendChild(pictogram);
         card.appendChild(name);
         card.appendChild(detalle);
         card.appendChild(marca);
-        card.addEventListener('click', function () { startGame(level, group); });
+        card.addEventListener('click', function () { startGame(level, groupValue); });
         grid.appendChild(card);
       });
       block.appendChild(grid);
@@ -115,9 +115,9 @@
     window.scrollTo(0, 0);
   }
 
-  function startGame(level, group) {
-    current = { level: level, grupo: group, key: keyOf(level, group) };
-    items = itemsOf(level, group);
+  function startGame(level, groupValue) {
+    current = { level: level, group: groupValue, key: keyOf(level, groupValue) };
+    items = itemsOf(level, groupValue);
     index = 0;
     hits = 0;
     showScreen(gameScreen);
@@ -136,8 +136,8 @@
     var item = entry.item;
     solved = false;
     attempts = 0;
-    levelEl.textContent = entry.level.name + ' · ' + entry.level.description + ' · ' + entry.level.groups[item.grupo];
-    situationIcon.textContent = item.picto;
+    levelEl.textContent = entry.level.name + ' · ' + entry.level.description + ' · ' + entry.level.groups[item.group];
+    situationIcon.textContent = item.pictogram;
     situationText.textContent = item.situation;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
@@ -147,7 +147,7 @@
     optionsEl.innerHTML = '';
 
     App.utils.shuffle(item.options.map(function (text, i) {
-      return { text: text, correct: i === item.correcta };
+      return { text: text, correct: i === item.correct };
     })).forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
@@ -160,16 +160,16 @@
     renderStars();
   }
 
-  function showExplanation(correct, item) {
-    explanationEl.textContent = correct
+  function showExplanation(correctValue, item) {
+    explanationEl.textContent = correctValue
       ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectaA') + item.options[item.correcta] + '.';
+      : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.';
     explanationWrap.classList.remove('hidden');
   }
 
-  function answer(button, correct, item) {
+  function answer(button, correctValue, item) {
     if (solved) return;
-    if (!correct) {
+    if (!correctValue) {
       attempts += 1;
       var answerAfterHint = attempts > 1;
       button.classList.add('encourage');
@@ -179,7 +179,7 @@
       explanationWrap.classList.remove('hidden');
       App.feedback.lockUntilAck(optionsEl.querySelectorAll('.btn-option'), explanationWrap, function () {
         if (answerAfterHint) {
-          explanationEl.textContent = App.i18n.t('explanationIncorrectaA') + item.options[item.correcta] + '.';
+          explanationEl.textContent = App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.';
           explanationWrap.classList.remove('hidden');
         }
       });
@@ -220,7 +220,7 @@
   btnNext.addEventListener('click', next);
   $('#btnMenuGame').addEventListener('click', showMenu);
   $('#btnMenuFin').addEventListener('click', showMenu);
-  $('#repeatBtn').addEventListener('click', function () { startGame(current.level, current.grupo); });
+  $('#repeatBtn').addEventListener('click', function () { startGame(current.level, current.group); });
 
   renderStars();
   showMenu();

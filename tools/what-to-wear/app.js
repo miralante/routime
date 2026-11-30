@@ -22,8 +22,8 @@
 
   /* The level follows the rounds completed: each completed round moves up one level. */
   function levelFor(progress) {
-    var levels = bank().niveles;
-    return levels[Math.min(progress.roundsCompleted || 0, levels.length - 1)];
+    var levelsValue = bank().levels;
+    return levelsValue[Math.min(progress.roundsCompleted || 0, levelsValue.length - 1)];
   }
 
   App.activityPlay({
@@ -48,7 +48,7 @@
       return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
-      situationPictoEl.textContent = item.picto;
+      situationPictoEl.textContent = item.pictogram;
       situationTextEl.textContent = item.situation;
       optionsEl.innerHTML = '';
       /* What the person is wearing for this weather: the right clothes go in the list. */
@@ -94,7 +94,7 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      $('#endSummary').textContent = '\n' + App.i18n.t('proximoLevel', { n: Math.min(play.progress.roundsCompleted + 1, bank().niveles.length) });
+      $('#endSummary').textContent = '\n' + App.i18n.t('proximoLevel', { n: Math.min(play.progress.roundsCompleted + 1, bank().levels.length) });
       var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }

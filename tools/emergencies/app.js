@@ -113,7 +113,7 @@
     boxOkR = false;
     attemptsR = 0;
     attemptsBoxR = 0;
-    situationPictoEl.textContent = item.picto;
+    situationPictoEl.textContent = item.pictogram;
     situationTextEl.textContent = item.situation;
     feedbackREl.textContent = '';
     feedbackREl.className = 'feedback';
@@ -291,7 +291,7 @@ $('#transfer').textContent = '';
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn task-btn';
-      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.picto + '</span>' +
+      btn.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + p.item.pictogram + '</span>' +
         '<span class="task-text">' + p.item.text + '</span>';
       btn.setAttribute('aria-label', App.i18n.t('ariaStep') + ': ' + p.item.text);
       btn.addEventListener('click', function () { tapL(p.orden, btn); });
@@ -308,7 +308,7 @@ $('#transfer').textContent = '';
       var div = document.createElement('div');
       div.className = 'slot' + (item ? ' filled' : '');
       if (item) {
-        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.picto + '</span>' +
+        div.innerHTML = '<span class="task-pictogram" aria-hidden="true">' + item.pictogram + '</span>' +
           '<span class="task-text">' + item.text + '</span>';
       } else {
         div.textContent = String(i + 1);
@@ -404,15 +404,15 @@ $('#transfer').textContent = '';
   function narracionA(step) {
     var row = document.createElement('div');
     row.className = 'asc-linea';
-    var picto = document.createElement('span');
-    picto.className = 'asc-pictogram';
-    picto.setAttribute('aria-hidden', 'true');
-    picto.textContent = step.picto || '';
-    var texto = document.createElement('span');
-    texto.className = 'asc-text';
-    texto.textContent = step.text;
-    row.appendChild(picto);
-    row.appendChild(texto);
+    var pictogram = document.createElement('span');
+    pictogram.className = 'asc-pictogram';
+    pictogram.setAttribute('aria-hidden', 'true');
+    pictogram.textContent = step.pictogram || '';
+    var labelEl = document.createElement('span');
+    labelEl.className = 'asc-text';
+    labelEl.textContent = step.text;
+    row.appendChild(pictogram);
+    row.appendChild(labelEl);
     ascHistoriaEl.appendChild(row);
     ascHistoriaEl.scrollTop = ascHistoriaEl.scrollHeight;
     return row;
@@ -451,11 +451,11 @@ $('#transfer').textContent = '';
     clearZoneA();
     elevatorQuestionEl.textContent = step.text;
     elevatorQuestionEl.classList.remove('hidden');
-    App.utils.shuffle(step.opciones).forEach(function (op) {
+    App.utils.shuffle(step.options).forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option';
-      btn.textContent = op.texto;
+      btn.textContent = op.text;
       btn.addEventListener('click', function () { answerA(btn, op); });
       elevatorOptionsEl.appendChild(btn);
     });

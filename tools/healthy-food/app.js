@@ -23,8 +23,8 @@
 
   /* The level follows the rounds completed: each completed round moves up one level. */
   function levelFor(progress) {
-    var levels = bank().niveles;
-    return levels[Math.min(progress.roundsCompleted || 0, levels.length - 1)];
+    var levelsValue = bank().levels;
+    return levelsValue[Math.min(progress.roundsCompleted || 0, levelsValue.length - 1)];
   }
 
   App.activityPlay({ collect: true,
@@ -49,7 +49,7 @@
       return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
     },
     mount: function (item, play) {
-      itemPictoEl.textContent = item.picto;
+      itemPictoEl.textContent = item.pictogram;
       itemWordEl.textContent = item.word;
       boxesEl.innerHTML = '';
       var boxes = [];
