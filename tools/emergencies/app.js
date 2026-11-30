@@ -1,26 +1,23 @@
 /* ============================================================
-   Routime — Emergencias (autonomía: reconocer una emergencia
-   de verdad y practicar cómo pedir help)
-   Datos en data.js (DATA.reconocer, DATA.llamadas, DATA.ascensor).
-   Tres actividades elegibles desde un menú (regla 10: una acción
-   principal por pantalla):
-   - "¿Es una emergencia?": dos pasos. Primero, la persona pone la
-     situación en una de tres cajas (emergencia, urgente, no es una
-     emergencia). Después elige qué hace, entre tres acciones, como
-     antes. Las situaciones mezclan emergencias reales con cosas que no
-     lo son, para que el contraste enseñe a distinguir. Sin niveles: la
-     mezcla de dificultad es a propósito (contraste didáctico), no
-     progresión.
-   - "Practica la llamada": ordenar 3 steps (motor de Lista de
-     Tareas) siempre en el mismo orden — name, qué pasa, dónde
-     estás — cambiando solo la emergencia descrita, para aprender la
-     estructura y no un guion fijo.
-   - "Atrapado en el ascensor": subactividad con escenario guiado de
-     dos etapas (qué hacer y qué decir por el interfono). Es una
-     emergencia con reglas propias, por eso vive aquí y no suelta
-     en otra actividad.
-   El error nunca se castiga (regla 5); pista socrática en el primer
-   fallo (regla 12).
+   Routime — Emergencies (autonomy: recognising a real emergency
+   and practising how to ask for help)
+   Data in data.js (DATA.reconocer, DATA.llamadas, DATA.ascensor).
+   Three activities, chosen from a menu (rule 10: one main action per screen):
+   - "Is it an emergency?": two steps. First, the person puts the
+     situation into one of three boxes (emergency, urgent, not an
+     emergency). Then they choose what to do, among three actions,
+     as before. The situations mix real emergencies with things that are
+     not, so that the contrast teaches the difference. No levels: the
+     mix of difficulty is on purpose (teaching contrast), not progression.
+   - "Practise the call": sort 3 steps (Task List engine) always in the
+     same order — name, what is happening, where you are — changing only
+     the emergency described, to learn the structure and not a fixed script.
+   - "Trapped in the elevator": a sub-activity with a guided two-stage
+     scenario (what to do and what to say through the intercom). It is an
+     emergency with its own rules, so it lives here and not as a loose
+     item in another activity.
+   A mistake is never punished (rule 5); a Socratic hint at the first
+   mistake (rule 12).
    ============================================================ */
 (function () {
   'use strict';
@@ -70,7 +67,7 @@
     renderStars();
   }
 
-  /* ================= Actividad 1: ¿Es una emergencia? ================= */
+  /* ================= Activity 1: Is it an emergency? ================= */
   var itemsRecognize = [];
   var idxR = 0;
   var hitsR = 0;
@@ -247,7 +244,7 @@ $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
-  /* ================= Actividad 2: practica la llamada ================= */
+  /* ================= Activity 2: practice the call ================= */
   var listsCall = [];
   var idxL = 0;
   var hitsL = 0;
@@ -357,14 +354,13 @@ $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
-  /* ============== Subactividad 3: Atrapado en el ascensor ==============
-     Escenario guiado de dos etapas: "qué hago" (pedir ayuda, decir
-     dónde, esperar sin forzar la puerta) y "qué digo" (la llamada por
-     el interfono). Motor de pasos: narración y preguntas de 3
-     opciones. La opción correcta muestra su explicación y un botón
-     "Continuar"; la incorrecta se desactiva, muestra su pista y
-     espera a "Entendido" (App.feedback.lockUntilAck) antes de
-     dejar volver a intentar. */
+  /* ============== Sub-activity 3: Trapped in the elevator ==============
+     Guided two-stage scenario: "what do I do" (ask for help, say
+     where, wait without forcing the door) and "what do I say" (the call
+     through the intercom). Step engine: narration and 3-option questions.
+     The correct option shows its explanation and a "Continue" button;
+     the wrong one is disabled, shows its hint and waits for "Understood"
+     (App.feedback.lockUntilAck) before letting the person try again. */
   var stepsElevator = [];
   var idxA = 0;
 
@@ -429,7 +425,7 @@ $('#transfer').textContent = '';
       return;
     }
     var data = bank().ascensor;
-    /* Al empezar la segunda etapa cambia el título de la pantalla. */
+    /* When the second stage starts, the screen title changes. */
     if (idxA === data.escenario.steps.length) {
       elevatorTitleEl.textContent = data.titleLlamada;
     }

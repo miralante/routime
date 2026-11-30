@@ -137,8 +137,8 @@
     for (var i = 0; i < all.length; i++) {
       if (!isInDestination(all[i])) available.push(all[i]);
     }
-    /* Agrupadas por tema, en el orden de DATA.<locale>.themes. Las tareas
-       añadidas por la persona van al final, en su propio grupo. */
+    /* Grouped by topic, in the order of DATA.<locale>.themes. The tasks
+       added by the person go at the end, in their own group. */
     var groups = Object.keys(DATOS.themes).map(function (topic) {
       return { nombre: DATOS.themes[topic], tasks: available.filter(function (t) { return t.tema === topic; }) };
     });

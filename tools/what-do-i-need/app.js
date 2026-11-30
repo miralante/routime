@@ -1,11 +1,11 @@
 /* ============================================================
-   Routime — ¿Qué necesito? (autonomía: planificación)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: leer una tarea u objetivo y elegir qué hace falta
-   preparar antes, entre 3 opciones. Ronda de 8. El error nunca se
-   castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la tarea y comunica cada intento.
+   Routime — What Do I Need? (autonomy: planning)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: read a task or goal and choose what needs to be
+   prepared beforehand, among 3 options. Round of 8. A mistake is never
+   punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the task and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

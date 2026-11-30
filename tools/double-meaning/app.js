@@ -1,16 +1,16 @@
 /* ============================================================
-   Routime — Doble Sentido (lenguaje: detectar si una palabra
-   de la frase puede significar una cosa o dos)
-   Datos en data.js (DATA.es/DATA.en, grupos de 8 frases cada uno,
-   mezclando a propósito frases con doble sentido y frases con un
-   solo significado). Pregunta binaria (Sí / No) por frase: el
-   error nunca se castiga; pista en el primer fallo, y al acertar
-   siempre se explican los significados reales, aunque la persona
-   haya fallado antes.
-   Progresión automática: empieza con el grupo fácil y sube según
-   el progress guardado, sin mostrar selección de nivel.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el grupo, dibuja la frase y comunica cada intento.
+   Routime — Double Meaning (language: detecting whether a word
+   in the sentence can mean one thing or two)
+   Data in data.js (DATA.es/DATA.en, groups of 8 sentences each,
+   deliberately mixing sentences with a double meaning and sentences
+   with a single meaning). Binary question (Yes / No) per sentence:
+   a mistake is never punished; a hint at the first mistake, and when
+   correct the real meanings are always explained, even if the person
+   got it wrong before.
+   Automatic progression: starts with the easy group and goes up according to
+   the saved progress, without showing a level choice.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the group, draws the sentence and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

@@ -1,7 +1,7 @@
 /* Social Safety — preventive simulations about intimacy, manipulation and law.
-   Cada tema (nivel) es una subactividad con su propio recorrido: se elige
-   desde el menú de temas y sus rondas continúan donde terminó la anterior
-   de ese mismo tema, dando la vuelta al final. */
+   Each topic (level) is a sub-activity with its own path: it is chosen
+   from the topic menu and its rounds continue where the previous one of
+   that same topic ended, wrapping around at the end. */
 (function () {
   'use strict';
 
@@ -36,7 +36,7 @@
     return level.cases.map(function (item) { return { level: level, item: item }; });
   }
 
-  // Cada ronda toma los casos seguidos desde donde quedó la anterior del tema.
+  // Each round takes the cases in order, from where the previous one left off in the topic.
   function roundEntries(all, start) {
     var out = [];
     for (var i = 0; i < bank.perRound; i++) {
@@ -45,7 +45,7 @@
     return out;
   }
 
-  /* ---------- Menu de temas ---------- */
+  /* ---------- Topic menu ---------- */
   function renderMenu() {
     var cont = $('#topicList');
     cont.innerHTML = '';
@@ -149,7 +149,7 @@
   }
 
   function endRound() {
-    // El tema da estrellas la primera vez que se practica.
+    // The topic gives stars the first time it is practised.
     if (!progress.completed[topic.id]) {
       progress.completed[topic.id] = true;
       progress.stars += topic.stars || 1;

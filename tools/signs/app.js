@@ -1,13 +1,13 @@
 /* ============================================================
-   Routime — Señales (señales de peligro, avisos, baño, etc.)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: un tablero de cuatro señales y sus significados, mezclados.
-   La persona toca una señal y después lo que significa. Un par que va
-   junto queda marcado con ✓. Un par que no va recibe una pista, sin
-   castigo, y se puede volver a intentar. Completar el tablero da una
-   estrella. Una ronda son dos tableros.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página arma cada tablero, cuenta los pares y comunica cada intento.
+   Routime — Signs (danger signs, notices, bathroom, etc.)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: a board of four signs and their meanings, shuffled.
+   The person touches a sign and then what it means. A pair that goes
+   together is marked with ✓. A pair that does not go together gets a hint,
+   without punishment, and can be tried again. Completing the board gives a
+   star. A round is two boards.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page builds each board, counts the pairs and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

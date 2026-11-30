@@ -1,28 +1,26 @@
 /* ============================================================
-   Datos: Completa la Palabra (lenguaje — ortografía).
-   Cada palabra se ve con una letra tapada; hay que elegir la
-   letra correcta entre 3 options para completarla bien escrita.
-   Formato:
+   Data: Complete the Word (language — spelling).
+   Each word is seen with one letter covered; you have to choose the
+   correct letter among 3 options to complete it correctly written.
+   Format:
    DATA.es / DATA.en = [{ id, name, words: [{ picto, word, blank,
      options: string[3] }] }]
-   - 'word' es la palabra completa, correctamente escrita, en
-     mayúsculas.
-   - 'blank' es el índice (0 = primera letra) de la letra que se
-     tapa. app.js la sustituye por un hueco y reconstruye la
-     palabra completa al acertar.
-   - 'options' son las 3 letters que se ofrecen; options[0] es
-     siempre la correcta (app.js las baraja al pintar).
-   - '—' en las options representa "ninguna letra" (para enseñar
-     que una letra muda, como la H, no se puede omitir aunque no
-     suene).
-   'id' de cada grupo se mantiene igual en es/en para conservar el
-   progreso al cambiar de idioma. Los grupos no son una traducción
-   entre sí: cada idioma tiene sus propias dificultades reales de
-   ortografía (I18N.md §3) — en español, letters que se confunden
-   por sonar igual (b/v, c/z, g/j, ll/y) y la h muda; en inglés,
-   pares de letters que suenan igual (c/k, soft c/s, soft g/j, la
-   grafía "ph") y letters mudas o dobles.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   - 'word' is the complete word, correctly written, in uppercase.
+   - 'blank' is the index (0 = first letter) of the letter that is
+     covered. app.js replaces it with a gap and rebuilds the complete
+     word when correct.
+   - 'options' are the 3 letters offered; options[0] is always the
+     correct one (app.js shuffles them when painted).
+   - '—' in the options stands for "no letter" (to show that a silent
+     letter, like the H, cannot be omitted even though it is not heard).
+   The 'id' of each group stays the same in es/en to keep the
+   progress when changing language. The groups are not a translation
+   of each other: each language has its own real spelling difficulties
+   (I18N.md §3) — in Spanish, letters that get confused because they
+   sound the same (b/v, c/z, g/j, ll/y) and the silent h; in English,
+   pairs of letters that sound the same (c/k, soft c/s, soft g/j, the
+   "ph" spelling) and silent or double letters.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 var DATA = {
   es: [

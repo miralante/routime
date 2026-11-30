@@ -1,16 +1,16 @@
 /* ============================================================
-   Routime — El Teatro (construcción de escenas con profundidad)
-   Datos en data.js (DATA.referencias, DATA.personajes, DATA.niveles).
-   Mecánica: escenario de 2 filas × 4 columnas — arriba el FONDO
-   (se ve más pequeño), abajo DELANTE (más grande, más cerca).
-   Cada column tiene una referencia del decorado; las órdenes van
-   de una en una ("Pon el perro delante del árbol") y el sitio
-   correct es la otra row de la column de la referencia nombrada.
-   Primer fallo → pista que enseña qué row es delante/detrás
-   (regla 12); segundo fallo → se marca el sitio (regla 11).
-   Ronda de 3 escenas; 1 estrella por escena completada.
-   Progresión automática: empieza con 2 personajes y aumenta según
-   el progress guardado, sin mostrar selección de nivel al usuario.
+   Routime — The Theatre (building scenes with depth)
+   Data in data.js (DATA.referencias, DATA.personajes, DATA.niveles).
+   Mechanic: a stage of 2 rows × 4 columns — at the top the BACKGROUND
+   (it looks smaller), at the bottom the FRONT (larger, closer).
+   Each column has a reference from the scenery; the instructions come
+   one at a time ("Put the dog in front of the tree") and the
+   correct spot is the other row of the column of the named reference.
+   First mistake → a hint that shows which row is in front/behind
+   (rule 12); second mistake → the spot is marked (rule 11).
+   Round of 3 scenes; 1 star per completed scene.
+   Automatic progression: starts with 2 characters and goes up according to
+   the saved progress, without showing a level choice to the user.
    ============================================================ */
 (function () {
   'use strict';
@@ -40,7 +40,7 @@
   if (typeof progress.roundsCompleted !== 'number') progress.roundsCompleted = 0;
 
   /* Round state */
-  var currentLevel = null;  /* nivel selected según progress */
+  var currentLevel = null;  /* level selected according to progress */
   var idxScene = 0;
   var roundHits = 0;
   var slots = [];           /* 8 posiciones (row*COLS+col): {picto, name} | null */
@@ -59,10 +59,10 @@
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-  /* Determina el nivel según el progress: cada 3 rondas completadas,
-     sube un nivel (0=nivel1 con 2, 1=nivel2 con 3, 2=nivel3 con 4) */
+  /* Determines the level from the progress: every 3 completed rounds,
+     moves up one level (0=level 1 with 2, 1=level 2 with 3, 2=level 3 with 4) */
 
-  /* Muestra la dificultad current (número de personajes) */
+  /* Shows the current difficulty (number of characters) */
   function renderLevel() {
     if (levelEl) {
       levelEl.textContent = currentLevel.ordenes + ' ' +
@@ -87,8 +87,8 @@
     progressText.textContent = '';
   }
 
-  /* ---- Montar la escena: 1 referencia por column, row al azar;
-     las órdenes usan columnas distintas ---- */
+  /* ---- Set up the scene: 1 reference per column, row at random;
+     the instructions use different columns ---- */
   function newerScene() {
     var refs = App.utils.shuffle(bank().referencias).slice(0, COLS);
     var personajes = App.utils.shuffle(bank().personajes).slice(0, currentLevel.ordenes);
@@ -203,7 +203,7 @@
           .replace('{ref}', o.ref.el);
         paintScenario();
       } else {
-        /* Segundo fallo → se marca el sitio correct */
+        /* Second mistake → the correct spot is marked */
         explanationEl.textContent = App.i18n.t('wrongPlace')
           .replace('{rel}', App.i18n.t('rel_' + o.rel))
           .replace('{ref}', o.ref.del);
@@ -254,7 +254,7 @@
   $('#btnRepeat').addEventListener('click', function () { startGame(); });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

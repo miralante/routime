@@ -1,14 +1,14 @@
 /* ============================================================
    Routime — When It's Hard (frustration tolerance and
    vulnerability: asking for help, showing real feelings)
-   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
    Mechanic: read a situation about frustration or vulnerability
    and choose the response that reflects a healthy reaction, among
    3 options. Round of 6. No punishment for a wrong answer.
-   Un único recorrido por todas las situaciones: nivel 1, 2, 3 y 4,
-   cada uno en su orden. Las rondas continúan donde terminó la anterior.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja cada situación, guarda por dónde va el recorrido.
+   A single pass through all the situations: levels 1, 2, 3 and 4,
+   each in its order. The rounds continue where the previous one ended.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page draws each situation and saves where the pass has got to.
    ============================================================ */
 (function () {
   'use strict';
@@ -28,8 +28,8 @@
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  /* Un solo recorrido: todos los niveles en orden, cada uno con su
-     lista tal como está escrita en data.js. */
+  /* A single pass: all levels in order, each with its
+     list exactly as written in data.js. */
   function catalog() {
     var out = [];
     bank().levels.forEach(function (level) {
@@ -38,7 +38,7 @@
     return out;
   }
 
-  /* Cada ronda toma los items seguidos desde donde quedó la anterior. */
+  /* Each round takes the next items from where the previous one left off. */
   function roundEntries(all, start) {
     var out = [];
     for (var i = 0; i < bank().porRound; i++) {

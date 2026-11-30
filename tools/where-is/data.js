@@ -1,24 +1,24 @@
 /* ============================================================
-   Datos: ¿Dónde está? (memoria/atención — direccionamiento y
-   localización: vocabulario espacial izquierda/derecha/encima/debajo).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda,
+   Data: Where Is It? (memory/attention — addressing and location:
+   spatial vocabulary left/right/above/below).
+   Format: DATA.es / DATA.en, each with:
+   { perRound,
      objetos: [{ picto, el, del }]
-       'el'  → nombre con artículo para ser sujeto ("el perro").
-       'del' → forma con "de" para la instrucción ("del perro",
-               "de la casa"); en inglés ambas son "the dog".
+       'el'  → name with article to be a subject ("el perro" / "the dog").
+       'del' → form with "of" for the instruction ("del perro",
+               "de la casa"); in English both are "the dog".
      niveles: [{ id, nombre, descripcion, eje, relaciones }] }
-   'eje' controla la disposición ('fila' | 'columna' | 'mixto') y
-   'relaciones' qué conceptos se preguntan ('izq'|'der'|'enc'|'deb').
-   Los ítems se GENERAN en app.js: 3 objetos distintos al azar
-   (referencia en el centro, objetivo a un lado, distractor al otro)
-   y una relación del nivel. El texto de cada relación está en
+   'eje' controls the layout ('fila' | 'columna' | 'mixto') and
+   'relaciones' which concepts are asked ('izq'|'der'|'enc'|'deb').
+   The items are GENERATED in app.js: 3 different objects at random
+   (reference in the centre, target to one side, distractor to the other)
+   and a relation from the level. The text of each relation is in
    strings.js (rel_*, mira_*).
-   Progresión (regla 13, un solo cambio por nivel): la única variable
-   es el eje espacial trabajado (horizontal → vertical → ambos
-   mezclados). Siempre 3 objetos en pantalla.
-   Los pictos son iguales en ambos idiomas; los nombres no.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Progression (rule 13, one change per level): the only variable
+   is the spatial axis worked on (horizontal → vertical → both
+   mixed). Always 3 objects on screen.
+   The pictograms are the same in both languages; the names are not.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

@@ -1,15 +1,15 @@
 /* ============================================================
    Routime — My Body Tells Me (emotions: interoception)
-   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
    Mechanics: read a body signal (hunger, thirst, sleep, pain,
    nerves…) and choose what to do, from 3 options. The correct
    option always takes care of the signal (eat, drink, rest, breathe,
    tell a trusted person), never ignore it. 8-item rounds. Errors
    are never punished.
-   Un único recorrido por todas las señales: nivel 1, 2 y 3, cada uno
-   en su orden. Las rondas continúan donde terminó la anterior.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja cada señal, guarda por dónde va el recorrido y el selector de nivel.
+   A single pass through all the signals: levels 1, 2 and 3, each in its
+   order. The rounds continue where the previous one ended.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page draws each signal, saves where the pass has got to and the level selector.
    ============================================================ */
 (function () {
   'use strict';
@@ -29,8 +29,8 @@
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  /* Un solo recorrido: todos los niveles en orden, cada uno con su
-     lista tal como está escrita en data.js. */
+  /* A single pass: all levels in order, each with its
+     list exactly as written in data.js. */
   function catalog() {
     var out = [];
     bank().levels.forEach(function (level) {
@@ -39,7 +39,7 @@
     return out;
   }
 
-  /* Cada ronda toma los items seguidos desde donde quedó la anterior. */
+  /* Each round takes the next items from where the previous one left off. */
   function roundEntries(all, start) {
     var out = [];
     for (var i = 0; i < bank().porRound; i++) {

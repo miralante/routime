@@ -1,6 +1,6 @@
 /* My Schedule — everyday planning without reminders or personal data.
-   Progresión automática: empieza con el nivel fácil y sube según
-   el progress guardado, sin mostrar selección de nivel. */
+   Automatic progression: starts with the easy level and goes up according to
+   the saved progress, without showing a level choice. */
 (function () {
   'use strict';
   var pair = App.utils.pairStart(document.getElementById('startScreen'), document.getElementById('caseScreen'), document.getElementById('btnPlay'));
@@ -34,7 +34,7 @@
     App.utils.showOnly(['caseScreen', 'endScreen'], screenId);
   }
 
-  /* ---------- Nivel según progress ---------- */
+  /* ---------- Level based on progress ---------- */
   var glue = App.activityGlue({
     progress: function () { return progress; },
     levels: function () { return bank.levels; }

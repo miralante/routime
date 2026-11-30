@@ -1,9 +1,9 @@
 /* ============================================================
-   Datos: La Frase (es) y The Sentence en inglés (en) — comprensión lectora.
-   Formato: DATA[loc] = { porRonda, niveles: [{ id, name, descripcion,
-     estrellas, items: [{ frase, pregunta, options: string[3], correcta }] }] }
-   Para ampliar: añadir items al array del nivel/idioma correspondiente.
-   app.js usa DATA[App.i18n.locale()].
+   Data: The Sentence (es) and The Sentence in English (en) — reading comprehension.
+   Format: DATA[loc] = { perRound, levels: [{ id, name, description,
+     stars, items: [{ frase, pregunta, options: string[3], correcta }] }] }
+   To extend: add items to the array of the matching level/language.
+   app.js uses DATA[App.i18n.locale()].
    ============================================================ */
 const DATA = {
   es: {

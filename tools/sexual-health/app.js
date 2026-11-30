@@ -1,8 +1,8 @@
 /* Sexual Health — preventive simulations about body, consent, relationships
    and sexual/reproductive health. Real-life counterpart to social-safety
    (which covers digital/online risks).
-   Progresión automática: empieza con el nivel fácil y sube según
-   el progress guardado, sin mostrar selección de nivel. */
+   Automatic progression: starts with the easy level and goes up according to
+   the saved progress, without showing a level choice. */
 (function () {
   'use strict';
   var pair = App.utils.pairStart(document.getElementById('startScreen'), document.getElementById('caseScreen'), document.getElementById('btnPlay'));
@@ -32,7 +32,7 @@
     App.utils.showOnly(['caseScreen', 'endScreen'], id);
   }
 
-  /* ---------- Nivel según progress ---------- */
+  /* ---------- Level based on progress ---------- */
 
   function renderLevel() {
     var el = $('#difficulty');
@@ -134,7 +134,7 @@
   $('#btnRepeat').addEventListener('click', function () { startGame(); });
 
   paintStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   $('#startScreen').classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

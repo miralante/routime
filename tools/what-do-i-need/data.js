@@ -1,17 +1,17 @@
 /* ============================================================
-   Datos: ¿Qué necesito? (autonomía — planificación de tareas).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, nombre, descripcion, estrellas,
+   Data: What Do I Need? (autonomy — task planning).
+   Format: DATA.es / DATA.en, each with:
+   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
      items: [{ text, options: string[3], correct: indice }] }] }
-   'text' describe una tarea o un objetivo; 'options[correct]' es lo que
-   hace falta preparar o hacer antes de empezar.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa tareas
-   con una sola cosa muy obvia que preparar (lavarte los dientes → el
-   cepillo); nivel 2 mantiene el mismo formato de 3 opciones y solo
-   pasa a tareas donde hace falta pensar un poco más (una receta,
-   una excursión, estudiar con tiempo).
-   Para ampliar: añadir items al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   'text' describes a task or a goal; 'options[correct]' is what needs to be
+   prepared or done before starting.
+   Progression (rule 13, one change per level): level 1 uses tasks
+   with just one very obvious thing to prepare (brushing your teeth → the
+   brush); level 2 keeps the same format of 3 options and only moves to
+   tasks where you need to think a little more (a recipe, an outing,
+   studying in time).
+   To extend: add items to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

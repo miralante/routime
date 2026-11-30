@@ -1,9 +1,9 @@
 /* ============================================================
-   Routime — ¿Lo publico? (autonomía: privacidad en redes)
-   Mecánica: leer una situación de redes y elegir entre 3 opciones
-   lo que hay que hacer. Ronda de 8 por nivel; el error nunca se castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la situación y comunica cada intento.
+   Routime — Should I Post It? (autonomy: privacy on social networks)
+   Mechanic: read a social-network situation and choose among 3 options
+   what has to be done. A round of 8 per level; a mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the situation and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

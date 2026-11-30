@@ -1,16 +1,16 @@
 /* ============================================================
-   Routime — Giros y Espejos (percepción viso-espacial)
-   Datos en data.js (DATA.niveles, con tipo giro/espejo/letras).
-   Mecánica: se muestra un modelo y 3 opciones (regla 11); hay que
-   tocar la opción correcta según el tipo del nivel:
-   - giro: el mismo dibujo girado (las otras son dibujos distintos).
-   - espejo: el reflejo horizontal (las otras: sin reflejar y
-     reflejado en vertical).
-   - letras: la letra idéntica entre sus letras espejo (b/d/p/q…).
-   Primer fallo → pista socrática (regla 12); segundo fallo → se
-   marca la correcta y se explica (regla 11). Ronda de 8.
-   Las transformaciones se aplican con CSS (clases t-*) sobre un
-   span interior, nunca sobre el botón (no rotar bordes ni foco).
+   Routime — Turns and Mirrors (visual-spatial perception)
+   Data in data.js (DATA.levels, with type turn/mirror/letters).
+   Mechanic: a model and 3 options are shown (rule 11); you have to
+   touch the correct option according to the type of the level:
+   - turn: the same drawing turned (the others are different drawings).
+   - mirror: the horizontal reflection (the others: not reflected and
+     reflected vertically).
+   - letters: the letter identical among its mirror letters (b/d/p/q…).
+   First mistake → Socratic hint (rule 12); second mistake → the
+   correct one is marked and explained (rule 11). Round of 8.
+   The transformations are applied with CSS (t-* classes) on an
+   inner span, never on the button (so the borders and focus do not rotate).
    ============================================================ */
 (function () {
   'use strict';
@@ -60,9 +60,9 @@
   var renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
+  /* Determines the level from the progress: each completed round moves up one level. */
 
-  /* Muestra la dificultad actual (etiqueta del nivel). */
+  /* Shows the current difficulty (level label). */
   function renderLevel() {
     if (levelEl) {
       levelEl.textContent = currentLevel.name;
@@ -174,10 +174,10 @@
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
       if (attempts === 1) {
-        /* Regla 12: primer fallo → pista, nunca la respuesta */
+        /* Rule 12: first mistake → hint, never the answer */
         explanationEl.textContent = App.i18n.t(keyType('pista'));
       } else {
-        /* Segundo fallo → se marca la correcta y se explica */
+        /* Second mistake → the correct one is marked and explained */
         var text = App.i18n.t(keyType('mal'));
         if (currentLevel.type === 'letras') text = text.replace('{letra}', itemCurrent.options[itemCurrent.correct]);
         explanationEl.textContent = text;
@@ -217,7 +217,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
   });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

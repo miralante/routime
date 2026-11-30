@@ -1,17 +1,17 @@
 /* ============================================================
-   Datos: Categorías (lenguaje — clasificar words), es/en.
-   Formato: DATA[locale] = { porRonda, niveles: [{ id, name,
-     descripcion, estrellas, categorias: string[] (las cajas de
-     ese nivel), items: [{ picto, palabra, categoria }] }] }
-   'categoria' de cada item debe coincidir con uno de los valores
-   de 'categorias' del mismo nivel. Mínimo 60 items por idioma.
-   Pictos iguales en ambos idiomas. app.js usa DATA[App.i18n.locale()].
-   Para ampliar: añadir items al array del nivel correspondiente.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1→2 sube el
-   nº de cajas (2→3), dominios siempre muy distintos entre sí. Nivel
-   2→3 mantiene el nº de cajas en 3 y solo afina la distinción
-   semántica (las tres categorías son alimentos, más difícil de
-   separar que Comida/Animales/Ropa).
+   Data: Categories (language — classify words), es/en.
+   Format: DATA[locale] = { perRound, levels: [{ id, name,
+     description, stars, categories: string[] (the boxes of
+     that level), items: [{ picto, word, category }] }] }
+   The 'category' of each item must match one of the values
+   of 'categories' in the same level. At least 60 items per language.
+   Same pictograms in both languages. app.js uses DATA[App.i18n.locale()].
+   To extend: add items to the array of the matching level.
+   Progression (rule 13, one change per level): level 1→2 raises the
+   number of boxes (2→3), with domains always very different from each
+   other. Level 2→3 keeps 3 boxes and only refines the semantic
+   distinction (the three categories are foods, harder to tell apart
+   than Food/Animals/Clothes).
    ============================================================ */
 const DATA = {
   es: {

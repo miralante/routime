@@ -1,14 +1,14 @@
 /* ============================================================
-   Datos: Situaciones (autonomía — ¿qué haces si...?).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { niveles: [{ id, name, descripcion, estrellas,
-     grupos: { <grupo>: <nombre de la subactividad> },
-     items: [{ grupo, situacion, picto, options: string[3], correcta }] }] }
-   Cada grupo de un nivel es una subactividad del menú. Sus items van en
-   orden didáctico; app.js los recorre en secuencia (sin barajar).
-   Para ampliar: añadir items al grupo correspondiente de ambos
-   idiomas (paridad es/en) y respetar el orden de los grupos.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Data: Situations (autonomy — what do you do if...?).
+   Format: DATA.es / DATA.en, each with:
+   { levels: [{ id, name, description, stars,
+     groups: { <group>: <name of the sub-activity> },
+     items: [{ group, situation, picto, options: string[3], correct }] }] }
+   Each group of a level is a sub-activity of the menu. Its items go in
+   teaching order; app.js goes through them in sequence (not shuffled).
+   To extend: add items to the matching group in both
+   languages (es/en parity) and keep the order of the groups.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

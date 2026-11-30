@@ -1,33 +1,33 @@
 /* ============================================================
-   Datos: La Tienda (autonomía — usar el dinero en la vida real).
-   Tres actividades desde un menú (regla 10):
+   Data: The Shop (autonomy — using money in real life).
+   Three activities from a menu (rule 10):
 
-   - 'Una compra' (tienda): simulación guiada de una compra completa
-     en 3 steps (¿te llega? → paga → ¿está bien el cambio?). Los
-     casos se GENERAN al vuelo con el banco PRODUCTOS y la escalera
-     NIVELES_IMPORTE. Regla 13: única variable = la finura de los
-     importes (enteros → con ,50 → con décimos).
+   - 'A purchase' (tienda): a complete guided purchase simulation
+     in 3 steps (is there enough? → pay → is the change right?). The
+     cases are GENERATED on the fly with the PRODUCTOS bank and the
+     NIVELES_IMPORTE ladder. Rule 13: the only variable = the fineness
+     of the amounts (whole → with ,50 → with tenths).
 
-   - '¿Qué me queda?' (quedame): control del gasto con resta
-     encadenada (empiezas con un billete y vas comprando). Los
-     gastos son SIEMPRE el precio real del producto del banco, para
-     no contradecir los precios de referencia de '¿Mucho o poco?'.
-     Misma escalera NIVELES_IMPORTE (regla 13).
+   - 'What's left?' (quedame): expense control with chained subtraction
+     (you start with a bill and keep buying). The expenses are ALWAYS the
+     real price of the product from the bank, so as not to contradict
+     the reference prices of 'Much or little?'.
+     Same NIVELES_IMPORTE ladder (rule 13).
 
-   - '¿Mucho o poco?' (mucho): sentido del precio. El precio del
-     banco es la REFERENCIA de lo que algo cuesta normalmente; se
-     muestra o el precio real ("está bien") o uno inflado
-     ("es demasiado"). Regla 13: única variable = lo evidente del
-     exceso (multiplicador ×10 → ×5 → ×3), ver MUCHO_BASE.
+   - 'Much or little?' (mucho): sense of price. The bank price is the
+     REFERENCE for what something usually costs; either the real price
+     ("it is fine") or an inflated one ("it is too much") is shown.
+     Rule 13: the only variable = how obvious the excess is
+     (×10 → ×5 → ×3 multiplier), see MUCHO_BASE.
 
-   ▶ PARA AÑADIR UN PRODUCTO: una línea en PRODUCTOS con
-     { picto, clave, precio (euros, múltiplo de 0.05, REALISTA:
-     es el precio de referencia) } + el name en NOMBRES.es/en.
-     El nivel se deduce solo del precio (nivelDePrecio) y el
-     producto alimenta las tres actividades a la vez.
+   ▶ TO ADD A PRODUCT: one line in PRODUCTOS with
+     { picto, clave, precio (euros, multiple of 0.05, REALISTIC:
+     it is the reference price) } + the name in NOMBRES.es/en.
+     The level is derived from the price alone (nivelDePrecio) and the
+     product feeds all three activities at once.
 
-   El dinero visual vive en assets/js/dinero.js (App.dinero).
-   Importes en céntimos (enteros). app.js usa
+   The visual money lives in assets/js/dinero.js (App.dinero).
+   Amounts in cents (whole numbers). app.js uses
    DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 
@@ -39,31 +39,31 @@ const NIVELES_IMPORTE = [
   { id: 3, paso: 10 }
 ];
 
-/* Escalera de '¿Mucho o poco?': lo evidente del exceso. */
+/* Ladder of 'Much or little?': the obvious excess. */
 const MUCHO_BASE = [
   { id: 1, mult: 10 },
   { id: 2, mult: 5 },
   { id: 3, mult: 3 }
 ];
 
-/* Escalera de '¿Es de fiar?': lo evidente de la ganga sospechosa
-   (regla 13: única variable = el divisor del precio). */
+/* Ladder of 'Is it trustworthy?': the obvious suspicious bargain
+   (rule 13: the only variable = the price divisor). */
 const FIAR_BASE = [
   { id: 1, div: 10 },
   { id: 2, div: 5 },
   { id: 3, div: 3 }
 ];
 
-/* El nivel de un producto se deduce SOLO de su precio. */
+/* The level of a product is derived ONLY from its price. */
 function levelDePrice(cent) {
   if (cent % 100 === 0) return 1;   /* whole euros */
   if (cent % 50 === 0) return 2;    /* ends in ,50 */
   return 3;                         /* tenths (,10 … ,90) */
 }
 
-/* ▶ Banco de productos con precios de referencia REALISTAS. */
+/* ▶ Product bank with realistic reference prices. */
 const PRODUCTOS = [
-  /* Nivel 1 — precios enteros */
+  /* Level 1 — whole-number prices */
   { picto: '🥛', clave: 'leche', precio: 1 },
   { picto: '📓', clave: 'cuaderno', precio: 2 },
   { picto: '🧢', clave: 'gorra', precio: 6 },
@@ -72,7 +72,7 @@ const PRODUCTOS = [
   { picto: '🎒', clave: 'backpack', precio: 15 },
   { picto: '🎮', clave: 'videojuego', precio: 25 },
   { picto: '👟', clave: 'zapatillas', precio: 35 },
-  /* Nivel 2 — precios con ,50 */
+  /* Level 2 — prices ending in ,50 */
   { picto: '🍪', clave: 'galletas', precio: 1.50 },
   { picto: '🧃', clave: 'zumo', precio: 2.50 },
   { picto: '🍦', clave: 'helado', precio: 2.50 },
@@ -92,7 +92,7 @@ const PRODUCTOS = [
   { picto: '🧣', clave: 'bufanda', precio: 6.90 }
 ];
 
-/* Nombre de cada producto, por idioma (clave -> name). */
+/* Name of each product, per language (key -> name). */
 const NOMBRES = {
   es: {
     leche: 'La leche', cuaderno: 'El cuaderno', gorra: 'La gorra', balon: 'El balón',

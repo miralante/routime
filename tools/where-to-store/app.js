@@ -1,11 +1,11 @@
 /* ============================================================
-   Routime — ¿Dónde lo guardo? (autonomía: organización del hogar)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: aparece un objeto con picto y hay que tocar la caja
-   del sitio de la casa donde se guarda. Ronda de 10 objetos por nivel.
-   Un único recorrido: nivel 1 y nivel 2, cada uno agrupado por sitio.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja cada objeto, guarda por dónde va el recorrido.
+   Routime — Where Do I Store It? (autonomy: home organisation)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: an object with a pictogram appears and you touch the box
+   of the place in the house where it is stored. Round of 10 objects per level.
+   A single pass: level 1 and level 2, each grouped by place.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page draws each object and saves where the pass has got to.
    ============================================================ */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  /* Muestra la dificultad actual (número de cajas / sitios). */
+  /* Shows the current difficulty (number of boxes / places). */
   function renderLevel(level) {
     if (levelEl) {
       var n = level.categories.length;
@@ -33,7 +33,7 @@
     }
   }
 
-  /* Un único recorrido: nivel 1 y nivel 2, cada uno agrupado por sitio. */
+  /* A single pass: level 1 and level 2, each grouped by place. */
   function catalog() {
     var out = [];
     bank().levels.forEach(function (level) {
@@ -42,7 +42,7 @@
     return out;
   }
 
-  /* Cada ronda continúa donde terminó la anterior y da la vuelta al final. */
+  /* Each round continues where the previous one ended and wraps around at the end. */
   function roundEntries(all, start) {
     var out = [];
     for (var i = 0; i < bank().porRound; i++) {

@@ -1,18 +1,18 @@
 /* ============================================================
-   Routime — La Tienda (autonomía: usar el dinero en la vida
-   real). Datos en data.js. Dinero visual compartido en
-   assets/js/dinero.js (App.dinero). Tres actividades:
-   - Una compra: simulación guiada completa en 3 steps —
-     ¿te llega? → paga (tu monedero es FINITO: cada ficha se usa
-     una vez) → ¿está bien el cambio? Si no te llega y lo ves,
-     eliges algo más barato; si el cambio está mal y lo ves, el
-     dependiente lo corrige. Sin castigo nunca (regla 5).
-   - ¿Qué me queda? y ¿Mucho o poco?: quiz de dinero sobre el
-     runner genérico (mismo patrón que El Monedero): casos
-     generados, pista socrática al primer fallo (regla 12) y
-     explicación generada del propio caso (regla 11).
-   Los gastos y referencias usan SIEMPRE el precio real del banco
-   PRODUCTOS. Importes en céntimos (enteros).
+   Routime — The Shop (autonomy: using money in real
+   life). Data in data.js. Shared visual money in
+   assets/js/dinero.js (App.dinero). Three activities:
+   - A purchase: a complete guided simulation in 3 steps —
+     is there enough? → pay (your purse is FINITE: each token is used
+     once) → is the change right? If there is not enough and you see it,
+     you choose something cheaper; if the change is wrong and you see it,
+     the shopkeeper corrects it. Never a punishment (rule 5).
+   - What's left? and Much or little?: a money quiz on the generic runner
+     (same pattern as The Purse): generated cases, a Socratic hint at the
+     first mistake (rule 12) and an explanation generated from the case itself
+     (rule 11).
+   Expenses and references ALWAYS use the real price from the PRODUCTOS
+   bank. Amounts in cents (whole numbers).
    ============================================================ */
 (function () {
   'use strict';
@@ -51,7 +51,7 @@
     $('#' + id).classList.remove('hidden');
   }
 
-  /* Distractores de importe: cercanos, distintos y positivos. */
+  /* Amount distractors: close, different and positive. */
   function distractoresDe(correct, step) {
     var list = [];
     App.utils.shuffle([step, 100, step * 2]).forEach(function (d) {
@@ -64,7 +64,7 @@
   }
 
   /* ============================================================
-     Runner genérico de quiz de dinero (patrón de El Monedero)
+     Generic money quiz runner (The Purse pattern)
      ============================================================ */
   var enunciadoQuizEl = $('#enunciadoQuiz');
   var optionsQuizEl = $('#optionsQuiz');
@@ -332,7 +332,7 @@
           queda: queda,
           importes: App.utils.shuffle([queda].concat(distractoresDe(queda, level.paso)))
         };
-        balanceQ = queda;   /* el siguiente gasto parte de lo que queda */
+        balanceQ = queda;   /* the next expense starts from what is left */
         return instance;
       },
       enunciado: function (instance) {
@@ -357,7 +357,7 @@
       }
     },
 
-    /* --- ¿Mucho o poco? — sentido del precio --- */
+    /* --- Much or little? — sense of price --- */
     mucho: {
       esQuiz: true,
       instruction: 'instructionMucho',
@@ -492,7 +492,7 @@
       }
     },
 
-    /* --- ¿Es de fiar? — gangas sospechosas (antesala de estafas) --- */
+    /* --- Is it trustworthy? — suspicious bargains (a lead-in to scams) --- */
     credit: {
       esQuiz: true,
       instruction: 'instructionCredit',
@@ -500,8 +500,8 @@
       summary: 'summaryCredit',
       levels: function () { return data().credit.levels; },
       generar: function (level) {
-        /* Solo productos con referencia alta: la ganga se tiene
-           que VER (≥ 4,50 €). */
+        /* Only products with a high reference price: the bargain is perceived
+           as such (≥ 4.50 €). */
         var candidatos = data().productos.filter(function (p) { return p.priceCent >= 450; });
         var product = azar(candidatos);
         var esFiable = Math.random() < 0.5;
@@ -542,7 +542,7 @@
       }
     },
 
-    /* --- Una compra — motor propio de 3 steps --- */
+    /* --- A purchase — its own 3-step engine --- */
     shop: {
       esQuiz: false,
       instruction: 'instructionShop',
@@ -553,7 +553,7 @@
   };
 
   /* ============================================================
-     Menú, niveles y final (compartidos)
+     Menu, levels and end (shared)
      ============================================================ */
   function abrirActivity(id) {
     activityCurrent = id;
@@ -594,7 +594,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
   }
 
   /* ============================================================
-     Una compra — motor de 3 steps
+     A purchase — 3-step engine
      ============================================================ */
   var enunciadoShopEl = $('#enunciadoShop');
   var tableShopEl = $('#mesaShop');
@@ -717,7 +717,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
     montarPaso1();
   }
 
-  /* ---- Paso 1: ¿te llega? ---- */
+  /* ---- Step 1: is there enough? ---- */
   function montarPaso1() {
     clearStepShop();
     paintSign();
@@ -744,7 +744,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
     showTextShop(text);
     ofrecerContinue(function () {
       if (!purchase.llega) {
-        purchase.producto = purchase.alternativo;   /* eliges lo barato */
+        purchase.producto = purchase.alternativo;   /* you choose the cheap one */
       }
       montarPaso2();
     });
@@ -786,8 +786,8 @@ if ($('#transfer')) $('#transfer').textContent = '';
     actionsShopEl.appendChild(btnPay);
   }
 
-  /* El monedero y el mostrador: tocar una ficha la mueve al otro
-     lado. Cada ficha existe UNA vez, como en la vida real. */
+  /* The purse and the counter: tapping a token moves it to the other
+     side. Each token exists ONCE, as in real life. */
   function paintPay() {
     tableShopEl.innerHTML = '';
     purchase.monedero.forEach(function (cent, i) {
@@ -830,7 +830,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
     purchase.changeBueno = puesto - price;
     App.feedback.success(feedbackShopEl);
     if (purchase.changeBueno === 0) {
-      /* Pago justo: no hay cambio que revisar. */
+      /* Exact payment: no change to check. */
       showTextShop(App.i18n.t('paymentJusto'));
       ofrecerContinue(finishPurchase);
       return;
@@ -871,7 +871,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
       .replace('{mostrado}', formatear(shown));
     text += ' ' + App.i18n.t(purchase.changeEsOk ? 'resolucionChangeOk' : 'resolucionChangeWrong');
     if (!purchase.changeEsOk) {
-      /* El dependiente lo corrige a la vista. */
+      /* The shopkeeper corrects it on the spot. */
       App.dinero.pintarFichas(tableShopEl, descomponer(purchase.changeBueno));
     }
     showTextShop(text);

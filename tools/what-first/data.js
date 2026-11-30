@@ -1,22 +1,22 @@
 /* ============================================================
-   Datos: ¿Qué hago primero? (autonomía — priorización de tareas).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, nombre, descripcion, estrellas,
+   Data: What Do I Do First? (autonomy — prioritising tasks).
+   Format: DATA.es / DATA.en, each with:
+   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
      items: [{ picto, situacion, opciones: string[3], orden, correcta }] }] }
-   Cada situación presenta tres cosas que se podrían hacer. `orden` dice
-   en qué orden las haría la persona: son índices de `opciones`, de la
-   primera a la última (por ejemplo [0, 2, 1]). `correcta` es el
-   primero de `orden`: la opción más urgente o necesaria (seguridad,
-   plazo, ayudar a alguien), nunca la más apetecible. Las dos últimas
-   posiciones son el orden razonable de un día real, y así cada paso
-   tiene una respuesta. La versión en inglés usa las mismas posiciones.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   contrastes de urgencia muy obvios (algo que no puede esperar frente
-   a ocio); nivel 2 mantiene el mismo formato de 3 opciones y solo
-   hace el contraste más sutil (dos tareas legítimas, pero una con
-   un plazo real).
-   Para ampliar: añadir items al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Each situation presents three things that could be done. `orden` says
+   in which order the person would do them: they are indexes of `opciones`,
+   from first to last (for example [0, 2, 1]). `correcta` is the
+   first of `orden`: the most urgent or necessary option (safety,
+   deadline, helping someone), never the most appealing one. The last two
+   positions are the reasonable order of a real day, so that each step
+   has an answer. The English version uses the same positions.
+   Progression (rule 13, one change per level): level 1 uses very
+   obvious urgency contrasts (something that cannot wait versus
+   leisure); level 2 keeps the same format of 3 options and only makes
+   the contrast subtler (two legitimate tasks, but one with a real
+   deadline).
+   To extend: add items to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

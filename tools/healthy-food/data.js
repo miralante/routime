@@ -1,18 +1,17 @@
 /* ============================================================
-   Datos: Comida Sana (autonomía/hogar — alimentación saludable).
-   Formato: DATA[locale] = { porRonda, niveles: [{ id, name,
-     descripcion, estrellas, categorias: string[2] (las cajas de
-     ese nivel), items: [{ picto, palabra, categoria, consecuencia }] }] }
-   'categoria' de cada item debe coincidir con uno de los valores de
-   'categorias' del mismo nivel. 'consecuencia' es una frase corta y
-   positiva (nunca de miedo ni culpa) sobre cómo te sienta ese
-   alimento en el cuerpo, para acompañar la explicación del acierto.
-   Pictos iguales en ambos idiomas. app.js usa DATA[App.i18n.locale()].
-   Progresión (regla 13, un solo cambio por nivel): las dos cajas son
-   siempre "Cada día" / "De vez en cuando" (enfoque de moderación, sin
-   etiquetar ningún alimento como "malo"); nivel 1→2 solo sube lo
-   evidente del alimento (de frutas y dulces muy claros a alimentos
-   procesados más sutiles).
+   Data: Healthy Food (autonomy/home — healthy eating).
+   Format: DATA[locale] = { perRound, levels: [{ id, name,
+     description, stars, categories: string[2] (the boxes of
+     that level), items: [{ picto, word, category, consequence }] }] }
+   The 'category' of each item must match one of the values of
+   'categories' in the same level. 'consequence' is a short,
+   positive sentence (never fear or guilt) about how that food
+   makes you feel in the body, to accompany the explanation of the correct answer.
+   Same pictograms in both languages. app.js uses DATA[App.i18n.locale()].
+   Progression (rule 13, one change per level): the two boxes are
+   always "Every day" / "Now and then" (moderation approach, without
+   labelling any food as "bad"); level 1→2 only raises the obviousness
+   of the food (from very clear fruit and sweets to subtler processed foods).
    ============================================================ */
 const DATA = {
   es: {

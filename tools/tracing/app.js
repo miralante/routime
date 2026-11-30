@@ -1,14 +1,14 @@
 /* ============================================================
-   Routime — Trazos (motricidad fina)
-   Datos en data.js (DATA.niveles + FORMAS_COMUNES). Módulos
-   compartidos en assets/js/. Mecánica: repasar con el dedo o el
-   ratón una guía de puntos. Se comprueba cuánta guía se ha
-   cubierto (sin exigir perfección). Sin límite de attempts:
-   "Borrar" permite volver a start.
+   Routime — Tracing (fine motor skills)
+   Data in data.js (DATA.levels + FORMAS_COMUNES). Shared
+   modules in assets/js/. Mechanic: trace over a dotted guide with
+   the finger or the mouse. How much of the guide has been covered is
+   checked (without demanding perfection). No limit on attempts:
+   "Erase" allows going back to the start.
 
-   Cada forma se compone por referencia ('ref') al catálogo
-   FORMAS_COMUNES. Esto evita duplicar geometría entre ES y EN y
-   mantiene una sola fuente de verdad para cada letra.
+   Each shape is composed by reference ('ref') to the FORMAS_COMUNES
+   catalogue. This avoids duplicating geometry between ES and EN and
+   keeps a single source of truth for each letter.
    ============================================================ */
 (function () {
   'use strict';
@@ -47,18 +47,18 @@
   var shapes = [];
   var idx = 0;
   var roundHits = 0;
-  var totalRound = 0;       /* dinámico: porRonda o porRondaLibre */
+  var totalRound = 0;       /* dynamic: porRonda or porRondaLibre */
   var solved = false;
-  var trazos = [];       /* array de trazos; cada uno, array de [x,y] */
+  var trazos = [];       /* array of strokes; each one, an array of [x,y] */
   var dibujando = false;
   var DATOS = DATA[App.i18n.locale()] || DATA.es;
 
-  /* Letras elegidas en modo libre. Cada entrada es { id, ref }. */
+  /* Letters chosen in free mode. Each entry is { id, ref }. */
   var lettersSeleccionadas = [];
 
-  /* Resuelve la geometría (puntos) de una forma: admite tanto
-     el nuevo formato { ref } como el antiguo { puntos } directo,
-     para que scripts anteriores o ampliaciones no rompan. */
+  /* Resolves the geometry (points) of a shape: accepts both the new
+     { ref } format and the old direct { puntos } one, so that earlier
+     scripts or extensions do not break. */
   function pointsOfShape(shape) {
     if (Array.isArray(shape.puntos)) return shape.puntos;
     if (shape.ref && FORMAS_COMUNES && FORMAS_COMUNES[shape.ref]) {
@@ -76,17 +76,17 @@
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
 
-  /* ---- Modo libre: selección de letters ---- */
+  /* ---- Free mode: letter selection ---- */
 
-  /* Pinta las dos rejillas (mayúsculas y minúsculas). Cada letra
-     es un botón con status presionado/no-presionado. La etiqueta
-     accesible anuncia el name de la letra y si está elegida. */
+  /* Paints the two grids (uppercase and lowercase). Each letter
+     is a button with a pressed/not-pressed state. The accessible label
+     announces the name of the letter and whether it is chosen. */
   function paintGridLetters() {
     gridMayus.innerHTML = '';
     gridMinus.innerHTML = '';
     paintGroupLetters(gridMayus, DATOS.alfabeto.mayusculas, 'Mayúscula');
     paintGroupLetters(gridMinus, DATOS.alfabeto.minusculas, 'Minúscula');
-    /* Restaura selección visual al volver a abrir la pantalla. */
+    /* Restores the visual selection when the screen is opened again. */
     markSelectionCurrent();
   }
 
@@ -166,7 +166,7 @@
     selectionSummary.textContent = template.replace('{n}', n);
   }
 
-  /* Determina el nivel según el progreso y prepara una ronda guiada. */
+  /* Determines the level from the progress and prepares a guided round. */
 
   function renderLevel() {
     var levelEl = $('#level');
@@ -192,9 +192,9 @@
     if (!selection || !selection.length) return;
     currentLevel = null;
     mode = 'libre';
-    /* Construimos formas a partir de las letters elegidas. Como
-       pueden repetirse entre ronda y ronda, las barajamos y nos
-       quedamos con porRondaLibre (o menos si hay pocas letters). */
+    /* We build shapes from the chosen letters. As they can repeat from
+       round to round, we shuffle them and keep porRondaLibre (or fewer if
+       there are few letters). */
     var tam = Math.min(DATOS.porRoundFree, selection.length);
     shapes = App.utils.shuffle(selection).slice(0, tam).map(function (it) {
       return { name: it.id, ref: it.ref };
@@ -404,7 +404,7 @@
   });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

@@ -1,14 +1,13 @@
 /* ============================================================
-   Datos: Parejas — símbolos y niveles.
-   simbolos: emojis cotidianos (se eligen al azar en cada partida).
-   Son iguales en es/en: no son text, son pictogramas.
+   Data: Pairs — symbols and levels.
+   simbolos: everyday emojis (chosen at random in each game).
+   They are the same in es/en: they are not text, they are pictograms.
    niveles: { id, nombreKey, parejas, estrellas, columnas }
-   nombreKey apunta a un text registrado en strings.js (App.i18n.t).
-   Progresión (regla 13, un solo cambio por nivel): 'columnas' se
-   mantiene fija en 4 en los tres niveles; la única variable de
-   dificultad es 'pairs' (3→4→6).
-   Para ampliar: añadir emojis a simbolos o niveles nuevos.
-   app.js usa DATA[App.i18n.locale()].
+   nombreKey points to a text registered in strings.js (App.i18n.t).
+   Progression (rule 13, one change per level): 'columnas' stays fixed
+   at 4 in the three levels; the only difficulty variable is 'pairs' (3→4→6).
+   To extend: add emojis to simbolos or new levels.
+   app.js uses DATA[App.i18n.locale()].
    ============================================================ */
 const SIMBOLOS = [
   '🐶', '🐱', '🐰', '🐟', '🐥', '🦋',

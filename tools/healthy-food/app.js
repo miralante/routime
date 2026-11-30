@@ -1,13 +1,13 @@
 /* ============================================================
-   Routime — Comida Sana (autonomía/hogar)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: aparece un alimento con picto y hay que tocar la caja
-   "Cada día" o "De vez en cuando". Ronda de 10 alimentos por nivel.
-   Enfoque de moderación (nunca "alimento malo"): la explicación de
-   cada acierto añade una frase corta y positiva sobre cómo te sienta
-   ese alimento en el cuerpo (item.consecuencia).
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja el alimento y comunica cada intento.
+   Routime — Healthy Food (autonomy/home)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: a food with a pictogram appears and you touch the box
+   "Every day" or "Now and then". A round of 10 foods per level.
+   Moderation approach (never "bad food"): the explanation of each
+   correct answer adds a short, positive sentence about how that food
+   makes you feel in the body (item.consequence).
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the food and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

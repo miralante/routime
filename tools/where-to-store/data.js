@@ -1,19 +1,19 @@
 /* ============================================================
-   Datos: ¿Dónde lo guardo? (autonomía — organización del hogar),
+   Data: Where Do I Store It? (autonomy — home organisation),
    es/en.
-   Formato: DATA[locale] = { porRonda, niveles: [{ id, nombre,
-     descripcion, estrellas, categorias: string[] (los sitios de
-     ese nivel), items: [{ picto, palabra, categoria }] }] }
-   'categoria' de cada item debe coincidir con uno de los valores
-   de 'categorias' del mismo nivel (Armario/Nevera/Mochila).
-   Orden: los items de cada nivel van agrupados por sitio (categoria),
-   en el orden de 'categorias'. app.js los recorre en secuencia.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   objetos muy típicos de cada sitio; nivel 2 mantiene los mismos 3
-   sitios y solo cambia a objetos menos evidentes.
-   Pictos iguales en ambos idiomas. app.js usa DATA[App.i18n.locale()].
-   Para ampliar: añadir items al grupo (sitio) correspondiente de
-   ambos idiomas, manteniendo la paridad es/en.
+   Format: DATA[locale] = { perRound, levels: [{ id, name,
+     description, stars, categories: string[] (the places of
+     that level), items: [{ picto, word, category }] }] }
+   The 'category' of each item must match one of the values of
+   'categories' in the same level (Wardrobe/Fridge/Backpack).
+   Order: the items of each level are grouped by place (category),
+   in the order of 'categories'. app.js goes through them in sequence.
+   Progression (rule 13, one change per level): level 1 uses
+   objects very typical of each place; level 2 keeps the same 3
+   places and only changes to less obvious objects.
+   Same pictograms in both languages. app.js uses DATA[App.i18n.locale()].
+   To extend: add items to the matching group (place) in
+   both languages, keeping es/en parity.
    ============================================================ */
 const DATA = {
   es: {

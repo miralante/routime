@@ -1,18 +1,17 @@
 /* ============================================================
-   Routime — Lista de Tareas (autonomía: organizar tareas mixtas
-   de casa, trabajo y cuidado personal en el orden lógico del día).
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Tres niveles:
-     - Niveles 1 y 2: ordenar tareas predefinidas (simulación).
-       Tocar las tareas en el orden correct. Un toque fuera de
-       orden no penaliza: solo anima a seguir intentando.
-     - Nivel 3: "Crea tu lista" — simulación y proceso de
-       entrenamiento. La persona practica el flujo real de una
-       lista: poner name, añadir elementos, reordenarlos con
-       ↑/↓, marcarlos como "Hecho", borrar elementos, save la
-       lista y volver a abrirla más tarde. Las listas se guardan
-       en localStorage del dispositivo (no son datos personales,
-       son listas de práctica).
+   Routime — Task List (autonomy: organising mixed tasks of
+   home, work and personal care in the logical order of the day).
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Three levels:
+     - Levels 1 and 2: sort predefined tasks (simulation).
+       Touch the tasks in the correct order. A tap out of order
+       is not penalised: it only encourages trying again.
+     - Level 3: "Create your list" — simulation and training process.
+       The person practises the real flow of a list: giving it a name,
+       adding items, reordering them with ↑/↓, marking them as "Done",
+       deleting items, saving the list and opening it again later. Lists
+       are saved in the device's localStorage (they are not personal data,
+       they are practice lists).
    ============================================================ */
 (function () {
   'use strict';
@@ -41,8 +40,8 @@
   var progress = App.storage.getWithStars(TOOL_ID);
   if (!progress.completed) progress.completed = {};
   if (typeof progress.roundsCompleted !== 'number') progress.roundsCompleted = 0;
-  /* Listas de práctica del nivel "Crea tu lista". Se persisten en
-     localStorage del dispositivo. Vacío por defecto. */
+  /* Practice lists of the "Create your list" level. They are persisted in
+     the device's localStorage. Empty by default. */
   if (!Array.isArray(progress.myLists)) progress.myLists = [];
 
   /* Round state */
@@ -71,9 +70,9 @@
     if (dest) dest.classList.remove('hidden');
   }
 
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
+  /* Determines the level from the progress: each completed round moves up one level. */
 
-  /* Muestra la dificultad current (etiqueta del nivel). */
+  /* Shows the current difficulty (level label). */
   function renderLevel() {
     if (levelEl && currentLevel) levelEl.textContent = currentLevel.name;
   }
@@ -204,24 +203,23 @@
   }
 
   /* ============================================================
-     Pantalla "Crea tu lista" (Nivel 3).
-     Simulación y proceso de entrenamiento del flujo real de una
-     lista:
-       1. Poner name a la lista (sin window.prompt: Lectura Fácil).
-       2. Añadir elementos uno a uno (Enter o botón).
-       3. Reordenar con flechas ↑/↓ (seleccionar + mover).
-       4. Marcar / desmarcar como "Hecho" (toggle por elemento).
-       5. Quitar un elemento (botón ✕) o vaciar toda la lista.
-       6. Guardar la lista (gana 1⭐ la primera vez).
-       7. Volver a "Mis listas" (botón dentro del editor, sin salir
-          del nivel) para crear otra lista, abrir una guardada o
-          borrarla, y así practicar a manejar varias listas.
-     Antes de start se muestra un consejo breve (piensa, apunta,
-     ordena, marca) para modelar el método antes de practicar.
-     No hay pista/Explicación Socrática: las decisiones son libres
-     (mismo razonamiento que piano-keys en modo libre o
-     tools/builders). Gana 1⭐ solo al save una lista por
-     primera vez (regla: solo se suma, nunca se resta).
+     "Create your list" screen (Level 3).
+     Simulation and training process of the real flow of a list:
+       1. Name the list (no window.prompt: Easy Read).
+       2. Add items one by one (Enter or button).
+       3. Reorder with the ↑/↓ arrows (select + move).
+       4. Mark / unmark as "Done" (toggle per item).
+       5. Remove an item (✕ button) or empty the whole list.
+       6. Save the list (earns 1⭐ the first time).
+       7. Back to "My lists" (button inside the editor, without leaving
+          the level) to create another list, open a saved one or
+          delete it, and so practise handling several lists.
+     Before starting, a brief tip is shown (think, note, sort, mark) to
+     model the method before practising.
+     There is no Socratic hint/explanation: the decisions are free
+     (same reasoning as piano-keys in free mode or
+     tools/builders). Earns 1⭐ only when a list is saved for the
+     first time (rule: it only adds up, never subtracts).
      ============================================================ */
   var listCreate = { name: '', items: [], selected: -1 };
 
@@ -432,7 +430,7 @@
     var entradas = listCreate.items.map(function (it) {
       return { text: itemText(it), done: Boolean(it.done) };
     });
-    /* Si la lista ya existía (mismo name), actualizamos en vez de duplicar. */
+    /* If the list already existed (same name), we update it instead of duplicating. */
     var idxExistente = -1;
     for (var i = 0; i < progress.myLists.length; i++) {
       if (progress.myLists[i].name === listCreate.name) { idxExistente = i; break; }
@@ -445,7 +443,7 @@
         saved: App.utils.hoy()
       });
       progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star(); /* Sumar estrella solo al save una lista nueva. */
+      if (App.feedback && App.feedback.star) App.feedback.star(); /* Award a star only when a new list is saved. */
     } else {
       progress.myLists[idxExistente].items = entradas;
       progress.myLists[idxExistente].saved = App.utils.hoy();
@@ -540,10 +538,10 @@
     });
   }
 
-  /* Vuelve al panel de "Mis listas" sin salir del Nivel 3, para poder
-     crear otra lista, abrir otra guardada o borrar alguna sin perder
-     el sitio (los cambios sin save de la lista current se pierden,
-     igual que al pulsar "Volver": guardarListaCrear() es explícito). */
+  /* Returns to the "My lists" panel without leaving Level 3, so that
+     another list can be created, another saved one opened or one deleted
+     without losing the place (the unsaved changes of the current list are lost,
+     just as when pressing "Back": saving the list here is explicit). */
   function backAmisLists() {
     $('#panelEditor').classList.add('hidden');
     $('#panelName').classList.remove('hidden');
@@ -582,7 +580,7 @@
   btnNext.addEventListener('click', next);
   if ($('#repeatBtn')) $('#repeatBtn').addEventListener('click', function () { startGame(); });
 
-  /* Eventos del Nivel 3 — "Crea tu lista". */
+  /* Level 3 events — "Create your list". */
   var btnStartCreate = $('#btnStartCrear');
   if (btnStartCreate) btnStartCreate.addEventListener('click', confirmarNameList);
   var inputNameListCreate = $('#inputNameListCrear');
@@ -602,9 +600,9 @@
   if ($('#btnDownItemCrear')) $('#btnDownItemCrear').addEventListener('click', function () { moveItemCreate(1); });
   if ($('#btnMisLists')) $('#btnMisLists').addEventListener('click', backAmisLists);
 
-  /* "Volver" contextual: si la persona está en medio de "Crea tu
-     lista", la primera pulsación la lleva al menú de niveles
-     (no al sitio), igual que en routines (btnBack). */
+  /* Contextual "Back": if the person is in the middle of "Create your
+     list", the first press takes them to the level menu (not to the
+     place), as in routines (btnBack). */
   if ($('#btnBack')) $('#btnBack').addEventListener('click', function (e) {
     if (!screenCreate.classList.contains('hidden')) {
       e.preventDefault();
@@ -613,7 +611,7 @@
   });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

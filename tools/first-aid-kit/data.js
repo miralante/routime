@@ -1,21 +1,21 @@
 /* ============================================================
-   Datos: Mi Botiquín (Mi día a día — autonomía: cuidarse en casa
-   con lo que ya hay y saber cuándo pedir ayuda a una persona de confianza o
-   derivar al médico).
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: My First-Aid Kit (My day to day — autonomy: looking after
+   yourself at home with what is already there, and knowing when to
+   ask a trusted person for help or refer to the doctor).
+   Format: DATA.es / DATA.en, each with:
    { porRonda, niveles: [{ id, name, descripcion, estrellas,
      items: [{ text, options: string[3], correct: indice }] }] }
-   'text' describe una escena cotidiana; la opción correcta es
-   siempre el autocuidado seguro (lavar, frío/calor, tirita,
-   medicina que ya te han recetado) o, cuando la situación lo
-   requiere, pedir ayuda a una persona de confianza / llamar al 112.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   cuidados cotidianos donde la respuesta correcta es hacerlo uno
-   mismo siguiendo lo aprendido; nivel 2 mantiene el mismo formato
-   de 3 options y sube la variable "la situación es urgente" — la
-   opción correcta pasa a ser pedir ayuda a una persona de confianza o al 112.
-   Para ampliar: añadir items al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   'text' describes an everyday scene; the correct option is always
+   safe self-care (wash, cold/heat, plaster, medicine already prescribed
+   to you) or, when the situation requires it, asking a trusted person
+   for help / calling 112.
+   Progression (rule 13, one change per level): level 1 uses everyday
+   care where the correct answer is to do it yourself following what
+   was learned; level 2 keeps the same format of 3 options and raises
+   the variable "the situation is urgent" — the correct option becomes
+   asking a trusted person or calling 112.
+   To extend: add items to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

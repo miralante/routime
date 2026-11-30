@@ -256,14 +256,14 @@
     }
   }
 
-  /* "Ya tienes X estrellas · A por las Y estrellas": X is the stars now, Y the next goal. */
+  /* "You have X stars · Go for Y stars": X is the current stars, Y the next goal. */
   function starsGoal(total) {
     if (!window.ApptonomiaStars) return '';
     return App.i18n.t('core.starsReached').replace('{n}', total) + ' · ' +
       App.i18n.t('core.starsGoal').replace('{n}', window.ApptonomiaStars.goalFor(total));
   }
 
-  /* The round ends with the achievement screen: "A por más" plays again. */
+  /* The round ends with the achievement screen: the "A por más" button plays again. */
   function endRound() {
     progress.roundsCompleted += 1;
     progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
@@ -283,7 +283,7 @@
   /* Init */
   renderStars();
   renderLevels();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

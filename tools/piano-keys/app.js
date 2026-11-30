@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Piano Teclas — Lógica
-   Un piano virtual que se toca con el teclado del ordenador o tocando
-   las teclas en pantalla (son botones reales, no decorativos).
-   Usa Web Audio API para generar sonidos de piano.
-   Datos musicales en data.js, textos en strings.js.
+   Piano Keys — Logic
+   A virtual piano played with the computer keyboard or by tapping
+   the keys on screen (they are real buttons, not decorative).
+   Uses the Web Audio API to generate piano sounds.
+   Musical data in data.js, texts in strings.js.
    ========================================================================== */
 (function () {
   'use strict';
@@ -52,14 +52,14 @@
     }
   }
 
-  // Notas musicales con frecuencias en Hz (octava central)
+  // Musical notes with frequencies in Hz (central octave)
   var NOTAS = {
     'C': 261.63, 'C#': 277.18, 'D': 293.66, 'D#': 311.13,
     'E': 329.63, 'F': 349.23, 'F#': 369.99, 'G': 392.00,
     'G#': 415.30, 'A': 440.00, 'A#': 466.16, 'B': 493.88
   };
 
-  // Mapeo de teclas del teclado a notas
+  // Mapping of keyboard keys to notes
   var TECLAS_NOTAS = {
     'a': 'C', 'w': 'C#', 's': 'D', 'e': 'D#', 'd': 'E',
     'f': 'F', 't': 'F#', 'g': 'G', 'y': 'G#', 'h': 'A',
@@ -207,7 +207,7 @@
     $('#stars').textContent = '';
   }
 
-  /* ---------- Modo libre ---------- */
+  /* ---------- Free mode ---------- */
   function goFree() {
     showScreen('pantallaLibre');
     $('#btnExitFree').onclick = goMenu;
@@ -237,7 +237,7 @@
         state.grabacion.push({ nota: nota, tecla: key });
       }
 
-      // Solo en modo libre mostramos la nota
+      // Only in free mode do we show the note
       if (!screenElement('pantallaLibre').classList.contains('hidden')) {
         state.sequenceActual = state.sequenceActual || [];
         state.sequenceActual.push({ nota: nota });
@@ -673,11 +673,11 @@
       }
     }
 
-    // Modo libre y otros
+    // Free mode and others
     noteKey(key);
   });
 
-  /* ---------- Click/toque en piano visual (botones reales) ---------- */
+  /* ---------- Click/tap on the visual piano (real buttons) ---------- */
   document.addEventListener('click', function (e) {
     var key = e.target.closest('.piano-visual [data-key]');
     if (!key) return;
@@ -702,7 +702,7 @@
     }
   });
 
-  /* ---------- Nombre ---------- */
+  /* ---------- Name ---------- */
   function saveName() {
     var v = $('#inputName').value.trim().slice(0, 15);
     state.name = v;
@@ -721,7 +721,7 @@
     if (!t) return;
     var m = t.dataset.mode;
 
-    initAudio(); // Activar audio al primer click
+    initAudio(); // Enable audio on the first click
 
     if (m === 'libre') goFree();
     else if (m === 'seguir') goSeguir();

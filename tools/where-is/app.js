@@ -1,15 +1,15 @@
 /* ============================================================
-   Routime — ¿Dónde está? (direccionamiento y localización)
-   Datos en data.js (DATA.objetos, DATA.niveles). Los ítems se
-   generan al vuelo: 3 objetos (referencia en el centro, objetivo a
-   un lado, distractor al otro) colocados en fila o columna según el
-   eje del nivel, y una consigna espacial ("Toca lo que está a la
-   izquierda de la casa"). Primer fallo → pista socrática que enseña
-   la estrategia (busca la referencia, luego mira hacia el lado);
-   segundo fallo → se marca el objetivo y se explica (reglas 11/12).
-   Ronda de 8. El error nunca se castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página genera cada escena y comunica cada intento.
+   Routime — Where Is It? (addressing and location)
+   Data in data.js (DATA.objetos, DATA.niveles). The items are
+   generated on the fly: 3 objects (reference in the centre, target to
+   one side, distractor to the other) placed in a row or column according to
+   the axis of the level, and a spatial instruction ("Touch what is on the
+   left of the house"). First mistake → Socratic hint that teaches the
+   strategy (find the reference, then look to the side); second mistake →
+   the target is marked and explained (rules 11/12).
+   Round of 8. A mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page generates each scene and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

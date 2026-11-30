@@ -1,28 +1,26 @@
 /* ============================================================
-   Datos: Ortografía en Colores (lenguaje — ortografía visual).
-   La persona usuaria ve una oración completa y la escribe
-   letra a letra. Al comparar su text con el correct, las
-   letters que difieren se colorean para que pueda ver y
-   corregir sus propios errores sin presión.
-   Formato:
+   Data: Coloured Spelling (language — visual spelling).
+   The user sees a complete sentence and writes it letter by letter.
+   When comparing their text with the correct one, the letters that
+   differ are coloured so they can see and fix their own mistakes
+   without pressure.
+   Format:
    DATA.es / DATA.en = [{ id, name, sentences: [ { picto,
-     correct: 'ORACIÓN CORRECTA EN MAYÚSCULAS',
-     hint?: 'pista opcional' } ] }]
-   - correct está en MAYÚSCULAS y SIN ACENTOS ESCRITOS para que
-     la coincidencia con la entrada de la persona sea carácter
-     a carácter (los acentos no se muestran en mayúsculas
-     siguiendo el criterio ortográfico español, pero se
-     validan por App.tts al pulsar Escuchar). No se usan
-     caracteres especiales como la 'ñ': la ñ castellana sí se
-     mantiene tal cual (MAYÚSCULA: Ñ).
-   - El text es corto (Lectura Fácil, §5 regla 1) y trabaja
-     los errores de ortografía reales del idioma (ES: b/v,
-     c/z/s, g/j, h muda, mayúsculas tras punto; EN: their/
-     there/they're, silent letters, -ed/-ing, dobles).
-   - Las frases se barajan cada ronda (App.utils.shuffle).
-   'id' se mantiene igual en es/en para conservar el progreso
-   al cambiar de idioma. app.js usa
-   DATA[App.i18n.locale()] || DATA.es.
+     correct: 'CORRECT SENTENCE IN UPPERCASE',
+     hint?: 'optional hint' } ] }]
+   - correct is in UPPERCASE and WITHOUT written ACCENTS so that the
+     match with the person's input is character by character
+     (accents are not shown in uppercase following Spanish spelling
+     rules, but they are pronounced by App.tts when pressing Listen).
+     No special characters are used such as 'ñ': the Spanish ñ is
+     kept as it is (UPPERCASE: Ñ).
+   - The text is short (Easy Read, §5 rule 1) and works on the real
+     spelling mistakes of the language (ES: b/v, c/z/s, g/j, silent h,
+     uppercase after a full stop; EN: their/there/they're, silent
+     letters, -ed/-ing, double letters).
+   - The sentences are shuffled every round (App.utils.shuffle).
+   'id' stays the same in es/en to keep the progress when changing
+   language. app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 var DATA = {
   es: [

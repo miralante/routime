@@ -124,7 +124,7 @@
   /* Init */
   renderStars();
   renderLevels();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   $('#startScreen').classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startSession(bank().levels[0]); });
 })();

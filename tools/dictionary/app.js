@@ -1,17 +1,17 @@
 /* ============================================================
-   Routime — Diccionario (lenguaje: words difíciles con
-   significado sencillo, aprendizaje significativo)
-   Datos en data.js (DATA.es/DATA.en, cada uno una lista de grupos
-   de 8 words). Por cada grupo, flujo en 2 steps:
-   1) Fichas: una tarjeta por palabra que une palabra + significado
-      + ejemplo real, para anclar la palabra nueva a algo conocido
-      (aprendizaje significativo, no memorización suelta).
-   2) Test: tablero de parejas de 4 palabras. Se toca una palabra
-      y luego su significado: la pareja acertada queda marcada.
-      El error nunca se castiga: pista con el ejemplo en el primer
-      fallo, el significado completo en el segundo.
-   Progresión automática: empieza con el grupo fácil y sube según
-   el progress guardado, sin mostrar selección de nivel.
+   Routime — Dictionary (language: difficult words with a simple
+   meaning, meaningful learning)
+   Data in data.js (DATA.es/DATA.en, each one a list of groups
+   of 8 words). For each group, a flow in 2 steps:
+   1) Cards: one card per word that joins the word + meaning
+      + a real example, to anchor the new word to something known
+      (meaningful learning, not loose memorisation).
+   2) Test: a board of pairs of 4 words. You touch a word and then
+      its meaning: the correct pair stays marked.
+      A mistake is never punished: a hint with the example at the first
+      mistake, the full meaning at the second.
+   Automatic progression: starts with the easy group and goes up according to
+   the saved progress, without showing a level choice.
    ============================================================ */
 (function () {
   'use strict';
@@ -63,7 +63,7 @@
     });
   }
 
-  /* ---------- Nivel según progress ---------- */
+  /* ---------- Level based on progress ---------- */
 
   function renderLevel() {
     if (levelEl) {
@@ -279,7 +279,7 @@
   function init() {
     App.i18n.apply();
     paintStars();
-    // Iniciar directamente la actividad
+    // Start the activity directly
     startGame();
   }
 

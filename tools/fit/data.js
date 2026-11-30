@@ -1,23 +1,23 @@
 /* ============================================================
-   Datos: Encaja la Pieza (memoria/atención — tetris adaptado:
-   mover, girar y bajar una pieza hasta su hueco, SIN caída
-   automática ni cronómetro — regla 5).
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: Fit the Piece (memory/attention — adapted tetris: move,
+   rotate and drop a piece into its gap, WITHOUT automatic drop
+   or stopwatch — rule 5).
+   Format: DATA.es / DATA.en, each with:
    { porRonda, columnas, filas,
-     piezas: { clave: [orientaciones] } (compartidas entre idiomas;
-       cada orientación es una lista de celdas [x, y], y hacia abajo,
-       normalizadas a origen 0,0),
+     piezas: { clave: [orientations] } (shared between languages;
+       each orientation is a list of cells [x, y], y downwards,
+       normalised to origin 0,0),
      niveles: [{ id, name, descripcion, piezas: [claves] }] }
-   El tablero se GENERA en app.js: se elige pieza, orientación final
-   y column al azar; el hueco es la huella exacta de la pieza
-   apoyada en el suelo, y el resto de esas filas se rellena. Así la
-   pieza correcta siempre cae limpia hasta su sitio.
-   Progresión (regla 13, un solo cambio por nivel): la única variable
-   es el tamaño de la pieza (2 → 3 → 4 celdas). El tablero (6×5) y
-   los controles no cambian nunca.
-   Fallos: 1º pista socrática, 2º se marca el hueco, 3º se encaja
-   sola con explicación (nadie se queda atascado).
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   The board is GENERATED in app.js: a piece, a final orientation and
+   a column are chosen at random; the gap is the exact footprint of the piece
+   resting on the floor, and the rest of those rows is filled. This way
+   the correct piece always falls cleanly into its place.
+   Progression (rule 13, one change per level): the only variable
+   is the size of the piece (2 → 3 → 4 cells). The board (6×5) and
+   the controls never change.
+   Mistakes: 1st Socratic hint, 2nd the gap is marked, 3rd it fits
+   by itself with an explanation (nobody gets stuck).
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 (function () {
   'use strict';

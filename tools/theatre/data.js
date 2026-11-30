@@ -1,25 +1,24 @@
 /* ============================================================
-   Datos: El Teatro (memoria/atención — construcción de escenas con
-   profundidad: delante/detrás, fondo y primer plano).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda,
-     referencias: [{ picto, el, del }] (decorado: árbol, casa…),
-     personajes: [{ picto, el }] (quien se coloca: perro, gato…),
-       'el'  → name con artículo para ser sujeto ("el perro").
-       'del' → forma con "de" para la consigna ("del árbol",
-               "de la casa"); en inglés ambas son "the tree".
-     niveles: [{ id, name, descripcion, ordenes }] }
-   El escenario tiene 2 filas × 4 columnas: la row de arriba es el
-   FONDO (se ve más pequeña) y la de abajo es DELANTE (más grande).
-   Cada escena se GENERA en app.js: cada column recibe una
-   referencia (en row al azar) y se dan 'ordenes' una a una ("Pon
-   el perro delante del árbol") — el sitio correct es la otra
-   row, misma column que la referencia nombrada. Las columnas sin
-   orden hacen de distractores.
-   Progresión (regla 13, un solo cambio por nivel): la única variable
-   es el número de órdenes por escena (2 → 3 → 4). Las relaciones
-   (delante/detrás) y el escenario no cambian nunca.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Data: The Theatre (memory/attention — building scenes with depth:
+   in front/behind, background and foreground).
+   Format: DATA.es / DATA.en, each with:
+   { perRound,
+     referencias: [{ picto, el, del }] (scenery: tree, house…),
+     personajes: [{ picto, el }] (who is placed: dog, cat…),
+       'el'  → name with article to be a subject ("el perro" / "the dog").
+       'del' → form with "of" for the instruction ("del árbol",
+               "de la casa"); in English both are "the tree".
+     niveles: [{ id, name, description, ordenes }] }
+   The stage has 2 rows × 4 columns: the top row is the BACKGROUND
+   (it looks smaller) and the bottom one is the FRONT (larger).
+   Each scene is GENERATED in app.js: each column gets a
+   reference (in a random row) and 'ordenes' are given one at a time ("Put
+   the dog in front of the tree") — the correct spot is the other
+   row, same column as the named reference. Columns without an instruction act as distractors.
+   Progression (rule 13, one change per level): the only variable
+   is the number of instructions per scene (2 → 3 → 4). The relations
+   (front/behind) and the stage never change.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

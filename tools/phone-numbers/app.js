@@ -1,16 +1,15 @@
 /* ============================================================
-   Routime — Teléfonos Importantes (memoria: recordar que el
-   112 sirve para policía, bomberos y emergencia médica)
-   Datos en data.js (DATA.cards, DATA.number, DATA.quiz). Flujo
-   lineal en 3 steps, tal y como se pidió la actividad:
-   1) Fichas: una tarjeta por servicio (policía, bomberos,
-      emergencia médica), siempre con el mismo número, 112.
-   2) Resumen: una sola tarjeta que repasa las 3 fichas juntas,
-      para remarcar que el número no cambia.
-   3) Test: quiz de 3 options (motor de Señales/Emergencias)
-      sobre situaciones variadas; la respuesta correcta es
-      siempre 112. El error nunca se castiga (pista en el primer
-      fallo, explicación en el segundo).
+   Routime — Important Phone Numbers (memory: remembering that 112
+   serves the police, the fire brigade and medical emergencies)
+   Data in data.js (DATA.cards, DATA.number, DATA.quiz). Linear flow
+   in 3 steps, as the activity was requested:
+   1) Cards: one card per service (police, fire brigade, medical
+      emergency), always with the same number, 112.
+   2) Summary: a single card that reviews the 3 cards together,
+      to stress that the number does not change.
+   3) Test: a 3-option quiz (Signals/Emergencies engine) on varied
+      situations; the correct answer is always 112. A mistake is never
+      punished (hint at the first mistake, explanation at the second).
    ============================================================ */
 (function () {
   'use strict';

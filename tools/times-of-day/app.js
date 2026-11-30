@@ -1,13 +1,13 @@
 /* ============================================================
-   Routime — Partes del Día (autonomía: organizar tareas diarias)
-   Datos en data.js (DATA.niveles, DATA.momentos). Módulos
-   compartidos en assets/js/. Mecánica: aparece una tarea con picto
-   y hay que tocar la caja del momento del día al que pertenece
-   (Mañana, Tarde, Noche). Cada acierto se añade a la lista visual
-   de esa caja, que se va construyendo durante toda la ronda.
-   Ronda de 9 tareas por nivel. El error nunca se castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja las tres columnas, la tarea y comunica cada intento.
+   Routime — Parts of the Day (autonomy: organising daily tasks)
+   Data in data.js (DATA.levels, DATA.moments). Shared modules in
+   assets/js/. Mechanic: a task appears with a pictogram and you touch
+   the box of the part of the day it belongs to (Morning, Afternoon,
+   Night). Each correct answer is added to the visual list of that box,
+   which is built up throughout the round.
+   Round of 9 tasks per level. A mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page draws the three columns, the task and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
   var currentLevel = null;
   var currentItem = null;
   var playApi = null;
-  var listsEl = {}; /* timeOfDay -> <ul> donde se acumulan los aciertos */
+  var listsEl = {}; /* timeOfDay -> <ul> where the correct answers accumulate */
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 

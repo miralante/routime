@@ -1,9 +1,9 @@
 /* ============================================================
-   Routime — Parejas (memoria y funciones ejecutivas)
-   Emparejar cartas idénticas. Sin límite de tiempo ni attempts.
-   Si no coinciden: mensaje de ánimo y se tapan tras 1,5 s.
-   Progresión automática: empieza con 3 parejas y aumenta según
-   el progress guardado, sin mostrar selección de nivel al usuario.
+   Routime — Pairs (memory and executive functions)
+   Match identical cards. No time limit or attempt limit.
+   If they do not match: an encouraging message and they are covered again after 1.5 s.
+   Automatic progression: starts with 3 pairs and increases according to
+   the saved progress, without showing a level choice to the user.
    ============================================================ */
 (function () {
   'use strict';
@@ -25,11 +25,11 @@
   var progress = App.storage.getWithStars(TOOL_ID);
   if (typeof progress.roundsCompleted !== 'number') progress.roundsCompleted = 0;
 
-  /* Estado de la partida */
+  /* Game state */
   var currentLevel = null;
   var encontradas = 0;
   var primera = null;      /* primera carta destapada */
-  var bloqueado = false;   /* mientras se muestran 2 cartas */
+  var bloqueado = false;   /* while 2 cards are shown */
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -46,10 +46,10 @@
     counterEl.textContent = '';
   }
 
-  /* Determina el nivel según el progress: cada partida completada,
-     sube un nivel (0→facil con 3, 1→medio con 4, 2→dificil con 6) */
+  /* Determines the level from the progress: each completed game,
+     moves up one level (0→easy with 3, 1→medium with 4, 2→hard with 6) */
 
-  /* Muestra la dificultad current (número de parejas) */
+  /* Shows the current difficulty (number of pairs) */
   function renderLevel() {
     if (levelEl) {
       levelEl.textContent = currentLevel.pairs + ' ' + App.i18n.t('pairs');
@@ -147,7 +147,7 @@
   $('#btnRepeat').addEventListener('click', function () { startGame(); });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

@@ -1,12 +1,12 @@
 /* ============================================================
-   Routime — Dichos (lógica)
-   Datos en data.js (const DATA). Módulos compartidos en assets/js/.
-   Mecánica: ronda de 8 dichos con opción múltiple. La pista del
-   primer fallo es la de la opción elegida (item.pistas[index]); la
-   explicación solo aparece al acertar o tras el segundo fallo.
-   El error nunca se castiga: se anima a reintentar.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja cada dicho y comunica cada intento.
+   Routime — Sayings (logic)
+   Data in data.js (const DATA). Shared modules in assets/js/.
+   Mechanic: a round of 8 sayings with multiple choice. The hint for
+   the first mistake is that of the chosen option (item.pistas[index]);
+   the explanation only appears when correct or after the second mistake.
+   A mistake is never punished: the person is encouraged to try again.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page draws each saying and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

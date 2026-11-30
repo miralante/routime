@@ -1,7 +1,7 @@
 /* ============================================================
-   Routime — Circle of Trust (amigo/compañero/conocido and
-   recognizing manipulation, including money requests).
-   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Routime — Circle of Trust (friend/classmate/acquaintance and
+   recognising manipulation, including money requests).
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
    Mechanic: read a situation and choose the correct answer among
    3 options. Levels 1-2 classify the relationship; levels 3-4
    pick the healthy response to a manipulation attempt. Each item
@@ -9,10 +9,10 @@
    option chosen on the first mistake), and its own explicacion,
    shown on the second mistake, same as social-safety.
    Round of 8. No punishment for a wrong answer.
-   Un único recorrido por todas las situaciones: nivel 1 a 5, cada uno
-   en su orden. Las rondas continúan donde terminó la anterior.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página dibuja cada situación, guarda por dónde va el recorrido.
+   A single pass through all the situations: levels 1 to 5, each
+   in its order. The rounds continue where the previous one ended.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page draws each situation and saves where the pass has got to.
    ============================================================ */
 (function () {
   'use strict';
@@ -32,8 +32,8 @@
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  /* Un solo recorrido: todos los niveles en orden, cada uno con su
-     lista tal como está escrita en data.js. */
+  /* A single pass: all levels in order, each with its
+     list exactly as written in data.js. */
   function catalog() {
     var out = [];
     bank().levels.forEach(function (level) {
@@ -42,7 +42,7 @@
     return out;
   }
 
-  /* Cada ronda toma los items seguidos desde donde quedó la anterior. */
+  /* Each round takes the next items from where the previous one left off. */
   function roundEntries(all, start) {
     var out = [];
     for (var i = 0; i < bank().porRound; i++) {
@@ -118,8 +118,8 @@
       play.progress.position = (roundStart + roundSize) % catalog().length;
       play.progress.completed[roundLevelId] = (play.progress.completed[roundLevelId] || 0) + 1;
       play.save();
-      /* Esta herramienta ya no trae bloque de "transfer". Se escribe
-         solo si el elemento existe, como el resto de guardas de este fichero. */
+      /* This tool no longer has a "transfer" block. It is written
+         only if the element exists, like the rest of the guards in this file. */
       var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = '';
     }

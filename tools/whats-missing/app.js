@@ -1,8 +1,8 @@
 /* ============================================================
-   Routime — ¿Qué falta? (memoria visual a corto plazo)
-   Datos en data.js (DATA.pool, DATA.niveles). Módulos compartidos
-   en assets/js/. Mecánica: memorizar unos objetos a su ritmo (sin
-   cronómetro), luego decir cuál ha desaparecido. Ronda de 6 escenas.
+   Routime — What's Missing? (short-term visual memory)
+   Data in data.js (DATA.pool, DATA.levels). Shared modules
+   in assets/js/. Mechanic: memorise some objects at your own pace (no
+   stopwatch), then say which one has disappeared. Round of 6 scenes.
    ============================================================ */
 (function () {
   'use strict';
@@ -40,7 +40,7 @@
   var idx = 0;
   var roundHits = 0;
   var solved = false;
-  var sceneCurrent = [];   /* objetos de la escena actual */
+  var sceneCurrent = [];   /* objects of the current scene */
   var faltante = null;
   var attempts = 0;
 
@@ -54,10 +54,10 @@
 
   var renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
-  /* Determina el nivel según el progress: cada ronda completada,
-     sube un nivel. */
+  /* Determines the level from the progress: each completed round,
+     moves up one level. */
 
-  /* Muestra la dificultad actual (número de objetos a recordar). */
+  /* Shows the current difficulty (number of objects to remember). */
   function renderLevel() {
     if (levelEl) {
       var n = currentLevel.cantidad;
@@ -269,7 +269,7 @@
   $('#repeatBtn').addEventListener('click', function () { startGame(); });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

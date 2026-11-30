@@ -1,19 +1,19 @@
 /* ============================================================
-   Datos: Teléfonos Importantes (memoria: un solo número, 112,
-   sirve para policía, bomberos y emergencia médica).
-   Formato:
-   DATA.cards = [{ id, picto }] — name y situación de cada
-     ficha viven en strings.<locale>.js (card.<id>.name/situation).
-   DATA.number = '112' (compartido, no depende del idioma).
-   DATA.porRonda = tamaño de cada ronda de test.
+   Data: Important Phone Numbers (memory: one single number, 112,
+   serves the police, the fire brigade and medical emergencies).
+   Format:
+   DATA.cards = [{ id, picto }] — the name and situation of each
+     card live in strings.<locale>.js (card.<id>.name/situation).
+   DATA.number = '112' (shared, does not depend on the language).
+   DATA.porRonda = size of each test round.
    DATA.quiz.es / DATA.quiz.en = [{ picto, situacion, options:
-     string[3] (la primera es siempre '112'), correcta }].
-   app.js usa DATA.quiz[App.i18n.locale()] || DATA.quiz.es.
-   Todas las situaciones son casos reales de policía, bomberos o
-   emergencia médica: no hay contraste "no es una emergencia" aquí
-   (esa distinción ya la enseña la actividad Emergencias). El
-   objetivo de esta actividad es memorizar que el número es
-   siempre el mismo, 112, sea cual sea la situación.
+     string[3] (the first is always '112'), correcta }].
+   app.js uses DATA.quiz[App.i18n.locale()] || DATA.quiz.es.
+   All the situations are real cases of police, fire brigade or
+   medical emergency: there is no "is it not an emergency" contrast here
+   (that distinction is already taught by the Emergencies activity). The
+   goal of this activity is to memorise that the number is always the same,
+   112, whatever the situation.
    ============================================================ */
 var DATA = {
   cards: [

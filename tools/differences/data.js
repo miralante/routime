@@ -1,14 +1,14 @@
 /* ============================================================
-   Datos: escenas para el juego de las diferencias.
-   Formato: ESCENAS = [{ id, nombreKey, objetos, diferencias }]
-   - nombreKey apunta a un text registrado en strings.js (App.i18n.t).
-   - objetos: [{ celda: 0-15, picto }] — posición en una rejilla 4x4.
-     La escena izquierda se dibuja siempre igual a "objetos".
-   - diferencias: [{ celda, pictoDerecha }] — en esas celdas, la
-     escena derecha muestra "pictoDerecha" en vez del picto original.
-     Ahí es donde debe tocar el usuario.
-   Los pictos son emojis: iguales en es/en. Para ampliar: añadir
-   escenas nuevas al array (mínimo 3-5 diferencias). app.js usa
+   Data: scenes for the differences game.
+   Format: ESCENAS = [{ id, nombreKey, objetos, diferencias }]
+   - nombreKey points to a text registered in strings.js (App.i18n.t).
+   - objetos: [{ celda: 0-15, picto }] — position in a 4x4 grid.
+     The left scene is always drawn the same as "objetos".
+   - diferencias: [{ celda, pictoDerecha }] — in those cells, the
+     right scene shows "pictoDerecha" instead of the original picto.
+     That is where the user must touch.
+   The pictos are emojis: the same in es/en. To extend: add
+   new scenes to the array (at least 3-5 differences). app.js uses
    DATA[App.i18n.locale()].
    ============================================================ */
 const ESCENAS = [

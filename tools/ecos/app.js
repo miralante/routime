@@ -1,10 +1,10 @@
 /* ============================================================
-   Routime — Ecos (memoria auditiva y ritmo)
-   Datos en data.js (DATA.colores, DATA.niveles). Módulos
-   compartidos en assets/js/. Mecánica tipo "Simon": se reproduce
-   una secuencia de colores con sonido y hay que repetirla tocando
-   los paneles en el mismo orden. Un fallo no penaliza: se repite
-   la secuencia desde el principio y se puede volver a intentar.
+   Routime — Echoes (auditory memory and rhythm)
+   Data in data.js (DATA.colores, DATA.niveles). Shared modules
+   in assets/js/. "Simon"-style mechanic: a sequence of colours is played
+   with sound and you have to repeat it by touching the panels in the
+   same order. A mistake is not penalised: the sequence is repeated
+   from the beginning and you can try again.
    ============================================================ */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
   var positionEsperada = 0;
   var reproduciendo = false;
 
-  /* Sonido: un tono por color, Web Audio. Falla en silencio. */
+  /* Sound: one tone per color, Web Audio. Fails silently. */
   var audioCtx = null;
   function tone(frecuencia, duracion) {
     try {
@@ -71,9 +71,9 @@
 
 
 
-    /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
+    /* Determines the level from the progress: each completed round moves up one level. */
 
-  /* Muestra la dificultad current (etiqueta del nivel). */
+  /* Shows the current difficulty (level label). */
   function renderLevel() {
     if (levelEl) {
       levelEl.textContent = currentLevel.name;
@@ -220,7 +220,7 @@
   });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

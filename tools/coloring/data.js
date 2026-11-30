@@ -1,20 +1,20 @@
 /* ============================================================
-   Datos: Colorear (creatividad, motricidad fina y precisión del
-   agarre — pintar dibujos por zonas).
-   Formato: DATA.dibujos = [{ id, picto, zonas: [{ id,
+   Data: Coloring (creativity, fine motor skills and grip
+   precision — colouring drawings by zones).
+   Format: DATA.dibujos = [{ id, picto, zonas: [{ id,
      tag ('path'|'circle'|'rect'|'polygon'|'ellipse'), attrs }] }]
-   'attrs' son los atributos SVG del elemento (d, cx/cy/r, etc.).
-   DATA.colores: paleta fija de la actividad.
-   Los nombres (color, dibujo, zona) NO están aquí: son text y
-   viven en strings.js, indexados por 'id'. app.js los busca con
+   'attrs' are the SVG attributes of the element (d, cx/cy/r, etc.).
+   DATA.colores: fixed palette of the activity.
+   The names (color, drawing, zone) are NOT here: they are text and
+   live in strings.js, indexed by 'id'. app.js looks them up with
    App.i18n.t('color.'+id), App.i18n.t('dibujo.'+id), App.i18n.t('zona.'+id).
-   Los dibujos van de zonas grandes a zonas pequeñas y precisas
-   (asa de la taza, cordones del zapato, cerdas del cepillo): el
-   catálogo progresa hacia un agarre más fino sin usar niveles.
-   Objetos de la vida diaria (taza, camiseta, reloj, cepillo de
-   dientes, zapato) para reforzar rutinas de autonomía además de
-   la motricidad fina.
-   Para ampliar: añadir un dibujo nuevo al array y sus nombres a strings.js (es y en).
+   The drawings go from large zones to small, precise zones (the
+   handle of the cup, the laces of the shoe, the bristles of the
+   brush): the catalogue moves towards a finer grip without using
+   levels.
+   Everyday objects (cup, t-shirt, clock, toothbrush, shoe) to
+   reinforce autonomy routines as well as fine motor skills.
+   To extend: add a new drawing to the array and its names to strings.js (es and en).
    ============================================================ */
 const DATA = {
   colores: [

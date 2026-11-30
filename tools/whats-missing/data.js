@@ -1,14 +1,14 @@
 /* ============================================================
-   Datos: ¿Qué falta? (memoria visual a corto plazo).
-   Formato: niveles = [{ id, nombreKey, descripcionKey, estrellas,
-     cantidad: number (objetos a memorizar) }]
-   nombreKey/descripcionKey apuntan a textos registrados en
+   Data: What's Missing? (short-term visual memory).
+   Format: niveles = [{ id, nombreKey, descripcionKey, estrellas,
+     cantidad: number (objects to memorise) }]
+   nombreKey/descripcionKey point to texts registered in
    strings.js (App.i18n.t).
-   pool: string[] — pictos de los que se sortean las escenas
-   (debe tener bastantes más elementos que la mayor 'cantidad').
-   Los pictos son emojis: iguales en es/en.
-   Para ampliar: añadir pictos a 'pool' o niveles nuevos.
-   app.js usa DATA[App.i18n.locale()].
+   pool: string[] — pictograms from which the scenes are drawn
+   (it must have quite a few more elements than the largest 'cantidad').
+   The pictograms are emojis: the same in es/en.
+   To extend: add pictograms to 'pool' or new levels.
+   app.js uses DATA[App.i18n.locale()].
    ============================================================ */
 const POOL = [
   '🍎', '🍌', '⚽', '📚', '🧸', '🎈', '🔑', '👟',

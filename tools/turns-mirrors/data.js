@@ -1,25 +1,25 @@
 /* ============================================================
-   Datos: Giros y Espejos (memoria/atención — percepción viso-espacial:
-   rotación mental, reflejos e inversiones de grafías).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, tipo, nombre, descripcion, items }] }
-   'tipo' controla la mecánica (misma clave en ambos idiomas):
+   Data: Turns and Mirrors (memory/attention — visual-spatial perception:
+   mental rotation, reflections and inversions of written forms).
+   Format: DATA.es / DATA.en, each with:
+   { perRound, levels: [{ id, tipo, nombre, descripcion, items }] }
+   'tipo' controls the mechanic (same key in both languages):
      'giro'   → items: [{ picto, distractores: [picto, picto] }]
-                El modelo se muestra derecho; la opción correcta es el
-                MISMO picto girado (90/180/270 al azar); las incorrectas
-                son otros pictos también girados.
+                The model is shown upright; the correct option is the
+                SAME picto turned (90/180/270 at random); the incorrect ones
+                are other pictos also turned.
      'espejo' → items: [{ picto }]
-                Correcta = el picto reflejado en horizontal (scaleX -1);
-                incorrectas = el picto sin reflejar y reflejado en
-                vertical. Pictos siempre asimétricos para que se note.
-     'letras' → items: [{ modelo, opciones: [3 letras], correcta: 0 }]
-                Grafías simétricas (b/d/p/q, n/u, M/W, 6/9): tocar la
-                letra idéntica al modelo entre sus letras espejo.
-   Progresión (regla 13, un solo cambio por nivel): la única variable
-   es el tipo de transformación a discriminar (girado → espejo →
-   letras espejo). Siempre 1 modelo y 3 opciones (regla 11).
-   Los pictos son iguales en ambos idiomas; solo se traducen los
-   textos de nivel. app.js usa DATA[App.i18n.locale()] || DATA.es.
+                Correct = the picto reflected horizontally (scaleX -1);
+                incorrect = the picto not reflected and reflected
+                vertically. Pictos are always asymmetric so that it shows.
+     'letras' → items: [{ modelo, opciones: [3 letters], correcta: 0 }]
+                Symmetric forms (b/d/p/q, n/u, M/W, 6/9): touch the
+                letter identical to the model among its mirror letters.
+   Progression (rule 13, one change per level): the only variable
+   is the type of transformation to tell apart (turned → mirror →
+   mirror letters). Always 1 model and 3 options (rule 11).
+   The pictos are the same in both languages; only the level texts are
+   translated. app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 (function () {
   'use strict';

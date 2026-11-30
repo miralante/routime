@@ -1,31 +1,31 @@
 /* ============================================================
-   Datos: Chat Seguro (autonomía — seguridad en internet).
-   Chats simulados para practicar cómo responder a personas que
-   intentan engañar: pedir fotos, datos, contraseñas, secretos,
-   dinero…
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: Safe Chat (autonomy — internet safety).
+   Simulated chats to practise how to respond to people who
+   try to trick you: asking for photos, data, passwords, secrets,
+   money…
+   Format: DATA.es / DATA.en, each with:
    {
-     escenarios: [{               → un GRUPO temático (una tarjeta del menú)
+     escenarios: [{               → a thematic GROUP (one menu card)
        id, titulo, picto,
-       variantes: [{              → un CASO concreto; al abrir la tarjeta
-         contacto,                  se juega UNA variante al azar, así el
-         steps: [                   guion no se puede memorizar
-           { tipo: 'msg', text }                  → mensaje que recibe el usuario
-           { tipo: 'eleccion', options: [         → el usuario elige respuesta
-               { text, segura: true, avisoSeguro } → segura: el chat sigue, explica por qué
-               { text, segura: false, aviso }     → arriesgada: consejo y se reintenta
+       variantes: [{              → a concrete CASE; opening the card
+         contacto,                  plays ONE variant at random, so the
+         steps: [                   script cannot be memorised
+           { type: 'msg', text }                  → message the user receives
+           { type: 'eleccion', options: [         → the user picks a reply
+               { text, safe: true, noticeSafe } → safe: the chat goes on, explains why
+               { text, safe: false, notice }    → risky: advice, then retry
              ] }
-           { tipo: 'accion', text, confirmacion } → botón final (bloquear) + mensaje
+           { type: 'accion', text, confirmacion } → final button (block) + message
          ],
-         regla: norma para recordar al terminar
+         regla: rule to remember at the end
        }]
      }],
-     normas: resumen de todas las normas (pantalla "Mis normas")
+     normas: summary of all the rules (the "My rules" screen)
    }
-   El menú sigue con pocas tarjetas (regla 10); los casos (≥25 en
-   total) viven dentro de las variantes. La estrella se gana por
-   grupo. app.js usa DATA[App.i18n.locale()] || DATA.es.
-   Tono: Lectura Fácil, sin asustar. El error nunca se castiga.
+   The menu keeps few cards (rule 10); the cases (≥25 in
+   total) live inside the variants. The star is earned per group.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
+   Tone: Easy Read, without scaring. A mistake is never punished.
    ============================================================ */
 const DATA = {
 

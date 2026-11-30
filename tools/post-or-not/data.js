@@ -1,23 +1,22 @@
 /* ============================================================
-   Datos: ¿Lo publico? (autonomía — peligros de las redes sociales).
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: Should I Post It? (autonomy — dangers of social networks).
+   Format: DATA.es / DATA.en, each with:
    { porRonda, niveles: [{ id, name, descripcion, estrellas,
      items: [{ picto, situacion, options: string[3], correcta,
                pistas: string[3] }] }] }
-   Cada situación es una decisión de redes sociales (publicar algo,
-   responder a un desconocido, aceptar un reto…); la opción correcta
-   es siempre la más segura, nunca la más rápida o divertida.
-   pistas[i] es la pista socrática de la opción i: explica por qué
-   esa opción no es la correcta y da una pista hacia la buena, sin
-   decirla. La opción correcta no tiene pista ('').
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   casos claros de datos personales (dirección, colegio, contraseña,
-   teléfono) donde la respuesta seguro es obvia; nivel 2 mantiene el
-   mismo formato de 3 options y pasa a casos más sutiles (perfiles
-   falsos, retos virales, bulos, estafas, ajustes de privacidad) que
-   requieren fijarse un poco más.
-   Para ampliar: añadir items al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Each situation is a social-network decision (posting something,
+   replying to a stranger, accepting a challenge…); the correct option
+   is always the safest, never the fastest or most fun.
+   pistas[i] is the Socratic hint for option i: it explains why
+   that option is not the correct one and gives a hint towards the good
+   one, without saying it. The correct option has no hint ('').
+   Progression (rule 13, one change per level): level 1 uses clear
+   cases of personal data (address, school, password, phone number) where
+   the safe answer is obvious; level 2 keeps the same format of 3 options
+   and moves to subtler cases (fake profiles, viral challenges, hoaxes,
+   scams, privacy settings) that require paying a little more attention.
+   To extend: add items to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

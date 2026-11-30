@@ -1,18 +1,18 @@
 /* ============================================================
-   Datos: La Calle (autonomía — movilidad comunitaria y seguridad
-   en la calle: cruzar, transporte, perderse).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
-     items: [{ picto, situacion, options: string[3], correcta }] }] }
-   Cada situación describe algo que pasa en la calle; la opción
-   correcta es siempre la más segura, nunca la más rápida ni la que
-   parece más cómoda.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   situaciones muy claras (semáforo en rojo, un desconocido que pide
-   que le acompañes); nivel 2 mantiene el mismo formato de 3 options
-   y pasa a situaciones menos evidentes (semáforo parpadeando a
-   mitad de cruce, alguien conocido de vista que ofrece llevarte).
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Data: The Street (autonomy — community mobility and safety
+   on the street: crossing, transport, getting lost).
+   Format: DATA.es / DATA.en, each with:
+   { perRound, levels: [{ id, name, description, stars,
+     items: [{ picto, situation, options: string[3], correct }] }] }
+   Each situation describes something that happens on the street; the
+   correct option is always the safest, never the fastest or the one that
+   seems most convenient.
+   Progression (rule 13, one change per level): level 1 uses very clear
+   situations (traffic light on red, a stranger asking you to go with them);
+   level 2 keeps the same format of 3 options and moves to less obvious
+   situations (a traffic light flashing halfway across, someone you know
+   by sight offering to give you a lift).
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

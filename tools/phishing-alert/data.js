@@ -1,11 +1,11 @@
 /* ============================================================
-   Datos: Alerta Phishing (autonomía — seguridad digital).
-   Correos, mensajes y situaciones simuladas para practicar
-   cómo detectar phishing, enlaces sospechosos y archivos
-   adjuntos peligrosos.
-   Formato: DATA.es / DATA.en, cada uno con escenarios.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
-   Tono: Lectura Fácil, sin asustar. El error nunca se castiga.
+   Data: Phishing Alert (autonomy — digital safety).
+   Simulated emails, messages and situations to practise
+   how to detect phishing, suspicious links and dangerous
+   attachments.
+   Format: DATA.es / DATA.en, each with scenarios.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
+   Tone: Easy Read, without scaring. A mistake is never punished.
    ============================================================ */
 var DATA = {
 

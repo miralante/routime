@@ -1,19 +1,19 @@
 /* ============================================================
-   Datos: Mis Rutinas — rutinas diarias paso a paso.
-   Formato: DATA.es / DATA.en, cada uno un array:
+   Data: My Routines — daily routines step by step.
+   Format: DATA.es / DATA.en, each one an array:
    [{ id, name, picto, timeOfDay, steps: [{ text, picto }] }]
-   - text: en Lectura Fácil (frase corta, una idea).
-   - picto: emoji grande que representa el paso.
-   - timeOfDay: agrupador del menú
+   - text: in Easy Read (short sentence, one idea).
+   - picto: large emoji representing the step.
+   - timeOfDay: menu grouping
      ('manana' | 'comida' | 'limpieza' | 'personal' | 'mascotas'
       | 'salida' | 'tarde' | 'noche').
-   Para ampliar: añadir un objeto nuevo al array del idioma.
-   El progreso se reinicia cada día de forma automática.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   To extend: add a new object to the array of the language.
+   The progress resets automatically every day.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 var DATA = {
   es: [
-    /* ---------- Por la mañana ---------- */
+    /* ---------- In the morning ---------- */
     {
       id: 'manana',
       name: 'Por la mañana',
@@ -148,7 +148,7 @@ var DATA = {
       ]
     },
 
-    /* ---------- Limpieza del hogar ---------- */
+    /* ---------- Household cleaning ---------- */
     {
       id: 'recoger-mesa',
       name: 'Recoger la mesa',
@@ -318,7 +318,7 @@ var DATA = {
       ]
     },
 
-    /* ---------- Salir de casa ---------- */
+    /* ---------- Leaving home ---------- */
     {
       id: 'salir',
       name: 'Salir de casa',
@@ -345,7 +345,7 @@ var DATA = {
       ]
     },
 
-    /* ---------- Por la tarde ---------- */
+    /* ---------- In the afternoon ---------- */
     {
       id: 'merendar',
       name: 'La merienda',
@@ -371,7 +371,7 @@ var DATA = {
       ]
     },
 
-    /* ---------- Por la noche ---------- */
+    /* ---------- At night ---------- */
     {
       id: 'noche',
       name: 'Por la noche',

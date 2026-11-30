@@ -1,10 +1,10 @@
 /* ============================================================
-   Routime — Categorías (lenguaje)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: aparece una palabra con picto y hay que tocar la caja
-   del grupo al que pertenece. Ronda de 10 words por nivel.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la palabra y comunica cada intento.
+   Routime — Categories (language)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: a word with a pictogram appears and you touch the box
+   of the group it belongs to. A round of 10 words per level.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the word and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

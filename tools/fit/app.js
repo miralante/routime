@@ -1,18 +1,18 @@
 /* ============================================================
-   Routime — Encaja la Pieza (tetris adaptado, viso-espacial)
-   Datos en data.js (DATA.piezas con orientaciones, DATA.niveles).
-   Mecánica: una pieza arriba del tablero se mueve (⬅️➡️), se gira
-   (🔄) y se baja (⬇️) — también con las flechas del teclado. Abajo
-   hay un hueco con la huella exacta de la pieza; el resto de esas
-   filas está relleno. SIN caída automática ni tiempo (regla 5).
-   Si al bajar no encaja, la pieza vuelve arriba sin castigo:
-   1º fallo → pista socrática; 2º → se marca el hueco; 3º → se
-   encaja sola con explicación (nadie se queda atascado).
-   Ronda de 4 piezas; 1 estrella por pieza encajada.
-   Cada tipo de pieza (clavePieza: duo/triI/triL/cuadrado/barra/te/
-   ele) recibe una clase 't-<clave>' en las celdas .piece/.fitted
-   para pintarla de un color fijo tipo tetrominó clásico (ver
-   styles.css) — mecánica intacta, solo aspecto más "gaming".
+   Routime — Fit the Piece (tetris adapted, visual-spatial)
+   Data in data.js (DATA.piezas with orientations, DATA.niveles).
+   Mechanic: a piece above the board is moved (⬅️➡️), rotated
+   (🔄) and dropped (⬇️) — also with the keyboard arrows. Below
+   there is a gap with the exact footprint of the piece; the rest of those
+   rows is filled. NO automatic drop and no time limit (rule 5).
+   If the drop does not fit, the piece goes back up without punishment:
+   1st mistake → Socratic hint; 2nd → the gap is marked; 3rd → it fits
+   by itself with an explanation (nobody gets stuck).
+   Round of 4 pieces; 1 star per piece fitted.
+   Each piece type (clavePieza: duo/triI/triL/cuadrado/barra/te/
+   ele) gets a class 't-<clave>' on the .piece/.fitted cells to paint
+   it in a fixed colour like the classic tetromino (see
+   styles.css) — mechanic intact, only a more "gaming" look.
    ============================================================ */
 (function () {
   'use strict';
@@ -40,7 +40,7 @@
   if (!progress.completed) progress.completed = {};
   if (typeof progress.roundsCompleted !== 'number') progress.roundsCompleted = 0;
 
-  /* Estado de la partida */
+  /* Game state */
   var currentLevel = null;
   var idxPiece = 0;
   var roundHits = 0;
@@ -77,10 +77,10 @@
     return max + 1;
   }
 
-  /* Determina el nivel según el progress: cada ronda completada,
-     sube un nivel (regla 13: un solo cambio por nivel). */
+  /* Determines the level from the progress: each completed round,
+     moves up one level (rule 13: one change per level). */
 
-  /* Muestra la dificultad current (número de piezas en el nivel). */
+  /* Shows the current difficulty (number of pieces in the level). */
   function renderLevel() {
     if (levelEl) {
       var n = currentLevel.pieces.length;
@@ -187,7 +187,7 @@
     renderBoard(attempts >= 2 ? { marcarHueco: true } : {});
   }
 
-  /* Deja caer la pieza: baja hasta chocar con relleno o suelo */
+  /* Drops the piece: falls until it hits filler or the floor */
   function calcularAterrizaje() {
     var cells = cellsPiece();
     var offset = 0;
@@ -230,7 +230,7 @@
         explanationWrap.classList.remove('hidden');
         renderBoard({ marcarHueco: true });
       } else {
-        /* Tercer fallo → se encaja sola (nadie se queda atascado) */
+        /* Third mistake → the piece fits by itself (nobody gets stuck) */
         explanationEl.textContent = App.i18n.t('autoEncaje');
         explanationWrap.classList.remove('hidden');
         encajar(true);
@@ -297,7 +297,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
   $('#repeatBtn').addEventListener('click', function () { startGame(); });
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnPlay').addEventListener('click', function () { startGame(); });
 })();

@@ -1,19 +1,19 @@
 /* ============================================================
-   Routime — Constructores (datos)
-   Bloques disponibles, tamaños de mundo y plantillas (modelos).
+   Routime — Builders (data)
+   Available blocks, world sizes and templates (models).
 
-   - tamanos: los 3 tamaños de lienzo del modo libre. No son niveles
-     de dificultad (no hay acierto/fallo en modo libre), solo cuánto
-     espacio quiere la persona — por eso la paleta de bloques es
-     SIEMPRE la misma (los 8 bloques) en cualquier tamaño.
-   - plantillas: cada una lleva su propio gridSize (el lienzo se
-     adapta al modelo elegido) y una matriz de ids de bloque
-     (null = casilla libre). Ordenadas de más simple a más compleja.
-   Los nombres visibles están en strings.js (claves plantilla<Nombre>,
-   bloque<Id> — sin puntos: App.i18n.t() interpreta el punto como
-   clave anidada y una clave plana 'plantilla.casita' NUNCA resuelve);
-   aquí solo ids ASCII (sin acentos: 'cesped', no 'césped', porque el
-   id se usa como clase CSS y como parte de clave i18n).
+   - tamanos: the 3 canvas sizes of free mode. They are not
+     difficulty levels (there is no right or wrong answer in free
+     mode), only how much space the person wants — that is why the
+     block palette is ALWAYS the same (the 8 blocks) at any size.
+   - templates: each one carries its own gridSize (the canvas adapts
+     to the chosen model) and a matrix of block ids (null = free
+     cell). Ordered from simplest to most complex.
+   The visible names are in strings.js (keys template<Name>, block<Id>
+   — no dots: App.i18n.t() reads the dot as a nested key, and a flat
+   key 'template.house' NEVER resolves); here only ASCII ids
+   (no accents: 'cesped', not 'césped', because the id is used as a
+   CSS class and as part of an i18n key).
    ============================================================ */
 
 var DATA = {};
@@ -25,9 +25,9 @@ DATA.tamanos = [
   { id: 'grande', cols: 10, rows: 6 }
 ];
 
-/* Los 8 bloques, siempre todos disponibles. Se identifican por su
-   textura CSS (clase bloque-<id>) y su aria-label (clave bloque<Id>
-   en strings.js); no llevan pictograma. */
+/* The 8 blocks, always all available. They are identified by their
+   CSS texture (class block-<id>) and their aria-label (key block<Id>
+   in strings.js); they have no pictogram. */
 DATA.blocks = [
   { id: 'tierra' },
   { id: 'cesped' },

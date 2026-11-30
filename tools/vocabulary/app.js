@@ -1,17 +1,17 @@
 /* ============================================================
-   Routime — Vocabulario por tema (lenguaje: palabras complejas
-   con significado sencillo, aprendizaje significativo)
-   Datos en data.js (DATA.bloques con rondas de 8 palabras). Por
-   cada ronda, flujo en 3 pasos:
-   1) Selección: bloque (A-D) + tier (1-4) + ronda.
-   2) Fichas: una tarjeta por palabra (palabra + significado +
-      ejemplo real) + categoría visible para situar el aprendizaje
-      (aprendizaje significativo de Ausubel, no memorización suelta).
-   3) Test: motor de quiz de 3 opciones. Se ve la palabra y se
-      elige su significado entre el correcto y el de otras dos
-      palabras del mismo bloque. El error nunca se castiga: pista
-      con el ejemplo en el primer fallo, explicación completa en
-      el segundo (mismo patrón que tools/dictionary y tools/dichos).
+   Routime — Vocabulary by topic (language: complex words
+   with a simple meaning, meaningful learning)
+   Data in data.js (DATA.bloques with rounds of 8 words). For
+   each round, a flow in 3 steps:
+   1) Selection: block (A-D) + tier (1-4) + round.
+   2) Cards: one card per word (word + meaning + real example) +
+      visible category to place the learning (Ausubel's meaningful
+      learning, not loose memorisation).
+   3) Test: a 3-option quiz engine. The word is seen and its meaning
+      is chosen between the correct one and those of two other
+      words of the same block. A mistake is never punished: a hint
+      with the example at the first mistake, the full explanation at
+      the second (same pattern as tools/dictionary and tools/idioms).
    ============================================================ */
 (function () {
   'use strict';
@@ -82,7 +82,7 @@
     return (o && o[locale()]) || (o && o.es) || '';
   }
 
-  /* ---------- Pantalla inicial: bloque + tier + ronda ---------- */
+  /* ---------- Initial screen: block + tier + round ---------- */
 
   var selectedBlockId = null;
   var selectedTier = null;
@@ -190,7 +190,7 @@
     });
   }
 
-  /* ---------- Ronda: fichas + test ---------- */
+  /* ---------- Round: cards + test ---------- */
 
   var currentRound = null;
   var poolRound = null;
@@ -202,9 +202,9 @@
 
   function startRound(ronda) {
     currentRound = ronda;
-    /* El pool de distractores para el test es el bloque entero
-       (todas las palabras del bloque, en el idioma activo). Esto da
-       siempre 3 opciones plausibles y "nunca inventadas", como en
+    /* The distractor pool for the test is the whole block
+       (all the words of the block, in the active language). This always gives
+       3 plausible options that are "never invented", as in
        tools/dictionary. */
     var bloque = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
     var pool = [];

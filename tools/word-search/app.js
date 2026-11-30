@@ -330,7 +330,7 @@
   /* ---------- End of the game ---------- */
 
   /* The achievement screen is the only closing screen: it closes and the board
-     stays on screen. «Jugar otra vez» appears under the board. */
+     stays on screen. "Play again" appears under the board. */
   function finish() {
     progress.roundsCompleted += 1;
     var earned = level.stars || 1;

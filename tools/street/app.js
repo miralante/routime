@@ -1,10 +1,10 @@
 /* ============================================================
-   Routime — La Calle (autonomía: movilidad comunitaria)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: leer una situación de calle o transporte y elegir la opción
-   más segura entre 3. Ronda de 8. El error nunca se castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la situación y comunica cada intento.
+   Routime — The Street (autonomy: community mobility)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: read a street or transport situation and choose the
+   safest option among 3. Round of 8. A mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the situation and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

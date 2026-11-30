@@ -1,12 +1,11 @@
 /* ============================================================
-   Routime — Alerta Phishing (autonomía: seguridad digital)
-   Simulador de correos y mensajes para practicar cómo
-   detectar phishing, enlaces sospechosos y archivos adjuntos
-   peligrosos.
-   El error nunca se castiga: se explica el peligro con un consejo
-   y se vuelve a seleccionar. Cada caso termina con una acción
-   segura.
-   Datos en data.js. Módulos compartidos en assets/js/.
+   Routime — Phishing Alert (autonomy: digital safety)
+   Simulator of emails and messages to practise how to
+   detect phishing, suspicious links and dangerous
+   attachments.
+   A mistake is never punished: the danger is explained with advice
+   and you select again. Each case ends with a safe action.
+   Data in data.js. Shared modules in assets/js/.
    ============================================================ */
 (function () {
   'use strict';
@@ -17,7 +16,7 @@
   var SCREENS = ['menuScreen', 'screenRules', 'screenChat'];
   var DELAY = App.utils.reducedMotion() ? 0 : 700;
   var DATOS = DATA[App.i18n.locale()] || DATA.es;
-  /* Icono y etiqueta de cada tipo de conversación (la etiqueta va en strings). */
+  /* Icon and label for each conversation type (the label lives in the strings). */
   var types = {
     correo: { icono: '📧', etiqueta: 'typeCorreo' },
     message: { icono: '💬', etiqueta: 'typeMessage' }
@@ -27,7 +26,7 @@
   var progress = App.storage.getWithStars(TOOL_ID);
   if (!progress.completed) progress.completed = {};
 
-  /* Chat en curso */
+  /* Chat in progress */
   var scenario = null;
   var idx = 0;
   var attempts = 0;
@@ -232,7 +231,7 @@
     row.scrollIntoView({ block: 'nearest' });
   }
 
-  /* ---------- Correo: una tarjeta por correo ---------- */
+  /* ---------- Email: one card per email ---------- */
   /* In an email, each message is part of one card: the sender and the subject
      fill its header; any other text is a paragraph of the body. */
   var RE_DE = /^(De|From):\s*/i;
@@ -315,7 +314,7 @@
     f.className = 'feedback';
   }
 
-  /* ---------- Chat: motor de steps ---------- */
+  /* ---------- Chat: steps engine ---------- */
   function abrirChat(esc) {
     /* Each menu card is a topic group with several variants
        (cases); ONE is played at random so the script is not memorized.

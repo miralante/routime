@@ -1,17 +1,16 @@
 /* ============================================================
-   Routime — Mi Botiquín (Mi día a día: autonomía en salud)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: leer una escena cotidiana (raspadura, quemadura,
-   fiebre, dolor fuerte…) y elegir, entre 3 opciones, qué hacer.
-   Nivel 1: cuidados que la persona puede aplicar ella misma
-   siguiendo lo aprendido (lavar, frío, tirita, descansar).
-   Nivel 2: la situación es urgente — la opción correcta es
-   siempre pedir ayuda a una persona de confianza o llamar al 112,
-   nunca automedicar ni aguantar. Ronda de 8. El error nunca se
-   castiga; primer fallo = pista, segundo = explicación
-   (método socrático).
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la escena y comunica cada intento.
+   Routime — My First-Aid Kit (My day to day: health autonomy)
+   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Mechanic: read an everyday scene (a graze, a burn, a fever,
+   strong pain…) and choose, among 3 options, what to do.
+   Level 1: care the person can apply on their own following what
+   they have learned (wash, cold, plaster, rest).
+   Level 2: the situation is urgent — the correct option is always
+   to ask a trusted person for help or call 112, never self-medicate
+   or put up with it. Round of 8. A mistake is never punished; first
+   mistake = hint, second = explanation (Socratic method).
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the scene and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

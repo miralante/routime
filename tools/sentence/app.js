@@ -1,10 +1,10 @@
 /* ============================================================
-   Routime — La Frase (lenguaje: comprensión lectora)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: leer una frase y responder quién/qué/dónde/por qué
-   con 3 opciones. Ronda de 8 frases. El error nunca se castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la frase y comunica cada intento.
+   Routime — The Sentence (language: reading comprehension)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: read a sentence and answer who/what/where/why with
+   3 options. A round of 8 sentences. A mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the sentence and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

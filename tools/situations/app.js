@@ -1,6 +1,6 @@
-/* Routime — Situaciones: elegir una respuesta segura.
-   Menú de subactividades (un grupo de situaciones de un nivel); cada una
-   se juega en orden, sin barajar, y su progreso se guarda por separado. */
+/* Routime — Situations: choose a safe answer.
+   Menu of sub-activities (a group of situations of one level); each one
+   is played in order, not shuffled, and its progress is saved separately. */
 (function () {
   'use strict';
 
@@ -42,8 +42,8 @@
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
   function keyOf(level, group) { return level.id + ':' + group; }
 
-  // Situaciones de una subactividad, en su orden didáctico. Cada entrada
-  // guarda su nivel para mostrarlo en la cabecera del juego.
+  // Situations of a sub-activity, in their teaching order. Each entry
+  // stores its level to show it in the game header.
   function itemsOf(level, group) {
     var out = [];
     level.items.forEach(function (item) {
@@ -58,7 +58,7 @@
     });
   }
 
-  // Menú: una sección por nivel, con una tarjeta por subactividad.
+  // Menu: one section per level, with one card per sub-activity.
   function renderMenu() {
     menuLevels.innerHTML = '';
     bank().levels.forEach(function (level) {

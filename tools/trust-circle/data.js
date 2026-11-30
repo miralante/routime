@@ -1,20 +1,20 @@
 /* ============================================================
-   Datos: Círculo de Confianza.
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, nombre, descripcion, estrellas,
+   Data: Circle of Trust.
+   Format: DATA.es / DATA.en, each with:
+   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
      items: [{ picto, situacion, opciones: string[3], correcta,
      pistas: string[3], explicacion }] }] }
-   Como en social-safety, explicacion es por caso. pistas tiene una
-   pista por cada opción, en su mismo orden (la de la correcta va
-   vacía): así la pista habla de la respuesta que la persona elige.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1→2 se
-   mantiene en "clasificar la relación" (amigo/compañero/conocido)
-   y solo introduce casos más sutiles. Nivel 2→3 cambia de tarea
-   (clasificar → elegir la respuesta sana ante manipulación
-   general). Nivel 3→4 se mantiene en "reconocer manipulación" y
-   solo concreta el tema en la petición de dinero.
-   Para ampliar: añadir items al array del nivel correspondiente,
-   en los dos idiomas. app.js usa DATA[App.i18n.locale()] || DATA.es.
+   As in social-safety, explicacion is per case. pistas has one
+   hint per option, in the same order (the one for the correct option is
+   empty): so the hint talks about the answer the person chooses.
+   Progression (rule 13, one change per level): level 1→2 stays on
+   "classify the relationship" (friend/classmate/acquaintance)
+   and only introduces more subtle cases. Level 2→3 changes the task
+   (classify → choose the healthy response to general manipulation).
+   Level 3→4 stays on "recognise manipulation" and only makes the
+   topic concrete with the request for money.
+   To extend: add items to the array of the matching level,
+   in both languages. app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

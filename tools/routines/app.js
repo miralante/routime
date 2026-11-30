@@ -1,7 +1,7 @@
 /* ============================================================
-   Routime — Mis Rutinas (secuenciación y autonomía)
-   Rutinas diarias paso a paso. Cada paso se marca como "Hecho".
-   El status se reinicia automáticamente cada día.
+   Routime — My Routines (sequencing and autonomy)
+   Daily routines step by step. Each step is marked as "Done".
+   The status resets automatically every day.
    ============================================================ */
 (function () {
   'use strict';
@@ -29,7 +29,7 @@
   var orderDrag = null;
   var suppressDragClick = false;
 
-  /* Progreso persistente. Si la fecha guardada no es hoy, se reinicia. */
+  /* Persistent progress. If the saved date is not today, it resets. */
   var progress = App.storage.getWithStars(TOOL_ID);
   /* Keys were renamed to English: carry over progress saved under the
      old names, then drop them so the stored object uses the new ones. */
@@ -41,13 +41,13 @@
     progress.date = App.utils.hoy();
     progress.done = {}; /* { idRutina: [true, false, ...] } */
   }
-  /* Estado de la pantalla "Ordena la rutina". No se reinicia cada día:
-     el progress de ordenación es aprendizaje a largo plazo. */
+  /* State of the "Arrange the routine" screen. It is not reset every day:
+     the arranging progress is long-term learning. */
   if (!progress.order || typeof progress.order !== 'object') progress.order = {};
-  /* attempts: { idRutina: number } - contador Socrático (1ª pista, 2ª solución). */
+  /* attempts: { idRutina: number } - Socratic counter (1st hint, 2nd solution). */
 
-  /* Listas libres creadas por la persona. Contenido propio, no del
-     catálogo: tampoco se reinicia cada día (igual que "orden"). */
+  /* Free lists created by the person. Their own content, not from the
+     catalogue: they are not reset every day either (like "order"). */
   if (!Array.isArray(progress.myLists)) progress.myLists = [];
 
   var currentRoutine = null;
@@ -105,10 +105,10 @@
     menuScreen.classList.remove('hidden');
     routinesList.innerHTML = '';
 
-    /* Subsecciones por timeOfDay: "Pasos" (marcar paso a paso) y "Ordenar"
-       (secuenciar la rutina). Cada timeOfDay tiene su propia lista de
-       rutinas en cada subsección; así separamos "make la task" de
-       "ordenar la task" sin mezclarlas en la misma tarjeta. */
+    /* Subsections by timeOfDay: "Steps" (tick step by step) and "Arrange"
+       (sequence the routine). Each timeOfDay has its own list of
+       routines in each subsection; this way "do the task" and
+       "order the task" are kept apart, not mixed on the same card. */
     function createCard(routine, mode) {
       var done = countDone(routine);
       var total = routine.steps.length;
@@ -135,9 +135,9 @@
       name.textContent = routine.name;
       cardBody.appendChild(name);
 
-      /* En la subsección "Pasos" mostramos barra + status de avance.
-         En "Ordenar" no aplica el contador de steps done; dejamos
-         solo el botón para entrar al puzzle de secuenciación. */
+      /* In the "Steps" subsection we show a bar and a progress status.
+         In "Arrange" the steps-done counter does not apply; we only keep
+         the button to enter the sequencing puzzle. */
       if (mode === 'steps') {
         var progress = document.createElement('div');
         progress.className = 'routine-card-progress';
@@ -149,8 +149,8 @@
         bar.appendChild(barFill);
         var status = document.createElement('span');
         status.className = 'status';
-        /* Sin contador numérico "X de Y steps" en las tarjetas del menú:
-           la barra visual ya muestra el avance y se evita la presión. */
+        /* No numeric counter "X of Y steps" on the menu cards:
+           the visual bar already shows the progress and pressure is avoided. */
         status.textContent = completed ? App.i18n.t('completedToday') : '';
         if (status.textContent) progress.appendChild(status);
         cardBody.appendChild(progress);
@@ -245,8 +245,8 @@
     }
   }
 
-  /* Tarjeta de entrada a "Crea tu list": no viene del catálogo DATA,
-     así que se construye aparte, con el mismo estilo visual de tarjeta. */
+  /* Entry card to "Create your list": it does not come from the DATA catalogue,
+     so it is built separately, with the same visual card style. */
   function createFreeListsSection() {
     var section = document.createElement('section');
     section.className = 'routines-section';
@@ -306,7 +306,7 @@
     return section;
   }
 
-  /* ---- Vista de una rutina ---- */
+  /* ---- View of a routine ---- */
   function openRoutine(routine) {
     currentRoutine = routine;
     menuScreen.classList.add('hidden');
@@ -377,27 +377,27 @@
     renderStars();
   }
 
-  /* ---- Pantalla "Ordena la rutina" ----
-     Patrón "La house": dos columnas. Izquierda = "Tu order" (slots
-     numerados 1..N que la persona va rellenando). Derecha = "Pasos"
-     disponibles (los pictogramas mezclados que toca para colocar).
-     Tocar un slot ocupado devuelve su paso a la column derecha.
-     Una pareja de flechas ↑/↓ permite mover el slot selected
-     a una posición contigua sin tener que devolver y recolocar.
-     Patrón Socrático: 1.er error → pista (primer paso correct);
-                        2.º error → "see solución".
-     Reglas: nunca castigo (App.feedback.encourage), +1⭐ al acertar,
-     progress persistente de orden (no se reinicia cada día). */
+  /* ---- "Arrange the routine" screen ----
+     "House" pattern: two columns. Left = "Your order" (numbered slots
+     1..N that the person fills in). Right = available "Steps"
+     (the shuffled pictograms that they tap to place).
+     Tapping an occupied slot returns its step to the right column.
+     A pair of ↑/↓ arrows moves the selected slot
+     to an adjacent position without having to return and re-place it.
+     Socratic pattern: 1st mistake → hint (first correct step);
+                       2nd mistake → "see solution".
+     Rules: never a punishment (App.feedback.encourage), +1⭐ when correct,
+     persistent progress of order (not reset every day). */
   var currentOrder = null;
   /* {
-       rutina, attempts,
-       slots: (number|null)[]   — índice de paso o null si está vacío
-       disponibles: number[]    — índices aún sin colocar
-       seleccionadoSlot: number|null
+       routine, attempts,
+       slots: (number|null)[]   — step index, or null if empty
+       available: number[]      — indexes not yet placed
+       selectedSlot: number|null
      } */
 
   function shuffle(arr) {
-    /* Fisher-Yates, sin mutar el original. */
+    /* Fisher-Yates, without mutating the original. */
     var copy = arr.slice();
     for (var i = copy.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -523,8 +523,8 @@
     updateSocraticButtons();
   }
 
-  /* Arrastre unificado para ratón, dedo y lápiz. El clic sigue siendo la
-     alternativa para teclado y para dispositivos que no soporten Pointer
+  /* Unified drag for mouse, finger and pen. Click is still the
+     alternative for the keyboard and for devices that do not support Pointer
      Events. */
   function makeOrderDraggable(el, origin) {
     if (!window.PointerEvent) return;
@@ -583,20 +583,20 @@
     var btnResolve = $('#btnResolveOrder');
     var btnCheck = $('#btnCheck');
     if (!btnHint || !btnResolve || !btnCheck) return;
-    /* Progresión Socrática:
-         0 errores → pista y resolver deshabilitados.
-         1 error  → pista habilitada (un solo uso), resolver deshabilitado.
-         2+ error → pista agotada, resolver habilitado. */
+    /* Socratic progression:
+         0 errors → hint and solve disabled.
+         1 error  → hint enabled (single use), solve disabled.
+         2+ errors → hint used up, solve enabled. */
     btnHint.disabled = !(currentOrder.attempts >= 1 && !currentOrder.hintUsed);
     btnResolve.disabled = !(currentOrder.attempts >= 2);
-    /* Si se ha usado "see solución", el comprobar no concede estrella. */
+    /* If "see solution" was used, checking does not award a star. */
     btnCheck.disabled = currentOrder.solved;
   }
 
   function placeFromAvailable(stepId) {
-    /* Busca el primer slot vacío y coloca ahí el paso. */
+    /* Finds the first empty slot and places the step there. */
     var idx = currentOrder.slots.indexOf(null);
-    if (idx === -1) return; /* No debería pasar: si no hay slots libres el paso está colocado. */
+    if (idx === -1) return; /* Should not happen: if there are no free slots the step is placed. */
     currentOrder.slots[idx] = stepId;
     currentOrder.availableItems = currentOrder.availableItems.filter(function (x) { return x !== stepId; });
     currentOrder.selectedSlot = idx;
@@ -606,8 +606,8 @@
 
   function tapSlot(i) {
     var stepId = currentOrder.slots[i];
-    if (stepId === null) return; /* Slot vacío: no hace nada (los steps van por la column derecha). */
-    /* Slot ocupado: devuelve el paso a la column de disponibles. */
+    if (stepId === null) return; /* Empty slot: does nothing (the steps go through the right column). */
+    /* Slot taken: returns the step to the available column. */
     currentOrder.slots[i] = null;
     currentOrder.availableItems.push(stepId);
     currentOrder.selectedSlot = null;
@@ -647,13 +647,13 @@
   }
 
   function checkOrder() {
-    /* Si el usuario ha pedido ver la solución, comprobar no concede
-       estrella (es solo una revisión, no un logro propio). */
+    /* If the user asked to see the solution, checking does not award a
+       star (it is only a review, not an achievement of their own). */
     if (currentOrder.solved) {
       orderFeedback.textContent = App.i18n.t('resolveOrder');
       return;
     }
-    /* Solo se puede comprobar cuando todos los slots están llenos. */
+    /* Checking is only possible when all slots are filled. */
     var emptyOnes = currentOrder.slots.filter(function (s) { return s === null; }).length;
     if (emptyOnes > 0) {
       App.feedback.encourage(orderFeedback);
@@ -673,28 +673,28 @@
       renderStars();
     } else {
       currentOrder.attempts++;
-      /* Si ya consumió la pista, se resetea para el próximo ciclo de help. */
+      /* If the hint was already used, it resets for the next help cycle. */
       currentOrder.hintUsed = false;
       save();
       App.feedback.encourage(orderFeedback);
-      /* Sin contador "X de Y steps inside su place": feedback cualitativo. */
+      /* No "X of Y steps" counter: qualitative feedback. */
       orderFeedback.textContent = App.i18n.t('orderIncorrect');
       updateSocraticButtons();
     }
   }
 
   function hintOrder() {
-    /* Busca el primer slot mal colocado y lo marca visualmente.
-       Si el slot 0 ya está bien, busca el primer índice cuyo paso
-       correct NO esté ya en su sitio. Eso da una pista útil y
-       evita decir "pon first X" cuando X ya está bien colocado. */
+    /* Finds the first wrongly placed slot and marks it visually.
+       If slot 0 is already right, it looks for the first index whose
+       correct step is NOT yet in its place. That gives a useful hint and
+       avoids saying "put X first" when X is already in the right place. */
     var steps = currentOrder.routine.steps;
     var slotToMark = -1;
     for (var i = 0; i < currentOrder.slots.length; i++) {
       if (currentOrder.slots[i] !== i) { slotToMark = i; break; }
     }
     if (slotToMark === -1) {
-      /* Todo está bien colocado: pista trivial, no se muestra. */
+      /* Everything is placed correctly: trivial hint, not shown. */
       orderFeedback.textContent = '';
       return;
     }
@@ -704,7 +704,7 @@
       .replace('{position}', slotToMark + 1)
       .replace('{first}', steps[slotToMark].text);
     renderOrder();
-    /* Quita el resaltado tras unos segundos para no condicionar el siguiente intento. */
+    /* Removes the highlight after a few seconds so it does not influence the next attempt. */
     setTimeout(function () {
       if (currentOrder && currentOrder.hintSlot === slotToMark) {
         currentOrder.hintSlot = -1;
@@ -722,17 +722,17 @@
     orderFeedback.textContent = App.i18n.t('resolveOrder');
   }
 
-  /* ---- Pantalla "Crea tu list" ----
-     Patrón "Compositor" de piano-keys: la persona escribe elementos
-     libres, forma un borrador, le pone name en un panel propio
-     (nunca window.prompt: rompe Lectura Fácil/TTS) y lo guarda.
-     Sin Socrático (pista/explicación): no hay "answer correct"
-     que explicar, igual que el modo libre de piano-keys o builders.
-     Gana 1⭐ cada lista guardada (regla: solo se suma, nunca se resta). */
-  /* editando: referencia directa al objeto dentro de progress.myLists
-     que se está modificando (null = creando una lista nueva). Guardar la
-     referencia, no el índice, evita desincronizarse si otra lista se
-     borra mientras se edita esta. */
+  /* ---- "Create your list" screen ----
+     "Compositor" pattern from piano-keys: the person types free items,
+     builds a draft, gives it a name in its own panel (never window.prompt:
+     it breaks Easy Read/TTS) and saves it.
+     No Socratic (hint/explanation): there is no "correct answer" to explain,
+     like the free mode of piano-keys or builders.
+     Earns 1⭐ for each saved list (rule: it only adds up, never subtracts). */
+  /* editing: direct reference to the object inside progress.myLists
+     being modified (null = creating a new list). Keeping the reference, not the
+     index, avoids getting out of sync if another list is deleted
+     while this one is being edited. */
   var freeList = { items: [], editing: null, originalName: null };
 
   function openFreeList() {
@@ -830,11 +830,11 @@
     renderCurrentList();
   }
 
-  /* ---- Editar una lista guardada ----
-     Carga sus elementos en el mismo editor que "Crea tu list": añadir,
-     quitar y reordenar funcionan igual. Al save se actualiza la lista
-     en lugar de crear una nueva y no se concede estrella extra (evita
-     "cultivar" estrellas editando una y otra vez). */
+  /* ---- Edit a saved list ----
+     It loads its items into the same editor as "Create your list": adding,
+     removing and reordering work the same way. On save the list is updated
+     instead of creating a new one, and no extra star is awarded (this avoids
+     "farming" stars by editing again and again). */
   function editList(savedList) {
     freeList.items = savedList.items.slice();
     freeList.editing = savedList;

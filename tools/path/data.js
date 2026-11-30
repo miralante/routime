@@ -1,19 +1,19 @@
 /* ============================================================
-   Datos: El Camino (memoria/atención — orientación espacial y
-   planificación de rutas, estilo robot de suelo/Bee-Bot).
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: The Path (memory/attention — spatial orientation and
+   route planning, floor robot / Bee-Bot style).
+   Format: DATA.es / DATA.en, each with:
    { porRonda, filas, columnas,
      niveles: [{ id, name, descripcion, obstaculos }] }
-   Cada camino se GENERA en app.js: se colocan salida (🐢) y meta
-   (⭐) con distancia mínima, y 'obstaculos' árboles (🌳) al azar;
-   se comprueba con una búsqueda en anchura (BFS) que siempre exista
-   un camino, y si no, se vuelve a generar.
-   Progresión (regla 13, un solo cambio por nivel): la única variable
-   es el número de obstáculos (0 → 3 → 5). El tablero (4×4) y los
-   controles no cambian nunca.
-   Chocar con un árbol o con el borde no es un error castigado:
-   solo se avisa con calma y se sigue probando (regla 5).
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Each path is GENERATED in app.js: the exit (🐢) and goal (⭐) are placed
+   at a minimum distance, and 'obstaculos' trees (🌳) at random;
+   a breadth-first search (BFS) checks that a path always exists, and
+   if not, it is generated again.
+   Progression (rule 13, one change per level): the only variable
+   is the number of obstacles (0 → 3 → 5). The board (4×4) and the
+   controls never change.
+   Bumping into a tree or the edge is not a punished mistake: it is
+   only signalled calmly and the person keeps trying (rule 5).
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

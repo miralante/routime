@@ -1,14 +1,14 @@
 /* ============================================================
-   Routime — Completa la Palabra (lenguaje: ortografía)
-   Datos en data.js (DATA.es/DATA.en, grupos de 8 words cada
-   uno). Por cada palabra se tapa una letra (DATA.<loc>[i].words[j]
-   .blank) y se ofrecen 3 options (options[0] es siempre la
-   correcta; se barajan al pintar). Motor de quiz igual al de
-   Diccionario/Números Romanos: el error nunca se castiga, pista
-   en el primer fallo (se oye la palabra completa), respuesta
-   revelada en el segundo.
-   Progresión automática: empieza con el grupo fácil y sube según
-   el progress guardado, sin mostrar selección de nivel.
+   Routime — Complete the Word (language: spelling)
+   Data in data.js (DATA.es/DATA.en, groups of 8 words each).
+   For each word one letter is hidden (DATA.<loc>[i].words[j]
+   .blank) and 3 options are offered (options[0] is always the
+   correct one; they are shuffled when painted). Quiz engine like
+   the Dictionary/Roman Numerals one: a mistake is never punished, a hint
+   at the first mistake (the whole word is heard), the answer
+   revealed at the second.
+   Automatic progression: starts with the easy group and goes up according to
+   the saved progress, without showing a level choice.
    ============================================================ */
 (function () {
   'use strict';
@@ -59,7 +59,7 @@
     }).join('');
   }
 
-  /* ---------- Nivel según progress ---------- */
+  /* ---------- Level based on progress ---------- */
 
   function renderLevel() {
     if (levelEl) {
@@ -80,7 +80,7 @@
     render();
   }
 
-  /* ---------- Ronda de quiz ---------- */
+  /* ---------- Quiz round ---------- */
   var currentLevel = null;
   var items = [];
   var idx = 0;

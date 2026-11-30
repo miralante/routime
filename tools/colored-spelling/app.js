@@ -1,32 +1,30 @@
 /* ============================================================
-   Routime — Ortografía en Colores (lenguaje: ortografía)
-   Datos en data.js (DATA.es/DATA.en, cada nivel con 6
-   oraciones completas).
-   Flujo por oración:
-     1. Se pinta el pictograma, la pista (1ª letra de cada
-        palabra visible) y se lee la oración correcta.
-     2. La persona escribe en el input.
-     3. Al pulsar Comprobar se comparan carácter a carácter
-        contra la oración correcta:
-        · verde  → letra escrita igual a la correcta.
-        · rosa   → letra escrita que NO coincide con la
-                   correcta (equivocación).
-        · subrayado (gris) → letra de la oración correcta
-                   que la persona no llegó a escribir
-                   (letra que falta).
-     4. Si todo es verde se celebra (acierto, +1 estrella) y
-        se muestra "Siguiente". Si hay errores, se anima a
-        corregir (animo) y se muestra la leyenda con el
-        significado de cada color; el input queda libre para
-        volver a escribir. Una misma oración puede intentarse
-        veces sin penalización (SPEC §3.1).
-     5. Tras {oraciones del nivel} correctas seguidas (o al
-        pulsar Siguiente con todo verde) se pasa a la
-        siguiente oración.
-   Las MAYÚSCULAS y los espacios del input se normalizan al
-   comparar para evitar frustración mecánica.
-   Progresión automática: empieza con el nivel fácil y sube
-   según el progress guardado, sin mostrar selección de nivel.
+   Routime — Coloured Spelling (language: spelling)
+   Data in data.js (DATA.es/DATA.en, each level with 6
+   complete sentences).
+   Flow per sentence:
+     1. The pictogram is painted, the hint (1st letter of each
+        visible word), and the correct sentence is read aloud.
+     2. The person types in the input.
+     3. On Check, the input is compared character by character
+        against the correct sentence:
+        · green  → letter typed the same as the correct one.
+        · pink   → letter typed that does NOT match the correct
+                   one (a mistake).
+        · underlined (grey) → letter of the correct sentence that
+                   the person did not get to type (missing letter).
+     4. If everything is green, it celebrates (success, +1 star) and
+        shows "Next". If there are mistakes, it encourages the person
+        to fix them and shows the legend with the meaning of each
+        colour; the input is free to type again. The same sentence can
+        be tried several times without penalty (SPEC §3.1).
+     5. After {sentences of the level} correct in a row (or when
+        pressing Next with everything green) it moves on to the
+        next sentence.
+   UPPERCASE letters and spaces in the input are normalised when
+   comparing, to avoid mechanical frustration.
+   Automatic progression: starts with the easy level and goes up
+   according to the saved progress, without showing a level choice.
    ============================================================ */
 (function () {
   'use strict';
@@ -72,12 +70,12 @@
     });
   }
 
-  /* ---------- Normalización ---------- */
+  /* ---------- Normalization ---------- */
   function normalize(str) {
-    // MAYÚSCULAS. Eliminar tildes comunes para que coincida con
-    // lo escrito en pantalla (no mostramos acentos en
-    // MAYÚSCULAS porque así se escribe en español estándar; la
-    // pista TTS sí los pronuncia). Espacios múltiples a uno.
+    // UPPERCASE. Remove common accents so it matches
+    // what is written on screen (we do not show accents in
+    // UPPERCASE because that is how standard Spanish is written; the
+    // TTS hint still pronounces them). Collapse multiple spaces into one.
     var s = String(str).toUpperCase();
     s = s.replace(/[ÁÀÂÄ]/g, 'A')
          .replace(/[ÉÈÊË]/g, 'E')
@@ -89,9 +87,9 @@
     return s;
   }
 
-  /* La oración que se muestra como pista: primera letra de cada
-     palabra visible, manteniendo espacios. Da una guía sin
-     reveal la palabra completa. */
+  /* The sentence shown as the hint: first letter of each
+     visible word, keeping the spaces. It gives a guide without
+     revealing the whole word. */
   function buildHint(correct) {
     return correct.split(' ').map(function (w) {
       if (!w) return '';
@@ -99,10 +97,10 @@
     }).join(' ');
   }
 
-  /* ---------- Pinta los azulejos de colores tras Comprobar ----------
-     Devuelve { allOk: boolean, htmlString }. Cada carácter del
-     correct se compara con el carácter del input en la misma
-     posición; el resto de estados cubre los huecos. */
+  /* ---------- Paints the colored tiles after Check ----------
+     Returns { allOk: boolean, htmlString }. Each character of the
+     correct sentence is compared with the character of the input at
+     the same position; the other states cover the gaps. */
   function paintDiff(correct, written) {
     var a = normalize(correct);
     var b = normalize(written);
@@ -116,15 +114,15 @@
       if (ca === cb && ca !== '') {
         html += '<span class="diff-tile diff-ok">' + escapeHtml(ca) + '</span>';
       } else if (ca !== '' && cb === '') {
-        // letra que falta
+        // missing letter
         html += '<span class="diff-tile diff-missing">' + escapeHtml(ca) + '</span>';
         allOk = false;
       } else if (ca !== '' && cb !== '' && ca !== cb) {
-        // letra incorrecta → mostramos lo escrito (lo que la persona puso)
+        // wrong letter → show what was typed (what the person entered)
         html += '<span class="diff-tile diff-bad">' + escapeHtml(cb) + '</span>';
         allOk = false;
       } else if (ca === '' && cb !== '') {
-        // letra de más
+        // extra letter
         html += '<span class="diff-tile diff-bad">' + escapeHtml(cb) + '</span>';
         allOk = false;
       }
@@ -140,7 +138,7 @@
       .replace(/ /g, '&nbsp;');
   }
 
-  /* ---------- Nivel según progress ---------- */
+  /* ---------- Level based on progress ---------- */
 
   function renderLevel() {
     if (levelEl) {
@@ -160,7 +158,7 @@
     render();
   }
 
-  /* ---------- Ronda ---------- */
+  /* ---------- Round ---------- */
   var currentLevel = null;
   var items = [];
   var idx = 0;
@@ -169,7 +167,7 @@
     var item = items[idx];
     sentencePicto.textContent = item.picto;
     hintLine.innerHTML = '';
-    // pinta la pista letra a letra (puede incluir espacios)
+    // paints the hint letter by letter (may include spaces)
     var hint = buildHint(item.correct);
     hint.split('').forEach(function (ch) {
       var span = document.createElement('span');
@@ -188,14 +186,14 @@
     clearBtn.classList.remove('hidden');
 
     paintStars();
-    // reenfocar el input para teclado físico/móvil
+    // refocus the input for physical or mobile keyboards
     setTimeout(function () { inputEl.focus(); }, 50);
   }
 
   function check() {
     var written = inputEl.value;
     if (normalize(written) === '') {
-      // input vacío no es un error, solo una invitación
+      // an empty input is not an error, just an invitation
       feedbackEl.textContent = t('wrongVisual');
       feedbackEl.className = 'feedback encourage';
       return;
@@ -203,7 +201,7 @@
     var item = items[idx];
     var res = paintDiff(item.correct, written);
 
-    // pinta los azulejos sustituyendo la pista por el diff coloreado
+    // paints the tiles, replacing the hint with the colored diff
     hintLine.innerHTML = res.html;
 
     if (res.allOk) {
@@ -223,7 +221,7 @@
       App.feedback.encourage(feedbackEl);
       legendText.textContent = t('wrongLegendPrefix');
       legendWrap.classList.remove('hidden');
-      // permite reintentar sin presión (SPEC §3.1)
+      // allows retrying without pressure (SPEC §3.1)
       inputEl.value = '';
       inputEl.focus();
     }
@@ -232,7 +230,7 @@
   function clearInput() {
     inputEl.value = '';
     inputEl.focus();
-    // restaura la pista original tras un intento fallido
+    // restores the original hint after a failed attempt
     var item = items[idx];
     hintLine.innerHTML = '';
     var hint = buildHint(item.correct);
@@ -269,7 +267,7 @@
   /* ---------- Eventos ---------- */
   clearBtn.addEventListener('click', clearInput);
   checkBtn.addEventListener('click', check);
-  // Enter en el input = Comprobar
+  // Enter in the input = Check
   inputEl.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
       e.preventDefault();

@@ -1,24 +1,24 @@
 /* ============================================================
-   Datos: La Casa (autonomía — tareas del hogar).
+   Data: The House (autonomy — household tasks).
 
-   Forma:
+   Shape:
      DATA.<locale> = {
-       icons:         string[]      // pool de emojis para añadir tareas
-       templateSteps: string[]      // 5 pictogramas por defecto
+       icons:         string[]      // pool of emojis for adding tasks
+       templateSteps: string[]      // 5 default pictograms
        tasks: [{
          id, name, picto, steps: string[]
        }]
      }
 
-   - 'steps' se conserva en el orden correct (el primero se hace
-     primero). No cambian entre idiomas.
-   - 'name' se traduce; 'steps' son pictogramas y se mantienen.
-   - 'icons' y 'templateSteps' se comparten entre idiomas (los
-     emojis no se traducen).
-   - 'tareas.usuario' se reserva para las tareas añadidas en
-     sesión por la persona (no se persisten).
+   - 'steps' is kept in the correct order (the first is done first).
+     They do not change between languages.
+   - 'name' is translated; 'steps' are pictograms and are kept.
+   - 'icons' and 'templateSteps' are shared between languages (the
+     emojis are not translated).
+   - 'tareas.usuario' is reserved for the tasks added during the session
+     by the person (they are not persisted).
 
-   app.js lee:  DATA[App.i18n.locale()] || DATA.es
+   app.js reads:  DATA[App.i18n.locale()] || DATA.es
    ============================================================ */
 var DATA = {
   es: {

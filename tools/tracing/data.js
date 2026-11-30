@@ -1,51 +1,51 @@
 /* ============================================================
-   Datos: Trazos (motricidad fina — repasar formas y letras). ES/EN.
+   Data: Tracing (fine motor skills — tracing shapes and letters). ES/EN.
 
-   Sistema progresivo en 5 niveles:
-     1. Líneas rectas (horizontal, vertical, diagonal) en todas
-        las direcciones.
-     2. Ángulos y combinaciones de direcciones (arriba, abajo,
-        izquierda, derecha).
-     3. Curvas básicas (círculo, óvalo, onda, bucle).
-     4. Letras rectas del alfabeto (vocales y consonantes sin
-        curva).
-     5. Letras curvas del alfabeto (consonantes con curva).
+   Progressive system in 5 levels:
+     1. Straight lines (horizontal, vertical, diagonal) in all
+        directions.
+     2. Angles and combinations of directions (up, down,
+        left, right).
+     3. Basic curves (circle, oval, wave, loop).
+     4. Straight letters of the alphabet (vowels and consonants without
+        a curve).
+     5. Curved letters of the alphabet (consonants with a curve).
 
-   Además hay un "Modo libre" donde el usuario elige qué letras
-   practicar (mayúsculas / minúsculas / mezcladas) y la app
-   genera una ronda con esa selección.
+   There is also a "Free mode" where the user chooses which letters
+   to practise (uppercase / lowercase / mixed) and the app
+   builds a round with that selection.
 
-   Estructura:
-     - FORMAS_COMUNES: catálogo geométrico compartido (ES y EN
-       reutilizan los mismos puntos).
-     - DATA.<idioma>.levels: los 5 niveles guiados.
-     - DATA.<idioma>.alfabeto: listas de letras mayúsculas y
-       minúsculas disponibles en ese idioma, con un id de
-       referencia y un nombre a mostrar.
-     - DATA.<idioma>.porRondaLibre: tamaño de la ronda cuando
-       el usuario practica en modo libre.
+   Structure:
+     - FORMAS_COMUNES: shared geometric catalogue (ES and EN
+       reuse the same points).
+     - DATA.<language>.levels: the 5 guided levels.
+     - DATA.<language>.alfabeto: lists of uppercase and lowercase
+       letters available in that language, with a reference id
+       and a name to show.
+     - DATA.<language>.porRondaLibre: size of the round when
+       the user practises in free mode.
 
-   Para ampliar: añadir la forma común al catálogo y luego
-   referenciarla en las 'formas' del idioma correspondiente.
+   To extend: add the common shape to the catalogue and then
+   reference it in the 'formas' of the matching language.
    ============================================================ */
 
-/* Catálogo compartido de geometría. Los nombres a mostrar se
-   definen en cada idioma. Si una letra no existe en un alfabeto,
-   basta con no incluirla en su lista 'alfabeto'. */
+/* Shared geometry catalogue. The names to show are
+   defined in each language. If a letter does not exist in an alphabet,
+   it is enough not to include it in its 'alfabeto' list. */
 const FORMAS_COMUNES = {
-  /* --- Nivel 1: líneas rectas, distintas direcciones --- */
+  /* --- Level 1: straight lines, different directions --- */
   lineaHorizontal:  { puntos: [[10, 50], [90, 50]], hint: 'recta-horizontal' },
   lineaVertical:    { puntos: [[50, 10], [50, 90]], hint: 'recta-vertical' },
   lineaDiagonal:    { puntos: [[15, 85], [85, 15]], hint: 'recta-diagonal' },
   lineaDiagonalInv: { puntos: [[15, 15], [85, 85]], hint: 'recta-diagonal' },
-  /* --- Nivel 2: ángulos y combinaciones de direcciones --- */
+  /* --- Level 2: angles and combinations of directions --- */
   angulo:           { puntos: [[20, 15], [20, 85], [80, 85]], hint: 'angulo-L' },
   triangulo:        { puntos: [[50, 15], [85, 85], [15, 85], [50, 15]], hint: 'triangulo' },
   cuadrado:         { puntos: [[20, 20], [80, 20], [80, 80], [20, 80], [20, 20]], hint: 'cuadrado' },
   cruz:             { puntos: [[50, 15], [50, 85], [50, 50], [15, 50], [85, 50]], hint: 'cruz' },
   arrowRight:    { puntos: [[15, 50], [85, 50], [65, 30], [85, 50], [65, 70]], hint: 'flecha-derecha' },
   arrowArriba:     { puntos: [[50, 85], [50, 15], [30, 35], [50, 15], [70, 35]], hint: 'flecha-arriba' },
-  /* --- Nivel 3: curvas básicas --- */
+  /* --- Level 3: basic curves --- */
   circulo: {
     puntos: [[50, 17], [62.6, 19.5], [73.3, 26.7], [80.5, 37.4], [83, 50],
              [80.5, 62.6], [73.3, 73.3], [62.6, 80.5], [50, 83],
@@ -67,7 +67,7 @@ const FORMAS_COMUNES = {
              [50, 70], [35, 78], [20, 70], [20, 50], [80, 50]],
     hint: 'bucle'
   },
-  /* --- Nivel 4: letras mayúsculas rectas (sin curva) --- */
+  /* --- Level 4: straight uppercase letters (no curve) --- */
   letterA: { puntos: [[20, 85], [50, 15], [80, 85], [65, 60], [35, 60]], hint: 'letra-A' },
   letterE: { puntos: [[25, 15], [25, 85], [75, 85], [25, 85], [70, 50],
                       [25, 50], [25, 15], [75, 15]], hint: 'letra-E' },
@@ -85,7 +85,7 @@ const FORMAS_COMUNES = {
   letterX: { puntos: [[20, 15], [80, 85], [50, 50], [20, 85], [80, 15]], hint: 'letra-X' },
   letterY: { puntos: [[20, 15], [50, 50], [80, 15], [50, 50], [50, 85]], hint: 'letra-Y' },
   letterZ: { puntos: [[20, 15], [80, 15], [20, 85], [80, 85]], hint: 'letra-Z' },
-  /* --- Nivel 5: letras mayúsculas curvas --- */
+  /* --- Level 5: curved uppercase letters --- */
   letterB: {
     puntos: [[25, 15], [25, 85], [55, 85], [70, 78], [75, 65], [70, 50],
              [25, 50], [55, 50], [70, 35], [75, 22], [55, 15], [25, 15]],
@@ -156,13 +156,13 @@ const FORMAS_COMUNES = {
     puntos: [[20, 15], [20, 85], [50, 45], [80, 85], [80, 15]],
     hint: 'letra-W'
   },
-  /* --- Letra especial española: Ñ mayúscula y minúscula --- */
+  /* --- Special Spanish letter: uppercase and lowercase Ñ --- */
   letterEnye: {
     puntos: [[20, 85], [20, 15], [80, 15], [80, 85], [20, 15],
              [20, 35], [80, 35]],
     hint: 'letra-Ñ'
   },
-  /* --- Letras minúsculas: rectas (sin curva) --- */
+  /* --- Lowercase letters: straight (no curve) --- */
   minusculaA: { puntos: [[50, 85], [30, 25], [70, 25], [50, 85],
                          [40, 55], [60, 55]], hint: 'letra-a' },
   minusculaE: { puntos: [[70, 35], [40, 30], [25, 45], [30, 65], [50, 75],
@@ -186,13 +186,13 @@ const FORMAS_COMUNES = {
   minusculaY: { puntos: [[25, 30], [50, 55], [75, 30], [50, 55], [50, 88],
                          [40, 92], [60, 92]], hint: 'letra-y' },
   minusculaZ: { puntos: [[25, 30], [70, 30], [25, 80], [70, 80]], hint: 'letra-z' },
-  /* --- Letras propias del español (Ñ minúscula) --- */
+  /* --- Letters specific to Spanish (lowercase ñ) --- */
   minusculaEnye: {
     puntos: [[25, 78], [25, 35], [25, 50], [60, 50], [70, 60], [70, 85],
              [55, 70], [40, 70], [70, 50], [25, 50], [40, 30], [55, 30], [70, 50]],
     hint: 'letra-ñ'
   },
-  /* --- Letras minúsculas: curvas --- */
+  /* --- Lowercase letters: curved --- */
   minusculaB: { puntos: [[30, 20], [30, 85], [55, 85], [70, 78], [72, 65],
                          [60, 55], [45, 55], [30, 55], [55, 55], [70, 45],
                          [72, 30], [55, 20], [30, 20]], hint: 'letra-b' },
@@ -314,9 +314,9 @@ const DATA = {
         ]
       }
     ],
-    /* Catálogo del abecedario para el modo libre. Mayúsculas y
-       minúsculas se eligen por separado. La Ñ solo existe en
-       español; en inglés se omite. */
+    /* Alphabet catalogue for free mode. Uppercase and
+       lowercase are chosen separately. The Ñ only exists in
+       Spanish; in English it is left out. */
     alfabeto: {
       mayusculas: [
         { id: 'A', ref: 'letterA' }, { id: 'B', ref: 'letterB' },
@@ -428,9 +428,9 @@ const DATA = {
         ]
       }
     ],
-    /* El alfabeto inglés comparte geometría con el español; los
-       nombres se localizan. Aquí no incluimos la Ñ (no existe en
-       inglés). */
+    /* The English alphabet shares geometry with the Spanish one; the
+       names are localised. Here we do not include the Ñ (it does not exist in
+       English). */
     alfabeto: {
       mayusculas: [
         { id: 'A', ref: 'letterA' }, { id: 'B', ref: 'letterB' },

@@ -1,8 +1,8 @@
 /* ============================================================
-   Routime — ¿Cómo me siento? (gestión emocional)
-   Identificar la emoción current → respuesta adaptada + registro.
-   Todas las emociones son válidas: nunca se juzga.
-   Registro diario en storage → vista "Mi semana" (7 días).
+   Routime — How do I feel? (emotional management)
+   Identify the current emotion → adapted response + record.
+   All emotions are valid: they are never judged.
+   Daily record in storage → "My week" view (7 days).
    ============================================================ */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   var breathingScreen = $('#screenRespiracion');
   var weekScreen = $('#screenWeek');
 
-  /* Progreso: historial de emociones [{fecha, id}] */
+  /* Progress: emotion history [{fecha, id}] */
   var progress = App.storage.get(TOOL_ID);
   if (!Array.isArray(progress.historial)) progress.historial = [];
 

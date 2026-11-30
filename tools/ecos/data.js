@@ -1,12 +1,12 @@
 /* ============================================================
-   Datos: Ecos (memoria auditiva y ritmo — repetir secuencias).
-   Formato: colores = [{ id, nombreKey, frecuencia }] (los 4
-   paneles fijos del juego) y niveles = [{ id, nombreKey,
-   descripcionKey, estrellas, longitud (steps por secuencia) }].
-   nombreKey/descripcionKey apuntan a textos registrados en
-   strings.js (App.i18n.t). Las frecuencias no dependen del idioma.
-   Para ampliar: añadir niveles con otra longitud.
-   app.js usa DATA[App.i18n.locale()].
+   Data: Echoes (auditory memory and rhythm — repeating sequences).
+   Format: colores = [{ id, nombreKey, frecuencia }] (the 4
+   fixed panels of the game) and niveles = [{ id, nombreKey,
+   descripcionKey, estrellas, longitud (steps per sequence) }].
+   nombreKey/descripcionKey point to texts registered in
+   strings.js (App.i18n.t). The frequencies do not depend on the language.
+   To extend: add levels with another length.
+   app.js uses DATA[App.i18n.locale()].
    ============================================================ */
 const COLORES = [
   { id: 'rojo', nameKey: 'colorRojo', frecuencia: 261.63 },

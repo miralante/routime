@@ -1,11 +1,11 @@
 /* ============================================================
-   Routime — ¿Qué me pongo? (autonomía: vestirse según el tiempo)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: leer qué tiempo hace (mucho calor, mucho frío, lluvia)
-   y elegir la prenda adecuada para una parte del cuerpo entre 3
-   opciones. Ronda de 8. El error nunca se castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la situación y comunica cada intento.
+   Routime — What Do I Wear? (autonomy: dressing for the weather)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: read what the weather is like (very hot, very cold, rain)
+   and choose the right garment for one part of the body among 3
+   options. Round of 8. A mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the situation and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

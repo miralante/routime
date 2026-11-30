@@ -1,30 +1,30 @@
 /* ============================================================
-   Datos: Emergencias (autonomía — reconocer una emergencia de
-   verdad y practicar cómo pedir ayuda).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda,
+   Data: Emergencies (autonomy — recognising a real emergency and
+   practising how to ask for help).
+   Format: DATA.es / DATA.en, each with:
+   { perRound,
      reconocer: [{ picto, situacion, options: string[3], correcta }],
      llamadas: [{ name, items: [{ picto, text }] }],
      ascensor: { tituloEscenario, tituloLlamada,
                  escenario: { pasos, regla }, llamada: { pasos, regla } } }
-   'reconocer' es un quiz de una sola ronda (sin niveles): mezcla
-   emergencias de verdad (fuego, alguien herido que no responde, no
-   puede respirar) con cosas que NO son una emergencia (no encuentra
-   el mando, se le quema un poco la comida) para que el contraste
-   enseñe a distinguir. La opción correcta en una emergencia real es
-   siempre pedir ayuda YA; en lo que no lo es, siempre resolverlo con
-   calma — nunca "no hacer nada" ni "llamar al 112 por cualquier cosa"
-   (llamar sin necesidad también es un error que se enseña aquí).
-   'llamadas' es la práctica de pedir ayuda: SIEMPRE el mismo orden
-   de 3 steps (name → qué pasa → dónde estás), con el motor de
-   ordenar de Lista de Tareas — solo cambia la emergencia descrita,
-   para que se aprenda la estructura de la llamada, no un guion fijo.
-   Sin niveles (regla 13 no aplica: cada ronda ya mezcla dificultad
-   a propósito, como contraste didáctico, no como progresión).
-   'ascensor' es la tercera subactividad: un escenario guiado de dos
-   etapas (qué hacer y qué decir por el interfono) con el motor de
-   pasos de este archivo. Ver el comentario del bloque para el formato.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   'reconocer' is a single-round quiz (no levels): it mixes real
+   emergencies (fire, someone injured who does not respond, cannot
+   breathe) with things that are NOT an emergency (cannot find the
+   remote, the food burns a little) so that the contrast teaches the
+   difference. The correct option in a real emergency is always to
+   ask for help NOW; in the others, always to solve it calmly — never
+   "do nothing" or "call 112 for anything" (calling without need is
+   also a mistake that is taught here).
+   'llamadas' is the practice of asking for help: ALWAYS the same order
+   of 3 steps (name → what is happening → where you are), with the
+   sorting engine of the Task List — only the emergency described changes,
+   so that the structure of the call is learned, not a fixed script.
+   No levels (rule 13 does not apply: each round already mixes difficulty
+   on purpose, as teaching contrast, not as progression).
+   'ascensor' is the third sub-activity: a guided two-stage scenario
+   (what to do and what to say through the intercom) with the step
+   engine of this file. See the block comment for the format.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {
@@ -91,20 +91,20 @@ const DATA = {
         { picto: '📍', text: 'Decir dónde estás' }
       ] }
     ],
-    /* Subactividad: "Atrapado en el ascensor". Es una emergencia con
-       reglas propias (dentro se espera, no se fuerza la puerta) y con
-       información propia (el interfono es del edificio: hay que decir
-       edificio y planta). Por eso va dentro de Emergencias y no como
-       un ítem suelto en otro sitio.
-       'escenario' = qué hacer (motor de pasos: narración + pregunta de
-       3 opciones). 'llamada' = qué decir por el interfono (mismo
-       motor, 3 preguntas). Cada paso:
-       { tipo: 'narracion', picto, text } o
-       { tipo: 'question', text, opciones: [{ texto, correcta,
+    /* Sub-activity: "Trapped in the elevator". It is an emergency with
+       its own rules (inside, you wait; the door is not forced) and with
+       its own information (the intercom belongs to the building: you have
+       to say the building and the floor). That is why it lives inside
+       Emergencies and not as a loose item in another place.
+       'escenario' = what to do (step engine: narration + a 3-option question).
+       'llamada' = what to say through the intercom (same engine,
+       3 questions). Each step:
+       { type: 'narracion', picto, text } or
+       { type: 'question', text, opciones: [{ texto, correcta,
        explicacion, pista }] }.
-       La opción correcta siempre lleva explicación; cada incorrecta
-       lleva su pista (método socrático, regla 12). En segunda persona
-       y sin género. */
+       The correct option always has an explanation; each wrong one
+       has its hint (Socratic method, rule 12). Second person and
+       genderless. */
     ascensor: {
       titleEscenario: 'El ascensor se para',
       titleLlamada: 'La llamada por el interfono',

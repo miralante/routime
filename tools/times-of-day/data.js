@@ -1,19 +1,19 @@
 /* ============================================================
-   Datos: Partes del Día (autonomía — organizar tareas diarias por
-   timeOfDay del día).
-   Formato: DATA[locale] = { porRonda, momentos: string[3] (Mañana,
-     Tarde, Noche — compartidos por todos los niveles), niveles: [{
-     id, name, descripcion, estrellas,
-     items: [{ picto, tarea, timeOfDay }] }] }
-   'timeOfDay' de cada item debe coincidir con uno de los valores de
-   'momentos'. Al colocar bien una tarea, se añade a la lista visual
-   de esa caja (no desaparece: la ronda construye 3 listas completas).
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   tareas con un timeOfDay del día muy obvio (desayunar, dormir…);
-   nivel 2 mantiene 3 cajas y solo cambia a tareas menos evidentes
-   (peinarse antes de salir, dejar la ropa preparada…), sin añadir
-   ni quitar cajas.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Data: Parts of the Day (autonomy — organising daily tasks by
+   the time of day).
+   Format: DATA[locale] = { perRound, moments: string[3] (Morning,
+     Afternoon, Night — shared by all levels), levels: [{
+     id, name, description, stars,
+     items: [{ picto, task, timeOfDay }] }] }
+   The 'timeOfDay' of each item must match one of the values of
+   'moments'. When a task is placed correctly, it is added to the visual list
+   of that box (it does not disappear: the round builds 3 complete lists).
+   Progression (rule 13, one change per level): level 1 uses tasks
+   with a very obvious time of day (having breakfast, sleeping…);
+   level 2 keeps 3 boxes and only changes to less obvious tasks
+   (combing hair before leaving, leaving clothes ready…), without
+   adding or removing boxes.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

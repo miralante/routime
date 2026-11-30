@@ -1,26 +1,25 @@
 /* ============================================================
-   Datos: Mientras Llega la Ayuda (autonomía — qué hacer después
-   de llamar al 112, mientras llega la ambulancia / bomberos /
-   policía).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda,
+   Data: While Help Is On Its Way (autonomy — what to do after
+   calling 112, while the ambulance / fire brigade / police is coming).
+   Format: DATA.es / DATA.en, each with:
+   { perRound,
      queHago: [{ picto, situacion, opciones: string[3], correcta }],
      pasos: [{ nombre, items: [{ picto, texto }] }] }
-   'queHago' es un quiz de 8 rondas (sin niveles): cada situación
-   es real (fuego, herido grave, hemorragia fuerte, gas, desmayado,
-   accidentado, alergia, atragantamiento). La opción correcta es
-   SIEMPRE la acción segura taught en primeros auxilios básicos
-   (salir, no mover, presionar, posición lateral, etc.). Las otras
-   son errores reales muy comunes (mover al herido, dar agua,
-   aplicar barro, provocar vómito, esperar parado sin hacer nada).
-   NUNCA "no hacer nada" se ofrece como opción correcta — el
-   family-pedagogical line: siempre hay algo seguro que se puede
-   hacer (a veces lo único es "salir y mantener la distancia").
-   'pasos' es práctica de ordenar (motor de task-list): para un
-   tipo de emergencia, ordenar las 3 acciones inmediatas en el
-   orden lógico. La estructura varía con la emergencia para que
-   se APRENDA a secuenciar, no un guion fijo.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   'queHago' is an 8-round quiz (no levels): each situation
+   is real (fire, serious injury, heavy bleeding, gas, fainting,
+   an accident, allergy, choking). The correct option is
+   ALWAYS the safe action taught in basic first aid
+   (get out, do not move, press, recovery position, etc.). The others
+   are very common real mistakes (moving the injured person, giving water,
+   applying mud, inducing vomiting, waiting still doing nothing).
+   "Doing nothing" is NEVER offered as the correct option — the
+   teaching principle: there is always something safe to do (sometimes the
+   only thing is "get out and keep your distance").
+   'pasos' is sorting practice (Task List engine): for a
+   type of emergency, sort the 3 immediate actions into the
+   logical order. The structure varies with the emergency so that
+   sequencing is LEARNED, not a fixed script.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 var DATA = {
   es: {

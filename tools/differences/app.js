@@ -1,9 +1,9 @@
 /* ============================================================
-   Routime — Diferencias (memoria y atención / percepción)
-   Datos en data.js (DATA.escenas). Módulos compartidos en assets/js/.
-   Mecánica: dos rejillas iguales salvo unas pocas celdas.
-   Tocar en la rejilla derecha lo que es distinto. Sin límite de
-   tiempo ni de attempts. Tras 3 toques fallidos, help visual.
+   Routime — Differences (memory and attention / perception)
+   Data in data.js (DATA.escenas). Shared modules in assets/js/.
+   Mechanic: two identical grids except for a few cells.
+   Touch in the right grid what is different. No time limit and no
+   limit on attempts. After 3 failed taps, a visual help.
    ============================================================ */
 (function () {
   'use strict';
@@ -148,7 +148,7 @@
     }
   }
 
-  /* Ayuda sin castigo: parpadeo suave en una diferencia sin encontrar */
+  /* Help without punishment: a soft blink on a difference not found yet */
   function showHelp() {
     var pendientes = Object.keys(differencesMap).filter(function (cell) {
       return !encontradas[cell];
@@ -196,7 +196,7 @@
   $('#btnRepeat').addEventListener('click', startRound);
 
   renderStars();
-  // Iniciar directamente la actividad
+  // Start the activity directly
   startScreen.classList.remove('hidden');
   $('#btnStart').addEventListener('click', function () { startRound(); });
 })();

@@ -1,17 +1,17 @@
 /* ============================================================
-   Datos: Piano (notas musicales, independientes del idioma).
-   Formato:
-   - DATA.melodiasSeguir = [{ id, secuencia: string[] }] — modo
-     "Sigue la melodía". El name NO está aquí: es text y vive en
-     strings.js. app.js lo busca con MELODIA_KEYS[id] (ver app.js).
+   Data: Piano (musical notes, independent of the language).
+   Format:
+   - DATA.melodiasSeguir = [{ id, secuencia: string[] }] — mode
+     "Follow the melody". The name is NOT here: it is text and lives in
+     strings.js. app.js looks it up with MELODIA_KEYS[id] (see app.js).
    - DATA.canciones = [{ id, dificultad: 'facil'|'media', secuencia }]
-     — modo "Canciones". El name tampoco está aquí, mismo patrón
-     con CANCION_KEYS (ver app.js). 'dificultad' se traduce con
+     — mode "Songs". The name is not here either, same pattern
+     with CANCION_KEYS (see app.js). 'dificultad' is translated with
      App.i18n.t('dificultad' + Facil/Media).
-   Las notas son do-re-mi-... en notación anglosajona (C D E F G A B,
-   sostenidos con #): son un dato musical, no cambian con el idioma.
-   Para ampliar: añadir una melodía o canción nueva con un id, su
-   secuencia, y su name en strings.js (es y en).
+   The notes are do-re-mi-... in Anglo-Saxon notation (C D E F G A B,
+   sharps with #): they are musical data, they do not change with the language.
+   To extend: add a new melody or song with an id, its
+   secuencia, and its name in strings.js (es and en).
    ============================================================ */
 const DATA = {
   melodiasSeguir: [

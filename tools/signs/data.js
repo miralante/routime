@@ -1,9 +1,9 @@
 /* ============================================================
-   Datos: Señales (peligro, avisos, baño, etc.)
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
+   Data: Signs (danger, notices, bathroom, etc.)
+   Format: DATA.es / DATA.en, each with:
+   { perRound, levels: [{ id, name, description, stars,
      items: [{ senal, name, tipo, options: string[3], correcta }] }] }
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

@@ -1,23 +1,23 @@
 ﻿/* ============================================================
-   Datos: Se lo Cuento al Médico (Mi día a día — comunicar un
-   síntoma corporal con words sencillas para poder contárselo
-   a un médico).
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: Tell the Doctor (My day to day — communicating a
+   body symptom with simple words so that it can be told to
+   a doctor).
+   Format: DATA.es / DATA.en, each with:
    { porRonda, niveles: [{ id, name, descripcion, estrellas,
      items: [{ text, options: string[3], correct: indice }] }] }
-   'text' describe una escena en 2ª persona (qué le pasa a la
-   persona); la opción correcta es siempre la frase que mejor
-   describe ese síntoma en primera persona para decírsela al
-   médico. Complementa a tools/my-body (que practica notar la
-   señal y elegir la acción de autocuidado): aquí se practica
-   ponerla en words para otra persona.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   dolor con localización clara (tripa, cabeza, garganta...);
-   nivel 2 mantiene el mismo formato de 3 options y amplía el
-   tipo de síntoma (picor, mareo, fiebre, tos...) añadiendo el
-   matiz temporal ("desde ayer", "desde hace una semana").
-   Para ampliar: añadir items al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   'text' describes a scene in the 2nd person (what is happening
+   to the person); the correct option is always the sentence that
+   best describes that symptom in the first person to say to the
+   doctor. It complements tools/my-body (which practises noticing
+   the signal and choosing the self-care action): here it is practised
+   putting it into words for another person.
+   Progression (rule 13, one change per level): level 1 uses pain
+   with a clear location (stomach, head, throat...); level 2 keeps the
+   same format of 3 options and widens the type of symptom (itch,
+   dizziness, fever, cough...) adding the time nuance ("since
+   yesterday", "since a week ago").
+   To extend: add items to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

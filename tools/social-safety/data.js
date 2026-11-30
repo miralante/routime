@@ -1,10 +1,10 @@
 /* 39 non-graphic preventive simulations, grouped into three topics.
-   Cada tema (nivel) agrupa sus casos por subactividad (grupos). Los casos
-   de cada grupo van seguidos en el array y en orden didáctico: app.js los
-   recorre en secuencia, sin barajar. Para ampliar: añadir casos al grupo
-   correspondiente de ambos idiomas (paridad es/en).
-   Cada caso lleva pistas (una por opción, en su mismo orden; la de la
-   correcta va vacía) y explicacion. */
+   Each topic (level) groups its cases by sub-activity (groups). The cases
+   of each group are kept in sequence in the array and in teaching order: app.js
+   goes through them in sequence, without shuffling. To extend: add cases to the
+   matching group in both languages (es/en parity).
+   Each case has hints (one per option, in the same order; the one for
+   the correct option is empty) and explanation. */
 var DATA = {
   es: {
     perRound: 5,

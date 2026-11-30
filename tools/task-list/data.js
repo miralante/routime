@@ -1,19 +1,19 @@
 /* ============================================================
-   Datos: Lista de Tareas (autonomía — organizar tareas mixtas:
-   casa, trabajo y personales, en el orden lógico del día).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
-     listas: [{ name, items: [{ picto, text }] }] }] }
-   'items' está en el orden correct (el primero se hace primero).
-   A diferencia de La Casa (steps de UNA tarea del hogar), aquí cada
-   'items' mezcla tareas independientes de distintos ámbitos del día
-   (casa, trabajo, cuidado personal) que hay que ordenar por lógica
-   o cronología, no solo steps de una sola actividad.
-   Progresión (regla 13, un solo cambio por nivel, mismo patrón que
-   La Casa): nivel 1 usa listas de 3 tareas; nivel 2 mantiene el
-   mismo tipo de contenido y solo sube a 4 tareas por lista.
-   Para ampliar: añadir listas al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Data: Task List (autonomy — organising mixed tasks: home, work and
+   personal, in the logical order of the day).
+   Format: DATA.es / DATA.en, each with:
+   { perRound, levels: [{ id, name, description, stars,
+     lists: [{ name, items: [{ picto, text }] }] }] }
+   'items' is in the correct order (the first one is done first).
+   Unlike The House (steps of ONE household task), here each 'items' mixes
+   independent tasks from different areas of the day (home, work, personal
+   care) that have to be sorted by logic or chronology, not just
+   steps of a single activity.
+   Progression (rule 13, one change per level, same pattern as
+   The House): level 1 uses lists of 3 tasks; level 2 keeps the
+   same type of content and only goes up to 4 tasks per list.
+   To extend: add lists to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

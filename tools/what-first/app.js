@@ -1,15 +1,14 @@
 /* ============================================================
-   Routime — ¿Qué hago primero? (autonomía: priorización)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: leer una situación con tres cosas posibles que hacer y
-   ponerlas en orden tocándolas: primero lo más urgente, después lo
-   que sigue, y por último lo que queda. Cada toque que va en su
-   sitio entra en una cola numerada (1., 2., 3.). Un toque que no
-   toca en ese paso se responde con la pista, y las opciones vuelven
-   a estar libres después de confirmar. Ronda de 8. El error nunca se
-   castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la situación y comunica cada intento.
+   Routime — What Do I Do First? (autonomy: prioritising)
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Mechanic: read a situation with three possible things to do and
+   put them in order by touching them: first the most urgent, then
+   what follows, and last what is left. Each touch that goes in its
+   place enters a numbered queue (1., 2., 3.). A touch that is not right
+   at that step is answered with the hint, and the options are free
+   again after confirming. Round of 8. A mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the situation and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

@@ -1,23 +1,22 @@
 /* ============================================================
-   Routime — Constructores (lógica)
+   Routime — Builders (logic)
    Spatial-visual sandbox inspired by block-building games.
    Two modes:
-   - Libre: la persona elige el tamaño del mundo (pequeño/mediano/
-     grande, DATA.tamanos) y construye lo que quiera. Sin acierto/
-     fallo; estrella al pulsar "¡Listo!" con al menos 1 bloque.
-   - Modelo (plantilla): el lienzo se adapta al modelo elegido y
-     cada casilla del modelo muestra un "fantasma" del bloque que
-     va ahí (color real atenuado + borde de puntos), así la persona
-     sabe QUÉ bloque poner y DÓNDE. Cuando todas las casillas del
-     modelo tienen su bloque correct, se celebra sola (no hace
-     falta pulsar nada). Poner un bloque "equivocado" nunca castiga:
-     se queda puesto como decoración y se puede borrar. Si pulsa
-     "¡Listo!" antes de finish: 1º una pista hablada/escrita, 2º
-     además se marcan en amarillo las casillas que faltan (regla 12
-     adaptada: el fantasma ya enseña la respuesta, aquí no hay
-     "atascarse").
-   La paleta lleva siempre los 8 bloques (no es una pregunta tipo
-   quiz sino una caja de herramientas, como los colores de Colorear).
+   - Free: the person picks the size of the world (small/medium/
+     large, DATA.tamanos) and builds whatever they want. No right or
+     wrong answer; a star when pressing "Ready!" with at least 1 block.
+   - Model (template): the canvas adapts to the chosen model and
+     each cell of the model shows a "ghost" of the block that goes
+     there (real color, dimmed, with a dotted border), so the person
+     knows WHICH block to place and WHERE. When all cells of the model
+     have their correct block, it celebrates by itself (nothing to
+     press). Placing a "wrong" block never punishes: it stays as a
+     decoration and can be removed. If they press "Ready!" before
+     finishing: 1st, a spoken/written hint; 2nd, the missing cells are
+     also marked in yellow (rule 12 adapted: the ghost already shows
+     the answer, so there is no "getting stuck" here).
+   The palette always has the 8 blocks (it is not a quiz question but
+   a toolbox, like the colors in Coloring).
    ============================================================ */
 (function () {
   'use strict';
@@ -44,16 +43,16 @@
   var progress = App.storage.getWithStars(TOOL_ID);
   if (typeof progress.construcciones !== 'number') progress.construcciones = 0;
 
-  /* Estado del juego */
+  /* Game state */
   var modeCurrent = 'libre';        /* 'libre' o 'plantilla' */
   var templateCurrent = null;
   var sizeCurrent = DATA.tamanos[0];
   var blockSelected = null;
   var modeErase = false;
-  var cells = [];                 /* elementos .cell en orden row*cols+col */
-  var gridState = [];              /* matriz de null | id de bloque */
+  var cells = [];                 /* .cell elements in row*cols+col order */
+  var gridState = [];              /* matrix of null | block id */
   var enPartida = false;
-  var hintsListo = 0;             /* pulsaciones de ¡Listo! con modelo incompleto */
+  var hintsListo = 0;             /* presses of "Ready!" with an incomplete model */
   var timeoutLimpiar = null;
   var confirmandoLimpiar = false;
 
@@ -70,7 +69,7 @@
   function rows() { return templateCurrent ? templateCurrent.gridSize.rows : sizeCurrent.rows; }
 
   /* ------------------------------------------------------------
-     PANTALLA DE INICIO: modo → tamaño (libre) o modelo (plantilla)
+     START SCREEN: mode → size (free) or model (template)
      ------------------------------------------------------------ */
   function showSelectorSize() {
     selectorTemplate.classList.add('hidden');
@@ -102,8 +101,8 @@
       btn.className = 'card-tile-template';
       btn.setAttribute('aria-label', App.i18n.t(p.name));
 
-      /* Vista previa: SIEMPRE la matriz completa (antes se truncaba a
-         6×4 y las plantillas grandes salían descolocadas) */
+      /* Preview: ALWAYS the full matrix (it used to be truncated to
+         6×4, and the large templates came out misplaced) */
       var preview = document.createElement('div');
       preview.className = 'preview-template';
       preview.style.gridTemplateColumns = 'repeat(' + p.gridSize.cols + ', 1fr)';
@@ -133,7 +132,7 @@
   $('#btnModePlantilla').addEventListener('click', showSelectorTemplate);
 
   /* ------------------------------------------------------------
-     CUADRÍCULA
+     GRID
      ------------------------------------------------------------ */
   function createGrid() {
     grid.innerHTML = '';
@@ -225,7 +224,7 @@
   }
 
   /* ------------------------------------------------------------
-     MODO PLANTILLA: fantasmas y compleción automática
+     TEMPLATE MODE: ghosts and automatic completion
      ------------------------------------------------------------ */
   function squaresQueFaltan() {
     var faltan = [];
@@ -250,7 +249,7 @@
   }
 
   /* ------------------------------------------------------------
-     PALETA DE BLOQUES (siempre los 8)
+     BLOCK PALETTE (always the 8)
      ------------------------------------------------------------ */
   function createPaletteBlocks() {
     blocksEl.innerHTML = '';
@@ -329,7 +328,7 @@
   }
 
   /* ------------------------------------------------------------
-     INICIO DEL JUEGO
+     GAME START
      ------------------------------------------------------------ */
   function startGameFree() {
     modeCurrent = 'libre';
@@ -364,14 +363,14 @@
   }
 
   /* ------------------------------------------------------------
-     FINALIZAR Y CELEBRAR
+     FINISH AND CELEBRATE
      ------------------------------------------------------------ */
   $('#btnTerminado').addEventListener('click', function () {
     var numBlocks = parseInt(counterBlocks.textContent, 10);
 
-    /* La rama "no has puesto nada" es solo del modo libre: en modo
-       modelo la pista de la plantilla (más abajo) es más útil que la
-       instrucción genérica, aunque haya 0 bloques. */
+    /* The "nothing placed" branch is only for free mode: in model mode
+       the template hint (below) is more useful than the generic
+       instruction, even when there are 0 blocks. */
     if (numBlocks === 0 && modeCurrent !== 'plantilla') {
       App.feedback.encourage(feedbackEl);
       return;
@@ -380,8 +379,8 @@
     if (modeCurrent === 'plantilla') {
       var faltan = squaresQueFaltan();
       if (faltan.length > 0) {
-        /* Modelo sin finish: pista, nunca reproche. 1ª vez text;
-           2ª además se marcan las casillas que faltan. */
+        /* Model without finish: hint, never blame. 1st time text;
+           2nd time the missing cells are also marked. */
         hintsListo += 1;
         App.feedback.encourage(feedbackEl);
         var key = hintsListo === 1 ? 'hintPlantilla1' : 'hintPlantilla2';
@@ -446,7 +445,7 @@ $('#transfer').textContent = '';
   }
 
   /* ------------------------------------------------------------
-     NAVEGACIÓN DESDE LA PANTALLA FINAL
+     NAVIGATION FROM THE END SCREEN
      ------------------------------------------------------------ */
   $('#btnSeguirCreando').addEventListener('click', function () {
     if (modeCurrent === 'plantilla' && templateCurrent) {
@@ -464,11 +463,11 @@ $('#transfer').textContent = '';
   });
 
   /* ------------------------------------------------------------
-     INSTRUCCIONES CON AUDIO
+     AUDIO INSTRUCTIONS
      ------------------------------------------------------------ */
 
   /* ------------------------------------------------------------
-     INICIALIZACIÓN
+     INITIALIZATION
      ------------------------------------------------------------ */
   renderStars();
   App.i18n.apply();

@@ -1,28 +1,28 @@
 /* ============================================================
-   Datos: El Reloj (Routime — autonomía: leer la hora).
-   Formato: DATA[locale] = {
-     porRonda,             number of questions per round
-     modos:    [{ id }]    four mechanics (leer, poner, convertir,
-                           situaciones); app.js dispatcha por id.
-     niveles:  [{ id, name, descripcion, estrellas,
-                 minutos: number[] }]   minute values the round
+   Data: The Clock (Routime — autonomy: reading the time).
+   Format: DATA[locale] = {
+     perRound,             number of questions per round
+     modes:    [{ id }]    four mechanics (read, put, convert,
+                           situations); app.js dispatches by id.
+     levels:   [{ id, name, description, stars,
+                 minutes: number[] }]   minute values the round
                                         can show at that level.
-     momentos: [{ id, picto, hora (0-23) }]   base 24h hour per
+     moments:  [{ id, picto, hour (0-23) }]   base 24h hour per
                                               moment of day.
    }
 
-   Los textos viven en strings.<locale>.js:
-     App.i18n.t('modo.' + id + '.name' | '.descripcion' | '.question-prompt')
-     App.i18n.t('nivel.' + id + '.name')
+   The texts live in strings.<locale>.js:
+     App.i18n.t('mode.' + id + '.name' | '.description' | '.question-prompt')
+     App.i18n.t('level.' + id + '.name')
      App.i18n.t('timeOfDay.' + id + '.name' | '.question-prompt')
 
-   Para ampliar:
-     - nuevo modo → añadir id aquí y su cuerpo en app.js bajo el
-       mismo `runModo(modoId, ...)`.
-     - nuevo nivel → añadir aquí + text en strings.<locale>.js.
-     - nuevo timeOfDay → añadir aquí + text en ambos strings.
+   To extend:
+     - new mode → add the id here and its body in app.js, next to the
+       other modes.
+     - new level → add it here + text in strings.<locale>.js.
+     - new timeOfDay → add it here + text in both strings files.
 
-   app.js usa DATA[App.i18n.locale()] || DATA.es (ver banco()).
+   app.js uses DATA[App.i18n.locale()] || DATA.es (see bank()).
    ============================================================ */
 var DATA = {
   es: {

@@ -1,21 +1,19 @@
 /* ============================================================
-   Datos: Mi Cuerpo Me Avisa (emociones — interocepción: notar las
-   señales del propio cuerpo y elegir qué hacer).
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: My Body Tells Me (emotions — interoception: noticing the
+   body's own signals and choosing what to do).
+   Format: DATA.es / DATA.en, each with:
    { porRonda, niveles: [{ id, name, descripcion, estrellas,
      items: [{ text, options: string[3], correct: indice }] }] }
-   'text' describe una señal del cuerpo; la opción correcta es
-   siempre cuidar de esa señal (comer, beber, descansar, respirar,
-   contarlo a una persona de confianza si hace falta) — nunca
-   ignorarla ni aguantar.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa
-   señales físicas muy claras (hambre, sed, sueño, frío/calor);
-   nivel 2 mantiene el mismo formato de 3 options y pasa a señales
-   más sutiles, el puente cuerpo-emoción (nervios, tensión, nudo en
-   la garganta antes de llorar), conectando con Calma y ¿Cómo me
-   siento?.
-   Para ampliar: añadir items al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   'text' describes a body signal; the correct option is always
+   to look after that signal (eat, drink, rest, breathe, tell a
+   trusted person if needed) — never ignore it or put up with it.
+   Progression (rule 13, one change per level): level 1 uses very
+   clear physical signals (hunger, thirst, sleep, cold/heat); level 2
+   keeps the same format of 3 options and moves to subtler signals,
+   the body-emotion bridge (nerves, tension, a lump in the throat
+   before crying), connecting with Calm and How do I feel?.
+   To extend: add items to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

@@ -1,28 +1,27 @@
 /* ============================================================
-   Datos: Entre Amigos (emociones en otros y conflictos sencillos).
-   Formato: DATA.es / DATA.en, cada uno con:
+   Data: Among Friends (emotions in others and simple conflicts).
+   Format: DATA.es / DATA.en, each with:
    { porRonda, niveles: [{ id, name, descripcion, estrellas,
      items: [{ picto, situacion, options: string[3], correcta,
                pistas: string[3] }] }] }
-   pistas[i] es la pista socrática de la opción i: explica por qué
-   esa opción no encaja con lo que muestra la situación y da una
-   pista hacia la buena, sin decirla. La opción correcta no tiene
-   pista ('').
-   Progresión (regla 13, un solo cambio por nivel): nivel 1→2 se
-   mantiene en "identificar emoción" y solo introduce emociones menos
-   comunes (sorprendido/avergonzado/aburrido) además de las básicas.
-   Nivel 2→3 cambia de tarea (identificar → elegir la mejor
-   respuesta ante un conflicto), empezando por los conflictos más
-   simples y concretos — la única novedad real es la tarea, no
-   también la dificultad dentro de ella. Nivel 3→4 se mantiene en
-   "conflictos" y solo sube la sutileza emocional. Nivel 4→5 vuelve
-   a cambiar de tarea (conflictos entre iguales → reconocer cuando
-   un "amigo" manipula: secretismo, chantaje emocional, aislamiento,
-   comparación). Complementa a tools/trust-circle (que además cubre
-   amigo/compañero/conocido y la petición de dinero) y a
-   tools/safe-chat (manipulación online).
-   Para ampliar: añadir items al array del nivel correspondiente, en
-   los dos idiomas. app.js usa DATA[App.i18n.locale()] || DATA.es.
+   pistas[i] is the Socratic hint for option i: it explains why
+   that option does not fit what the situation shows and gives a
+   hint towards the good one, without saying it. The correct option has no
+   hint ('').
+   Progression (rule 13, one change per level): level 1→2 stays on
+   "identify the emotion" and only introduces less common emotions
+   (surprised/ashamed/bored) in addition to the basic ones. Level 2→3
+   changes the task (identify → choose the best response to a
+   conflict), starting with the simplest and most concrete conflicts —
+   the only real novelty is the task, not also the difficulty within it.
+   Level 3→4 stays on "conflicts" and only raises the emotional
+   subtlety. Level 4→5 changes task again (conflicts between equals →
+   recognising when a "friend" manipulates: secrecy, emotional
+   blackmail, isolation, comparison). It complements tools/trust-circle
+   (which also covers friend/classmate/acquaintance and the request for
+   money) and tools/safe-chat (online manipulation).
+   To extend: add items to the array of the matching level, in
+   both languages. app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

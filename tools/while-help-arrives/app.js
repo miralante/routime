@@ -1,22 +1,19 @@
 /* ============================================================
-   Routime — Mientras Llega la Ayuda (autonomía: qué hacer
-   después de llamar al 112, mientras llega la ambulancia /
-   bomberos / policía).
-   Datos en data.js (DATA.queHago, DATA.pasos). Dos actividades
-   elegibles desde un menú (regla 10: una acción principal por
-   pantalla):
-   - "¿Qué hago ahora?": quiz de 3 opciones (motor de Situations)
-     sobre acciones seguras mientras se espera — la correcta
-     siempre es lo que se enseña en primeros auxilios básicos
-     (salir, no mover, presionar, posición lateral, no dar nada
-     por boca, no provocar vómito). El error NUNCA se castiga.
-   - "Ordena los pasos": motor de task-list con 3 acciones
-     inmediatas para una emergencia concreta. La estructura cambia
-     con cada emergencia para que se APRENDA a secuenciar, no un
-     guion fijo.
-   Sin niveles (regla 13 no aplica: cada ronda ya mezcla dificultad
-   a propósito, como contraste didáctico, no como progresión).
-   Pista socrática en el primer fallo (regla 12).
+   Routime — While Help Is On Its Way (autonomy: what to do
+   after calling 112, while the ambulance / fire brigade / police is coming).
+   Data in data.js (DATA.queHago, DATA.pasos). Two activities
+   chosen from a menu (rule 10: one main action per screen):
+   - "What do I do now?": a 3-option quiz (Situations engine)
+     on safe actions while waiting — the correct one is always
+     what is taught in basic first aid (get out, do not move,
+     press, recovery position, do not give anything by mouth,
+     do not induce vomiting). A mistake is NEVER punished.
+   - "Order the steps": Task List engine with 3 immediate actions
+     for a specific emergency. The structure changes with each
+     emergency so that sequencing is LEARNED, not a fixed script.
+   No levels (rule 13 does not apply: each round already mixes difficulty
+   on purpose, as teaching contrast, not as progression).
+   Socratic hint at the first mistake (rule 12).
    ============================================================ */
 (function () {
   'use strict';
@@ -67,7 +64,7 @@
     renderStars();
   }
 
-  /* ================= Actividad 1: ¿Qué hago ahora? ================= */
+  /* ================= Activity 1: What do I do now? ================= */
   var itemsQueHago = [];
   var idxQ = 0;
   var hitsQ = 0;
@@ -183,7 +180,7 @@
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
-  /* ================= Actividad 2: ordena los pasos ================= */
+  /* ================= Activity 2: order the steps ================= */
   var listsSort = [];
   var idxO = 0;
   var hitsO = 0;

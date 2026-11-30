@@ -1,17 +1,17 @@
 /* ============================================================
-   Routime — El Reloj (autonomía: leer la hora).
-   Cuatro mecánicas elegidas en la pantalla de inicio:
-     - leer        Ver el reloj analógico → select la hora escrita.
-     - poner       Leer la hora escrita → ajustar las agujas.
-     - convertir   Emparejar reloj analógico con su hora digital
-                   (y la inversa en la misma ronda).
-     - situaciones Ver un timeOfDay del día → select el reloj.
+   Routime — The Clock (autonomy: reading the time).
+   Four mechanics, chosen on the start screen:
+     - read        See the analog clock → select the written time.
+     - put         Read the written time → set the hands.
+     - convert     Match an analog clock with its digital time
+                   (and the reverse, in the same round).
+     - situations  See a timeOfDay of the day → select the clock.
 
-   Datos en data.js (DATA.modos, DATA.niveles, DATA.momentos).
-   Módulos compartidos en assets/js/. Textos en strings.<locale>.js.
-   El error nunca se castiga: 2 attempts, pista socrática,
-   respuesta correcta al segundo fallo, y la pregunta se repite
-   al final (App.reinforce). Las estrellas solo suman.
+   Data in data.js (DATA.modes, DATA.levels, DATA.moments).
+   Shared modules in assets/js/. Texts in strings.<locale>.js.
+   A mistake is never punished: 2 attempts, a Socratic hint,
+   the correct answer at the second mistake, and the question is
+   repeated at the end (App.reinforce). Stars only add up.
    ============================================================ */
 (function () {
   'use strict';
@@ -38,7 +38,7 @@
   /* Progreso persistente */
   var progress = App.storage.getWithStars(TOOL_ID);
 
-  /* Estado de la ronda */
+  /* Round state */
   var mode = null;
   var lvl = null;
   var questions = [];
@@ -48,7 +48,7 @@
   var inReinforce = false;
   var solved = false;
   var attempts = 0;
-  /* Estado de borrador (modo "poner"). */
+  /* Draft state (the "put" mode). */
   var draftHour = null;
   var draftMinute = null;
 
@@ -62,7 +62,7 @@
   var save = glue.save, renderStars = glue.paintStars;
 
 
-  /* ---- Helpers de hora ---- */
+  /* ---- Time helpers ---- */
   function hour12(h24) {
     var h = h24 % 12;
     return h === 0 ? 12 : h;
@@ -121,7 +121,7 @@
     return { h: h, m: m };
   }
 
-  /* ---- Constructores de pregunta (uno por mecánica) ---- */
+  /* ---- Question builders (one per mechanic) ---- */
   function questionRead() {
     var h = hourRandom();
     var m = minuteRandom();
@@ -173,7 +173,7 @@
     return { type: 'situations', timeOfDay: timeOfDay, options: options };
   }
 
-  /* ---- Pantallas de inicio (modo → nivel → juego) ---- */
+  /* ---- Start screens (mode → level → game) ---- */
   function paintModes() {
     var container = $('#modes');
     if (!container) return;
@@ -411,7 +411,7 @@
     });
   }
 
-  /* ---- Evaluación (compartida por las 4 mecánicas) ---- */
+  /* ---- Evaluation (shared by the 4 mechanics) ---- */
   function correctText(p) {
     if (p.type === 'read') {
       var c0 = p.options.filter(function (o) { return o.isCorrect; })[0];
@@ -438,9 +438,9 @@
     explanationWrap.classList.remove('hidden');
   }
 
-  /* Método socrático: en el primer fallo no se da la respuesta —
-     se anima a mirar de nuevo. Solo en el segundo fallo se explica
-     la hora correcta (showExplanation). */
+  /* Socratic method: on the first mistake the answer is not given —
+     the person is encouraged to look again. Only at the second mistake
+     is the correct time explained (showExplanation). */
   function showHint(p) {
     var key;
     if (p.type === 'read') key = 'hintRead';

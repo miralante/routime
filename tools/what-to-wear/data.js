@@ -1,20 +1,20 @@
 /* ============================================================
-   Datos: ¿Qué me pongo? (autonomía — vestirse según el tiempo:
-   calor/frío/lluvia, verano/invierno).
-   Formato: DATA.es / DATA.en, cada uno con:
-   { porRonda, niveles: [{ id, nombre, descripcion, estrellas,
+   Data: What Do I Wear? (autonomy — dressing for the weather:
+   heat/cold/rain, summer/winter).
+   Format: DATA.es / DATA.en, each with:
+   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
      items: [{ picto, situacion, opciones: string[3], correcta }] }] }
-   Cada item pregunta por UNA prenda (torso, piernas, pies, o un
-   extra como gorra/paraguas) para un tiempo concreto; la opción
-   correcta es siempre la prenda adecuada a ese tiempo, nunca la más
-   bonita o la primera de la lista.
-   Progresión (regla 13, un solo cambio por nivel): nivel 1 usa solo
-   los dos contrastes más claros (mucho calor / mucho frío); nivel 2
-   mantiene el mismo formato de 4 preguntas por tiempo y 3 opciones,
-   y añade un tercer tiempo menos evidente (lluvia, que no depende
-   de la temperatura sino de ir seco).
-   Para ampliar: añadir items al array del nivel correspondiente.
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+   Each item asks about ONE garment (torso, legs, feet, or an extra
+   such as a cap/umbrella) for a specific weather; the correct option
+   is always the garment suited to that weather, never the prettiest
+   or the first on the list.
+   Progression (rule 13, one change per level): level 1 uses only the
+   two clearest contrasts (very hot / very cold); level 2 keeps the same
+   format of 4 questions per weather and 3 options, and adds a third,
+   less obvious weather (rain, which depends not on the temperature but on
+   staying dry).
+   To extend: add items to the array of the matching level.
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: {

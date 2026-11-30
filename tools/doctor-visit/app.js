@@ -1,14 +1,14 @@
 /* ============================================================
-   Routime — Se lo Cuento al Médico (Mi día a día)
-   Datos en data.js (DATA.niveles). Módulos compartidos en assets/js/.
-   Mecánica: leer una escena con un síntoma corporal (dolor, picor,
-   mareo, fiebre…) y elegir, entre 3 opciones, la frase que mejor
-   se lo describe a un médico. La opción correcta siempre nombra
-   bien la parte del cuerpo y el síntoma; las otras son un síntoma
-   distinto o una frase que no dice nada útil. Ronda de 8. El error
-   nunca se castiga.
-   La ronda la lleva App.activityPlay (assets/js/activity-play.js): esta
-   página elige el nivel, dibuja la escena y comunica cada intento.
+   Routime — Tell the Doctor (My day to day)
+   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Mechanic: read a scene with a body symptom (pain, itch,
+   dizziness, fever…) and choose, among 3 options, the sentence that
+   best describes it to a doctor. The correct option always names
+   the body part and the symptom well; the others are a different
+   symptom or a sentence that says nothing useful. Round of 8. A
+   mistake is never punished.
+   The round is run by App.activityPlay (assets/js/activity-play.js): this
+   page picks the level, draws the scene and reports each attempt.
    ============================================================ */
 (function () {
   'use strict';

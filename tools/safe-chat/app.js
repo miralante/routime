@@ -1,10 +1,10 @@
 /* ============================================================
-   Routime — Chat Seguro (autonomía: seguridad en internet)
-   Simulador de chats para practicar cómo answer a personas
-   que intentan engañar (fotos, datos, contraseñas, secretos…).
-   El error nunca se castiga: se explica el peligro con un consejo
-   y se vuelve a select. Cada chat termina bloqueando al contacto.
-   Datos en data.js. Módulos compartidos en assets/js/.
+   Routime — Safe Chat (autonomy: internet safety)
+   Chat simulator to practise how to answer people
+   who try to trick you (photos, data, passwords, secrets…).
+   A mistake is never punished: the danger is explained with advice
+   and you select again. Each chat ends by blocking the contact.
+   Data in data.js. Shared modules in assets/js/.
    ============================================================ */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
   var progress = App.storage.getWithStars(TOOL_ID);
   if (!progress.completed) progress.completed = {};
 
-  /* Chat en curso */
+  /* Chat in progress */
   var scenario = null;
   var idx = 0;
   var attempts = 0;   /* Socratic counter per option (rule 12) */
@@ -214,7 +214,7 @@
     f.className = 'feedback';
   }
 
-  /* ---------- Chat: motor de steps ---------- */
+  /* ---------- Chat: steps engine ---------- */
   function abrirChat(esc) {
     /* Each menu card is a topic group with several variants
        (cases); ONE is played at random so the script isn't memorized.

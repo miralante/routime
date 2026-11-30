@@ -1,25 +1,25 @@
 /* ============================================================
-   Datos: Doble Sentido (lenguaje — detectar si una palabra de la
-   frase puede significar una cosa o dos cosas distintas).
-   Formato:
+   Data: Double Meaning (language — detecting whether a word in the
+   sentence can mean one thing or two different things).
+   Format:
    DATA.es / DATA.en = [{ id, name, items: [{ sentence, hasDouble,
-     meanings: string[1 o 2], pistas: string[2] }] }]
-   - 'sentence' es algo que se diría en la vida cotidiana (un mensaje,
-     una petición en casa, una frase en la calle). La palabra ambigua
-     aparece sin aclarar cuál de los dos sentidos es.
-   - 'hasDouble' es la respuesta correcta a "¿tiene doble sentido?".
-   - 'meanings' tiene 2 entradas si hasDouble es true (los dos
-     significados reales) o 1 si es false (el único significado).
-   - 'pistas' tiene una pista por botón, en el orden Sí, No. La del
-     botón correcto va vacía. La pista del primer fallo señala la
-     palabra clave sin decir la respuesta.
-   Cada grupo mezcla a propósito frases con doble sentido y frases de
-   un solo significado (mitad y mitad): el contraste es lo que enseña
-   a distinguir, no una lista de solo "síes". 'id' de cada grupo se
-   mantiene igual en es/en para conservar el progreso al cambiar de
-   idioma. Las frases no son traducción unas de otras: cada idioma tiene
-   sus propias palabras con doble sentido real (I18N.md §3).
-   app.js usa DATA[App.i18n.locale()] || DATA.es.
+     meanings: string[1 or 2], pistas: string[2] }] }]
+   - 'sentence' is something that would be said in everyday life (a message,
+     a request at home, a sentence in the street). The ambiguous word
+     appears without clarifying which of the two meanings it has.
+   - 'hasDouble' is the correct answer to "does it have a double meaning?".
+   - 'meanings' has 2 entries if hasDouble is true (the two real
+     meanings) or 1 if it is false (the only meaning).
+   - 'pistas' has one hint per button, in the order Yes, No. The one
+     for the correct button is empty. The hint for the first mistake points
+     to the key word without saying the answer.
+   Each group deliberately mixes sentences with a double meaning and
+   sentences with a single meaning (half and half): the contrast is what
+   teaches the distinction, not a list of only "yeses". The 'id' of each
+   group stays the same in es/en to keep the progress when changing
+   language. The sentences are not translations of each other: each language has
+   its own words with a real double meaning (I18N.md §3).
+   app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 var DATA = {
   es: [
