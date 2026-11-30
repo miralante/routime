@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — Tell the Doctor (My day to day)
-   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
    Mechanic: read a scene with a body symptom (pain, itch,
    dizziness, fever…) and choose, among 3 options, the sentence that
    best describes it to a doctor. The correct option always names
@@ -77,8 +77,6 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transfer');
-      if (transferEl) transferEl.textContent = '';
     }
   });
 

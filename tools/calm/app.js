@@ -1,6 +1,6 @@
 ﻿/* ============================================================
    Routime — Calm (guided breathing and relaxation)
-   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
    Mechanic: a circle grows and shrinks marking the breathing
    rhythm, with text and voice. No visible timer and no way to
    fail: every finished session earns a star.
@@ -16,7 +16,6 @@
   var pair = App.utils.pairStart($('#startScreen'), sessionScreen, $('#btnPlay'));
   var circle = $('#breathingCircle');
   var textEl = $('#breathingText');
-  var cyclesEl = $('#breathingCycles');
   var starsEl = $('#stars');
 
   /* Persistent progress */
@@ -52,7 +51,6 @@
         endSession();
         return;
       }
-      if (cyclesEl) cyclesEl.textContent = '';
       if (inhale) {
         textEl.textContent = App.i18n.t('cogeAire');
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('cogeAire'));
@@ -99,14 +97,8 @@
   }
 
   /* Events */
-  var btnEndSession = $('#btnEndSession');
-  if (btnEndSession) btnEndSession.addEventListener('click', stopEarly);
   var btnRepeat = $('#repeatBtn');
   if (btnRepeat) btnRepeat.addEventListener('click', function () { startSession(currentLevel || bank().levels[0]); });
-  var btnOtherLevel = $('#btnOtherLevel');
-  if (btnOtherLevel) btnOtherLevel.addEventListener('click', function () {
-    App.utils.goMenu();
-  });
 
   /* Init */
   renderStars();

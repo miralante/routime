@@ -5,8 +5,8 @@
    Mechanic: read a situation and choose the correct answer among
    3 options. Levels 1-2 classify the relationship; levels 3-4
    pick the healthy response to a manipulation attempt. Each item
-   carries pistas, one hint per option (Socratic: the hint for the
-   option chosen on the first mistake), and its own explicacion,
+   carries hints, one hint per option (Socratic: the hint for the
+   option chosen on the first mistake), and its own explanation,
    shown on the second mistake, same as social-safety.
    Round of 8. No punishment for a wrong answer.
    A single pass through all the situations: levels 1 to 5, each
@@ -120,8 +120,6 @@
       play.save();
       /* This tool no longer has a "transfer" block. It is written
          only if the element exists, like the rest of the guards in this file. */
-      var transferEl = $('#transfer');
-      if (transferEl) transferEl.textContent = '';
     }
   });
 

@@ -2,7 +2,7 @@
    Data: Signs (danger, notices, bathroom, etc.)
    Format: DATA.es / DATA.en, each with:
    { perRound, levels: [{ id, name, description, stars,
-     items: [{ senal, name, tipo, options: string[3], correcta }] }] }
+     items: [{ sign, name, type, options: string[3], correct }] }] }
    app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {

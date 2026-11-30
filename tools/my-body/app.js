@@ -113,8 +113,6 @@
       play.progress.position = (roundStart + roundSize) % catalog().length;
       play.progress.completed[roundLevelId] = (play.progress.completed[roundLevelId] || 0) + 1;
       play.save();
-      var transferEl = $('#transfer');
-      if (transferEl) App.i18n.applyTo(transferEl);
     }
   });
 

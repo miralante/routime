@@ -1,10 +1,10 @@
 /* ============================================================
    Data: Among Friends (emotions in others and simple conflicts).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
-     items: [{ picto, situacion, options: string[3], correcta,
-               pistas: string[3] }] }] }
-   pistas[i] is the Socratic hint for option i: it explains why
+   { porRonda, levels: [{ id, name, description, stars,
+     items: [{ pictogram, situation, options: string[3], correct,
+               hints: string[3] }] }] }
+   hints[i] is the Socratic hint for option i: it explains why
    that option does not fit what the situation shows and gives a
    hint towards the good one, without saying it. The correct option has no
    hint ('').

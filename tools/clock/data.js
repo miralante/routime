@@ -7,7 +7,7 @@
      levels:   [{ id, name, description, stars,
                  minutes: number[] }]   minute values the round
                                         can show at that level.
-     moments:  [{ id, picto, hour (0-23) }]   base 24h hour per
+     moments:  [{ id, pictogram, hour (0-23) }]   base 24h hour per
                                               moment of day.
    }
 

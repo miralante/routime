@@ -2,12 +2,12 @@
    Data: Important Phone Numbers (memory: one single number, 112,
    serves the police, the fire brigade and medical emergencies).
    Format:
-   DATA.cards = [{ id, picto }] — the name and situation of each
+   DATA.cards = [{ id, pictogram }] — the name and situation of each
      card live in strings.<locale>.js (card.<id>.name/situation).
    DATA.number = '112' (shared, does not depend on the language).
    DATA.porRonda = size of each test round.
-   DATA.quiz.es / DATA.quiz.en = [{ picto, situacion, options:
-     string[3] (the first is always '112'), correcta }].
+   DATA.quiz.es / DATA.quiz.en = [{ pictogram, situation, options:
+     string[3] (the first is always '112'), correct }].
    app.js uses DATA.quiz[App.i18n.locale()] || DATA.quiz.es.
    All the situations are real cases of police, fire brigade or
    medical emergency: there is no "is it not an emergency" contrast here

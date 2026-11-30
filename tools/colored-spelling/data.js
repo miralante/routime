@@ -5,7 +5,7 @@
    differ are coloured so they can see and fix their own mistakes
    without pressure.
    Format:
-   DATA.es / DATA.en = [{ id, name, sentences: [ { picto,
+   DATA.es / DATA.en = [{ id, name, sentences: [ { pictogram,
      correct: 'CORRECT SENTENCE IN UPPERCASE',
      hint?: 'optional hint' } ] }]
    - correct is in UPPERCASE and WITHOUT written ACCENTS so that the

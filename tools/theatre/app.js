@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — The Theatre (building scenes with depth)
-   Data in data.js (DATA.referencias, DATA.personajes, DATA.niveles).
+   Data in data.js (DATA.referencias, DATA.personajes, DATA.levels).
    Mechanic: a stage of 2 rows × 4 columns — at the top the BACKGROUND
    (it looks smaller), at the bottom the FRONT (larger, closer).
    Each column has a reference from the scenery; the instructions come
@@ -43,7 +43,7 @@
   var currentLevel = null;  /* level selected according to progress */
   var idxScene = 0;
   var roundHits = 0;
-  var slots = [];           /* 8 posiciones (row*COLS+col): {picto, name} | null */
+  var slots = [];           /* 8 posiciones (row*COLS+col): {pictogram, name} | null */
   var ordenes = [];         /* [{ personaje, ref, refCol, rel }] */
   var idxOrder = 0;
   var attempts = 0;

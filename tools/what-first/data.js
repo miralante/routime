@@ -1,11 +1,11 @@
 /* ============================================================
    Data: What Do I Do First? (autonomy — prioritising tasks).
    Format: DATA.es / DATA.en, each with:
-   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
-     items: [{ picto, situacion, opciones: string[3], orden, correcta }] }] }
+   { perRound, levels: [{ id, name, description, stars,
+     items: [{ pictogram, situation, options: string[3], orden, correct }] }] }
    Each situation presents three things that could be done. `orden` says
-   in which order the person would do them: they are indexes of `opciones`,
-   from first to last (for example [0, 2, 1]). `correcta` is the
+   in which order the person would do them: they are indexes of `options`,
+   from first to last (for example [0, 2, 1]). `correct` is the
    first of `orden`: the most urgent or necessary option (safety,
    deadline, helping someone), never the most appealing one. The last two
    positions are the reasonable order of a real day, so that each step

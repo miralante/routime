@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — My First-Aid Kit (My day to day: health autonomy)
-   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
    Mechanic: read an everyday scene (a graze, a burn, a fever,
    strong pain…) and choose, among 3 options, what to do.
    Level 1: care the person can apply on their own following what
@@ -97,8 +97,6 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      var transferEl = $('#transfer');
-      if (transferEl) transferEl.textContent = '';
     }
   });
 

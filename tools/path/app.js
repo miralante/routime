@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — The Path (spatial orientation and routes)
-   Data in data.js (DATA.niveles with obstacle count). Paths are
+   Data in data.js (DATA.levels with obstacle count). Paths are
    generated on the fly: start and goal with minimum distance,
    random trees, and a BFS guarantees a solvable board. The turtle
    moves with 4 arrow buttons (and physical keyboard arrows).
@@ -240,9 +240,6 @@
   });
   btnNext.addEventListener('click', next);
   if ($('#repeatBtn')) $('#repeatBtn').addEventListener('click', function () { startGame(); });
-  if ($('#btnOtherLevel')) $('#btnOtherLevel').addEventListener('click', function () {
-    endScreen.classList.add('hidden');
-  });
 
   /* Init */
   renderStars();

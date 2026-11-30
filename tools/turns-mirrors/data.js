@@ -2,17 +2,17 @@
    Data: Turns and Mirrors (memory/attention — visual-spatial perception:
    mental rotation, reflections and inversions of written forms).
    Format: DATA.es / DATA.en, each with:
-   { perRound, levels: [{ id, tipo, nombre, descripcion, items }] }
-   'tipo' controls the mechanic (same key in both languages):
-     'giro'   → items: [{ picto, distractores: [picto, picto] }]
+   { perRound, levels: [{ id, type, name, description, items }] }
+   'type' controls the mechanic (same key in both languages):
+     'giro'   → items: [{ pictogram, distractores: [pictogram, pictogram] }]
                 The model is shown upright; the correct option is the
-                SAME picto turned (90/180/270 at random); the incorrect ones
+                SAME pictogram turned (90/180/270 at random); the incorrect ones
                 are other pictos also turned.
-     'espejo' → items: [{ picto }]
-                Correct = the picto reflected horizontally (scaleX -1);
-                incorrect = the picto not reflected and reflected
+     'espejo' → items: [{ pictogram }]
+                Correct = the pictogram reflected horizontally (scaleX -1);
+                incorrect = the pictogram not reflected and reflected
                 vertically. Pictos are always asymmetric so that it shows.
-     'letras' → items: [{ modelo, opciones: [3 letters], correcta: 0 }]
+     'letters' → items: [{ modelo, options: [3 letters], correct: 0 }]
                 Symmetric forms (b/d/p/q, n/u, M/W, 6/9): touch the
                 letter identical to the model among its mirror letters.
    Progression (rule 13, one change per level): the only variable

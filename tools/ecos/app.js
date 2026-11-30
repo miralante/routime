@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — Echoes (auditory memory and rhythm)
-   Data in data.js (DATA.colores, DATA.niveles). Shared modules
+   Data in data.js (DATA.colors, DATA.levels). Shared modules
    in assets/js/. "Simon"-style mechanic: a sequence of colours is played
    with sound and you have to repeat it by touching the panels in the
    same order. A mistake is not penalised: the sequence is repeated
@@ -215,9 +215,6 @@
   /* Events */
   if (btnNext) btnNext.addEventListener('click', next);
   if ($('#repeatBtn')) $('#repeatBtn').addEventListener('click', function () { startGame(); });
-  if ($('#btnOtherLevel')) $('#btnOtherLevel').addEventListener('click', function () {
-    App.utils.goMenu();
-  });
 
   renderStars();
   // Start the activity directly

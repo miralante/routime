@@ -43,7 +43,7 @@
 
   /* Round state */
   var currentLevel = null;
-  var mode = 'guiado';      /* 'guiado' (niveles 1-5) o 'libre' (abecedario) */
+  var mode = 'guiado';      /* 'guided' (levels 1-5) o 'free' (abecedario) */
   var shapes = [];
   var idx = 0;
   var roundHits = 0;
@@ -344,7 +344,6 @@
     App.utils.showEnd(gameScreen, endScreen);
     var template = App.i18n.t('summaryFinal');
     $('#endSummary').textContent = '';
-    if ($('#transfer')) $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('finalTitle'));
   }
 
@@ -363,16 +362,10 @@
       startGame();
     }
   });
-  if ($('#btnOtherLevel')) $('#btnOtherLevel').addEventListener('click', function () {
-    App.utils.goMenu();
-  });
   $('#btnModeFree').addEventListener('click', function () {
     paintGridLetters();
     paintSummarySelection();
     selectionScreen.classList.remove('hidden');
-  });
-  if ($('#btnBackInicio')) $('#btnBackInicio').addEventListener('click', function () {
-    App.utils.goMenu();
   });
   $('#btnSelectMayus').addEventListener('click', function () {
     selectGroup('mayusculas', true);

@@ -98,7 +98,6 @@
       var progress = play.progress;
       progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      $('#transfer') && ($('#transfer').textContent = '');
     }
   });
 

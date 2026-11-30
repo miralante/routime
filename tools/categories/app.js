@@ -70,7 +70,6 @@
     onEnd: function (play) {
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
-      if ($('#transfer')) $('#transfer').textContent = '';
     }
   });
 

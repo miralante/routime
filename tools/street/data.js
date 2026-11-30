@@ -3,7 +3,7 @@
    on the street: crossing, transport, getting lost).
    Format: DATA.es / DATA.en, each with:
    { perRound, levels: [{ id, name, description, stars,
-     items: [{ picto, situation, options: string[3], correct }] }] }
+     items: [{ pictogram, situation, options: string[3], correct }] }] }
    Each situation describes something that happens on the street; the
    correct option is always the safest, never the fastest or the one that
    seems most convenient.

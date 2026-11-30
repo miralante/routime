@@ -1,8 +1,8 @@
 /* ============================================================
    Data: Echoes (auditory memory and rhythm — repeating sequences).
-   Format: colores = [{ id, nombreKey, frecuencia }] (the 4
-   fixed panels of the game) and niveles = [{ id, nombreKey,
-   descripcionKey, estrellas, longitud (steps per sequence) }].
+   Format: colors = [{ id, nombreKey, frecuencia }] (the 4
+   fixed panels of the game) and levels = [{ id, nombreKey,
+   descripcionKey, stars, longitud (steps per sequence) }].
    nombreKey/descripcionKey point to texts registered in
    strings.js (App.i18n.t). The frequencies do not depend on the language.
    To extend: add levels with another length.

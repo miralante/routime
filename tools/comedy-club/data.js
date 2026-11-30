@@ -1,10 +1,10 @@
 /* ============================================================
    Data: jokes (es) and jokes (en) to understand humour.
    Format: DATA.es / DATA.en = [{ text, options: string[3], correct,
-     pistas: string[3] }]
+     hints: string[3] }]
    - options[correct] is the explanation of why the joke is funny.
      It is shown when correct and after the second mistake.
-   - pistas has one hint per option, in the same order. The one for
+   - hints has one hint per option, in the same order. The one for
      the correct option is empty. The hint for the first mistake explains why
      that option is not funny and points towards the correct one, without saying it.
    Each language has its own jokes: they are not translations of

@@ -35,8 +35,8 @@
   var escenas = [];
   var sceneIdx = 0;
   var perRound = 3;
-  var differencesMap = {};   /* celda -> pictoDerecha */
-  var encontradas = {};       /* celda -> true */
+  var differencesMap = {};   /* cell -> pictoDerecha */
+  var encontradas = {};       /* cell -> true */
   var totalDifferences = 0;
   var missesSeguidos = 0;
   var helpTimeout = null;

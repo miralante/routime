@@ -2,7 +2,7 @@
    Data: Categories (language — classify words), es/en.
    Format: DATA[locale] = { perRound, levels: [{ id, name,
      description, stars, categories: string[] (the boxes of
-     that level), items: [{ picto, word, category }] }] }
+     that level), items: [{ pictogram, word, category }] }] }
    The 'category' of each item must match one of the values
    of 'categories' in the same level. At least 60 items per language.
    Same pictograms in both languages. app.js uses DATA[App.i18n.locale()].

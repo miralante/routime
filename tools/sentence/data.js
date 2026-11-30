@@ -1,7 +1,7 @@
 /* ============================================================
    Data: The Sentence (es) and The Sentence in English (en) — reading comprehension.
    Format: DATA[loc] = { perRound, levels: [{ id, name, description,
-     stars, items: [{ frase, pregunta, options: string[3], correcta }] }] }
+     stars, items: [{ sentence, question, options: string[3], correct }] }] }
    To extend: add items to the array of the matching level/language.
    app.js uses DATA[App.i18n.locale()].
    ============================================================ */

@@ -3,8 +3,8 @@
    calling 112, while the ambulance / fire brigade / police is coming).
    Format: DATA.es / DATA.en, each with:
    { perRound,
-     queHago: [{ picto, situacion, opciones: string[3], correcta }],
-     pasos: [{ nombre, items: [{ picto, texto }] }] }
+     queHago: [{ pictogram, situation, options: string[3], correct }],
+     steps: [{ name, items: [{ pictogram, text }] }] }
    'queHago' is an 8-round quiz (no levels): each situation
    is real (fire, serious injury, heavy bleeding, gas, fainting,
    an accident, allergy, choking). The correct option is
@@ -15,7 +15,7 @@
    "Doing nothing" is NEVER offered as the correct option — the
    teaching principle: there is always something safe to do (sometimes the
    only thing is "get out and keep your distance").
-   'pasos' is sorting practice (Task List engine): for a
+   'steps' is sorting practice (Task List engine): for a
    type of emergency, sort the 3 immediate actions into the
    logical order. The structure varies with the emergency so that
    sequencing is LEARNED, not a fixed script.

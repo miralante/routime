@@ -1,13 +1,13 @@
 /* ============================================================
    Data: Should I Post It? (autonomy — dangers of social networks).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
-     items: [{ picto, situacion, options: string[3], correcta,
-               pistas: string[3] }] }] }
+   { porRonda, levels: [{ id, name, description, stars,
+     items: [{ pictogram, situation, options: string[3], correct,
+               hints: string[3] }] }] }
    Each situation is a social-network decision (posting something,
    replying to a stranger, accepting a challenge…); the correct option
    is always the safest, never the fastest or most fun.
-   pistas[i] is the Socratic hint for option i: it explains why
+   hints[i] is the Socratic hint for option i: it explains why
    that option is not the correct one and gives a hint towards the good
    one, without saying it. The correct option has no hint ('').
    Progression (rule 13, one change per level): level 1 uses clear

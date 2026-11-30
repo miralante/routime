@@ -6,7 +6,7 @@
        - numWords: how many words are hidden per game.
        - directions: 'H' (across →) and/or 'V' (down ↓).
        - Gradual progression: each level changes ONE variable only.
-     DATA[loc] = { topics: [{ id, name, description, picto, words }] }
+     DATA[loc] = { topics: [{ id, name, description, pictogram, words }] }
        - each topic 'id' stays the same across es/en to keep progress
          when the language changes.
        - 'words': text as shown and spoken aloud. On the board they

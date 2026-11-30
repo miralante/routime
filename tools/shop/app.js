@@ -1,7 +1,7 @@
 /* ============================================================
    Routime — The Shop (autonomy: using money in real
    life). Data in data.js. Shared visual money in
-   assets/js/dinero.js (App.dinero). Three activities:
+   assets/js/money.js (App.money). Three activities:
    - A purchase: a complete guided simulation in 3 steps —
      is there enough? → pay (your purse is FINITE: each token is used
      once) → is the change right? If there is not enough and you see it,
@@ -291,7 +291,7 @@
      ============================================================ */
   var balanceQ = 0;      /* "What's left?": running balance of the sequence */
   var expenseIdxQ = 0;
-  var week = null;   /* Weekly allowance: {saldo, objetivo, dia} */
+  var week = null;   /* Weekly allowance: {saldo, objective, dia} */
 
   var ACTIVIDADES = {
 
@@ -588,7 +588,6 @@
     save();
     var total = cfg.esQuiz ? data().porRound : data().porRoundShop;
     $('#endSummary').textContent = App.i18n.t('roundSummary').replace('{hits}', hits).replace('{total}', total);
-if ($('#transfer')) $('#transfer').textContent = '';
     show('endScreen');
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
@@ -769,7 +768,7 @@ if ($('#transfer')) $('#transfer').textContent = '';
     }
   }
 
-  /* ---- Paso 2: paga (monedero finito) ---- */
+  /* ---- Paso 2: pay (monedero finito) ---- */
   function montarPaso2() {
     clearStepShop();
     paintSign();
@@ -920,19 +919,11 @@ if ($('#transfer')) $('#transfer').textContent = '';
   if (btnBackMenuFinal) btnBackMenuFinal.addEventListener('click', function () { show('menuScreen'); });
 
   btnNextQuiz.addEventListener('click', nextQuiz);
-  var btnEnunciadoQuiz = $('#btnEnunciadoQuiz');
-  if (btnEnunciadoQuiz) btnEnunciadoQuiz.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(enunciadoQuizEl.textContent);
-  });
 
   btnContinueShop.addEventListener('click', function () {
     var fn = alContinue;
     alContinue = null;
     if (fn) fn();
-  });
-  var btnEnunciadoShop = $('#btnEnunciadoShop');
-  if (btnEnunciadoShop) btnEnunciadoShop.addEventListener('click', function () {
-    if (App.tts && App.tts.enabled && App.tts.speak) App.tts.speak(enunciadoShopEl.textContent);
   });
 
   $('#repeatBtn').addEventListener('click', function () {

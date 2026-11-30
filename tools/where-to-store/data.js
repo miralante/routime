@@ -3,7 +3,7 @@
    es/en.
    Format: DATA[locale] = { perRound, levels: [{ id, name,
      description, stars, categories: string[] (the places of
-     that level), items: [{ picto, word, category }] }] }
+     that level), items: [{ pictogram, word, category }] }] }
    The 'category' of each item must match one of the values of
    'categories' in the same level (Wardrobe/Fridge/Backpack).
    Order: the items of each level are grouped by place (category),

@@ -6,7 +6,7 @@
        icons:         string[]      // pool of emojis for adding tasks
        templateSteps: string[]      // 5 default pictograms
        tasks: [{
-         id, name, picto, steps: string[]
+         id, name, pictogram, steps: string[]
        }]
      }
 
@@ -15,7 +15,7 @@
    - 'name' is translated; 'steps' are pictograms and are kept.
    - 'icons' and 'templateSteps' are shared between languages (the
      emojis are not translated).
-   - 'tareas.usuario' is reserved for the tasks added during the session
+   - 'tasks.usuario' is reserved for the tasks added during the session
      by the person (they are not persisted).
 
    app.js reads:  DATA[App.i18n.locale()] || DATA.es

@@ -1,10 +1,10 @@
 /* ============================================================
    Data: Circle of Trust.
    Format: DATA.es / DATA.en, each with:
-   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
-     items: [{ picto, situacion, opciones: string[3], correcta,
-     pistas: string[3], explicacion }] }] }
-   As in social-safety, explicacion is per case. pistas has one
+   { perRound, levels: [{ id, name, description, stars,
+     items: [{ pictogram, situation, options: string[3], correct,
+     hints: string[3], explanation }] }] }
+   As in social-safety, explanation is per case. hints has one
    hint per option, in the same order (the one for the correct option is
    empty): so the hint talks about the answer the person chooses.
    Progression (rule 13, one change per level): level 1→2 stays on

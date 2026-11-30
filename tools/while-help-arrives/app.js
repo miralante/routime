@@ -1,7 +1,7 @@
 /* ============================================================
    Routime — While Help Is On Its Way (autonomy: what to do
    after calling 112, while the ambulance / fire brigade / police is coming).
-   Data in data.js (DATA.queHago, DATA.pasos). Two activities
+   Data in data.js (DATA.queHago, DATA.steps). Two activities
    chosen from a menu (rule 10: one main action per screen):
    - "What do I do now?": a 3-option quiz (Situations engine)
      on safe actions while waiting — the correct one is always
@@ -35,7 +35,7 @@
   if (!progress.completadoQueHago) progress.completadoQueHago = 0;
   if (!progress.completadoArrange) progress.completadoArrange = 0;
 
-  var activityCurrent = null; /* 'queHago' | 'ordenar' */
+  var activityCurrent = null; /* 'queHago' | 'arrange' */
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,

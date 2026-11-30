@@ -5,7 +5,7 @@
    Mechanic: read / hear a daily-life or social situation, choose the
    good-manners response that fits (3 options). Error never punishes:
    first mistake -> hint (Socratic), second -> explanation.
-   Closes with a transferencia line that anchors practice to daily life.
+   Closes with a transfer line that anchors practice to daily life.
    ============================================================ */
 (function () {
   'use strict';

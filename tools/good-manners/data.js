@@ -1,9 +1,9 @@
 // Activity data: "Good Manners"
 // Behavioral norms and social courtesy training
 // 
-// Structure: { niveles, situaciones }
-// - niveles: difficulty progression (changes one variable per level)
-// - situaciones: 30+ training scenarios to avoid memorization
+// Structure: { levels, situations }
+// - levels: difficulty progression (changes one variable per level)
+// - situations: 30+ training scenarios to avoid memorization
 //
 // NO UI logic or text here. Text goes in strings.es.js and strings.en.js
 

@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — Among Friends (emotions in others and conflicts)
-   Data in data.js (DATA.niveles). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). Shared modules in assets/js/.
    Mechanic: read a situation with friends and choose the most
    suitable response among 3 options. Round of 8. No punishment for a mistake.
    A single pass through all the situations: levels 1, 2, 3, 4 and 5,

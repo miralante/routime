@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — Where Is It? (addressing and location)
-   Data in data.js (DATA.objetos, DATA.niveles). The items are
+   Data in data.js (DATA.objects, DATA.levels). The items are
    generated on the fly: 3 objects (reference in the centre, target to
    one side, distractor to the other) placed in a row or column according to
    the axis of the level, and a spatial instruction ("Touch what is on the

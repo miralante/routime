@@ -2,7 +2,7 @@
    Data: My Body Tells Me (emotions — interoception: noticing the
    body's own signals and choosing what to do).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
+   { porRonda, levels: [{ id, name, description, stars,
      items: [{ text, options: string[3], correct: indice }] }] }
    'text' describes a body signal; the correct option is always
    to look after that signal (eat, drink, rest, breathe, tell a

@@ -2,8 +2,8 @@
    Data: This Is Me (self-esteem, self-acceptance, response to
    people who exclude, mock or compare).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
-     items: [{ picto, situacion, options: string[3], correcta }] }] }
+   { porRonda, levels: [{ id, name, description, stars,
+     items: [{ pictogram, situation, options: string[3], correct }] }] }
    Progression (rule 13, one change per level): the task never
    changes (choose the response that reflects healthy self-esteem);
    only the social difficulty of the situation escalates. Level 1

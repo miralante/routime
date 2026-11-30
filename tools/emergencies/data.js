@@ -3,10 +3,10 @@
    practising how to ask for help).
    Format: DATA.es / DATA.en, each with:
    { perRound,
-     reconocer: [{ picto, situacion, options: string[3], correcta }],
-     llamadas: [{ name, items: [{ picto, text }] }],
+     reconocer: [{ pictogram, situation, options: string[3], correct }],
+     llamadas: [{ name, items: [{ pictogram, text }] }],
      ascensor: { tituloEscenario, tituloLlamada,
-                 escenario: { pasos, regla }, llamada: { pasos, regla } } }
+                 escenario: { steps, regla }, llamada: { steps, regla } } }
    'reconocer' is a single-round quiz (no levels): it mixes real
    emergencies (fire, someone injured who does not respond, cannot
    breathe) with things that are NOT an emergency (cannot find the
@@ -99,9 +99,9 @@ const DATA = {
        'escenario' = what to do (step engine: narration + a 3-option question).
        'llamada' = what to say through the intercom (same engine,
        3 questions). Each step:
-       { type: 'narracion', picto, text } or
-       { type: 'question', text, opciones: [{ texto, correcta,
-       explicacion, pista }] }.
+       { type: 'narracion', pictogram, text } or
+       { type: 'question', text, options: [{ text, correct,
+       explanation, hint }] }.
        The correct option always has an explanation; each wrong one
        has its hint (Socratic method, rule 12). Second person and
        genderless. */

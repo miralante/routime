@@ -28,7 +28,7 @@
   /* Game state */
   var currentLevel = null;
   var encontradas = 0;
-  var primera = null;      /* primera carta destapada */
+  var primera = null;      /* primera card destapada */
   var bloqueado = false;   /* while 2 cards are shown */
 
   var glue = App.activityGlue({
@@ -101,7 +101,7 @@
       return;
     }
 
-    /* Segunda carta */
+    /* Segunda card */
     if (primera.dataset.simbolo === card.dataset.simbolo) {
       primera.classList.add('discovered');
       card.classList.add('discovered');

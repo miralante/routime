@@ -3,8 +3,8 @@
    the family).
    Format: DATA.es / DATA.en, each with:
    { perRound,
-     knowledge: [{ picto, question, options: string[3], correct }],
-     checklist: [{ id, picto, name, done }] }
+     knowledge: [{ pictogram, question, options: string[3], correct }],
+     checklist: [{ id, pictogram, name, done }] }
    'knowledge' is a quiz of 8 rounds (no levels): each question is
    something that can be kept at home BEFORE anything happens (112
    number saved, address written down, smoke detector, medicines out

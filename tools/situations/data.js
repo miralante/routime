@@ -3,7 +3,7 @@
    Format: DATA.es / DATA.en, each with:
    { levels: [{ id, name, description, stars,
      groups: { <group>: <name of the sub-activity> },
-     items: [{ group, situation, picto, options: string[3], correct }] }] }
+     items: [{ group, situation, pictogram, options: string[3], correct }] }] }
    Each group of a level is a sub-activity of the menu. Its items go in
    teaching order; app.js goes through them in sequence (not shuffled).
    To extend: add items to the matching group in both

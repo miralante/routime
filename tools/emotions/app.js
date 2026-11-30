@@ -15,7 +15,7 @@
   var breathingScreen = $('#screenRespiracion');
   var weekScreen = $('#screenWeek');
 
-  /* Progress: emotion history [{fecha, id}] */
+  /* Progress: emotion history [{date, id}] */
   var progress = App.storage.get(TOOL_ID);
   if (!Array.isArray(progress.historial)) progress.historial = [];
 
@@ -127,7 +127,7 @@
     showScreen(responseScreen);
   }
 
-  /* ---- Mi semana ---- */
+  /* ---- Mi week ---- */
   function seeWeek() {
     var cont = $('#listWeek');
     cont.innerHTML = '';

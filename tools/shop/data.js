@@ -2,13 +2,13 @@
    Data: The Shop (autonomy — using money in real life).
    Three activities from a menu (rule 10):
 
-   - 'A purchase' (tienda): a complete guided purchase simulation
+   - 'A purchase' (shop): a complete guided purchase simulation
      in 3 steps (is there enough? → pay → is the change right?). The
      cases are GENERATED on the fly with the PRODUCTOS bank and the
      NIVELES_IMPORTE ladder. Rule 13: the only variable = the fineness
      of the amounts (whole → with ,50 → with tenths).
 
-   - 'What's left?' (quedame): expense control with chained subtraction
+   - 'What's left?' (keep): expense control with chained subtraction
      (you start with a bill and keep buying). The expenses are ALWAYS the
      real price of the product from the bank, so as not to contradict
      the reference prices of 'Much or little?'.
@@ -21,18 +21,18 @@
      (×10 → ×5 → ×3 multiplier), see MUCHO_BASE.
 
    ▶ TO ADD A PRODUCT: one line in PRODUCTOS with
-     { picto, clave, precio (euros, multiple of 0.05, REALISTIC:
+     { pictogram, key, price (euros, multiple of 0.05, REALISTIC:
      it is the reference price) } + the name in NOMBRES.es/en.
      The level is derived from the price alone (nivelDePrecio) and the
      product feeds all three activities at once.
 
-   The visual money lives in assets/js/dinero.js (App.dinero).
+   The visual money lives in assets/js/money.js (App.money).
    Amounts in cents (whole numbers). app.js uses
    DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 
 /* Shared amounts ladder (rule 13: the only variable is the
-   granularity; 'paso' is the multiple in cents, in bucket). */
+   granularity; 'step' is the multiple in cents, in bucket). */
 const NIVELES_IMPORTE = [
   { id: 1, step: 100 },
   { id: 2, step: 50 },

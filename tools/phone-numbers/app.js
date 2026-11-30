@@ -104,7 +104,7 @@
     }
   }
 
-  /* ---------- Paso 2: resumen ---------- */
+  /* ---------- Paso 2: summary ---------- */
 
   function summarySpeech() {
     return t('summaryTitle') + '. ' + t('summaryText');

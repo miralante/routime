@@ -44,7 +44,7 @@
   if (typeof progress.construcciones !== 'number') progress.construcciones = 0;
 
   /* Game state */
-  var modeCurrent = 'libre';        /* 'libre' o 'plantilla' */
+  var modeCurrent = 'libre';        /* 'free' o 'plantilla' */
   var templateCurrent = null;
   var sizeCurrent = DATA.tamanos[0];
   var blockSelected = null;

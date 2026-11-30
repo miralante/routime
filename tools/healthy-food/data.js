@@ -2,7 +2,7 @@
    Data: Healthy Food (autonomy/home — healthy eating).
    Format: DATA[locale] = { perRound, levels: [{ id, name,
      description, stars, categories: string[2] (the boxes of
-     that level), items: [{ picto, word, category, consequence }] }] }
+     that level), items: [{ pictogram, word, category, consequence }] }] }
    The 'category' of each item must match one of the values of
    'categories' in the same level. 'consequence' is a short,
    positive sentence (never fear or guilt) about how that food

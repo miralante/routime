@@ -3,7 +3,7 @@
    yourself at home with what is already there, and knowing when to
    ask a trusted person for help or refer to the doctor).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
+   { porRonda, levels: [{ id, name, description, stars,
      items: [{ text, options: string[3], correct: indice }] }] }
    'text' describes an everyday scene; the correct option is always
    safe self-care (wash, cold/heat, plaster, medicine already prescribed

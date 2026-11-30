@@ -2,8 +2,8 @@
    Data: The Path (memory/attention — spatial orientation and
    route planning, floor robot / Bee-Bot style).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, filas, columnas,
-     niveles: [{ id, name, descripcion, obstaculos }] }
+   { porRonda, rows, columnas,
+     levels: [{ id, name, description, obstaculos }] }
    Each path is GENERATED in app.js: the exit (🐢) and goal (⭐) are placed
    at a minimum distance, and 'obstaculos' trees (🌳) at random;
    a breadth-first search (BFS) checks that a path always exists, and

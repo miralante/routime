@@ -3,12 +3,12 @@
    spatial vocabulary left/right/above/below).
    Format: DATA.es / DATA.en, each with:
    { perRound,
-     objetos: [{ picto, el, del }]
+     objects: [{ pictogram, el, del }]
        'el'  → name with article to be a subject ("el perro" / "the dog").
        'del' → form with "of" for the instruction ("del perro",
-               "de la casa"); in English both are "the dog".
-     niveles: [{ id, nombre, descripcion, eje, relaciones }] }
-   'eje' controls the layout ('fila' | 'columna' | 'mixto') and
+               "de la home"); in English both are "the dog".
+     levels: [{ id, name, description, eje, relaciones }] }
+   'eje' controls the layout ('row' | 'columna' | 'mixto') and
    'relaciones' which concepts are asked ('izq'|'der'|'enc'|'deb').
    The items are GENERATED in app.js: 3 different objects at random
    (reference in the centre, target to one side, distractor to the other)

@@ -1,10 +1,10 @@
 /* ============================================================
    Data: riddles (es) and riddles in English (en).
    Format: DATA.es / DATA.en = [{ text, options: string[3], correct,
-     pistas: string[3], explicacion }]
-   - options[correct] is the answer. explicacion says why it is and
+     hints: string[3], explanation }]
+   - options[correct] is the answer. explanation says why it is and
      is shown when correct and after the second mistake.
-   - pistas has one hint per option, in the same order. The one for
+   - hints has one hint per option, in the same order. The one for
      the correct option is empty. The hint for the first mistake explains why
      that option does not fit the riddle and points towards the correct one,
      without saying it.

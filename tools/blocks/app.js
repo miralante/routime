@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — Blocks (visual-spatial construction)
-   Data in data.js (DATA.niveles with 16-cell models).
+   Data in data.js (DATA.levels with 16-cell models).
    Mechanic: a 4x4 model with colored blocks is shown; next to it,
    an empty grid and a palette of 3 colors. Pick a color and tap
    cells to copy it. Kind, immediate validation: correct paint →
@@ -262,10 +262,6 @@
 
   /* Events */
   btnNext.addEventListener('click', next);
-  var btnOtherLevel = $('#btnOtherLevel');
-  if (btnOtherLevel) btnOtherLevel.addEventListener('click', function () {
-    App.utils.goMenu();
-  });
 
   /* Init */
   renderStars();

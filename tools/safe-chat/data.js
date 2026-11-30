@@ -6,21 +6,21 @@
    Format: DATA.es / DATA.en, each with:
    {
      escenarios: [{               → a thematic GROUP (one menu card)
-       id, titulo, picto,
+       id, title, pictogram,
        variantes: [{              → a concrete CASE; opening the card
-         contacto,                  plays ONE variant at random, so the
+         contact,                  plays ONE variant at random, so the
          steps: [                   script cannot be memorised
            { type: 'msg', text }                  → message the user receives
-           { type: 'eleccion', options: [         → the user picks a reply
+           { type: 'choice', options: [         → the user picks a reply
                { text, safe: true, noticeSafe } → safe: the chat goes on, explains why
                { text, safe: false, notice }    → risky: advice, then retry
              ] }
-           { type: 'accion', text, confirmacion } → final button (block) + message
+           { type: 'action', text, confirmacion } → final button (block) + message
          ],
          regla: rule to remember at the end
        }]
      }],
-     normas: summary of all the rules (the "My rules" screen)
+     rules: summary of all the rules (the "My rules" screen)
    }
    The menu keeps few cards (rule 10); the cases (≥25 in
    total) live inside the variants. The star is earned per group.

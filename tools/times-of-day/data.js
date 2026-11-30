@@ -4,7 +4,7 @@
    Format: DATA[locale] = { perRound, moments: string[3] (Morning,
      Afternoon, Night — shared by all levels), levels: [{
      id, name, description, stars,
-     items: [{ picto, task, timeOfDay }] }] }
+     items: [{ pictogram, task, timeOfDay }] }] }
    The 'timeOfDay' of each item must match one of the values of
    'moments'. When a task is placed correctly, it is added to the visual list
    of that box (it does not disappear: the round builds 3 complete lists).

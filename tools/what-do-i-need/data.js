@@ -1,7 +1,7 @@
 /* ============================================================
    Data: What Do I Need? (autonomy — task planning).
    Format: DATA.es / DATA.en, each with:
-   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
+   { perRound, levels: [{ id, name, description, stars,
      items: [{ text, options: string[3], correct: indice }] }] }
    'text' describes a task or a goal; 'options[correct]' is what needs to be
    prepared or done before starting.

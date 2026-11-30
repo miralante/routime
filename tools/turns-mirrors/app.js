@@ -88,7 +88,7 @@
   }
 
   /* Builds the item's 3 options based on the level's type.
-     Each option: { contenido, clase, isCorrect, esLetra } */
+     Each option: { content, clase, isCorrect, esLetra } */
   function construirOptions(item) {
     if (currentLevel.type === 'giro') {
       return App.utils.shuffle([
@@ -104,7 +104,7 @@
         { content: item.pictogram, clase: 't-espejoV', isCorrect: false }
       ]);
     }
-    /* letras */
+    /* letters */
     return App.utils.shuffle(item.options.map(function (letter, i) {
       return { content: letter, clase: '', isCorrect: i === item.correct, esLetter: true };
     }));
@@ -205,7 +205,6 @@
     App.utils.showEnd(gameScreen, endScreen);
     $('#endSummary').textContent = '';
     $('#endSummary').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().levels.length) });
-if ($('#transfer')) $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

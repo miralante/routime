@@ -2,8 +2,8 @@
    Data: Blocks (memory/attention — visual-spatial construction,
    tetris/blocks style: copy a model onto a grid).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, colores: { R, B, Y } (spoken name of each color),
-     niveles: [{ id, name, descripcion, modelos: string[] }] }
+   { porRonda, colors: { R, B, Y } (spoken name of each color),
+     levels: [{ id, name, description, modelos: string[] }] }
    Each model is a 16-character string (4×4 grid, row by row):
    '.' = empty cell, 'R' = red, 'B' = blue, 'Y' = yellow.
    Progression (rule 13, one change per level): the only variable is

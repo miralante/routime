@@ -1,10 +1,10 @@
 /* ============================================================
    Data: How do I feel? — basic emotions (es) and their
    English equivalent (en). app.js uses DATA[App.i18n.locale()].
-   Format: { emociones: [{ id, name, picto, color, colorSuave,
-              mensaje (validation, never judges),
-              sugerencia: { tipo: 'text' | 'respiracion', text } }],
-              dias: [7 day names, Sunday to Saturday] }
+   Format: { emociones: [{ id, name, pictogram, color, colorSuave,
+              message (validation, never judges),
+              sugerencia: { type: 'text' | 'respiracion', text } }],
+              days: [7 day names, Sunday to Saturday] }
    All emotions are valid. Never "it is wrong to feel like this".
    To extend: add objects to the array of each language (max. 6 visible).
    ============================================================ */

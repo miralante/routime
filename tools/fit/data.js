@@ -3,11 +3,11 @@
    rotate and drop a piece into its gap, WITHOUT automatic drop
    or stopwatch — rule 5).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, columnas, filas,
-     piezas: { clave: [orientations] } (shared between languages;
+   { porRonda, columnas, rows,
+     piezas: { key: [orientations] } (shared between languages;
        each orientation is a list of cells [x, y], y downwards,
        normalised to origin 0,0),
-     niveles: [{ id, name, descripcion, piezas: [claves] }] }
+     levels: [{ id, name, description, piezas: [keys] }] }
    The board is GENERATED in app.js: a piece, a final orientation and
    a column are chosen at random; the gap is the exact footprint of the piece
    resting on the floor, and the rest of those rows is filled. This way

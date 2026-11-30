@@ -2,8 +2,8 @@
    Routime — Riddles (logic)
    Data in data.js (const DATA). Shared modules in assets/js/.
    Mechanic: a round of 7 riddles with multiple choice. The hint for the
-   first mistake is that of the chosen option (item.pistas[index]); the
-   explanation (item.explicacion) only appears when correct or after the
+   first mistake is that of the chosen option (item.hints[index]); the
+   explanation (item.explanation) only appears when correct or after the
    second mistake. A mistake is never punished: the person is encouraged
    to try again, and the questions answered wrongly return to the end of
    the round (App.reinforce).

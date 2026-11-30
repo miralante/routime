@@ -1,12 +1,12 @@
 /* ============================================================
    Data: My Routines — daily routines step by step.
    Format: DATA.es / DATA.en, each one an array:
-   [{ id, name, picto, timeOfDay, steps: [{ text, picto }] }]
+   [{ id, name, pictogram, timeOfDay, steps: [{ text, pictogram }] }]
    - text: in Easy Read (short sentence, one idea).
-   - picto: large emoji representing the step.
+   - pictogram: large emoji representing the step.
    - timeOfDay: menu grouping
-     ('manana' | 'comida' | 'limpieza' | 'personal' | 'mascotas'
-      | 'salida' | 'tarde' | 'noche').
+     ('morning' | 'lunch' | 'limpieza' | 'personal' | 'mascotas'
+      | 'exit' | 'afternoon' | 'night').
    To extend: add a new object to the array of the language.
    The progress resets automatically every day.
    app.js uses DATA[App.i18n.locale()] || DATA.es.

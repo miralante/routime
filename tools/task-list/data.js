@@ -3,7 +3,7 @@
    personal, in the logical order of the day).
    Format: DATA.es / DATA.en, each with:
    { perRound, levels: [{ id, name, description, stars,
-     lists: [{ name, items: [{ picto, text }] }] }] }
+     lists: [{ name, items: [{ pictogram, text }] }] }] }
    'items' is in the correct order (the first one is done first).
    Unlike The House (steps of ONE household task), here each 'items' mixes
    independent tasks from different areas of the day (home, work, personal

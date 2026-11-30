@@ -1,6 +1,6 @@
 /* ============================================================
    Routime — Fit the Piece (tetris adapted, visual-spatial)
-   Data in data.js (DATA.piezas with orientations, DATA.niveles).
+   Data in data.js (DATA.piezas with orientations, DATA.levels).
    Mechanic: a piece above the board is moved (⬅️➡️), rotated
    (🔄) and dropped (⬇️) — also with the keyboard arrows. Below
    there is a gap with the exact footprint of the piece; the rest of those
@@ -10,7 +10,7 @@
    by itself with an explanation (nobody gets stuck).
    Round of 4 pieces; 1 star per piece fitted.
    Each piece type (clavePieza: duo/triI/triL/cuadrado/barra/te/
-   ele) gets a class 't-<clave>' on the .piece/.fitted cells to paint
+   ele) gets a class 't-<key>' on the .piece/.fitted cells to paint
    it in a fixed colour like the classic tetromino (see
    styles.css) — mechanic intact, only a more "gaming" look.
    ============================================================ */
@@ -277,7 +277,6 @@
     App.utils.showEnd(gameScreen, endScreen);
     $('#endSummary').textContent = '';
     $('#endSummary').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().levels.length) });
-if ($('#transfer')) $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 

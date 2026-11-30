@@ -95,8 +95,6 @@
       play.progress.completed[currentLevel.id] = (play.progress.completed[currentLevel.id] || 0) + 1;
       play.save();
       $('#endSummary').textContent = '\n' + App.i18n.t('proximoLevel', { n: Math.min(play.progress.roundsCompleted + 1, bank().levels.length) });
-      var transferEl = $('#transfer');
-      if (transferEl) transferEl.textContent = '';
     }
   });
 

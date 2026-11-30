@@ -3,12 +3,12 @@
    in front/behind, background and foreground).
    Format: DATA.es / DATA.en, each with:
    { perRound,
-     referencias: [{ picto, el, del }] (scenery: tree, house…),
-     personajes: [{ picto, el }] (who is placed: dog, cat…),
+     referencias: [{ pictogram, el, del }] (scenery: tree, house…),
+     personajes: [{ pictogram, el }] (who is placed: dog, cat…),
        'el'  → name with article to be a subject ("el perro" / "the dog").
        'del' → form with "of" for the instruction ("del árbol",
-               "de la casa"); in English both are "the tree".
-     niveles: [{ id, name, description, ordenes }] }
+               "de la home"); in English both are "the tree".
+     levels: [{ id, name, description, ordenes }] }
    The stage has 2 rows × 4 columns: the top row is the BACKGROUND
    (it looks smaller) and the bottom one is the FRONT (larger).
    Each scene is GENERATED in app.js: each column gets a

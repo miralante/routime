@@ -10,22 +10,22 @@
    Format: DATA.es / DATA.en, each with:
    {
      escenarios: [{               → a thematic GROUP (one menu card)
-       id, titulo, picto,
+       id, title, pictogram,
        variantes: [{              → a concrete CASE; opening the card
-         contacto,                  plays ONE variant at random, so the
+         contact,                  plays ONE variant at random, so the
          relacion,                  script can't be memorized
          steps: [
-           { tipo: 'msg', text }                  → message the user receives
-           { tipo: 'eleccion', options: [         → the user picks a reply
-               { text, segura: true, avisoSeguro } → safe: explains why, the chat continues
-               { text, segura: false, aviso }     → risky: advice, then retry
+           { type: 'msg', text }                  → message the user receives
+           { type: 'choice', options: [         → the user picks a reply
+               { text, safe: true, avisoSeguro } → safe: explains why, the chat continues
+               { text, safe: false, notice }     → risky: advice, then retry
              ] }
-           { tipo: 'accion', text, confirmacion } → final button (tell someone) + message
+           { type: 'action', text, confirmacion } → final button (tell someone) + message
          ],
          regla: rule to remember at the end
        }]
      }],
-     normas: summary of every rule (the "My rules" screen)
+     rules: summary of every rule (the "My rules" screen)
    }
    The menu stays with few cards (rule 10); the cases (≥25 total)
    live inside the variants. The star is earned per group. app.js

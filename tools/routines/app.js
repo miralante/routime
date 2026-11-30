@@ -77,7 +77,7 @@
   }
 
   /* ---- Routine menu ----
-     Organised by time-of-day sections (manana, comida, noche, salida).
+     Organised by time-of-day sections (morning, lunch, night, exit).
      Each routine is a single card with one primary action and a small
      "Order the routine" link underneath. Cards collapse into sections
      so the user sees the day at a glance instead of a flat list. */
@@ -319,7 +319,7 @@
 
   function renderSteps() {
     var done = doneOf(currentRoutine);
-    var current = done.indexOf(false); /* primer paso pendiente */
+    var current = done.indexOf(false); /* primer step pendiente */
     stepsList.innerHTML = '';
 
     currentRoutine.steps.forEach(function (step, i) {

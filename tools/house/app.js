@@ -7,7 +7,7 @@
       Two columns side-by-side:
         - "Source" (left):  every available task (built-in from
           DATA + user-added ones), shown as an unordered list
-          with picto + name.
+          with pictogram + name.
         - "Destination" (right): the user's planned order, initially
           empty. The user moves tasks across with a single "→"
           button per row (or "←" to send them back), and reorders

@@ -1,6 +1,6 @@
 /* ============================================================
    Data: What's Missing? (short-term visual memory).
-   Format: niveles = [{ id, nombreKey, descripcionKey, estrellas,
+   Format: levels = [{ id, nombreKey, descripcionKey, stars,
      cantidad: number (objects to memorise) }]
    nombreKey/descripcionKey point to texts registered in
    strings.js (App.i18n.t).

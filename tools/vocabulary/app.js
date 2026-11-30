@@ -1,7 +1,7 @@
 /* ============================================================
    Routime — Vocabulary by topic (language: complex words
    with a simple meaning, meaningful learning)
-   Data in data.js (DATA.bloques with rounds of 8 words). For
+   Data in data.js (DATA.blocks with rounds of 8 words). For
    each round, a flow in 3 steps:
    1) Selection: block (A-D) + tier (1-4) + round.
    2) Cards: one card per word (word + meaning + real example) +

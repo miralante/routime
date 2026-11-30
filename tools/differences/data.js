@@ -1,11 +1,11 @@
 /* ============================================================
    Data: scenes for the differences game.
-   Format: ESCENAS = [{ id, nombreKey, objetos, diferencias }]
+   Format: ESCENAS = [{ id, nombreKey, objects, diferencias }]
    - nombreKey points to a text registered in strings.js (App.i18n.t).
-   - objetos: [{ celda: 0-15, picto }] — position in a 4x4 grid.
-     The left scene is always drawn the same as "objetos".
-   - diferencias: [{ celda, pictoDerecha }] — in those cells, the
-     right scene shows "pictoDerecha" instead of the original picto.
+   - objects: [{ cell: 0-15, pictogram }] — position in a 4x4 grid.
+     The left scene is always drawn the same as "objects".
+   - diferencias: [{ cell, pictoDerecha }] — in those cells, the
+     right scene shows "pictoDerecha" instead of the original pictogram.
      That is where the user must touch.
    The pictos are emojis: the same in es/en. To extend: add
    new scenes to the array (at least 3-5 differences). app.js uses

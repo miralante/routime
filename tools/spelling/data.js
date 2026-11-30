@@ -3,7 +3,7 @@
    Each word is seen with one letter covered; you have to choose the
    correct letter among 3 options to complete it correctly written.
    Format:
-   DATA.es / DATA.en = [{ id, name, words: [{ picto, word, blank,
+   DATA.es / DATA.en = [{ id, name, words: [{ pictogram, word, blank,
      options: string[3] }] }]
    - 'word' is the complete word, correctly written, in uppercase.
    - 'blank' is the index (0 = first letter) of the letter that is

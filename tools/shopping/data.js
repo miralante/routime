@@ -3,11 +3,11 @@
    living: supermarket sections and planning the shopping list).
    Format: DATA.es / DATA.en, each with:
    { sections: { perRound, levels: [{ id, name, description,
-       stars, categories: string[3], items: [{ picto, word,
+       stars, categories: string[3], items: [{ pictogram, word,
        category }] }] },
      list: { perRound, moments: string[3] (shared by all levels),
        levels: [{ id, name, description, stars,
-       items: [{ picto, word, timeOfDay }] }] } }
+       items: [{ pictogram, word, timeOfDay }] }] } }
    Two independent activities, chosen from a menu (rule 10):
    - 'sections': exact clone of the "Where do I store it?" engine:
      product -> supermarket section (Fruit/Meat/Cleaning). Rule 13:

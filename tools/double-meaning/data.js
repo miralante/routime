@@ -3,14 +3,14 @@
    sentence can mean one thing or two different things).
    Format:
    DATA.es / DATA.en = [{ id, name, items: [{ sentence, hasDouble,
-     meanings: string[1 or 2], pistas: string[2] }] }]
+     meanings: string[1 or 2], hints: string[2] }] }]
    - 'sentence' is something that would be said in everyday life (a message,
      a request at home, a sentence in the street). The ambiguous word
      appears without clarifying which of the two meanings it has.
    - 'hasDouble' is the correct answer to "does it have a double meaning?".
    - 'meanings' has 2 entries if hasDouble is true (the two real
      meanings) or 1 if it is false (the only meaning).
-   - 'pistas' has one hint per button, in the order Yes, No. The one
+   - 'hints' has one hint per button, in the order Yes, No. The one
      for the correct button is empty. The hint for the first mistake points
      to the key word without saying the answer.
    Each group deliberately mixes sentences with a double meaning and

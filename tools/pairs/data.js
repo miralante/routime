@@ -2,7 +2,7 @@
    Data: Pairs — symbols and levels.
    simbolos: everyday emojis (chosen at random in each game).
    They are the same in es/en: they are not text, they are pictograms.
-   niveles: { id, nombreKey, parejas, estrellas, columnas }
+   levels: { id, nombreKey, pairs, stars, columnas }
    nombreKey points to a text registered in strings.js (App.i18n.t).
    Progression (rule 13, one change per level): 'columnas' stays fixed
    at 4 in the three levels; the only difficulty variable is 'pairs' (3→4→6).

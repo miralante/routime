@@ -1,13 +1,13 @@
 /* ============================================================
    Data: Coloring (creativity, fine motor skills and grip
    precision — colouring drawings by zones).
-   Format: DATA.dibujos = [{ id, picto, zonas: [{ id,
+   Format: DATA.dibujos = [{ id, pictogram, zones: [{ id,
      tag ('path'|'circle'|'rect'|'polygon'|'ellipse'), attrs }] }]
    'attrs' are the SVG attributes of the element (d, cx/cy/r, etc.).
-   DATA.colores: fixed palette of the activity.
+   DATA.colors: fixed palette of the activity.
    The names (color, drawing, zone) are NOT here: they are text and
    live in strings.js, indexed by 'id'. app.js looks them up with
-   App.i18n.t('color.'+id), App.i18n.t('dibujo.'+id), App.i18n.t('zona.'+id).
+   App.i18n.t('color.'+id), App.i18n.t('drawing.'+id), App.i18n.t('zone.'+id).
    The drawings go from large zones to small, precise zones (the
    handle of the cup, the laces of the shoe, the bristles of the
    brush): the catalogue moves towards a finer grip without using

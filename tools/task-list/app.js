@@ -198,7 +198,6 @@
     pair.leave(false);
     showScreen('endScreen');
     $('#endSummary').textContent = '';
-    if ($('#transfer')) $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
@@ -251,7 +250,6 @@
     listCreate.name = name;
     $('#panelName').classList.add('hidden');
     $('#panelEditor').classList.remove('hidden');
-    if ($('#titleListCrear')) $('#titleListCrear').textContent = '';
     var inputItem = $('#inputNuevoItemCrear');
     inputItem.placeholder = App.i18n.t('placeholderInputItem');
     inputItem.setAttribute('aria-label', App.i18n.t('ariaInputItem'));
@@ -565,7 +563,6 @@
     };
     $('#panelName').classList.add('hidden');
     $('#panelEditor').classList.remove('hidden');
-    if ($('#titleListCrear')) $('#titleListCrear').textContent = '';
     var inputItem = $('#inputNuevoItemCrear');
     inputItem.value = '';
     inputItem.placeholder = App.i18n.t('placeholderInputItem');
@@ -603,12 +600,6 @@
   /* Contextual "Back": if the person is in the middle of "Create your
      list", the first press takes them to the level menu (not to the
      place), as in routines (btnBack). */
-  if ($('#btnBack')) $('#btnBack').addEventListener('click', function (e) {
-    if (!screenCreate.classList.contains('hidden')) {
-      e.preventDefault();
-      App.utils.goMenu();
-    }
-  });
 
   renderStars();
   // Start the activity directly

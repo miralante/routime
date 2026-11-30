@@ -2,8 +2,8 @@
    Data: What Do I Wear? (autonomy — dressing for the weather:
    heat/cold/rain, summer/winter).
    Format: DATA.es / DATA.en, each with:
-   { perRound, niveles: [{ id, nombre, descripcion, estrellas,
-     items: [{ picto, situacion, opciones: string[3], correcta }] }] }
+   { perRound, levels: [{ id, name, description, stars,
+     items: [{ pictogram, situation, options: string[3], correct }] }] }
    Each item asks about ONE garment (torso, legs, feet, or an extra
    such as a cap/umbrella) for a specific weather; the correct option
    is always the garment suited to that weather, never the prettiest

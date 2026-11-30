@@ -2,8 +2,8 @@
    Data: When It's Hard (tolerating frustration, asking for help,
    showing vulnerability).
    Format: DATA.es / DATA.en, each with:
-   { porRonda, niveles: [{ id, name, descripcion, estrellas,
-     items: [{ picto, situacion, options: string[3], correcta }] }] }
+   { porRonda, levels: [{ id, name, description, stars,
+     items: [{ pictogram, situation, options: string[3], correct }] }] }
    Progression (rule 13, one change per level): levels 1-2 keep the
    same task (cope with frustration) and only the trigger gets
    bigger/subtler (losing a game vs. repeated failure, unfairness,

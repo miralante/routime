@@ -1,17 +1,17 @@
 /* ============================================================
    Data: Piano (musical notes, independent of the language).
    Format:
-   - DATA.melodiasSeguir = [{ id, secuencia: string[] }] — mode
+   - DATA.melodiasSeguir = [{ id, sequence: string[] }] — mode
      "Follow the melody". The name is NOT here: it is text and lives in
      strings.js. app.js looks it up with MELODIA_KEYS[id] (see app.js).
-   - DATA.canciones = [{ id, dificultad: 'facil'|'media', secuencia }]
+   - DATA.canciones = [{ id, difficulty: 'facil'|'media', sequence }]
      — mode "Songs". The name is not here either, same pattern
-     with CANCION_KEYS (see app.js). 'dificultad' is translated with
-     App.i18n.t('dificultad' + Facil/Media).
+     with CANCION_KEYS (see app.js). 'difficulty' is translated with
+     App.i18n.t('difficulty' + Facil/Media).
    The notes are do-re-mi-... in Anglo-Saxon notation (C D E F G A B,
    sharps with #): they are musical data, they do not change with the language.
    To extend: add a new melody or song with an id, its
-   secuencia, and its name in strings.js (es and en).
+   sequence, and its name in strings.js (es and en).
    ============================================================ */
 const DATA = {
   melodiasSeguir: [
