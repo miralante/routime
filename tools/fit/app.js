@@ -44,10 +44,10 @@
   var currentLevel = null;
   var idxPiece = 0;
   var roundHits = 0;
-  var llenas = [];          /* filled row*columns+col indexes */
+  var filled = [];          /* filled row*columns+col indexes */
   var gap = [];           /* indexes the piece must occupy */
   var keyPiece = '';
-  var orientacion = 0;
+  var orientation = 0;
   var pieceX = 0;
   var attempts = 0;
   var insideGame = false;
@@ -62,8 +62,8 @@
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
   function cols() { return bank().columnas; }
   function fils() { return bank().rows; }
-  function orientaciones() { return bank().pieces[keyPiece]; }
-  function cellsPiece() { return orientaciones()[orientacion]; }
+  function orientations() { return bank().pieces[keyPiece]; }
+  function cellsPiece() { return orientations()[orientation]; }
 
   function anchura(cells) {
     var max = 0;
@@ -119,19 +119,19 @@
     });
 
     /* Fill in the rest of the rows the gap touches */
-    llenas = [];
+    filled = [];
     var rowsGap = {};
     gap.forEach(function (i) { rowsGap[Math.floor(i / cols())] = true; });
     Object.keys(rowsGap).forEach(function (f) {
       for (var c = 0; c < cols(); c++) {
         var i = Number(f) * cols() + c;
-        if (gap.indexOf(i) === -1) llenas.push(i);
+        if (gap.indexOf(i) === -1) filled.push(i);
       }
     });
 
     /* The piece appears at the top, in a random orientation (may
        need rotating) and a centered starting column */
-    orientacion = Math.floor(Math.random() * ors.length);
+    orientation = Math.floor(Math.random() * ors.length);
     pieceX = Math.min(2, cols() - anchura(cellsPiece()));
     attempts = 0;
     insideGame = true;
@@ -161,9 +161,9 @@
     for (var i = 0; i < total; i++) {
       var div = document.createElement('div');
       div.className = 'cell';
-      if (llenas.indexOf(i) !== -1) div.classList.add('full');
+      if (filled.indexOf(i) !== -1) div.classList.add('full');
       if (up.indexOf(i) !== -1) { div.classList.add('piece'); div.classList.add('t-' + keyPiece); }
-      if (extra.marcarHueco && gap.indexOf(i) !== -1) div.classList.add('suggested');
+      if (extra.markGap && gap.indexOf(i) !== -1) div.classList.add('suggested');
       if (extra.encajada && gap.indexOf(i) !== -1) { div.classList.add('fitted'); div.classList.add('t-' + keyPiece); }
       boardEl.appendChild(div);
     }
@@ -175,20 +175,20 @@
     var newer = pieceX + dx;
     if (newer < 0 || newer + anchura(cellsPiece()) > cols()) return;
     pieceX = newer;
-    renderBoard(attempts >= 2 ? { marcarHueco: true } : {});
+    renderBoard(attempts >= 2 ? { markGap: true } : {});
   }
 
-  function girar() {
+  function rotate() {
     if (!insideGame) return;
-    orientacion = (orientacion + 1) % orientaciones().length;
+    orientation = (orientation + 1) % orientations().length;
     if (pieceX + anchura(cellsPiece()) > cols()) {
       pieceX = cols() - anchura(cellsPiece());
     }
-    renderBoard(attempts >= 2 ? { marcarHueco: true } : {});
+    renderBoard(attempts >= 2 ? { markGap: true } : {});
   }
 
   /* Drops the piece: falls until it hits filler or the floor */
-  function calcularAterrizaje() {
+  function calculateLanding() {
     var cells = cellsPiece();
     var offset = 0;
     function cabe(o) {
@@ -196,7 +196,7 @@
         var f = o + cells[i][1];
         var c = pieceX + cells[i][0];
         if (f >= fils()) return false;
-        if (llenas.indexOf(f * cols() + c) !== -1) return false;
+        if (filled.indexOf(f * cols() + c) !== -1) return false;
       }
       return true;
     }
@@ -214,8 +214,8 @@
 
   function down() {
     if (!insideGame) return;
-    var aterrizaje = calcularAterrizaje();
-    if (sameConjunto(aterrizaje, gap)) {
+    var landing = calculateLanding();
+    if (sameConjunto(landing, gap)) {
       encajar(false);
     } else {
       attempts += 1;
@@ -228,7 +228,7 @@
       } else if (attempts === 2) {
         explanationEl.textContent = App.i18n.t('huecoMarcado');
         explanationWrap.classList.remove('hidden');
-        renderBoard({ marcarHueco: true });
+        renderBoard({ markGap: true });
       } else {
         /* Third mistake → the piece fits by itself (nobody gets stuck) */
         explanationEl.textContent = App.i18n.t('autoEncaje');
@@ -238,9 +238,9 @@
     }
   }
 
-  function encajar(automatico) {
+  function encajar(automatic) {
     insideGame = false;
-    gap.forEach(function (i) { llenas.push(i); });
+    gap.forEach(function (i) { filled.push(i); });
     renderBoard({ encajada: true });
     idxPiece += 1;
     roundHits += 1;
@@ -250,7 +250,7 @@
     renderStars();
     renderProgress();
     stateEl.textContent = App.i18n.t('encajada');
-    if (!automatico) {
+    if (!automatic) {
       feedbackEl.textContent = '';
       feedbackEl.className = 'feedback';
       explanationWrap.classList.add('hidden');
@@ -283,13 +283,13 @@
   /* Events */
   $('#btnLeft').addEventListener('click', function () { move(-1); });
   $('#btnRight').addEventListener('click', function () { move(1); });
-  $('#btnGirar').addEventListener('click', girar);
+  $('#btnGirar').addEventListener('click', rotate);
   $('#btnMoveDown').addEventListener('click', down);
   document.addEventListener('keydown', function (ev) {
     if (!insideGame || gameScreen.classList.contains('hidden')) return;
     if (ev.key === 'ArrowLeft') { ev.preventDefault(); move(-1); }
     else if (ev.key === 'ArrowRight') { ev.preventDefault(); move(1); }
-    else if (ev.key === 'ArrowUp') { ev.preventDefault(); girar(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); rotate(); }
     else if (ev.key === 'ArrowDown') { ev.preventDefault(); down(); }
   });
   btnNext.addEventListener('click', next);

@@ -26,7 +26,7 @@
    unused for a future expansion.
    ============================================================ */
 var DATA = {
-  porRound: 8,
+  perRound: 8,
   es: [
     {
       id: 'level1',

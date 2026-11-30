@@ -55,9 +55,9 @@
     });
   }
 
-  function answer(btn, momentElegido) {
+  function answer(btn, chosenMoment) {
     var item = currentItem;
-    var isCorrect = momentElegido === item.timeOfDay;
+    var isCorrect = chosenMoment === item.timeOfDay;
     if (isCorrect) addAList(item);
     playApi.attempt(isCorrect, {
       control: btn,
@@ -69,10 +69,10 @@
   }
 
   function addAList(item) {
-    var destino = listsEl[item.timeOfDay];
+    var target = listsEl[item.timeOfDay];
     var li = document.createElement('li');
     li.textContent = item.pictogram + ' ' + item.task;
-    destino.lista.appendChild(li);
+    target.lista.appendChild(li);
   }
 
   App.activityPlay({
@@ -95,7 +95,7 @@
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
       paintColumnsEmpty();
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().perRound);
     },
     mount: function (item, play) {
       playApi = play;

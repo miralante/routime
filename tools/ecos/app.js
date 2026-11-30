@@ -93,7 +93,7 @@
   }
 
   function renderProgress() {
-    progressFill.style.width = ((idx / bank().porRound) * 100) + '%';
+    progressFill.style.width = ((idx / bank().perRound) * 100) + '%';
     progressText.textContent = '';
   }
 
@@ -196,7 +196,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= bank().porRound) {
+    if (idx >= bank().perRound) {
       endRound();
     } else {
       render();

@@ -23,7 +23,7 @@
 const DATA = {
   es: {
     porRound: 3,
-    referencias: [
+    references: [
       { pictogram: '🌳', el: 'el árbol', del: 'del árbol' },
       { pictogram: '🏠', el: 'la casa', del: 'de la casa' },
       { pictogram: '⛰️', el: 'la montaña', del: 'de la montaña' },
@@ -49,7 +49,7 @@ const DATA = {
   },
   en: {
     porRound: 3,
-    referencias: [
+    references: [
       { pictogram: '🌳', el: 'the tree', del: 'the tree' },
       { pictogram: '🏠', el: 'the house', del: 'the house' },
       { pictogram: '⛰️', el: 'the mountain', del: 'the mountain' },

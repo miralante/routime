@@ -17,13 +17,13 @@
 
   var TOOL_ID = 'giros-espejos';
   var $ = App.utils.$;
-  var GIROS = ['t-rot90', 't-rot180', 't-rot270'];
+  var TURNS = ['t-rot90', 't-rot180', 't-rot270'];
 
   var gameScreen = $('#gameScreen');
   var startScreen = $('#startScreen');
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
   var endScreen = $('#endScreen');
-  var modeloEl = $('#modeloShape');
+  var modelEl = $('#modeloShape');
   var questionEl = $('#question');
   var optionsEl = $('#options');
   var feedbackEl = $('#feedback');
@@ -89,12 +89,12 @@
 
   /* Builds the item's 3 options based on the level's type.
      Each option: { content, clase, isCorrect, esLetra } */
-  function construirOptions(item) {
+  function buildOptions(item) {
     if (currentLevel.type === 'giro') {
       return App.utils.shuffle([
-        { content: item.pictogram, clase: App.utils.shuffle(GIROS)[0], isCorrect: true },
-        { content: item.distractores[0], clase: App.utils.shuffle(GIROS)[0], isCorrect: false },
-        { content: item.distractores[1], clase: App.utils.shuffle(GIROS)[0], isCorrect: false }
+        { content: item.pictogram, clase: App.utils.shuffle(TURNS)[0], isCorrect: true },
+        { content: item.distractors[0], clase: App.utils.shuffle(TURNS)[0], isCorrect: false },
+        { content: item.distractors[1], clase: App.utils.shuffle(TURNS)[0], isCorrect: false }
       ]);
     }
     if (currentLevel.type === 'espejo') {
@@ -106,7 +106,7 @@
     }
     /* letters */
     return App.utils.shuffle(item.options.map(function (letter, i) {
-      return { content: letter, clase: '', isCorrect: i === item.correct, esLetter: true };
+      return { content: letter, clase: '', isCorrect: i === item.correct, isLetter: true };
     }));
   }
 
@@ -122,20 +122,20 @@
     explanationEl.textContent = '';
     btnNext.classList.add('hidden');
 
-    var esLetters = currentLevel.type === 'letras';
-    modeloEl.textContent = esLetters ? item.modelo : item.pictogram;
-    modeloEl.classList.toggle('letter', esLetters);
+    var isLetters = currentLevel.type === 'letras';
+    modelEl.textContent = isLetters ? item.modelo : item.pictogram;
+    modelEl.classList.toggle('letter', isLetters);
     var typeCap = currentLevel.type.charAt(0).toUpperCase() + currentLevel.type.slice(1);
     questionEl.textContent = App.i18n.t('pregunta' + typeCap);
 
     optionsEl.innerHTML = '';
-    construirOptions(item).forEach(function (op, i) {
+    buildOptions(item).forEach(function (op, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option-figure';
       btn.setAttribute('aria-label', App.i18n.t('ariaOption').replace('{n}', i + 1));
       var span = document.createElement('span');
-      span.className = 'figure ' + op.clase + (op.esLetter ? ' letter' : '');
+      span.className = 'figure ' + op.clase + (op.isLetter ? ' letter' : '');
       span.textContent = op.content;
       btn.appendChild(span);
       if (op.isCorrect) buttonCorrect = btn;

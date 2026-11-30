@@ -42,7 +42,7 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().perRound);
     },
     mount: function (item, play) {
       itemEl.textContent = item.pictogram + ' ' + item.word;

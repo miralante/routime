@@ -382,10 +382,10 @@ $('#transfer').textContent = '';
     var data = bank().ascensor;
     stepsElevator = data.escenario.steps.concat(data.llamada.steps);
     idxA = 0;
-    elevatorTitleEl.textContent = data.titleEscenario;
+    elevatorTitleEl.textContent = data.titleScenario;
     ascHistoriaEl.innerHTML = '';
     elevatorRuleEl.classList.add('hidden');
-    elevatorRuleTextEl.textContent = data.escenario.regla + ' ' + data.llamada.regla;
+    elevatorRuleTextEl.textContent = data.escenario.rule + ' ' + data.llamada.rule;
     hideAll();
     screenElevator.classList.remove('hidden');
     nextStepA();
@@ -427,7 +427,7 @@ $('#transfer').textContent = '';
     var data = bank().ascensor;
     /* When the second stage starts, the screen title changes. */
     if (idxA === data.escenario.steps.length) {
-      elevatorTitleEl.textContent = data.titleLlamada;
+      elevatorTitleEl.textContent = data.titleCall;
     }
     var step = stepsElevator[idxA];
     idxA += 1;

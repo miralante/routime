@@ -32,7 +32,7 @@
 /* Shared geometry catalogue. The names to show are
    defined in each language. If a letter does not exist in an alphabet,
    it is enough not to include it in its 'alfabeto' list. */
-const FORMAS_COMUNES = {
+const COMMON_SHAPES = {
   /* --- Level 1: straight lines, different directions --- */
   lineaHorizontal:  { puntos: [[10, 50], [90, 50]], hint: 'recta-horizontal' },
   lineaVertical:    { puntos: [[50, 10], [50, 90]], hint: 'recta-vertical' },
@@ -239,9 +239,9 @@ const FORMAS_COMUNES = {
 
 const DATA = {
   es: {
-    porRound: 6,
-    tolerancia: 9,
-    porRoundFree: 8,
+    perRound: 6,
+    tolerance: 9,
+    perRoundFree: 8,
     levels: [
       {
         id: 1,
@@ -353,9 +353,9 @@ const DATA = {
     }
   },
   en: {
-    porRound: 6,
-    tolerancia: 9,
-    porRoundFree: 8,
+    perRound: 6,
+    tolerance: 9,
+    perRoundFree: 8,
     levels: [
       {
         id: 1,

@@ -16,9 +16,9 @@ const DATA = {
         name: 'Contento',
         pictogram: '😊',
         color: '#2E7D32',
-        colorSuave: '#E6F2E6',
+        softColor: '#E6F2E6',
         message: 'Estás contento. ¡Qué bien!',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'Disfruta este momento. Puedes contárselo a alguien que quieres.'
         }
@@ -28,9 +28,9 @@ const DATA = {
         name: 'Triste',
         pictogram: '😢',
         color: '#1B6CA8',
-        colorSuave: '#E3EEF6',
+        softColor: '#E3EEF6',
         message: 'Estás triste. No pasa nada. A veces nos sentimos así.',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'Puedes hablar con alguien de confianza. También puedes hacer algo que te guste.'
         }
@@ -40,9 +40,9 @@ const DATA = {
         name: 'Enfadado',
         pictogram: '😠',
         color: '#C05621',
-        colorSuave: '#F9EBE2',
+        softColor: '#F9EBE2',
         message: 'Estás enfadado. Es normal enfadarse a veces.',
-        sugerencia: {
+        suggestion: {
           type: 'respiracion',
           text: 'Vamos a respirar despacio. Te ayudará a calmarte.'
         }
@@ -52,9 +52,9 @@ const DATA = {
         name: 'Asustado',
         pictogram: '😨',
         color: '#6B3FA0',
-        colorSuave: '#EFE8F7',
+        softColor: '#EFE8F7',
         message: 'Estás asustado. Tranquilo, estás a salvo.',
-        sugerencia: {
+        suggestion: {
           type: 'respiracion',
           text: 'Vamos a respirar despacio. El miedo se hace más pequeño.'
         }
@@ -64,9 +64,9 @@ const DATA = {
         name: 'Cansado',
         pictogram: '😴',
         color: '#4A4A68',
-        colorSuave: '#EDEDF2',
+        softColor: '#EDEDF2',
         message: 'Estás cansado. Tu cuerpo te pide descanso.',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'Puedes descansar un rato. Beber agua también ayuda.'
         }
@@ -76,9 +76,9 @@ const DATA = {
         name: 'Tranquilo',
         pictogram: '😌',
         color: '#2E7D32',
-        colorSuave: '#E6F2E6',
+        softColor: '#E6F2E6',
         message: 'Estás tranquilo. Qué sensación tan agradable.',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'Aprovecha esta calma para hacer algo que te guste.'
         }
@@ -93,9 +93,9 @@ const DATA = {
         name: 'Happy',
         pictogram: '😊',
         color: '#2E7D32',
-        colorSuave: '#E6F2E6',
+        softColor: '#E6F2E6',
         message: 'You are happy. That is great!',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'Enjoy this moment. You can tell someone you love about it.'
         }
@@ -105,9 +105,9 @@ const DATA = {
         name: 'Sad',
         pictogram: '😢',
         color: '#1B6CA8',
-        colorSuave: '#E3EEF6',
+        softColor: '#E3EEF6',
         message: 'You are sad. That is okay. Sometimes we feel this way.',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'You can talk to someone you trust. You can also do something you like.'
         }
@@ -117,9 +117,9 @@ const DATA = {
         name: 'Angry',
         pictogram: '😠',
         color: '#C05621',
-        colorSuave: '#F9EBE2',
+        softColor: '#F9EBE2',
         message: 'You are angry. It is normal to feel angry sometimes.',
-        sugerencia: {
+        suggestion: {
           type: 'respiracion',
           text: 'Let’s breathe slowly. It will help you feel calm.'
         }
@@ -129,9 +129,9 @@ const DATA = {
         name: 'Scared',
         pictogram: '😨',
         color: '#6B3FA0',
-        colorSuave: '#EFE8F7',
+        softColor: '#EFE8F7',
         message: 'You are scared. Don’t worry, you are safe.',
-        sugerencia: {
+        suggestion: {
           type: 'respiracion',
           text: 'Let’s breathe slowly. Fear becomes smaller.'
         }
@@ -141,9 +141,9 @@ const DATA = {
         name: 'Tired',
         pictogram: '😴',
         color: '#4A4A68',
-        colorSuave: '#EDEDF2',
+        softColor: '#EDEDF2',
         message: 'You are tired. Your body needs rest.',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'You can rest for a while. Drinking water also helps.'
         }
@@ -153,9 +153,9 @@ const DATA = {
         name: 'Calm',
         pictogram: '😌',
         color: '#2E7D32',
-        colorSuave: '#E6F2E6',
+        softColor: '#E6F2E6',
         message: 'You are calm. What a nice feeling.',
-        sugerencia: {
+        suggestion: {
           type: 'text',
           text: 'Enjoy this calm feeling. Do something you like.'
         }

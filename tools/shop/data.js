@@ -33,14 +33,14 @@
 
 /* Shared amounts ladder (rule 13: the only variable is the
    granularity; 'step' is the multiple in cents, in bucket). */
-const NIVELES_IMPORTE = [
+const AMOUNT_LEVELS = [
   { id: 1, step: 100 },
   { id: 2, step: 50 },
   { id: 3, step: 10 }
 ];
 
 /* Ladder of 'Much or little?': the obvious excess. */
-const MUCHO_BASE = [
+const MUCH_BASE = [
   { id: 1, mult: 10 },
   { id: 2, mult: 5 },
   { id: 3, mult: 3 }
@@ -48,21 +48,21 @@ const MUCHO_BASE = [
 
 /* Ladder of 'Is it trustworthy?': the obvious suspicious bargain
    (rule 13: the only variable = the price divisor). */
-const FIAR_BASE = [
+const CREDIT_BASE = [
   { id: 1, div: 10 },
   { id: 2, div: 5 },
   { id: 3, div: 3 }
 ];
 
 /* The level of a product is derived ONLY from its price. */
-function levelDePrice(cent) {
+function levelOfPrice(cent) {
   if (cent % 100 === 0) return 1;   /* whole euros */
   if (cent % 50 === 0) return 2;    /* ends in ,50 */
   return 3;                         /* tenths (,10 … ,90) */
 }
 
 /* ▶ Product bank with realistic reference prices. */
-const PRODUCTOS = [
+const PRODUCTS = [
   /* Level 1 — whole-number prices */
   { pictogram: '🥛', key: 'leche', price: 1 },
   { pictogram: '📓', key: 'cuaderno', price: 2 },
@@ -93,7 +93,7 @@ const PRODUCTOS = [
 ];
 
 /* Name of each product, per language (key -> name). */
-const NOMBRES = {
+const NAMES = {
   es: {
     leche: 'La leche', cuaderno: 'El cuaderno', gorra: 'La gorra', balon: 'El balón',
     libro: 'El libro', backpack: 'La mochila', videojuego: 'El videojuego', zapatillas: 'Las zapatillas',
@@ -115,52 +115,52 @@ const NOMBRES = {
 };
 
 /* Name and description of each level, per language. */
-const NIVELES_TXT = {
+const LEVEL_TEXTS = {
   es: {
-    importe: { 1: 'Importes enteros', 2: 'Con 50 céntimos', 3: 'Con 10 y 20 céntimos' },
+    amount: { 1: 'Importes enteros', 2: 'Con 50 céntimos', 3: 'Con 10 y 20 céntimos' },
     mucho: { 1: 'Diferencias enormes', 2: 'Diferencias grandes', 3: 'Diferencias claras' },
     credit: { 1: 'Gangas imposibles', 2: 'Gangas enormes', 3: 'Gangas claras' }
   },
   en: {
-    importe: { 1: 'Whole amounts', 2: 'With 50 cents', 3: 'With 10 and 20 cents' },
+    amount: { 1: 'Whole amounts', 2: 'With 50 cents', 3: 'With 10 and 20 cents' },
     mucho: { 1: 'Huge differences', 2: 'Big differences', 3: 'Clear differences' },
     credit: { 1: 'Impossible bargains', 2: 'Huge bargains', 3: 'Clear bargains' }
   }
 };
 
-function construirShop(loc) {
-  var txt = NIVELES_TXT[loc] || NIVELES_TXT.es;
-  var names = NOMBRES[loc] || NOMBRES.es;
+function buildShop(loc) {
+  var txt = LEVEL_TEXTS[loc] || LEVEL_TEXTS.es;
+  var names = NAMES[loc] || NAMES.es;
   var prefijo = loc === 'en' ? 'Level ' : 'Nivel ';
 
-  var productos = PRODUCTOS.map(function (p) {
+  var products = PRODUCTS.map(function (p) {
     var cent = Math.round(p.price * 100);
-    return { pictogram: p.pictogram, name: names[p.key] || p.key, priceCent: cent, bucket: levelDePrice(cent) };
+    return { pictogram: p.pictogram, name: names[p.key] || p.key, priceCent: cent, bucket: levelOfPrice(cent) };
   });
 
-  var importe = NIVELES_IMPORTE.map(function (n) {
-    return { id: n.id, name: prefijo + n.id, description: txt.importe[n.id], step: n.step };
+  var amount = AMOUNT_LEVELS.map(function (n) {
+    return { id: n.id, name: prefijo + n.id, description: txt.amount[n.id], step: n.step };
   });
 
-  var mucho = MUCHO_BASE.map(function (n) {
+  var mucho = MUCH_BASE.map(function (n) {
     return { id: n.id, name: prefijo + n.id, description: txt.mucho[n.id], mult: n.mult };
   });
 
-  var credit = FIAR_BASE.map(function (n) {
+  var credit = CREDIT_BASE.map(function (n) {
     return { id: n.id, name: prefijo + n.id, description: txt.credit[n.id], div: n.div };
   });
 
   return {
-    porRound: 6,
-    porRoundShop: 3,
-    productos: productos,
-    importe: { levels: importe },
+    perRound: 6,
+    perRoundShop: 3,
+    products: products,
+    amount: { levels: amount },
     mucho: { levels: mucho },
     credit: { levels: credit }
   };
 }
 
 const DATA = {
-  es: construirShop('es'),
-  en: construirShop('en')
+  es: buildShop('es'),
+  en: buildShop('en')
 };

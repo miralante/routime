@@ -14,7 +14,7 @@
    sequence, and its name in strings.js (es and en).
    ============================================================ */
 const DATA = {
-  melodiasSeguir: [
+  melodiesFollow: [
     { id: 'ascendente', sequence: ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'] },
     { id: 'descendente', sequence: ['C', 'B', 'A', 'G', 'F', 'E', 'D', 'C'] },
     { id: 'doremi', sequence: ['C', 'D', 'E', 'C', 'E', 'D', 'C'] },

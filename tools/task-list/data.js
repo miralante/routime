@@ -17,7 +17,7 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRound: 5,
+    perRound: 5,
     levels: [
       {
         id: 1,
@@ -131,7 +131,7 @@ const DATA = {
     ]
   },
   en: {
-    porRound: 5,
+    perRound: 5,
     levels: [
       {
         id: 1,

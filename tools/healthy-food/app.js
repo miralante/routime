@@ -46,7 +46,7 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name;
-      return App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
+      return App.utils.shuffle(currentLevel.items).slice(0, bank().perRound);
     },
     mount: function (item, play) {
       itemPictoEl.textContent = item.pictogram;
@@ -68,8 +68,8 @@
             control: btn,
             hint: App.i18n.t('hint'),
             explanation: isCorrect
-              ? App.i18n.t('acierto') + ' ' + item.consecuencia
-              : App.i18n.t('incorrectoA') + item.category + '. ' + item.consecuencia
+              ? App.i18n.t('acierto') + ' ' + item.consequence
+              : App.i18n.t('incorrectoA') + item.category + '. ' + item.consequence
           });
         });
 

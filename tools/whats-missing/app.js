@@ -41,7 +41,7 @@
   var roundHits = 0;
   var solved = false;
   var sceneCurrent = [];   /* objects of the current scene */
-  var faltante = null;
+  var missing = null;
   var attempts = 0;
 
   var glue = App.activityGlue({
@@ -77,13 +77,13 @@
   }
 
   function renderProgress() {
-    progressFill.style.width = ((idx / bank.porRound) * 100) + '%';
+    progressFill.style.width = ((idx / bank.perRound) * 100) + '%';
     progressText.textContent = '';
   }
 
   function render() {
     solved = false;
-    faltante = null;
+    missing = null;
     selected = null;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
@@ -96,13 +96,13 @@
     stageTextEl.textContent = App.i18n.t('etapaRecuerda');
 
     sceneCurrent = App.utils.shuffle(bank.pool).slice(0, currentLevel.cantidad);
-    pintarObjects(sceneCurrent);
+    paintObjects(sceneCurrent);
 
     renderProgress();
     renderStars();
   }
 
-  function pintarObjects(list) {
+  function paintObjects(list) {
     objectsEl.innerHTML = '';
     list.forEach(function (picto) {
       var div = document.createElement('div');
@@ -112,24 +112,24 @@
     });
   }
 
-  function ocultarUno() {
+  function hideOne() {
     attempts = 0;
     var i = Math.floor(Math.random() * sceneCurrent.length);
-    faltante = sceneCurrent[i];
+    missing = sceneCurrent[i];
     var alongGap = sceneCurrent.slice();
     alongGap[i] = null;
     stageTextEl.textContent = App.i18n.t('question');
-    pintarObjects(alongGap);
+    paintObjects(alongGap);
     btnReady.classList.add('hidden');
     /* The scene stays on screen: its empty slot is the gap the object goes into. */
     zoneQuestionEl.classList.remove('hidden');
 
-    var distractores = App.utils.shuffle(
+    var distractors = App.utils.shuffle(
       bank.pool.filter(function (p) { return sceneCurrent.indexOf(p) === -1; })
     ).slice(0, 2);
     var options = App.utils.shuffle(
-      [faltante].concat(distractores).map(function (p) {
-        return { picto: p, isCorrect: p === faltante };
+      [missing].concat(distractors).map(function (p) {
+        return { picto: p, isCorrect: p === missing };
       })
     );
 
@@ -201,7 +201,7 @@
   function showExplanation(isCorrect) {
     var text = isCorrect
       ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectaA') + faltante;
+      : App.i18n.t('explanationIncorrectaA') + missing;
     explanationEl.textContent = text;
     explanationWrap.classList.remove('hidden');
   }
@@ -220,7 +220,7 @@
       showExplanation(isCorrect);
       solved = true;
       /* The scene is complete again: the object goes back into its gap. */
-      pintarObjects(sceneCurrent);
+      paintObjects(sceneCurrent);
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option'));
       App.feedback.success(feedbackEl);
@@ -245,7 +245,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= bank.porRound) {
+    if (idx >= bank.perRound) {
       endRound();
     } else {
       render();
@@ -264,7 +264,7 @@
   }
 
   /* Events */
-  btnReady.addEventListener('click', ocultarUno);
+  btnReady.addEventListener('click', hideOne);
   btnNext.addEventListener('click', next);
   $('#repeatBtn').addEventListener('click', function () { startGame(); });
 

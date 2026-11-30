@@ -36,12 +36,12 @@
 const DATA = {
 
   es: {
-    escenarios: [
+    scenarios: [
       {
         id: 'insultos',
         title: 'Me insultan en el chat',
         pictogram: '😞',
-        variantes: [
+        variants: [
           {
             contact: 'Grupo 5ºB',
             relacion: 'Grupo de tu clase',
@@ -66,9 +66,9 @@ hint: 'Borrarlo no detiene a quien lo hizo. Guárdalo y cuéntaselo a una person
 notice: 'Borrarlo no hace que pare. Es mejor guardarlo y contarlo, para que una persona de confianza pueda ayudar.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Se lo has contado a una persona de confianza. Eso es lo correcto. Acosar no está bien y tú no tienes la culpa.' }
+                confirmation: 'Se lo has contado a una persona de confianza. Eso es lo correcto. Acosar no está bien y tú no tienes la culpa.' }
             ],
-            regla: 'Si alguien te insulta muchas veces en un chat, no es una broma: es acoso. Cuéntaselo siempre a una persona de confianza. Nunca es tu culpa.'
+            rule: 'Si alguien te insulta muchas veces en un chat, no es una broma: es acoso. Cuéntaselo siempre a una persona de confianza. Nunca es tu culpa.'
           },
           {
             contact: 'Compañeros del taller',
@@ -93,9 +93,9 @@ hint: 'Si dejas de mirar el grupo te quedas sin el trabajo, y la burla sigue igu
 notice: 'Dejar de mirar el grupo te aísla del trabajo, y la burla sigue. Contarlo puede pararla de verdad.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien. En el taller, el encargado y una persona de confianza pueden hacer que esto pare.' }
+                confirmation: 'Muy bien. En el taller, el encargado y una persona de confianza pueden hacer que esto pare.' }
             ],
-            regla: 'Un mote que te hace daño y se repite es acoso, aunque digan que es broma. Pide que paren y cuéntaselo a una persona de confianza.'
+            rule: 'Un mote que te hace daño y se repite es acoso, aunque digan que es broma. Pide que paren y cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Chat de clase',
@@ -121,9 +121,9 @@ hint: 'Aprender a tu ritmo es normal. No tienes que pedir perdón por eso.',
 notice: 'No tienes que pedir perdón por aprender a tu ritmo. Quien se burla es quien actúa mal.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Bien hecho. Escribir con faltas no es motivo de burla; burlarse sí es un problema.' }
+                confirmation: 'Bien hecho. Escribir con faltas no es motivo de burla; burlarse sí es un problema.' }
             ],
-            regla: 'Reírse de cómo habla o escribe una persona es acoso. Cada persona aprende a su ritmo, y eso está bien. Cuéntalo.'
+            rule: 'Reírse de cómo habla o escribe una persona es acoso. Cada persona aprende a su ritmo, y eso está bien. Cuéntalo.'
           },
           {
             contact: 'Iker_Clase',
@@ -148,9 +148,9 @@ safe: false,
 notice: 'Si obedeces a una amenaza, vendrán más. Contarlo es lo que las corta.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien. El acoso en los juegos online también es acoso, y también se puede parar.' }
+                confirmation: 'Muy bien. El acoso en los juegos online también es acoso, y también se puede parar.' }
             ],
-            regla: 'El acoso en los juegos online también es acoso. Silencia el chat, guarda los mensajes y cuéntaselo a una persona de confianza.'
+            rule: 'El acoso en los juegos online también es acoso. Silencia el chat, guarda los mensajes y cuéntaselo a una persona de confianza.'
           }
         ]
       },
@@ -159,7 +159,7 @@ notice: 'Si obedeces a una amenaza, vendrán más. Contarlo es lo que las corta.
         id: 'exclusion',
         title: 'Me echan del grupo',
         pictogram: '🚫',
-        variantes: [
+        variants: [
           {
             contact: 'Amigos del cole',
             relacion: 'Amigos de tu clase',
@@ -183,9 +183,9 @@ hint: 'Tratarte bien es un derecho. No tienes que rogar para que te traten con r
 notice: 'No tienes que rogar para que te traten bien. Cuéntaselo a alguien de confianza.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien. Una persona de confianza puede ayudarte a que la situación cambie.' }
+                confirmation: 'Muy bien. Una persona de confianza puede ayudarte a que la situación cambie.' }
             ],
-            regla: 'Que te excluyan a propósito de un grupo también es una forma de acoso. Cuéntaselo a una persona de confianza.'
+            rule: 'Que te excluyan a propósito de un grupo también es una forma de acoso. Cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Grupo Cumple',
@@ -210,9 +210,9 @@ hint: 'Responder con desprecio alarga la pelea. Contarlo a una persona de confia
 notice: 'Responder con desprecio alarga la pelea. Contarlo a una persona de confianza sí puede cambiarlo.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Bien hecho. Nadie merece que le dejen fuera para reírse. Una persona de confianza puede ayudar.' }
+                confirmation: 'Bien hecho. Nadie merece que le dejen fuera para reírse. Una persona de confianza puede ayudar.' }
             ],
-            regla: 'Dejar fuera a alguien a propósito y reírse encima es acoso. No supliques: cuéntaselo a una persona de confianza.'
+            rule: 'Dejar fuera a alguien a propósito y reírse encima es acoso. No supliques: cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Compañeros del taller',
@@ -237,9 +237,9 @@ hint: 'Preguntar no es hacer nada malo. Quien excluye a alguien es quien actúa 
 notice: 'No has hecho nada malo al preguntar. Quien excluye es quien actúa mal.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo al encargado o a una persona de confianza',
-                confirmacion: 'Muy bien. Los avisos del trabajo son para todos, y tú formas parte del equipo.' }
+                confirmation: 'Muy bien. Los avisos del trabajo son para todos, y tú formas parte del equipo.' }
             ],
-            regla: 'Dejarte fuera de los grupos donde se avisan las cosas del trabajo o la clase también es exclusión. Cuéntalo.'
+            rule: 'Dejarte fuera de los grupos donde se avisan las cosas del trabajo o la clase también es exclusión. Cuéntalo.'
           },
           {
             contact: 'Equipo del juego',
@@ -264,9 +264,9 @@ hint: 'Aguantar en silencio no hace que pare. Mereces jugar como los demás.',
 notice: 'Aguantar en silencio no hace que pare. Mereces jugar como todos los demás.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Bien hecho. Echarte del juego a propósito una y otra vez no es una broma.' }
+                confirmation: 'Bien hecho. Echarte del juego a propósito una y otra vez no es una broma.' }
             ],
-            regla: 'Expulsarte siempre del juego "de broma" es exclusión a propósito. No es cosa tuya: cuéntaselo a una persona de confianza.'
+            rule: 'Expulsarte siempre del juego "de broma" es exclusión a propósito. No es cosa tuya: cuéntaselo a una persona de confianza.'
           }
         ]
       },
@@ -275,7 +275,7 @@ notice: 'Aguantar en silencio no hace que pare. Mereces jugar como todos los dem
         id: 'rumores',
         title: 'Están contando mentiras de mí',
         pictogram: '🗯️',
-        variantes: [
+        variants: [
           {
             contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
@@ -300,9 +300,9 @@ hint: 'Evitar la clase no resuelve el problema. Cuéntale a alguien de confianza
 notice: 'Evitar ir a clase no resuelve el problema. Una persona de confianza puede ayudar a que el rumor pare.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Bien hecho. Una persona de confianza puede ayudar a aclarar la verdad y a que paren los rumores.' }
+                confirmation: 'Bien hecho. Una persona de confianza puede ayudar a aclarar la verdad y a que paren los rumores.' }
             ],
-            regla: 'Los rumores falsos también hacen daño. No es tu culpa que los cuenten. Cuéntaselo a una persona de confianza.'
+            rule: 'Los rumores falsos también hacen daño. No es tu culpa que los cuenten. Cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Grupo de clase',
@@ -327,9 +327,9 @@ hint: 'Salir sin contarlo te deja fuera del grupo y el problema sigue. Coméntal
 notice: 'Salir sin contarlo te deja fuera de tu grupo y el problema sigue. Contarlo puede pararlo.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien. Reírse de los sentimientos de alguien no está bien nunca.' }
+                confirmation: 'Muy bien. Reírse de los sentimientos de alguien no está bien nunca.' }
             ],
-            regla: 'Tus sentimientos son privados. Airearlos en un grupo para reírse es acoso. Cuéntaselo a una persona de confianza.'
+            rule: 'Tus sentimientos son privados. Airearlos en un grupo para reírse es acoso. Cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Antiguo amigo',
@@ -354,9 +354,9 @@ hint: 'Proteger a quien te ha hecho daño no te protege a ti. Piensa en tu propi
 notice: 'Proteger a quien te ha hecho daño no te protege a ti. Cuéntaselo a una persona de confianza.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Bien hecho. Contar un secreto ajeno para reírse no es una broma.' }
+                confirmation: 'Bien hecho. Contar un secreto ajeno para reírse no es una broma.' }
             ],
-            regla: 'Contar el secreto de otra persona para reírse es una traición, no una broma. Si te lo hacen, cuéntaselo a una persona de confianza.'
+            rule: 'Contar el secreto de otra persona para reírse es una traición, no una broma. Si te lo hacen, cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Grupo 6ºA',
@@ -382,9 +382,9 @@ hint: 'Aceptar una culpa que no es tuya no trae paz, y piden más. Cuéntalo tal
 notice: 'Aceptar una culpa que no es tuya no te dará paz: pedirán más. La verdad te protege.' }
               ] },
               { type: 'accion', text: '🗣️ Contar la verdad a una persona de confianza ahora mismo',
-                confirmacion: 'Muy bien. Contaste la verdad primero y el mensaje guardado lo demostró todo.' }
+                confirmation: 'Muy bien. Contaste la verdad primero y el mensaje guardado lo demostró todo.' }
             ],
-            regla: 'Si te acusan de algo que no has hecho, no esperes: cuenta tú primero la verdad a una persona de confianza y guarda los mensajes.'
+            rule: 'Si te acusan de algo que no has hecho, no esperes: cuenta tú primero la verdad a una persona de confianza y guarda los mensajes.'
           }
         ]
       },
@@ -393,7 +393,7 @@ notice: 'Aceptar una culpa que no es tuya no te dará paz: pedirán más. La ver
         id: 'foto',
         title: 'Se ríen de una foto mía',
         pictogram: '📸',
-        variantes: [
+        variants: [
           {
             contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
@@ -418,9 +418,9 @@ hint: 'No tienes que desaparecer tú. Una persona de confianza puede ayudar a qu
 notice: 'No tienes que desaparecer tú. Una persona de confianza puede ayudar a que quiten la foto y pare la burla.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien hecho. Una persona de confianza puede ayudar a que quiten la foto y a hablar con quien la compartió.' }
+                confirmation: 'Muy bien hecho. Una persona de confianza puede ayudar a que quiten la foto y a hablar con quien la compartió.' }
             ],
-            regla: 'Compartir una foto tuya para reírse de ti no está bien, aunque digan que es broma. Cuéntaselo a una persona de confianza.'
+            rule: 'Compartir una foto tuya para reírse de ti no está bien, aunque digan que es broma. Cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Grupo del comedor',
@@ -446,9 +446,9 @@ hint: 'Pedirlo tú solo a cada uno es agotador. Pide ayuda a un adulto para que 
 notice: 'Pedirlo tú solo a cada uno es agotador y no suele funcionar. Una persona de confianza tiene más fuerza para pararlo.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Bien hecho. Nadie puede hacerte fotos sin permiso y compartirlas para reírse.' }
+                confirmation: 'Bien hecho. Nadie puede hacerte fotos sin permiso y compartirlas para reírse.' }
             ],
-            regla: 'Nadie puede hacerte fotos sin permiso ni compartirlas para reírse de ti. Guarda las pruebas y cuéntalo.'
+            rule: 'Nadie puede hacerte fotos sin permiso ni compartirlas para reírse de ti. Guarda las pruebas y cuéntalo.'
           },
           {
             contact: 'Grupo de clase',
@@ -473,9 +473,9 @@ hint: 'Fíjate en que se ríen de ti, no contigo. Esa diferencia es importante.'
 notice: 'No es falta de humor: es que se ríen DE ti, no CONTIGO. Esa diferencia lo es todo.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien. Una broma que no le hace gracia a todos no es una broma.' }
+                confirmation: 'Muy bien. Una broma que no le hace gracia a todos no es una broma.' }
             ],
-            regla: 'Si una "broma" con tu imagen no te hace gracia a ti, no es una broma: es burla. Cuéntaselo a una persona de confianza.'
+            rule: 'Si una "broma" con tu imagen no te hace gracia a ti, no es una broma: es burla. Cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Compañero de clase',
@@ -500,9 +500,9 @@ hint: 'Ceder a la insistencia hace daño a otra persona. Decir que no ya la prot
 notice: 'Ceder a la insistencia hace daño a otra persona. Decir que no ya es ayudarla.' }
               ] },
               { type: 'accion', text: '🗣️ Avisar a mi compañera y contarlo',
-                confirmacion: 'Muy bien hecho. Has cortado la cadena y has protegido a tu compañera.' }
+                confirmation: 'Muy bien hecho. Has cortado la cadena y has protegido a tu compañera.' }
             ],
-            regla: 'No reenvíes fotos que se burlan de alguien: reenviar también es acosar. Avisa a la persona y cuéntaselo a una persona de confianza.'
+            rule: 'No reenvíes fotos que se burlan de alguien: reenviar también es acosar. Avisa a la persona y cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Grupo del cole',
@@ -527,9 +527,9 @@ hint: 'Esa «tontería» puede reaparecer dentro de años. Piénsalo antes de ha
 notice: 'Esa "una tonta" puede reaparecer dentro de años. Las fotos enviadas no se pueden borrar de verdad.' }
               ] },
               { type: 'accion', text: '🚫 No mandar la foto y contarlo si insisten',
-                confirmacion: 'Bien hecho. Tu imagen es tuya, y no hace falta regalarla para caer bien.' }
+                confirmation: 'Bien hecho. Tu imagen es tuya, y no hace falta regalarla para caer bien.' }
             ],
-            regla: 'No mandes fotos tuyas "para memes": una vez enviadas ya no las controlas. Si insisten, cuéntaselo a una persona de confianza.'
+            rule: 'No mandes fotos tuyas "para memes": una vez enviadas ya no las controlas. Si insisten, cuéntaselo a una persona de confianza.'
           }
         ]
       },
@@ -538,7 +538,7 @@ notice: 'Esa "una tonta" puede reaparecer dentro de años. Las fotos enviadas no
         id: 'amenaza',
         title: 'Me amenazan en un chat',
         pictogram: '😨',
-        variantes: [
+        variants: [
           {
             contact: 'Compañero de clase',
             relacion: 'Un compañero de tu clase',
@@ -562,9 +562,9 @@ hint: 'Si alguien te pide guardar en secreto algo que te asusta, cuéntaselo a u
 notice: 'Cuando alguien te pide guardar en secreto algo que te asusta, siempre hay que contarlo a una persona de confianza.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza ahora mismo',
-                confirmacion: 'Muy bien. Ante una amenaza, contarlo enseguida a una persona de confianza es lo más importante y lo más valiente.' }
+                confirmation: 'Muy bien. Ante una amenaza, contarlo enseguida a una persona de confianza es lo más importante y lo más valiente.' }
             ],
-            regla: 'Si alguien te amenaza, cuéntaselo enseguida a una persona de confianza, aunque te pidan que no lo hagas. Si no tienes a quién contárselo, también puedes denunciarlo en tu centro o en la policía.'
+            rule: 'Si alguien te amenaza, cuéntaselo enseguida a una persona de confianza, aunque te pidan que no lo hagas. Si no tienes a quién contárselo, también puedes denunciarlo en tu centro o en la policía.'
           },
           {
             contact: 'Compañero de clase',
@@ -589,9 +589,9 @@ hint: 'Si los borras, será tu palabra contra la suya. Guárdalos y enséñalos 
 notice: 'Si los borras, será tu palabra contra la suya. Guárdalos y cuéntalo.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien. Nadie puede obligarte a hacer su trabajo con amenazas.' }
+                confirmation: 'Muy bien. Nadie puede obligarte a hacer su trabajo con amenazas.' }
             ],
-            regla: 'Obligarte con amenazas a hacer los deberes de otro es abuso. No cedas: guarda los mensajes y cuéntalo hoy. Si no tienes a quién contárselo, también puedes denunciarlo en tu centro.'
+            rule: 'Obligarte con amenazas a hacer los deberes de otro es abuso. No cedas: guarda los mensajes y cuéntalo hoy. Si no tienes a quién contárselo, también puedes denunciarlo en tu centro.'
           },
           {
             contact: 'Chico de otra clase',
@@ -616,9 +616,9 @@ hint: 'El silencio te deja solo con el miedo. Contarlo a alguien de confianza te
 notice: 'El silencio te deja solo con el miedo. Contarlo pone a las personas de confianza de tu lado, que es donde deben estar.' }
               ] },
               { type: 'accion', text: '🗣️ Contarlo hoy a un profesor y a una persona de confianza',
-                confirmacion: 'Muy bien. Pedir dinero con amenazas es de las cosas más importantes de contar enseguida.' }
+                confirmation: 'Muy bien. Pedir dinero con amenazas es de las cosas más importantes de contar enseguida.' }
             ],
-            regla: 'Si alguien te pide dinero con amenazas, no pagues: cuéntaselo hoy mismo a un profesor y a una persona de confianza.'
+            rule: 'Si alguien te pide dinero con amenazas, no pagues: cuéntaselo hoy mismo a un profesor y a una persona de confianza.'
           },
           {
             contact: 'Grupo de clase',
@@ -643,9 +643,9 @@ hint: 'No tienes que tragar con esto. Hay personas cuyo trabajo es ayudar en sit
 notice: 'No tienes que tragar con nada. Hay personas cuyo trabajo es exactamente ayudar con esto.' }
               ] },
               { type: 'accion', text: '🗣️ Contarlo todo a una persona de confianza',
-                confirmacion: 'Muy valiente. Contar lo que viste protege a tu compañero y también a ti.' }
+                confirmation: 'Muy valiente. Contar lo que viste protege a tu compañero y también a ti.' }
             ],
-            regla: 'Si te amenazan para que calles lo que viste, cuéntalo igualmente: el silencio solo protege a quien acosa.'
+            rule: 'Si te amenazan para que calles lo que viste, cuéntalo igualmente: el silencio solo protege a quien acosa.'
           }
         ]
       },
@@ -654,7 +654,7 @@ notice: 'No tienes que tragar con nada. Hay personas cuyo trabajo es exactamente
         id: 'testigo',
         title: 'Me piden que moleste a otro',
         pictogram: '👀',
-        variantes: [
+        variants: [
           {
             contact: 'Grupo de clase',
             relacion: 'Compañeros de tu clase',
@@ -678,9 +678,9 @@ hint: 'Seguir la corriente hace daño a otra persona. Puedes elegir no sumarte.'
 notice: 'Seguir la corriente hace daño a otra persona. Puedes no participar y contarlo a una persona de confianza.' }
               ] },
               { type: 'accion', text: '🗣️ Contárselo a una persona de confianza',
-                confirmacion: 'Muy bien hecho. Contarlo ayuda a proteger a tu compañero, y a ti también.' }
+                confirmation: 'Muy bien hecho. Contarlo ayuda a proteger a tu compañero, y a ti también.' }
             ],
-            regla: 'Si ves que están acosando a alguien, no participes. Contárselo a una persona de confianza ayuda a proteger a esa persona.'
+            rule: 'Si ves que están acosando a alguien, no participes. Contárselo a una persona de confianza ayuda a proteger a esa persona.'
           },
           {
             contact: 'Grupo de clase',
@@ -705,9 +705,9 @@ hint: 'Puede que no se le pase sola. Un mensaje tuyo y avisar a una persona de c
 notice: 'Puede que no se le pase sola. Un mensaje tuyo y avisar a una persona de confianza cambian mucho las cosas.' }
               ] },
               { type: 'accion', text: '🗣️ Apoyarla y contárselo a una persona de confianza',
-                confirmacion: 'Muy bien. Apoyar a quien lo sufre y avisar a una persona de confianza es exactamente lo que hay que hacer.' }
+                confirmation: 'Muy bien. Apoyar a quien lo sufre y avisar a una persona de confianza es exactamente lo que hay que hacer.' }
             ],
-            regla: 'Un emoji de risa en una burla también es participar. Apoya en privado a quien lo sufre y cuéntaselo a una persona de confianza.'
+            rule: 'Un emoji de risa en una burla también es participar. Apoya en privado a quien lo sufre y cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Tu mejor amigo',
@@ -732,9 +732,9 @@ hint: 'Dejarlo estar significa que siga sufriendo cada día. Busca ayuda para é
 notice: 'Dejarlo estar significa que siga sufriendo cada día. Contarlo es la salida, no el peligro.' }
               ] },
               { type: 'accion', text: '🗣️ Acompañarle a contárselo a una persona de confianza',
-                confirmacion: 'Eres un amigo de verdad. Contarlo juntos es mucho más fácil que sufrirlo solo.' }
+                confirmation: 'Eres un amigo de verdad. Contarlo juntos es mucho más fácil que sufrirlo solo.' }
             ],
-            regla: 'Si un amigo te cuenta que le acosan y te pide secreto, ayudarle es acompañarle a contarlo. Ese secreto no se guarda.'
+            rule: 'Si un amigo te cuenta que le acosan y te pide secreto, ayudarle es acompañarle a contarlo. Ese secreto no se guarda.'
           },
           {
             contact: 'Grupo de clase',
@@ -759,9 +759,9 @@ hint: 'Cada hora que pasa, más gente vota y más daño hace. Pide que la quiten
 notice: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo corta.' }
               ] },
               { type: 'accion', text: '🗣️ Avisar a una persona de confianza',
-                confirmacion: 'Muy bien. Has cortado una burla colectiva antes de que hiciera más daño.' }
+                confirmation: 'Muy bien. Has cortado una burla colectiva antes de que hiciera más daño.' }
             ],
-            regla: 'Las encuestas para burlarse ("el más feo", "el más tonto") son acoso en grupo. No votes y avisa a una persona de confianza.'
+            rule: 'Las encuestas para burlarse ("el más feo", "el más tonto") son acoso en grupo. No votes y avisa a una persona de confianza.'
           }
         ]
       }
@@ -779,12 +779,12 @@ notice: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo
   },
 
   en: {
-    escenarios: [
+    scenarios: [
       {
         id: 'insultos',
         title: "I'm being insulted in the chat",
         pictogram: '😞',
-        variantes: [
+        variants: [
           {
             contact: 'Class Group 5B',
             relacion: 'Your class group chat',
@@ -807,9 +807,9 @@ notice: 'Cada hora que pasa, más gente vota y más daño hace. Avisar pronto lo
                   notice: "Deleting it doesn't make it stop. It's better to save it and tell someone, so a trusted person can help." }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: "You told a trusted person. That's the right thing to do. Bullying is not okay, and it is not your fault." }
+                confirmation: "You told a trusted person. That's the right thing to do. Bullying is not okay, and it is not your fault." }
             ],
-            regla: "If someone insults you many times in a chat, it's not a joke: it's bullying. Always tell a trusted person. It is never your fault."
+            rule: "If someone insults you many times in a chat, it's not a joke: it's bullying. Always tell a trusted person. It is never your fault."
           },
           {
             contact: 'Workshop mates',
@@ -834,9 +834,9 @@ hint: 'Stopping looking at the group cuts you off from your work, and the mockin
 notice: 'Not looking at the group cuts you off from work, and the mocking continues. Telling someone can really stop it.' }
               ] },
               { type: 'accion', text: '🗣️ Tell someone I trust',
-                confirmacion: 'Well done. At the workshop, the supervisor and a trusted person can make this stop.' }
+                confirmation: 'Well done. At the workshop, the supervisor and a trusted person can make this stop.' }
             ],
-            regla: 'A nickname that hurts you and gets repeated is bullying, even if they call it a joke. Ask them to stop and tell someone you trust.'
+            rule: 'A nickname that hurts you and gets repeated is bullying, even if they call it a joke. Ask them to stop and tell someone you trust.'
           },
           {
             contact: 'Class chat',
@@ -862,9 +862,9 @@ hint: 'Learning at your own pace is normal. You do not have to apologise for tha
 notice: 'You do not have to apologise for learning at your own pace. Whoever mocks is the one acting wrong.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Writing with mistakes is no reason for mockery; mocking is the real problem.' }
+                confirmation: 'Well done. Writing with mistakes is no reason for mockery; mocking is the real problem.' }
             ],
-            regla: 'Laughing at how a person speaks or writes is bullying. Everyone learns at their own pace, and that is okay. Tell someone.'
+            rule: 'Laughing at how a person speaks or writes is bullying. Everyone learns at their own pace, and that is okay. Tell someone.'
           },
           {
             contact: 'Iker_Class',
@@ -889,9 +889,9 @@ hint: 'If you obey, more threats will follow. Telling someone is what stops them
 notice: 'If you obey a threat, more will come. Telling is what cuts them short.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Bullying in online games is still bullying, and it can be stopped too.' }
+                confirmation: 'Well done. Bullying in online games is still bullying, and it can be stopped too.' }
             ],
-            regla: 'Bullying in online games is still bullying. Mute the chat, save the messages and tell a trusted person.'
+            rule: 'Bullying in online games is still bullying. Mute the chat, save the messages and tell a trusted person.'
           }
         ]
       },
@@ -900,7 +900,7 @@ notice: 'If you obey a threat, more will come. Telling is what cuts them short.'
         id: 'exclusion',
         title: "I'm being left out of the group",
         pictogram: '🚫',
-        variantes: [
+        variants: [
           {
             contact: 'School friends',
             relacion: 'Friends from your class',
@@ -923,9 +923,9 @@ hint: 'Being treated well is a right. You do not have to beg for respect.',
 notice: 'You do not have to beg to be treated well. Tell someone you trust.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. A trusted person can help the situation change.' }
+                confirmation: 'Well done. A trusted person can help the situation change.' }
             ],
-            regla: 'Being deliberately left out of a group is also a form of bullying. Tell a trusted person.'
+            rule: 'Being deliberately left out of a group is also a form of bullying. Tell a trusted person.'
           },
           {
             contact: 'Birthday Group',
@@ -950,9 +950,9 @@ hint: 'Replying with scorn stretches the fight. Telling a trusted person can rea
 notice: 'Replying with scorn stretches the fight. Telling a trusted person can actually change things.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Nobody deserves to be left out for laughs. A trusted person can help.' }
+                confirmation: 'Well done. Nobody deserves to be left out for laughs. A trusted person can help.' }
             ],
-            regla: 'Leaving someone out on purpose and laughing about it is bullying. Do not beg: tell someone you trust.'
+            rule: 'Leaving someone out on purpose and laughing about it is bullying. Do not beg: tell someone you trust.'
           },
           {
             contact: 'Workshop mates',
@@ -977,9 +977,9 @@ hint: 'Asking is not doing anything wrong. The one who excludes someone is the o
 notice: 'You did nothing wrong by asking. Whoever excludes is the one acting wrong.' }
               ] },
               { type: 'accion', text: '🗣️ Tell the supervisor or a trusted person',
-                confirmacion: 'Well done. Work announcements are for everyone, and you are part of the team.' }
+                confirmation: 'Well done. Work announcements are for everyone, and you are part of the team.' }
             ],
-            regla: 'Being left out of the groups where class or work news is shared is also exclusion. Tell someone.'
+            rule: 'Being left out of the groups where class or work news is shared is also exclusion. Tell someone.'
           },
           {
             contact: 'Game team',
@@ -1004,9 +1004,9 @@ hint: 'Holding it in silence does not make it stop. You deserve to play like eve
 notice: 'Holding it in silence does not make it stop. You deserve to play like everyone else.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Kicking you out of the game on purpose again and again is not a joke.' }
+                confirmation: 'Well done. Kicking you out of the game on purpose again and again is not a joke.' }
             ],
-            regla: 'Always kicking you out of the game "as a joke" is exclusion on purpose. It is not on you: tell a trusted person.'
+            rule: 'Always kicking you out of the game "as a joke" is exclusion on purpose. It is not on you: tell a trusted person.'
           }
         ]
       },
@@ -1015,7 +1015,7 @@ notice: 'Holding it in silence does not make it stop. You deserve to play like e
         id: 'rumores',
         title: 'People are spreading lies about me',
         pictogram: '🗯️',
-        variantes: [
+        variants: [
           {
             contact: 'Class group',
             relacion: 'Classmates from your class',
@@ -1038,9 +1038,9 @@ notice: 'Holding it in silence does not make it stop. You deserve to play like e
                   notice: "Avoiding class doesn't solve the real problem. A trusted person can help the rumor stop." }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. A trusted person can help set the record straight and stop the rumors.' }
+                confirmation: 'Well done. A trusted person can help set the record straight and stop the rumors.' }
             ],
-            regla: 'False rumors hurt too. It is not your fault that people spread them. Tell a trusted person.'
+            rule: 'False rumors hurt too. It is not your fault that people spread them. Tell a trusted person.'
           },
           {
             contact: 'Class group',
@@ -1065,9 +1065,9 @@ hint: 'Leaving without telling anyone keeps you outside your group while the pro
 notice: 'Leaving without telling puts you out of your own group and the problem continues. Telling can stop it.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Laughing at someone\'s feelings is never okay.' }
+                confirmation: 'Well done. Laughing at someone\'s feelings is never okay.' }
             ],
-            regla: 'Your feelings are private. Airing them in a group for laughs is bullying. Tell a trusted person.'
+            rule: 'Your feelings are private. Airing them in a group for laughs is bullying. Tell a trusted person.'
           },
           {
             contact: 'Former friend',
@@ -1092,9 +1092,9 @@ hint: 'Protecting the person who hurt you does not protect you. Think about your
 notice: 'Protecting the person who hurt you does not protect you. Tell a trusted person.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: "Well done. Sharing someone's secret for laughs is not a joke." }
+                confirmation: "Well done. Sharing someone's secret for laughs is not a joke." }
             ],
-            regla: "Sharing another person's secret for laughs is a betrayal, not a joke. If it happens to you, tell a trusted person."
+            rule: "Sharing another person's secret for laughs is a betrayal, not a joke. If it happens to you, tell a trusted person."
           },
           {
             contact: 'Group 6A',
@@ -1120,9 +1120,9 @@ hint: 'Accepting blame that is not yours does not bring peace, and they will ask
 notice: 'Accepting blame that is not yours will not bring peace: they will ask for more. The truth protects you.' }
               ] },
               { type: 'accion', text: '🗣️ Tell the truth to a trusted person right now',
-                confirmacion: 'Well done. You told the truth first and the saved message proved everything.' }
+                confirmation: 'Well done. You told the truth first and the saved message proved everything.' }
             ],
-            regla: 'If you are accused of something you did not do, do not wait: tell a trusted person the truth first and save the messages.'
+            rule: 'If you are accused of something you did not do, do not wait: tell a trusted person the truth first and save the messages.'
           }
         ]
       },
@@ -1131,7 +1131,7 @@ notice: 'Accepting blame that is not yours will not bring peace: they will ask f
         id: 'foto',
         title: "They're laughing at a photo of me",
         pictogram: '📸',
-        variantes: [
+        variants: [
           {
             contact: 'Class group',
             relacion: 'Classmates from your class',
@@ -1155,9 +1155,9 @@ hint: 'You do not have to disappear. A trusted person can help get the photo tak
 notice: 'You do not have to disappear. A trusted person can help get the photo taken down and stop the mocking.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. A trusted person can help get the photo removed and talk to whoever shared it.' }
+                confirmation: 'Well done. A trusted person can help get the photo removed and talk to whoever shared it.' }
             ],
-            regla: "Sharing a photo of you to laugh at you is not okay, even if they call it a joke. Tell a trusted person."
+            rule: "Sharing a photo of you to laugh at you is not okay, even if they call it a joke. Tell a trusted person."
           },
           {
             contact: 'Lunchroom group',
@@ -1183,9 +1183,9 @@ hint: 'Asking each one alone is exhausting. Ask a grown-up to help you handle it
 notice: 'Asking each one alone is exhausting and rarely works. A trusted person has more power to stop it.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Nobody may photograph you without permission and share it for laughs.' }
+                confirmation: 'Well done. Nobody may photograph you without permission and share it for laughs.' }
             ],
-            regla: 'Nobody may take photos of you without permission or share them to mock you. Save the proof and tell someone.'
+            rule: 'Nobody may take photos of you without permission or share them to mock you. Save the proof and tell someone.'
           },
           {
             contact: 'Class group',
@@ -1210,9 +1210,9 @@ hint: 'They laugh AT you, not WITH you. Noticing that difference matters.',
 notice: 'It is not a lack of humour: they laugh AT you, not WITH you. That difference is everything.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. A joke that is not funny to everyone is not a joke.' }
+                confirmation: 'Well done. A joke that is not funny to everyone is not a joke.' }
             ],
-            regla: 'If a "joke" with your image is not funny to you, it is not a joke: it is mockery. Tell a trusted person.'
+            rule: 'If a "joke" with your image is not funny to you, it is not a joke: it is mockery. Tell a trusted person.'
           },
           {
             contact: 'Classmate',
@@ -1237,9 +1237,9 @@ hint: 'Giving in to pressure hurts another person. Saying no helps them too.',
 notice: 'Giving in to insistence hurts another person. Saying no already helps her.' }
               ] },
               { type: 'accion', text: '🗣️ Warn my classmate and tell someone',
-                confirmacion: 'Very well done. You cut the chain and protected your classmate.' }
+                confirmation: 'Very well done. You cut the chain and protected your classmate.' }
             ],
-            regla: 'Never forward photos that mock someone: forwarding is bullying too. Warn the person and tell a trusted person.'
+            rule: 'Never forward photos that mock someone: forwarding is bullying too. Warn the person and tell a trusted person.'
           },
           {
             contact: 'School group',
@@ -1264,9 +1264,9 @@ hint: 'That one silly thing can come back years later. Think before you do it.',
 notice: 'That "one silly one" can reappear years later. Sent photos can never truly be deleted.' }
               ] },
               { type: 'accion', text: '🚫 Not send the photo and tell someone if they insist',
-                confirmacion: 'Well done. Your image is yours, and you do not have to give it away to be liked.' }
+                confirmation: 'Well done. Your image is yours, and you do not have to give it away to be liked.' }
             ],
-            regla: 'Do not send photos of yourself "for memes": once sent you no longer control them. If they insist, tell a trusted person.'
+            rule: 'Do not send photos of yourself "for memes": once sent you no longer control them. If they insist, tell a trusted person.'
           }
         ]
       },
@@ -1275,7 +1275,7 @@ notice: 'That "one silly one" can reappear years later. Sent photos can never tr
         id: 'amenaza',
         title: "I'm being threatened in a chat",
         pictogram: '😨',
-        variantes: [
+        variants: [
           {
             contact: 'Classmate',
             relacion: 'A classmate of yours',
@@ -1298,9 +1298,9 @@ notice: 'Threatening them back can make things worse. Tell a trusted person righ
                   notice: "When someone asks you to keep something scary secret, you should always tell a trusted person." }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person right now',
-                confirmacion: 'Well done. Telling a trusted person right away about a threat is the most important and the bravest thing to do.' }
+                confirmation: 'Well done. Telling a trusted person right away about a threat is the most important and the bravest thing to do.' }
             ],
-            regla: "If someone threatens you, tell a trusted person right away, even if they ask you not to. If you have no one to tell, you can also report it at school or to the police."
+            rule: "If someone threatens you, tell a trusted person right away, even if they ask you not to. If you have no one to tell, you can also report it at school or to the police."
           },
           {
             contact: 'Classmate',
@@ -1325,9 +1325,9 @@ hint: 'If you delete them, it will be your word against theirs. Keep them and sh
 notice: 'If you delete them, it will be your word against his. Save them and tell someone.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Nobody can force you to do their work with threats.' }
+                confirmation: 'Well done. Nobody can force you to do their work with threats.' }
             ],
-            regla: "Forcing you with threats to do someone else's homework is abuse. Don't give in: save the messages and tell today. If you have no one to tell, you can also report it at school."
+            rule: "Forcing you with threats to do someone else's homework is abuse. Don't give in: save the messages and tell today. If you have no one to tell, you can also report it at school."
           },
           {
             contact: 'Boy from another class',
@@ -1352,9 +1352,9 @@ hint: 'Silence leaves you alone with the fear. Telling a trusted person takes so
 notice: 'Silence leaves you alone with the fear. Telling puts the trusted people on your side, which is where they belong.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a teacher and a trusted person today',
-                confirmacion: 'Well done. Demanding money with threats is one of the most important things to report right away.' }
+                confirmation: 'Well done. Demanding money with threats is one of the most important things to report right away.' }
             ],
-            regla: 'If someone demands money with threats, do not pay: tell a teacher and a trusted person today.'
+            rule: 'If someone demands money with threats, do not pay: tell a teacher and a trusted person today.'
           },
           {
             contact: 'Class group',
@@ -1379,9 +1379,9 @@ hint: 'You do not have to put up with this. There are people whose job is to hel
 notice: 'You do not have to swallow anything. There are trusted people whose exact job is to help with this.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person everything',
-                confirmacion: 'Very brave. Telling what you saw protects your classmate and you too.' }
+                confirmation: 'Very brave. Telling what you saw protects your classmate and you too.' }
             ],
-            regla: 'If you are threatened into silence about what you saw, tell anyway: silence only protects the bully.'
+            rule: 'If you are threatened into silence about what you saw, tell anyway: silence only protects the bully.'
           }
         ]
       },
@@ -1390,7 +1390,7 @@ notice: 'You do not have to swallow anything. There are trusted people whose exa
         id: 'testigo',
         title: "I'm asked to pick on someone else",
         pictogram: '👀',
-        variantes: [
+        variants: [
           {
             contact: 'Class group',
             relacion: 'Classmates from your class',
@@ -1414,9 +1414,9 @@ hint: 'Going along with it hurts another person. You can choose not to join in.'
 notice: 'Going along with it still hurts another person. You can choose not to join in, and tell a trusted person.' }
               ] },
               { type: 'accion', text: '🗣️ Tell a trusted person',
-                confirmacion: 'Well done. Telling someone helps protect your classmate, and you too.' }
+                confirmation: 'Well done. Telling someone helps protect your classmate, and you too.' }
             ],
-            regla: "If you see someone being bullied, don't join in. Telling a trusted person helps protect that person."
+            rule: "If you see someone being bullied, don't join in. Telling a trusted person helps protect that person."
           },
           {
             contact: 'Class group',
@@ -1441,9 +1441,9 @@ hint: 'She will not get over it on her own. A message from you and telling a tru
 notice: 'She may not get over it alone. A message from you and an informed trusted person change a lot.' }
               ] },
               { type: 'accion', text: '🗣️ Support her and tell a trusted person',
-                confirmacion: 'Well done. Supporting the person suffering and alerting a trusted person is exactly right.' }
+                confirmation: 'Well done. Supporting the person suffering and alerting a trusted person is exactly right.' }
             ],
-            regla: 'A laughing emoji on mockery is joining in too. Support the person privately and tell a trusted person.'
+            rule: 'A laughing emoji on mockery is joining in too. Support the person privately and tell a trusted person.'
           },
           {
             contact: 'Your best friend',
@@ -1468,9 +1468,9 @@ hint: 'Letting it be means he keeps suffering every day. Look for help for him.'
 notice: 'Letting it be means he keeps suffering every day. Telling is the way out, not the danger.' }
               ] },
               { type: 'accion', text: '🗣️ Go with him to tell a trusted person',
-                confirmacion: 'You are a true friend. Telling together is much easier than suffering alone.' }
+                confirmation: 'You are a true friend. Telling together is much easier than suffering alone.' }
             ],
-            regla: 'If a friend tells you they are being bullied and asks for secrecy, helping means going with them to tell. That secret must not be kept.'
+            rule: 'If a friend tells you they are being bullied and asks for secrecy, helping means going with them to tell. That secret must not be kept.'
           },
           {
             contact: 'Class group',
@@ -1495,9 +1495,9 @@ hint: 'Every hour that passes, more people vote and more harm is done. Ask for i
 notice: 'Every hour that passes, more people vote and more harm is done. Alerting early cuts it short.' }
               ] },
               { type: 'accion', text: '🗣️ Alert a trusted person',
-                confirmacion: 'Well done. You cut a group mockery short before it caused more harm.' }
+                confirmation: 'Well done. You cut a group mockery short before it caused more harm.' }
             ],
-            regla: 'Polls made to mock ("the ugliest", "the dumbest") are group bullying. Do not vote and alert a trusted person.'
+            rule: 'Polls made to mock ("the ugliest", "the dumbest") are group bullying. Do not vote and alert a trusted person.'
           }
         ]
       }

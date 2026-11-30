@@ -37,14 +37,14 @@
   function renderLevel() {
     var el = $('#difficulty');
     if (el) {
-      el.textContent = bank.porRound + ' ' + (bank.porRound === 1 ? App.i18n.t('caso') : App.i18n.t('casos'));
+      el.textContent = bank.perRound + ' ' + (bank.perRound === 1 ? App.i18n.t('caso') : App.i18n.t('casos'));
     }
   }
 
   /* ---------- Pantalla inicial ---------- */
   function startGame() {
     level = levelBasedOnProgress();
-    cases = App.utils.shuffle(level.casos).slice(0, bank.porRound);
+    cases = App.utils.shuffle(level.casos).slice(0, bank.perRound);
     index = 0;
     showScreen('caseScreen');
     pair.enter();
@@ -63,7 +63,7 @@
     $('#explanationWrap').classList.add('hidden');
     $('#nextButton').classList.add('hidden');
     $('#options').innerHTML = '';
-    $('#progressFill').style.width = ((index / bank.porRound) * 100) + '%';
+    $('#progressFill').style.width = ((index / bank.perRound) * 100) + '%';
     $('#progressText').textContent = '';
 
     App.utils.shuffle(item.options.map(function (text, optionIndex) {

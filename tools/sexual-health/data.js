@@ -6,7 +6,7 @@
    direct medical instructions. */
 var DATA = {
   es: {
-    porRound: 5,
+    perRound: 5,
     levels: [
       {
         id: 'consentimiento', name: 'Mi cuerpo y el consentimiento', description: '8 casos', stars: 1,
@@ -113,7 +113,7 @@ var DATA = {
     ]
   },
   en: {
-    porRound: 5,
+    perRound: 5,
     levels: [
       {
         id: 'consent', name: 'My body and consent', description: '8 cases', stars: 1,

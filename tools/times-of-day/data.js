@@ -17,7 +17,7 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRound: 9,
+    perRound: 9,
     moments: ['Mañana', 'Tarde', 'Noche'],
     levels: [
       {
@@ -67,7 +67,7 @@ const DATA = {
     ]
   },
   en: {
-    porRound: 9,
+    perRound: 9,
     moments: ['Morning', 'Afternoon', 'Night'],
     levels: [
       {

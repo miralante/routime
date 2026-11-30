@@ -180,14 +180,14 @@
       if (gridState[row][col]) {
         gridState[row][col] = null;
         updateCellVisual(cell, null);
-        despuesDeCambiar();
+        afterChange();
       }
     } else if (blockSelected) {
       gridState[row][col] = blockSelected.id;
       updateCellVisual(cell, blockSelected.id);
       cell.style.transform = 'scale(1.15)';
       setTimeout(function () { cell.style.transform = ''; }, 100);
-      despuesDeCambiar();
+      afterChange();
     }
   }
 
@@ -208,7 +208,7 @@
     }
   }
 
-  function despuesDeCambiar() {
+  function afterChange() {
     updateCounter();
     if (modeCurrent === 'plantilla') checkTemplate();
   }

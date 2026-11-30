@@ -30,12 +30,12 @@
   var scenario = null;
   var idx = 0;
   var attempts = 0;
-  var despuesDeAnswer = false; /* the next message follows a chosen answer */
-  var ultimoRemitente = null;     /* who sent the last bubble (group chats show names) */
-  var correoActual = null;        /* email card being read; null when none is open */
-  var NOMBRES_GRUPO = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
+  var afterAnswer = false; /* the next message follows a chosen answer */
+  var lastSender = null;     /* who sent the last bubble (group chats show names) */
+  var currentEmail = null;        /* email card being read; null when none is open */
+  var GROUP_NAMES = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
   /* A group has several people writing; a chat with one person does not. */
-  function esGroup(contact) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contact); }
+  function isGroup(contact) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contact); }
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -65,7 +65,7 @@
       showScreen('screenRules');
     });
     cont.appendChild(rulesValue);
-    DATOS.escenarios.forEach(function (esc) {
+    DATOS.scenarios.forEach(function (esc) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chat-card';
@@ -74,7 +74,7 @@
         '<span class="pictogram" aria-hidden="true">' + esc.pictogram + '</span>' +
         '<span class="name">' + esc.title + '</span>' +
         '<span class="done">' + done + '</span>';
-      b.addEventListener('click', function () { abrirChat(esc); });
+      b.addEventListener('click', function () { openChat(esc); });
       cont.appendChild(b);
     });
     renderStars();
@@ -102,7 +102,7 @@
 
   /* Text with web addresses: each address looks like a link (blue, underlined).
      It opens nothing: the whole activity is a simulation. */
-  function escribirText(el, text) {
+  function writeText(el, text) {
     /* Not inside an email address (name@domain): those are not links. */
     var re = /(?<![@\w.-])(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|net|org|online|ly|gl|io|es|uk)\b(?:\/[^\s.,;:!?)]*)?/gi;
     var last = 0;
@@ -120,31 +120,31 @@
 
   /* ---------- Chat: burbujas ---------- */
   /* Chat bubble. In a group, the name and avatar show at the start of each run of messages from one person. */
-  function burbuja(quien, text, remitente) {
+  function bubble(who, text, sender) {
     var row = document.createElement('div');
-    row.className = 'bubble-row ' + (quien === 'ellos' ? 'them' : 'me');
+    row.className = 'bubble-row ' + (who === 'ellos' ? 'them' : 'me');
     var columna = document.createElement('div');
     columna.className = 'bubble-column';
-    if (quien === 'ellos' && scenario && scenario.group) {
-      var inicio = remitente !== ultimoRemitente;
+    if (who === 'ellos' && scenario && scenario.group) {
+      var inicio = sender !== lastSender;
       var avatar = document.createElement('span');
       avatar.className = 'avatar-sender' + (inicio ? '' : ' empty');
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = inicio ? remitente.charAt(0) : '';
+      avatar.textContent = inicio ? sender.charAt(0) : '';
       row.appendChild(avatar);
       if (inicio) {
         var name = document.createElement('span');
         name.className = 'sender';
-        name.textContent = remitente;
+        name.textContent = sender;
         columna.appendChild(name);
       }
     }
     var b = document.createElement('div');
-    b.className = 'bubble ' + (quien === 'ellos' ? 'them' : 'me');
-    escribirText(b, text);
+    b.className = 'bubble ' + (who === 'ellos' ? 'them' : 'me');
+    writeText(b, text);
     columna.appendChild(b);
     row.appendChild(columna);
-    if (quien === 'yo') {
+    if (who === 'yo') {
       var state = document.createElement('span');
       state.className = 'status-line';
       state.setAttribute('aria-hidden', 'true');
@@ -153,11 +153,11 @@
     }
     $('#chatMessages').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });
-    ultimoRemitente = quien === 'ellos' ? (remitente || null) : null;
+    lastSender = who === 'ellos' ? (sender || null) : null;
   }
 
   /* Typing indicator: the other person is writing (a bubble with no text yet). */
-  function indicadorEscribiendo() {
+  function typingIndicator() {
     var row = document.createElement('div');
     row.className = 'bubble-row them';
     var b = document.createElement('div');
@@ -172,20 +172,20 @@
 
   /* Quoted text is what the other person wrote (a bubble). Anything around the
      quotes is narration: it goes to a labelled context note, not to the chat. */
-  function partesMessage(text) {
+  function messageParts(text) {
     var out = [];
     var re = /["“]([^"”]+)["”]/g;
     var last = 0;
     var m;
     while ((m = re.exec(text)) !== null) {
-      var antes = text.slice(last, m.index).replace(/[\s:]+$/, '');
-      if (antes) out.push({ type: 'contexto', text: antes });
+      var before = text.slice(last, m.index).replace(/[\s:]+$/, '');
+      if (before) out.push({ type: 'contexto', text: before });
       out.push({ type: 'ellos', text: m[1] });
       last = re.lastIndex;
     }
     if (last === 0) return [{ type: 'ellos', text: text }];
-    var despues = text.slice(last).trim();
-    if (despues) out.push({ type: 'ellos', text: despues });
+    var after = text.slice(last).trim();
+    if (after) out.push({ type: 'ellos', text: after });
     return out;
   }
 
@@ -195,36 +195,36 @@
     var n = scenario.names.length;
     var name = scenario.names[scenario.emisor % n];
     scenario.emisor += 1;
-    if (name === ultimoRemitente) {
+    if (name === lastSender) {
       name = scenario.names[scenario.emisor % n];
       scenario.emisor += 1;
     }
     return name;
   }
 
-  function mostrarMessage(step) {
+  function showMessage(step) {
     if (step.type === 'contexto') {
       context(step.text);
       return;
     }
-    partesMessage(step.text).forEach(function (p) {
+    messageParts(step.text).forEach(function (p) {
       if (p.type === 'contexto') context(p.text);
-      else if (scenario.type === 'correo') correoMessage(p.text);
-      else burbuja('ellos', p.text, nextRemitente());
+      else if (scenario.type === 'correo') emailMessage(p.text);
+      else bubble('ellos', p.text, nextRemitente());
     });
   }
 
   /* Context note: labelled and boxed, so it never reads as a message. */
   function context(text) {
-    ultimoRemitente = null;
-    correoActual = null;
+    lastSender = null;
+    currentEmail = null;
     var row = document.createElement('div');
     row.className = 'note-context';
     var etiqueta = document.createElement('span');
     etiqueta.className = 'note-tag';
     etiqueta.textContent = App.i18n.t('labelContext');
     var body = document.createElement('span');
-    escribirText(body, text);
+    writeText(body, text);
     row.appendChild(etiqueta);
     row.appendChild(body);
     $('#chatMessages').appendChild(row);
@@ -234,16 +234,16 @@
   /* ---------- Email: one card per email ---------- */
   /* In an email, each message is part of one card: the sender and the subject
      fill its header; any other text is a paragraph of the body. */
-  var RE_DE = /^(De|From):\s*/i;
-  var RE_ASUNTO = /^(Asunto|Subject):\s*/i;
+  var RE_FROM = /^(De|From):\s*/i;
+  var RE_SUBJECT = /^(Asunto|Subject):\s*/i;
 
-  function correoPon(fila, value) {
+  function emailPut(fila, value) {
     fila.lastChild.textContent = '';
-    escribirText(fila.lastChild, value);
+    writeText(fila.lastChild, value);
     fila.hidden = false;
   }
 
-  function correoRow(clase, etiqueta, value) {
+  function emailRow(clase, etiqueta, value) {
     var f = document.createElement('p');
     f.className = 'mail-row ' + clase;
     var e = document.createElement('span');
@@ -252,48 +252,48 @@
     f.appendChild(e);
     f.appendChild(document.createElement('span'));
     f.hidden = true;
-    if (value) correoPon(f, value);
+    if (value) emailPut(f, value);
     return f;
   }
 
   /* Opens the card of the email being read, or returns the one already open. */
-  function correoAbrir() {
-    if (correoActual) return correoActual;
+  function emailOpen() {
+    if (currentEmail) return currentEmail;
     var card = document.createElement('article');
     card.className = 'mail';
-    var cabecera = document.createElement('div');
-    cabecera.className = 'mail-header';
-    var de = correoRow('from', App.i18n.t('correoDe'), scenario.contact);
-    var asunto = correoRow('subject', App.i18n.t('correoAsunto'), '');
+    var header = document.createElement('div');
+    header.className = 'mail-header';
+    var de = emailRow('from', App.i18n.t('correoDe'), scenario.contact);
+    var subject = emailRow('subject', App.i18n.t('correoAsunto'), '');
     var body = document.createElement('div');
     body.className = 'mail-body';
-    cabecera.appendChild(de);
-    cabecera.appendChild(asunto);
-    card.appendChild(cabecera);
+    header.appendChild(de);
+    header.appendChild(subject);
+    card.appendChild(header);
     card.appendChild(body);
     $('#chatMessages').appendChild(card);
-    correoActual = { card: card, de: de, asunto: asunto, body: body };
-    return correoActual;
+    currentEmail = { card: card, de: de, subject: subject, body: body };
+    return currentEmail;
   }
 
-  function correoMessage(text) {
-    var c = correoAbrir();
-    if (RE_DE.test(text)) {
-      correoPon(c.de, text.replace(RE_DE, ''));
-    } else if (RE_ASUNTO.test(text)) {
-      correoPon(c.asunto, text.replace(RE_ASUNTO, ''));
+  function emailMessage(text) {
+    var c = emailOpen();
+    if (RE_FROM.test(text)) {
+      emailPut(c.de, text.replace(RE_FROM, ''));
+    } else if (RE_SUBJECT.test(text)) {
+      emailPut(c.subject, text.replace(RE_SUBJECT, ''));
     } else {
       var p = document.createElement('p');
-      escribirText(p, text);
+      writeText(p, text);
       c.body.appendChild(p);
     }
     c.card.scrollIntoView({ block: 'nearest' });
   }
 
   /* Context separator: a dashed rule with a label, not a bubble. */
-  function separador(text) {
-    ultimoRemitente = null;
-    correoActual = null;
+  function separator(text) {
+    lastSender = null;
+    currentEmail = null;
     var row = document.createElement('div');
     row.className = 'separator-context';
     var label = document.createElement('span');
@@ -315,19 +315,19 @@
   }
 
   /* ---------- Chat: steps engine ---------- */
-  function abrirChat(esc) {
+  function openChat(esc) {
     /* Each menu card is a topic group with several variants
        (cases); ONE is played at random so the script is not memorized.
        The star (progress.completed) is still tracked per group. */
-    var v = esc.variantes[Math.floor(Math.random() * esc.variantes.length)];
-    scenario = { id: esc.id, contact: v.contact, type: v.type, steps: v.steps, regla: v.regla };
+    var v = esc.variants[Math.floor(Math.random() * esc.variants.length)];
+    scenario = { id: esc.id, contact: v.contact, type: v.type, steps: v.steps, rule: v.rule };
     idx = 0;
-    despuesDeAnswer = false;
-    scenario.group = esGroup(v.contact);
-    scenario.names = App.utils.shuffle(NOMBRES_GRUPO).slice(0, 3);
+    afterAnswer = false;
+    scenario.group = isGroup(v.contact);
+    scenario.names = App.utils.shuffle(GROUP_NAMES).slice(0, 3);
     scenario.emisor = 0;
-    correoActual = null;
-    ultimoRemitente = null;
+    currentEmail = null;
+    lastSender = null;
     $('#chatAlias').textContent = v.contact;
     var type = types[v.type] || types.message;
     $('#chatAvatar').textContent = type.icono;
@@ -341,7 +341,7 @@
 
   /* A message or context note stays on screen until «Entendido», so the person can read
      it before the next one arrives. The button sits in its own zone at the end of the log. */
-  function esperarEntendido() {
+  function waitGotIt() {
     var zone = document.createElement('div');
     zone.className = 'chat-got-it';
     $('#chatMessages').appendChild(zone);
@@ -361,16 +361,16 @@
     idx += 1;
     if (step.type === 'msg' || step.type === 'contexto') {
       /* An email arrives whole: no typing indicator, which is a chat thing. */
-      var write = step.type === 'msg' && scenario.type !== 'correo' ? indicadorEscribiendo() : null;
+      var write = step.type === 'msg' && scenario.type !== 'correo' ? typingIndicator() : null;
       setTimeout(function () {
         if (write) write.remove();
         if (!scenario) return;
-        if (despuesDeAnswer) {
-          separador(App.i18n.t('separadorDespues'));
-          despuesDeAnswer = false;
+        if (afterAnswer) {
+          separator(App.i18n.t('separadorDespues'));
+          afterAnswer = false;
         }
-        mostrarMessage(step);
-        esperarEntendido();
+        showMessage(step);
+        waitGotIt();
       }, DELAY);
     } else if (step.type === 'eleccion') {
       paintChoice(step);
@@ -401,12 +401,12 @@
       App.feedback.success($('#feedback'));
       if (scenario.type === 'correo') {
         /* An email has no reply bubble: the chosen answer goes in a rule. */
-        separador(App.i18n.t('separadorElegiste') + ': ' + op.text);
+        separator(App.i18n.t('separadorElegiste') + ': ' + op.text);
       } else {
-        separador(App.i18n.t('separadorElegiste'));
-        burbuja('yo', op.text);
+        separator(App.i18n.t('separadorElegiste'));
+        bubble('yo', op.text);
       }
-      despuesDeAnswer = true;
+      afterAnswer = true;
       if (op.noticeSafe) {
         $('#consejoSafeText').textContent = op.noticeSafe;
         $('#consejoSafe').classList.remove('hidden');
@@ -438,7 +438,7 @@
     btn.textContent = step.text;
     btn.addEventListener('click', function () {
       btn.disabled = true;
-      separador(step.confirmacion);
+      separator(step.confirmation);
       App.feedback.success($('#feedback'));
       App.feedback.waitAck($('#feedback'), function () {
         clearZoneAnswer();
@@ -458,7 +458,7 @@
       save();
       renderStars();
     }
-    $('#reglaText').textContent = esc.regla;
+    $('#reglaText').textContent = esc.rule;
     $('#notaSafe').textContent = App.i18n.t('safetyNote');
     $('#reglaFinal').classList.remove('hidden');
     App.feedback.celebrate(App.i18n.t('chatSuperado'));

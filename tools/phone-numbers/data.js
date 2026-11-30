@@ -22,7 +22,7 @@ var DATA = {
     { id: 'medical', pictogram: '🚑' }
   ],
   number: '112',
-  porRound: 8,
+  perRound: 8,
   quiz: {
     es: [
       { pictogram: '🚪', situation: 'Alguien ha entrado en tu casa sin permiso.', options: ['112', 'Esperar a que se vaya solo', 'Enfrentarte tú solo/a'], correct: 0 },

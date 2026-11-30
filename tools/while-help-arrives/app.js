@@ -22,7 +22,7 @@
   var $ = App.utils.$;
 
   var screenMenu = $('#menuScreen');
-  var screenQueHago = $('#screenQueHago');
+  var screenWhatToDo = $('#screenQueHago');
   var screenSort = $('#screenArrange');
   var endScreen = $('#endScreen');
   var starsEl = $('#stars');
@@ -47,7 +47,7 @@
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
   function hideAll() {
-    [screenMenu, screenQueHago, screenSort, endScreen].forEach(function (p) {
+    [screenMenu, screenWhatToDo, screenSort, endScreen].forEach(function (p) {
       p.classList.add('hidden');
     });
   }
@@ -65,7 +65,7 @@
   }
 
   /* ================= Activity 1: What do I do now? ================= */
-  var itemsQueHago = [];
+  var itemsWhatToDo = [];
   var idxQ = 0;
   var hitsQ = 0;
   var resueltoQ = false;
@@ -81,14 +81,14 @@
   var progressQText = $('#progressQueHagoText');
   var btnNextWhatToDo = $('#btnNextQueHago');
 
-  function iniciarQueHago() {
+  function startWhatToDo() {
     activityCurrent = 'queHago';
-    itemsQueHago = App.utils.shuffle(bank().queHago).slice(0, bank().porRound);
+    itemsWhatToDo = App.utils.shuffle(bank().queHago).slice(0, bank().porRound);
     idxQ = 0;
     hitsQ = 0;
     hideAll();
-    screenQueHago.classList.remove('hidden');
-    renderQueHago();
+    screenWhatToDo.classList.remove('hidden');
+    renderWhatToDo();
   }
 
   function paintProgressQ() {
@@ -97,8 +97,8 @@
     progressQText.textContent = '';
   }
 
-  function renderQueHago() {
-    var item = itemsQueHago[idxQ];
+  function renderWhatToDo() {
+    var item = itemsWhatToDo[idxQ];
     resueltoQ = false;
     attemptsQ = 0;
     situationPictoEl.textContent = item.pictogram;
@@ -118,7 +118,7 @@
       btn.type = 'button';
       btn.className = 'btn-option';
       btn.textContent = op.text;
-      btn.addEventListener('click', function () { responderQueHago(btn, op.isCorrect, item); });
+      btn.addEventListener('click', function () { answerWhatToDo(btn, op.isCorrect, item); });
       optionsQEl.appendChild(btn);
     });
 
@@ -134,7 +134,7 @@
     explanationQWrap.classList.remove('hidden');
   }
 
-  function responderQueHago(btn, isCorrect, item) {
+  function answerWhatToDo(btn, isCorrect, item) {
     if (resueltoQ) return;
     if (isCorrect) {
       showExplanationQ(isCorrect, item);
@@ -164,13 +164,13 @@
   function nextWhatToDo() {
     idxQ += 1;
     if (idxQ >= bank().porRound) {
-      terminarQueHago();
+      finishWhatToDo();
     } else {
-      renderQueHago();
+      renderWhatToDo();
     }
   }
 
-  function terminarQueHago() {
+  function finishWhatToDo() {
     progress.completadoQueHago += 1;
     save();
     hideAll();
@@ -291,13 +291,13 @@
   }
 
   /* ---- Eventos ---- */
-  $('#cardQueHago').addEventListener('click', iniciarQueHago);
+  $('#cardQueHago').addEventListener('click', startWhatToDo);
   $('#cardArrange').addEventListener('click', startSort);
   $('#btnBackQueHago').addEventListener('click', goMenu);
   $('#btnBackArrange').addEventListener('click', goMenu);
   btnNextWhatToDo.addEventListener('click', nextWhatToDo);
   $('#btnRepeat').addEventListener('click', function () {
-    if (activityCurrent === 'queHago') iniciarQueHago();
+    if (activityCurrent === 'queHago') startWhatToDo();
     else startSort();
   });
   $('#btnBackMenuFinal').addEventListener('click', goMenu);

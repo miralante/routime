@@ -17,7 +17,7 @@
      rounds with words of the chosen tier (1, 2, 3 or 4). */
 
   var DATA = {
-    porRound: 8,
+    perRound: 8,
     blocks: [
   {
     "id": "A",

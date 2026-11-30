@@ -212,7 +212,7 @@
       r.words.forEach(function (w) { pool.push(w); });
     });
     poolRound = pool;
-    items = App.utils.shuffle(ronda.words).slice(0, bank().porRound);
+    items = App.utils.shuffle(ronda.words).slice(0, bank().perRound);
     idx = 0;
     roundHits = 0;
     showScreen('cards');

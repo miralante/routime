@@ -24,7 +24,7 @@
   var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
   var endScreen = $('#endScreen');
   var consignaEl = $('#consigna');
-  var personajeEl = $('#personajeActual');
+  var characterEl = $('#personajeActual');
   var scenarioEl = $('#escenario');
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
@@ -90,7 +90,7 @@
   /* ---- Set up the scene: 1 reference per column, row at random;
      the instructions use different columns ---- */
   function newerScene() {
-    var refs = App.utils.shuffle(bank().referencias).slice(0, COLS);
+    var refs = App.utils.shuffle(bank().references).slice(0, COLS);
     var personajes = App.utils.shuffle(bank().personajes).slice(0, currentLevel.ordenes);
     var columnsOrder = App.utils.shuffle([0, 1, 2, 3]).slice(0, currentLevel.ordenes);
 
@@ -140,8 +140,8 @@
   function paintScenario(markGoal) {
     scenarioEl.innerHTML = '';
     for (var row = 0; row < 2; row++) {
-      var banda = document.createElement('div');
-      banda.className = row === 0 ? 'band back' : 'band front';
+      var band = document.createElement('div');
+      band.className = row === 0 ? 'band back' : 'band front';
       for (var col = 0; col < COLS; col++) {
         var i = row * COLS + col;
         var btn = document.createElement('button');
@@ -154,13 +154,13 @@
         (function (idx, b) {
           b.addEventListener('click', function () { tapPlace(idx); });
         })(i, btn);
-        banda.appendChild(btn);
+        band.appendChild(btn);
       }
-      scenarioEl.appendChild(banda);
+      scenarioEl.appendChild(band);
     }
   }
 
-  function textConsigna() {
+  function instructionText() {
     var o = ordenes[idxOrder];
     return App.i18n.t('consigna')
       .replace('{pers}', o.personaje.el)
@@ -171,8 +171,8 @@
   function paintOrder() {
     attempts = 0;
     var o = ordenes[idxOrder];
-    personajeEl.textContent = o.personaje.pictogram;
-    consignaEl.textContent = textConsigna();
+    characterEl.textContent = o.personaje.pictogram;
+    consignaEl.textContent = instructionText();
   }
 
   function tapPlace(i) {
@@ -188,7 +188,7 @@
       explanationWrap.classList.remove('hidden');
       idxOrder += 1;
       if (idxOrder >= ordenes.length) {
-        completarScene();
+        completeScene();
       } else {
         paintScenario();
         paintOrder();
@@ -213,7 +213,7 @@
     }
   }
 
-  function completarScene() {
+  function completeScene() {
     insideScene = false;
     idxScene += 1;
     roundHits += 1;
@@ -223,7 +223,7 @@
     renderStars();
     renderProgress();
     paintScenario();
-    personajeEl.textContent = '';
+    characterEl.textContent = '';
     consignaEl.textContent = App.i18n.t('sceneCompletada');
     App.feedback.celebrate(App.i18n.t('sceneCompletada'));
     btnNext.classList.remove('hidden');

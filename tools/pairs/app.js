@@ -28,8 +28,8 @@
   /* Game state */
   var currentLevel = null;
   var encontradas = 0;
-  var primera = null;      /* primera card destapada */
-  var bloqueado = false;   /* while 2 cards are shown */
+  var firstCard = null;      /* primera card destapada */
+  var locked = false;   /* while 2 cards are shown */
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -59,8 +59,8 @@
   function startGame() {
     currentLevel = levelBasedOnProgress();
     encontradas = 0;
-    primera = null;
-    bloqueado = false;
+    firstCard = null;
+    locked = false;
     endScreen.classList.add('hidden');
     gameScreen.classList.remove('hidden');
     pair.enter();
@@ -68,17 +68,17 @@
     feedbackEl.className = 'feedback';
 
     /* Pick random symbols and duplicate them (pictograms, language-agnostic) */
-    var simbolos = App.utils.shuffle(bank().simbolos).slice(0, currentLevel.pairs);
-    var cards = App.utils.shuffle(simbolos.concat(simbolos));
+    var symbols = App.utils.shuffle(bank().symbols).slice(0, currentLevel.pairs);
+    var cards = App.utils.shuffle(symbols.concat(symbols));
 
     boardEl.style.gridTemplateColumns = 'repeat(' + currentLevel.columnas + ', 1fr)';
     boardEl.innerHTML = '';
-    cards.forEach(function (simbolo) {
+    cards.forEach(function (symbol) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'carta';
       btn.setAttribute('aria-label', App.i18n.t('cardTapada'));
-      btn.dataset.simbolo = simbolo;
+      btn.dataset.symbol = symbol;
       btn.textContent = '❓';
       btn.addEventListener('click', function () { reveal(btn); });
       boardEl.appendChild(btn);
@@ -89,33 +89,33 @@
   }
 
   function reveal(card) {
-    if (bloqueado) return;
-    if (card.classList.contains('discovered') || card === primera) return;
+    if (locked) return;
+    if (card.classList.contains('discovered') || card === firstCard) return;
 
-    card.textContent = card.dataset.simbolo;
+    card.textContent = card.dataset.symbol;
     card.classList.add('view');
-    card.setAttribute('aria-label', App.i18n.t('cardWithSimbolo').replace('{picto}', card.dataset.simbolo));
+    card.setAttribute('aria-label', App.i18n.t('cardWithSimbolo').replace('{picto}', card.dataset.symbol));
 
-    if (!primera) {
-      primera = card;
+    if (!firstCard) {
+      firstCard = card;
       return;
     }
 
     /* Segunda card */
-    if (primera.dataset.simbolo === card.dataset.simbolo) {
-      primera.classList.add('discovered');
+    if (firstCard.dataset.symbol === card.dataset.symbol) {
+      firstCard.classList.add('discovered');
       card.classList.add('discovered');
-      primera.disabled = true;
+      firstCard.disabled = true;
       card.disabled = true;
-      primera = null;
+      firstCard = null;
       encontradas += 1;
       renderCounter();
       App.feedback.success(feedbackEl);
       if (encontradas === currentLevel.pairs) finish();
     } else {
-      bloqueado = true;
+      locked = true;
       App.feedback.encourage(feedbackEl);
-      var p = primera;
+      var p = firstCard;
       setTimeout(function () {
         p.textContent = '❓';
         card.textContent = '❓';
@@ -123,8 +123,8 @@
         card.classList.remove('view');
         p.setAttribute('aria-label', App.i18n.t('cardTapada'));
         card.setAttribute('aria-label', App.i18n.t('cardTapada'));
-        primera = null;
-        bloqueado = false;
+        firstCard = null;
+        locked = false;
       }, 1500);
     }
   }

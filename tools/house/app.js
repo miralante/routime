@@ -146,11 +146,11 @@
     if (withoutTopic.length) groups.push({ nombre: App.i18n.t('themeUser'), tasks: withoutTopic });
     groups.forEach(function (g) {
       if (!g.tasks.length) return;
-      var cabecera = document.createElement('li');
-      cabecera.className = 'theme-title';
-      cabecera.setAttribute('role', 'presentation');
-      cabecera.textContent = g.nombre;
-      sourceList.appendChild(cabecera);
+      var header = document.createElement('li');
+      header.className = 'theme-title';
+      header.setAttribute('role', 'presentation');
+      header.textContent = g.nombre;
+      sourceList.appendChild(header);
       g.tasks.forEach(function (t) { sourceList.appendChild(createRow(t, 'source')); });
     });
 

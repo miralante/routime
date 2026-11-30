@@ -42,7 +42,7 @@
   /* Each round takes the next items from where the previous one left off. */
   function roundEntries(all, start) {
     var out = [];
-    for (var i = 0; i < bank().porRound; i++) {
+    for (var i = 0; i < bank().perRound; i++) {
       out.push(all[(start + i) % all.length]);
     }
     return out;

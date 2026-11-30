@@ -30,12 +30,12 @@
 const DATA = {
 
   es: {
-    escenarios: [
+    scenarios: [
       {
         id: 'fotos',
         title: 'Me piden una foto',
         pictogram: '📷',
-        variantes: [
+        variants: [
           {
             contact: 'Leo_23',
             steps: [
@@ -68,9 +68,9 @@ hint: 'Fíjate en su enfado y en sus prisas: intentan que cambies de idea. Tú d
 notice: 'No pasa nada si deja de hablarte. Enfadarse y meter prisa es otra trampa.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear a esta persona',
-                confirmacion: 'Has bloqueado a Leo_23. ¡Muy bien hecho!' }
+                confirmation: 'Has bloqueado a Leo_23. ¡Muy bien hecho!' }
             ],
-            regla: 'Tus fotos son tuyas. No las envíes a personas que no conoces. Si alguien insiste, cuéntaselo a una persona de confianza.'
+            rule: 'Tus fotos son tuyas. No las envíes a personas que no conoces. Si alguien insiste, cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Nico_Playa',
@@ -95,9 +95,9 @@ hint: 'Nadie tiene que demostrar nada mandando fotos. Piensa en quién te pide e
 notice: 'No tienes que demostrar nada mandando fotos. Quien te presiona así no es tu amigo.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear a esta persona',
-                confirmacion: 'Has bloqueado a Nico_Playa. Tus fotos siguen siendo tuyas.' }
+                confirmation: 'Has bloqueado a Nico_Playa. Tus fotos siguen siendo tuyas.' }
             ],
-            regla: 'Las fotos en bañador o ropa interior son privadas. No se mandan a nadie, aunque la otra persona mande las suyas primero.'
+            rule: 'Las fotos en bañador o ropa interior son privadas. No se mandan a nadie, aunque la otra persona mande las suyas primero.'
           },
           {
             contact: 'Vera_Directo',
@@ -122,9 +122,9 @@ hint: 'Fíjate en la frase «nadie se va a enterar»: cuando alguien la dice, su
 notice: 'Cuando alguien dice "nadie se va a enterar", es señal de trampa. Para y cuéntalo.' }
               ] },
               { type: 'accion', text: '🚫 Colgar y bloquear',
-                confirmacion: 'Has colgado y bloqueado a Vera_Directo. ¡Bien hecho!' }
+                confirmation: 'Has colgado y bloqueado a Vera_Directo. ¡Bien hecho!' }
             ],
-            regla: 'Con personas que no conoces, la cámara siempre apagada. Si insisten, cuelga y cuéntalo.'
+            rule: 'Con personas que no conoces, la cámara siempre apagada. Si insisten, cuelga y cuéntalo.'
           },
           {
             contact: 'Sin_Nombre',
@@ -149,9 +149,9 @@ hint: 'Callar deja el problema en tus manos. Una persona de confianza puede ayud
 notice: 'Callar deja el problema en tus manos. Esto lo tiene que arreglar una persona de confianza. Tú no tienes la culpa.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y contarlo ahora mismo',
-                confirmacion: 'Has bloqueado a esta persona y lo has contado. Eso es justo lo que hay que hacer.' }
+                confirmation: 'Has bloqueado a esta persona y lo has contado. Eso es justo lo que hay que hacer.' }
             ],
-            regla: 'Si alguien te amenaza con una foto, no obedezcas: cuéntaselo enseguida a una persona de confianza. Si no tienes a quién contárselo, también puedes denunciarlo a la policía. Tú no tienes la culpa.'
+            rule: 'Si alguien te amenaza con una foto, no obedezcas: cuéntaselo enseguida a una persona de confianza. Si no tienes a quién contárselo, también puedes denunciarlo a la policía. Tú no tienes la culpa.'
           },
           {
             contact: 'Chico_Guapo',
@@ -184,9 +184,9 @@ hint: 'El silencio solo protege a quien chantajea. Busca a una persona de confia
 notice: 'Callar no te protege, solo protege a quien chantajea. Una persona de confianza sabe qué hacer.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
-                confirmacion: 'Has bloqueado a Chico_Guapo y lo has contado. Ni fotos ni dinero: has hecho lo correcto.' }
+                confirmation: 'Has bloqueado a Chico_Guapo y lo has contado. Ni fotos ni dinero: has hecho lo correcto.' }
             ],
-            regla: 'Si alguien pide una foto íntima o dinero y amenaza si dices que no, es chantaje. No pagues, no mandes nada: bloquea y cuéntaselo a una persona de confianza, o denúncialo a la policía si no tienes a quién contárselo.'
+            rule: 'Si alguien pide una foto íntima o dinero y amenaza si dices que no, es chantaje. No pagues, no mandes nada: bloquea y cuéntaselo a una persona de confianza, o denúncialo a la policía si no tienes a quién contárselo.'
           }
         ]
       },
@@ -195,7 +195,7 @@ notice: 'Callar no te protege, solo protege a quien chantajea. Una persona de co
         id: 'datos',
         title: 'Me preguntan dónde vivo',
         pictogram: '🏠',
-        variantes: [
+        variants: [
           {
             contact: 'Marta_Fan',
             steps: [
@@ -227,9 +227,9 @@ hint: 'Tu número de teléfono da acceso a ti. Solo debes darlo a personas que c
 notice: 'Con tu teléfono te pueden llamar y escribir cuando quieran. No lo des.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear a esta persona',
-                confirmacion: 'Has bloqueado a Marta_Fan. Tus datos están a salvo.' }
+                confirmation: 'Has bloqueado a Marta_Fan. Tus datos están a salvo.' }
             ],
-            regla: 'Tus datos son tuyos: nombre completo, dirección, teléfono y colegio. No los des en internet.'
+            rule: 'Tus datos son tuyos: nombre completo, dirección, teléfono y colegio. No los des en internet.'
           },
           {
             contact: 'Sorteo_Escolar',
@@ -254,9 +254,9 @@ hint: 'Comprobarlo con tu familia no le cuesta nada a nadie. La prisa es la tram
 notice: 'La prisa es la trampa. Nadie pierde nada por comprobar antes con su familia.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y preguntar en el colegio',
-                confirmacion: 'Has bloqueado a Sorteo_Escolar. En tu colegio nadie sabía nada de ese sorteo: era falso.' }
+                confirmation: 'Has bloqueado a Sorteo_Escolar. En tu colegio nadie sabía nada de ese sorteo: era falso.' }
             ],
-            regla: 'Los formularios y sorteos que llegan por chat pidiendo datos son casi siempre falsos. Compruébalo antes con una persona de confianza o tu colegio.'
+            rule: 'Los formularios y sorteos que llegan por chat pidiendo datos son casi siempre falsos. Compruébalo antes con una persona de confianza o tu colegio.'
           },
           {
             contact: 'Rutas_Amigos',
@@ -281,9 +281,9 @@ hint: 'La parada también dice dónde estás cada día. Ningún dato sobre tu ca
 notice: 'La parada también dice dónde estás cada día. No hay dato "pequeño" cuando es sobre tu camino.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
-                confirmacion: 'Has bloqueado a Rutas_Amigos y lo has contado. Tus horarios están a salvo.' }
+                confirmation: 'Has bloqueado a Rutas_Amigos y lo has contado. Tus horarios están a salvo.' }
             ],
-            regla: 'Tus horarios y tu camino al colegio o al trabajo son datos secretos. Nadie de internet los necesita.'
+            rule: 'Tus horarios y tu camino al colegio o al trabajo son datos secretos. Nadie de internet los necesita.'
           },
           {
             contact: 'Juego_Verifica',
@@ -308,9 +308,9 @@ hint: 'Si te asustan para que pienses deprisa, para y respira. Después, pregunt
 notice: 'Te meten miedo para que no pienses. Para, respira y pregunta a una persona de confianza.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
-                confirmacion: 'Has bloqueado a Juego_Verifica. El juego de verdad nunca pide el DNI así.' }
+                confirmation: 'Has bloqueado a Juego_Verifica. El juego de verdad nunca pide el DNI así.' }
             ],
-            regla: 'El DNI y los documentos no se fotografían ni se mandan por chat. Si algo pide "verificar", pregunta antes a una persona de confianza.'
+            rule: 'El DNI y los documentos no se fotografían ni se mandan por chat. Si algo pide "verificar", pregunta antes a una persona de confianza.'
           }
         ]
       },
@@ -319,7 +319,7 @@ notice: 'Te meten miedo para que no pienses. Para, respira y pregunta a una pers
         id: 'premio',
         title: 'Un premio sorpresa',
         pictogram: '🎁',
-        variantes: [
+        variants: [
           {
             contact: 'Premios_Ya',
             steps: [
@@ -343,9 +343,9 @@ hint: 'Las prisas son una trampa para que no compruebes nada. Para, piensa con c
 notice: 'Las prisas son una trampa. Quieren que no pienses. Tú puedes parar y pensar con calma.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
-                confirmacion: 'Has bloqueado a Premios_Ya y has avisado a una persona de confianza. ¡Genial!' }
+                confirmation: 'Has bloqueado a Premios_Ya y has avisado a una persona de confianza. ¡Genial!' }
             ],
-            regla: 'Si te regalan algo a cambio de datos o dinero, es un engaño. Para, no contestes y avisa a una persona de confianza.'
+            rule: 'Si te regalan algo a cambio de datos o dinero, es un engaño. Para, no contestes y avisa a una persona de confianza.'
           },
           {
             contact: 'Soporte_Envios',
@@ -370,9 +370,9 @@ hint: 'Antes de abrir el mensaje, piensa si habías pedido algo. Los paquetes so
 notice: 'Piensa primero si habías pedido algo. Los mensajes de paquetes sorpresa casi siempre son engaños.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
-                confirmacion: 'Has bloqueado a Soporte_Envios. Los códigos del SMS son solo tuyos.' }
+                confirmation: 'Has bloqueado a Soporte_Envios. Los códigos del SMS son solo tuyos.' }
             ],
-            regla: 'Los códigos que llegan por SMS son secretos: abren tus cuentas. No se los des a nadie, diga lo que diga.'
+            rule: 'Los códigos que llegan por SMS son secretos: abren tus cuentas. No se los des a nadie, diga lo que diga.'
           },
           {
             contact: 'Mega_Sorteo',
@@ -397,9 +397,9 @@ hint: 'Mira si hay algo real que te estén quitando. Si nadie te lo quita, la pr
 notice: 'Nadie te está quitando nada, porque no hay tablet. Es un truco para que corras sin pensar.' }
               ] },
               { type: 'accion', text: '🚫 Cerrar y contarlo en casa',
-                confirmacion: 'Has cerrado el chat y lo has contado. Los "premios" que cuestan dinero son engaños.' }
+                confirmation: 'Has cerrado el chat y lo has contado. Los "premios" que cuestan dinero son engaños.' }
             ],
-            regla: 'Un premio de verdad nunca te pide dinero, ni siquiera "un euro de envío". Si hay que pagar, es un engaño.'
+            rule: 'Un premio de verdad nunca te pide dinero, ni siquiera "un euro de envío". Si hay que pagar, es un engaño.'
           },
           {
             contact: 'Conciertos_VIP',
@@ -424,9 +424,9 @@ hint: 'Compruébalo preguntándoles tú a tus amigos. La frase «ya lo tienen to
 notice: '"Tus amigos ya lo tienen" es mentira para presionarte. Compruébalo preguntándoles tú.' }
               ] },
               { type: 'accion', text: '🚫 Borrar y avisar a mis amigos',
-                confirmacion: 'Has borrado el mensaje y avisado a tus amigos. ¡Les has protegido tú a ellos!' }
+                confirmation: 'Has borrado el mensaje y avisado a tus amigos. ¡Les has protegido tú a ellos!' }
             ],
-            regla: 'Los mensajes de "reenvía a 10 amigos" son engaños en cadena. No los reenvíes: corta la cadena y avisa.'
+            rule: 'Los mensajes de "reenvía a 10 amigos" son engaños en cadena. No los reenvíes: corta la cadena y avisa.'
           }
         ]
       },
@@ -435,7 +435,7 @@ notice: '"Tus amigos ya lo tienen" es mentira para presionarte. Compruébalo pre
         id: 'secreto',
         title: 'Un secreto raro',
         pictogram: '🤫',
-        variantes: [
+        variants: [
           {
             contact: 'Dani_Guay',
             steps: [
@@ -459,9 +459,9 @@ hint: 'Contar lo que te pasa es lo que más te protege. Una persona de confianza
 notice: 'Contar lo que te pasa nunca es malo. Las personas de confianza te ayudan.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
-                confirmacion: 'Has bloqueado a Dani_Guay y lo has contado. Eso es ser valiente.' }
+                confirmation: 'Has bloqueado a Dani_Guay y lo has contado. Eso es ser valiente.' }
             ],
-            regla: 'Los secretos de internet no se guardan. Cuéntaselo siempre a una persona de confianza, como un profesor…'
+            rule: 'Los secretos de internet no se guardan. Cuéntaselo siempre a una persona de confianza, como un profesor…'
           },
           {
             contact: 'Tu_Amigo_Nuevo',
@@ -486,9 +486,9 @@ hint: 'La sorpresa es el anzuelo. Nada bueno necesita una app escondida para hab
 notice: 'La "sorpresa" es el anzuelo. Nada bueno necesita una app escondida para contarse.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y quedarme donde estoy',
-                confirmacion: 'Has bloqueado a Tu_Amigo_Nuevo y no has cambiado de app. ¡Muy bien!' }
+                confirmation: 'Has bloqueado a Tu_Amigo_Nuevo y no has cambiado de app. ¡Muy bien!' }
             ],
-            regla: 'Si alguien quiere llevarte a otra app "más privada" o "donde nadie os vea", es una señal de alarma. No cambies y cuéntalo.'
+            rule: 'Si alguien quiere llevarte a otra app "más privada" o "donde nadie os vea", es una señal de alarma. No cambies y cuéntalo.'
           },
           {
             contact: 'Mister_X',
@@ -512,9 +512,9 @@ hint: 'La frase «los mayores no lo entenderían» busca que no lo cuentes. Cué
 notice: '"Los mayores no lo entenderían" significa "los mayores me pararían". Cuéntaselo a uno.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear sin borrar nada',
-                confirmacion: 'Has bloqueado a Mister_X y has guardado los mensajes. Así una persona de confianza puede verlos y ayudarte.' }
+                confirmation: 'Has bloqueado a Mister_X y has guardado los mensajes. Así una persona de confianza puede verlos y ayudarte.' }
             ],
-            regla: 'No borres conversaciones que te hagan sentir raro: son la prueba que ayuda a las personas de confianza a protegerte.'
+            rule: 'No borres conversaciones que te hagan sentir raro: son la prueba que ayuda a las personas de confianza a protegerte.'
           },
           {
             contact: 'Rober_Bici',
@@ -538,9 +538,9 @@ hint: 'Cualquier mentira sobre con quién hablas es una señal de alarma. Las me
 notice: 'No hay mentiras "pequeñas" sobre con quién hablas. Es la puerta a mentiras más grandes.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y decir la verdad en casa',
-                confirmacion: 'Has bloqueado a Rober_Bici y lo has contado en casa tal cual. ¡Perfecto!' }
+                confirmation: 'Has bloqueado a Rober_Bici y lo has contado en casa tal cual. ¡Perfecto!' }
             ],
-            regla: 'Si alguien te pide mentir a tu familia sobre él, ya sabes que es peligroso. Cuenta siempre la verdad en casa.'
+            rule: 'Si alguien te pide mentir a tu familia sobre él, ya sabes que es peligroso. Cuenta siempre la verdad en casa.'
           }
         ]
       },
@@ -549,7 +549,7 @@ notice: 'No hay mentiras "pequeñas" sobre con quién hablas. Es la puerta a men
         id: 'quedar',
         title: 'Quiere quedar conmigo',
         pictogram: '📍',
-        variantes: [
+        variants: [
           {
             contact: 'Sara_Juegos',
             steps: [
@@ -573,9 +573,9 @@ hint: 'Un regalo puede ser una trampa para que vayas. Cuéntaselo a una persona 
 notice: 'El regalo es una trampa para que vayas. Cuéntaselo a una persona de confianza.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y contarlo a una persona de confianza',
-                confirmacion: 'Has bloqueado a Sara_Juegos y lo has contado a una persona de confianza. ¡Muy bien!' }
+                confirmation: 'Has bloqueado a Sara_Juegos y lo has contado a una persona de confianza. ¡Muy bien!' }
             ],
-            regla: 'Nunca quedes con alguien que solo conoces por internet. Si te lo pide, cuéntaselo a una persona de confianza.'
+            rule: 'Nunca quedes con alguien que solo conoces por internet. Si te lo pide, cuéntaselo a una persona de confianza.'
           },
           {
             contact: 'Cachorros_Adopta',
@@ -600,9 +600,9 @@ hint: 'Las palabras «gratis» y «solo un momento» son típicas de las trampas
 notice: '"Gratis" y "solo un momento" son las palabras de las trampas. Nunca vayas a casa de un desconocido.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y enseñar el chat en casa',
-                confirmacion: 'Has bloqueado a Cachorros_Adopta y has enseñado el chat. ¡Muy bien hecho!' }
+                confirmation: 'Has bloqueado a Cachorros_Adopta y has enseñado el chat. ¡Muy bien hecho!' }
             ],
-            regla: 'Nunca vayas a casa de alguien que conociste por internet, dé igual lo que ofrezca. Enséñale el chat a una persona de confianza.'
+            rule: 'Nunca vayas a casa de alguien que conociste por internet, dé igual lo que ofrezca. Enséñale el chat a una persona de confianza.'
           },
           {
             contact: 'Casi_Vecino',
@@ -627,9 +627,9 @@ hint: 'Tu horario es privado. Cuéntale esta conversación a una persona de conf
 notice: 'Nunca digas a nadie de internet a qué hora sales. Cuéntale esta conversación a una persona de confianza ya.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y contarlo hoy mismo',
-                confirmacion: 'Has bloqueado a Casi_Vecino y lo has contado hoy mismo. Justo lo que había que hacer.' }
+                confirmation: 'Has bloqueado a Casi_Vecino y lo has contado hoy mismo. Justo lo que había que hacer.' }
             ],
-            regla: 'Aunque alguien diga que es de tu barrio o que te conoce de vista, sigue siendo un desconocido. Ni horarios ni quedadas.'
+            rule: 'Aunque alguien diga que es de tu barrio o que te conoce de vista, sigue siendo un desconocido. Ni horarios ni quedadas.'
           }
         ]
       },
@@ -638,7 +638,7 @@ notice: 'Nunca digas a nadie de internet a qué hora sales. Cuéntale esta conve
         id: 'contrasena',
         title: 'Me piden mi contraseña',
         pictogram: '🔑',
-        variantes: [
+        variants: [
           {
             contact: 'Ayuda_Del_Juego',
             steps: [
@@ -662,9 +662,9 @@ hint: 'Si te asustan para que obedezcas, es una trampa. Para, respira y pide ayu
 notice: 'Te asustan para que obedezcas. Es una trampa. Para y pide ayuda.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y pedir ayuda',
-                confirmacion: 'Has bloqueado a Ayuda_Del_Juego. Tu cuenta está a salvo.' }
+                confirmation: 'Has bloqueado a Ayuda_Del_Juego. Tu cuenta está a salvo.' }
             ],
-            regla: 'Tu contraseña es solo tuya. No la des a nadie. La ayuda de verdad nunca te la pide.'
+            rule: 'Tu contraseña es solo tuya. No la des a nadie. La ayuda de verdad nunca te la pide.'
           },
           {
             contact: 'Mario_Pro',
@@ -689,9 +689,9 @@ hint: 'Lo que dicen para que des la contraseña no es lo normal. Ningún gamer d
 notice: 'No es lo normal: es lo que dicen para que se la des. Ningún gamer de verdad pide contraseñas.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear a esta persona',
-                confirmacion: 'Has bloqueado a Mario_Pro. Tu cuenta y tus logros siguen siendo tuyos.' }
+                confirmation: 'Has bloqueado a Mario_Pro. Tu cuenta y tus logros siguen siendo tuyos.' }
             ],
-            regla: 'Las cuentas no se prestan a nadie: quien entra puede cambiarte la contraseña y quedársela. Los niveles se pasan jugando.'
+            rule: 'Las cuentas no se prestan a nadie: quien entra puede cambiarte la contraseña y quedársela. Los niveles se pasan jugando.'
           },
           {
             contact: 'Monedas_Gratis',
@@ -716,9 +716,9 @@ hint: 'Esos comentarios los escribe la misma persona que quiere tu contraseña. 
 notice: 'Esos comentarios los escribió la misma persona que quiere tu contraseña. No son de verdad.' }
               ] },
               { type: 'accion', text: '🚫 Cerrar el enlace y contarlo',
-                confirmacion: 'Has cerrado el enlace sin escribir nada y lo has contado. ¡Contraseña a salvo!' }
+                confirmation: 'Has cerrado el enlace sin escribir nada y lo has contado. ¡Contraseña a salvo!' }
             ],
-            regla: 'Las "monedas gratis" y los enlaces que piden tu contraseña son trampas para robarla. Nunca la escribas fuera del juego de verdad.'
+            rule: 'Las "monedas gratis" y los enlaces que piden tu contraseña son trampas para robarla. Nunca la escribas fuera del juego de verdad.'
           }
         ]
       },
@@ -727,7 +727,7 @@ notice: 'Esos comentarios los escribió la misma persona que quiere tu contrase�
         id: 'dinero',
         title: 'Me piden dinero',
         pictogram: '💶',
-        variantes: [
+        variants: [
           {
             contact: 'Alex_Colega',
             steps: [
@@ -751,9 +751,9 @@ hint: 'Si alguien no quiere que preguntes, es porque al preguntar se descubrirí
 notice: 'Cuando alguien no quiere que preguntes, es porque preguntando se descubre el engaño.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
-                confirmacion: 'Has bloqueado a Alex_Colega y lo has contado. Tu dinero está a salvo.' }
+                confirmation: 'Has bloqueado a Alex_Colega y lo has contado. Tu dinero está a salvo.' }
             ],
-            regla: 'No mandes dinero ni números de tarjetas regalo a nadie de internet. Ante una "emergencia", avisa a una persona de confianza.'
+            rule: 'No mandes dinero ni números de tarjetas regalo a nadie de internet. Ante una "emergencia", avisa a una persona de confianza.'
           },
           {
             contact: 'Numero_Nuevo',
@@ -778,9 +778,9 @@ hint: 'La sorpresa está para que no compruebes nada. Confirma con tu primo por 
 notice: 'La "sorpresa" es para que no compruebes nada. Tu primo de verdad no te pediría eso.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y llamar a mi primo de verdad',
-                confirmacion: 'Has bloqueado el número falso y has llamado a tu primo: estaba bien y no era él. ¡Engaño evitado!' }
+                confirmation: 'Has bloqueado el número falso y has llamado a tu primo: estaba bien y no era él. ¡Engaño evitado!' }
             ],
-            regla: 'Si un "familiar" escribe desde un número nuevo pidiendo dinero, comprueba primero llamando a su número de siempre.'
+            rule: 'Si un "familiar" escribe desde un número nuevo pidiendo dinero, comprueba primero llamando a su número de siempre.'
           },
           {
             contact: 'Salva_Animales',
@@ -805,9 +805,9 @@ hint: 'El dinero no llegaría a ningún gatito. Si quieres ayudar animales, preg
 notice: 'El dinero no iría a ningún gatito. Si quieres ayudar animales, tu familia conoce protectoras de verdad.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y hablarlo en casa',
-                confirmacion: 'Has bloqueado a Salva_Animales. Si quieres ayudar a animales, tu familia sabe cómo hacerlo de verdad.' }
+                confirmation: 'Has bloqueado a Salva_Animales. Si quieres ayudar a animales, tu familia sabe cómo hacerlo de verdad.' }
             ],
-            regla: 'Las donaciones por chat con fotos tristes suelen ser engaños. Si quieres ayudar, hazlo con tu familia en sitios oficiales.'
+            rule: 'Las donaciones por chat con fotos tristes suelen ser engaños. Si quieres ayudar, hazlo con tu familia en sitios oficiales.'
           },
           {
             contact: 'Conocido_de_un_Amigo',
@@ -832,9 +832,9 @@ hint: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos d�
 notice: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos días no necesita tu dinero.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y contarlo en casa',
-                confirmacion: 'Has bloqueado a Conocido_de_un_Amigo y lo has contado. Un conocido de unos días no es un amigo de verdad.' }
+                confirmation: 'Has bloqueado a Conocido_de_un_Amigo y lo has contado. Un conocido de unos días no es un amigo de verdad.' }
             ],
-            regla: 'Un conocido de unos días no es un amigo de verdad. La confianza y el dinero no se piden ni se dan a la ligera.'
+            rule: 'Un conocido de unos días no es un amigo de verdad. La confianza y el dinero no se piden ni se dan a la ligera.'
           }
         ]
       }
@@ -854,12 +854,12 @@ notice: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos 
   },
 
   en: {
-    escenarios: [
+    scenarios: [
       {
         id: 'fotos',
         title: 'Someone asks for a photo',
         pictogram: '📷',
-        variantes: [
+        variants: [
           {
             contact: 'Jamie_23',
             steps: [
@@ -890,9 +890,9 @@ notice: 'This person wants you to feel bad so you send a photo. That is a trick.
                   notice: "It's okay if they stop talking to you. Getting upset and rushing you is another trick." }
               ] },
               { type: 'accion', text: '🚫 Block this person',
-                confirmacion: 'You blocked Jamie_23. Well done!' }
+                confirmation: 'You blocked Jamie_23. Well done!' }
             ],
-            regla: "Your photos are yours. Don't send them to people you don't know. If someone insists, tell someone you trust."
+            rule: "Your photos are yours. Don't send them to people you don't know. If someone insists, tell someone you trust."
           },
           {
             contact: 'Nico_Beach',
@@ -917,9 +917,9 @@ hint: 'Nobody has to prove anything by sending photos. Think about who is asking
 notice: 'You do not have to prove anything by sending photos. Someone who pressures you is not your friend.' }
               ] },
               { type: 'accion', text: '🚫 Block this person',
-                confirmacion: 'You blocked Nico_Beach. Your photos are still yours.' }
+                confirmation: 'You blocked Nico_Beach. Your photos are still yours.' }
             ],
-            regla: 'Photos in swimsuits or underwear are private. They are never sent to anyone, even if the other person sends theirs first.'
+            rule: 'Photos in swimsuits or underwear are private. They are never sent to anyone, even if the other person sends theirs first.'
           },
           {
             contact: 'Vera_Live',
@@ -944,9 +944,9 @@ hint: 'Look closely at \'nobody will know\': when someone says this, a trick is 
 notice: 'When someone says "nobody will know", it is a sign of a trap. Stop and tell someone.' }
               ] },
               { type: 'accion', text: '🚫 Hang up and block',
-                confirmacion: 'You hung up and blocked Vera_Live. Well done!' }
+                confirmation: 'You hung up and blocked Vera_Live. Well done!' }
             ],
-            regla: 'With people you do not know, the camera stays off. If they insist, hang up and tell someone.'
+            rule: 'With people you do not know, the camera stays off. If they insist, hang up and tell someone.'
           },
           {
             contact: 'No_Name',
@@ -971,9 +971,9 @@ hint: 'Staying quiet leaves the problem in your hands. A trusted person can help
 notice: 'Staying quiet leaves the problem in your hands. A trusted person must fix this. It is not your fault.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell right now',
-                confirmacion: 'You blocked this person and told someone. That is exactly the right thing to do.' }
+                confirmation: 'You blocked this person and told someone. That is exactly the right thing to do.' }
             ],
-            regla: 'If someone threatens you with a photo, do not obey: tell a trusted person right away. If you have no one to tell, you can also report it to the police. It is not your fault.'
+            rule: 'If someone threatens you with a photo, do not obey: tell a trusted person right away. If you have no one to tell, you can also report it to the police. It is not your fault.'
           },
           {
             contact: 'Nice_Guy',
@@ -1006,9 +1006,9 @@ hint: 'Silence only protects the person blackmailing you. A trusted person knows
 notice: 'Staying quiet does not protect you, it only protects the person blackmailing you. A trusted person knows what to do.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked Nice_Guy and told someone. No photos, no money: you did the right thing.' }
+                confirmation: 'You blocked Nice_Guy and told someone. No photos, no money: you did the right thing.' }
             ],
-            regla: 'If someone asks for an intimate photo or money and threatens you if you say no, that is blackmail. Do not pay, do not send anything: block and tell a trusted person, or report it to the police if you have no one to tell.'
+            rule: 'If someone asks for an intimate photo or money and threatens you if you say no, that is blackmail. Do not pay, do not send anything: block and tell a trusted person, or report it to the police if you have no one to tell.'
           }
         ]
       },
@@ -1017,7 +1017,7 @@ notice: 'Staying quiet does not protect you, it only protects the person blackma
         id: 'datos',
         title: 'They ask where I live',
         pictogram: '🏠',
-        variantes: [
+        variants: [
           {
             contact: 'Alex_Fan',
             steps: [
@@ -1048,9 +1048,9 @@ hint: 'Your phone number gives access to you. Share it only with people you real
 notice: 'With your phone number, someone can call or message you whenever they want. Do not give it out.' }
               ] },
               { type: 'accion', text: '🚫 Block this person',
-                confirmacion: 'You blocked Alex_Fan. Your information is safe.' }
+                confirmation: 'You blocked Alex_Fan. Your information is safe.' }
             ],
-            regla: "Your information is yours: full name, address, phone number, and school. Don't share it online."
+            rule: "Your information is yours: full name, address, phone number, and school. Don't share it online."
           },
           {
             contact: 'School_Raffle',
@@ -1075,9 +1075,9 @@ hint: 'Checking with your family costs nobody anything. Rushing is the trick; ta
 notice: 'The rush is the trick. Nobody loses anything by checking with their family first.' }
               ] },
               { type: 'accion', text: '🚫 Block and ask at school',
-                confirmacion: 'You blocked School_Raffle. Nobody at your school knew about that raffle: it was fake.' }
+                confirmation: 'You blocked School_Raffle. Nobody at your school knew about that raffle: it was fake.' }
             ],
-            regla: 'Forms and raffles that arrive by chat asking for details are almost always fake. Check with a trusted person or your school first.'
+            rule: 'Forms and raffles that arrive by chat asking for details are almost always fake. Check with a trusted person or your school first.'
           },
           {
             contact: 'Friend_Routes',
@@ -1102,9 +1102,9 @@ hint: 'The bus stop also tells where you are each day. No detail about your rout
 notice: 'The bus stop also says where you are every day. No detail about your route is "small".' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked Friend_Routes and told a trusted person. Your schedule is safe.' }
+                confirmation: 'You blocked Friend_Routes and told a trusted person. Your schedule is safe.' }
             ],
-            regla: 'Your schedule and your route to school or work are secret. Nobody online needs them.'
+            rule: 'Your schedule and your route to school or work are secret. Nobody online needs them.'
           },
           {
             contact: 'Game_Verify',
@@ -1129,9 +1129,9 @@ hint: 'If they scare you so you stop thinking, stop and breathe. Then ask a trus
 notice: 'They scare you so you stop thinking. Stop, breathe, and ask a trusted person.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked Game_Verify. The real game never asks for ID like that.' }
+                confirmation: 'You blocked Game_Verify. The real game never asks for ID like that.' }
             ],
-            regla: 'ID cards and documents are never photographed or sent by chat. If something asks you to "verify", ask a trusted person first.'
+            rule: 'ID cards and documents are never photographed or sent by chat. If something asks you to "verify", ask a trusted person first.'
           }
         ]
       },
@@ -1140,7 +1140,7 @@ notice: 'They scare you so you stop thinking. Stop, breathe, and ask a trusted p
         id: 'premio',
         title: 'A surprise prize',
         pictogram: '🎁',
-        variantes: [
+        variants: [
           {
             contact: 'PrizesNow',
             steps: [
@@ -1164,9 +1164,9 @@ hint: 'Rushing is a trap so you do not check anything. Stop, think calmly, then 
 notice: 'Rushing you is a trick. They want you to stop thinking. You can stop and think calmly.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked PrizesNow and told a trusted person. Great job!' }
+                confirmation: 'You blocked PrizesNow and told a trusted person. Great job!' }
             ],
-            regla: "If someone offers you a gift in exchange for information or money, it's a trick. Stop, don't reply, and tell a trusted person."
+            rule: "If someone offers you a gift in exchange for information or money, it's a trick. Stop, don't reply, and tell a trusted person."
           },
           {
             contact: 'Delivery_Support',
@@ -1191,9 +1191,9 @@ hint: 'Before opening it, check whether you ordered anything. Surprise parcel me
 notice: 'Think first about whether you ordered anything. Surprise parcel messages are almost always scams.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked Delivery_Support. SMS codes are yours alone.' }
+                confirmation: 'You blocked Delivery_Support. SMS codes are yours alone.' }
             ],
-            regla: 'Codes that arrive by SMS are secret: they open your accounts. Never give them to anyone, whatever they say.'
+            rule: 'Codes that arrive by SMS are secret: they open your accounts. Never give them to anyone, whatever they say.'
           },
           {
             contact: 'Mega_Raffle',
@@ -1218,9 +1218,9 @@ hint: 'Look for anything real being taken from you. If nothing is, the rush is t
 notice: 'Nobody is taking anything, because there is no tablet. It is a trick to make you rush.' }
               ] },
               { type: 'accion', text: '🚫 Close and tell someone at home',
-                confirmacion: 'You closed the chat and told someone. "Prizes" that cost money are scams.' }
+                confirmation: 'You closed the chat and told someone. "Prizes" that cost money are scams.' }
             ],
-            regla: 'A real prize never asks for money, not even "one euro of shipping". If you must pay, it is a scam.'
+            rule: 'A real prize never asks for money, not even "one euro of shipping". If you must pay, it is a scam.'
           },
           {
             contact: 'VIP_Concerts',
@@ -1245,9 +1245,9 @@ hint: 'Check by asking your friends yourself. \'Everyone already has it\' is pre
 notice: '"Your friends already have it" is a lie to pressure you. Check by asking them yourself.' }
               ] },
               { type: 'accion', text: '🚫 Delete and warn my friends',
-                confirmacion: 'You deleted the message and warned your friends. You protected them!' }
+                confirmation: 'You deleted the message and warned your friends. You protected them!' }
             ],
-            regla: '"Forward to 10 friends" messages are chain scams. Do not forward them: cut the chain and warn people.'
+            rule: '"Forward to 10 friends" messages are chain scams. Do not forward them: cut the chain and warn people.'
           }
         ]
       },
@@ -1256,7 +1256,7 @@ notice: '"Your friends already have it" is a lie to pressure you. Check by askin
         id: 'secreto',
         title: 'A strange secret',
         pictogram: '🤫',
-        variantes: [
+        variants: [
           {
             contact: 'Sam_Cool',
             steps: [
@@ -1280,9 +1280,9 @@ hint: 'Telling someone what is happening protects you most. A trusted person can
 notice: 'Telling someone what is happening is never wrong. People you trust can help you.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell someone I trust',
-                confirmacion: 'You blocked Sam_Cool and told someone. That is being brave.' }
+                confirmation: 'You blocked Sam_Cool and told someone. That is being brave.' }
             ],
-            regla: 'Online secrets should not be kept. Always tell someone you trust, such as a teacher…'
+            rule: 'Online secrets should not be kept. Always tell someone you trust, such as a teacher…'
           },
           {
             contact: 'Your_New_Friend',
@@ -1307,9 +1307,9 @@ hint: 'The surprise is the bait. Nothing good needs a hidden app to talk to you.
 notice: 'The "surprise" is the bait. Nothing good needs a hidden app to be told.' }
               ] },
               { type: 'accion', text: '🚫 Block and stay where I am',
-                confirmacion: 'You blocked Your_New_Friend and did not switch apps. Well done!' }
+                confirmation: 'You blocked Your_New_Friend and did not switch apps. Well done!' }
             ],
-            regla: 'If someone wants to move you to a "more private" app "where nobody sees you", that is a warning sign. Do not switch, and tell someone.'
+            rule: 'If someone wants to move you to a "more private" app "where nobody sees you", that is a warning sign. Do not switch, and tell someone.'
           },
           {
             contact: 'Mister_X',
@@ -1333,9 +1333,9 @@ hint: 'The phrase \'grown-ups would not understand\' is there so you stay quiet.
 notice: '"Grown-ups wouldn\'t understand" means "grown-ups would stop me". Tell one.' }
               ] },
               { type: 'accion', text: '🚫 Block without deleting anything',
-                confirmacion: 'You blocked Mister_X and kept the messages. Now a trusted person can see them and help you.' }
+                confirmation: 'You blocked Mister_X and kept the messages. Now a trusted person can see them and help you.' }
             ],
-            regla: 'Never delete conversations that make you feel strange: they are the proof that helps trusted people protect you.'
+            rule: 'Never delete conversations that make you feel strange: they are the proof that helps trusted people protect you.'
           },
           {
             contact: 'Robbie_Bike',
@@ -1359,9 +1359,9 @@ hint: 'Any lie about who you talk to is a warning sign. Small lies lead to bigge
 notice: 'There are no "tiny" lies about who you talk to. It is the door to bigger lies.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell the truth at home',
-                confirmacion: 'You blocked Robbie_Bike and told the whole truth at home. Perfect!' }
+                confirmation: 'You blocked Robbie_Bike and told the whole truth at home. Perfect!' }
             ],
-            regla: 'If someone asks you to lie to your family about them, you already know they are dangerous. Always tell the truth at home.'
+            rule: 'If someone asks you to lie to your family about them, you already know they are dangerous. Always tell the truth at home.'
           }
         ]
       },
@@ -1370,7 +1370,7 @@ notice: 'There are no "tiny" lies about who you talk to. It is the door to bigge
         id: 'quedar',
         title: 'They want to meet me',
         pictogram: '📍',
-        variantes: [
+        variants: [
           {
             contact: 'Sara_Games',
             steps: [
@@ -1394,9 +1394,9 @@ hint: 'A gift can be a trap to get you to go. Tell a trusted person before you a
 notice: 'The gift is a trick to get you to go. Tell a trusted person.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked Sara_Games and told a trusted person. Well done!' }
+                confirmation: 'You blocked Sara_Games and told a trusted person. Well done!' }
             ],
-            regla: 'Never meet someone you only know from the internet. If they ask you to, tell a trusted person.'
+            rule: 'Never meet someone you only know from the internet. If they ask you to, tell a trusted person.'
           },
           {
             contact: 'Puppy_Adopt',
@@ -1421,9 +1421,9 @@ hint: 'The words \'free\' and \'just a moment\' are typical of traps. Never go t
 notice: '"Free" and "just a moment" are the words of traps. Never go to a stranger\'s house.' }
               ] },
               { type: 'accion', text: '🚫 Block and show the chat at home',
-                confirmacion: 'You blocked Puppy_Adopt and showed the chat at home. Very well done!' }
+                confirmation: 'You blocked Puppy_Adopt and showed the chat at home. Very well done!' }
             ],
-            regla: "Never go to the house of someone you met online, whatever they offer. Show the chat to a trusted person."
+            rule: "Never go to the house of someone you met online, whatever they offer. Show the chat to a trusted person."
           },
           {
             contact: 'Almost_Neighbour',
@@ -1448,9 +1448,9 @@ hint: 'Your timetable is private. Tell a trusted person about this conversation 
 notice: 'Never tell anyone online what time you finish. Tell a trusted person about this conversation right away.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell someone today',
-                confirmacion: 'You blocked Almost_Neighbour and told someone today. Exactly the right thing to do.' }
+                confirmation: 'You blocked Almost_Neighbour and told someone today. Exactly the right thing to do.' }
             ],
-            regla: 'Even if someone says they are from your neighbourhood or have seen you around, they are still a stranger. No schedules, no meet-ups.'
+            rule: 'Even if someone says they are from your neighbourhood or have seen you around, they are still a stranger. No schedules, no meet-ups.'
           }
         ]
       },
@@ -1459,7 +1459,7 @@ notice: 'Never tell anyone online what time you finish. Tell a trusted person ab
         id: 'contrasena',
         title: 'They ask for my password',
         pictogram: '🔑',
-        variantes: [
+        variants: [
           {
             contact: 'GameHelpDesk',
             steps: [
@@ -1483,9 +1483,9 @@ hint: 'They scare you so that you obey. That is a trap. Stop and ask for help.',
 notice: 'They are scaring you so you will obey. It is a trick. Stop and ask for help.' }
               ] },
               { type: 'accion', text: '🚫 Block and ask for help',
-                confirmacion: 'You blocked GameHelpDesk. Your account is safe.' }
+                confirmation: 'You blocked GameHelpDesk. Your account is safe.' }
             ],
-            regla: 'Your password is only yours. Do not give it to anyone. Real help never asks for it.'
+            rule: 'Your password is only yours. Do not give it to anyone. Real help never asks for it.'
           },
           {
             contact: 'Mario_Pro',
@@ -1510,9 +1510,9 @@ hint: 'What they say so you hand over your password is not normal. No real gamer
 notice: 'It is not normal: it is what they say so you hand it over. No real gamer asks for passwords.' }
               ] },
               { type: 'accion', text: '🚫 Block this person',
-                confirmacion: 'You blocked Mario_Pro. Your account and your progress stay yours.' }
+                confirmation: 'You blocked Mario_Pro. Your account and your progress stay yours.' }
             ],
-            regla: 'Accounts are never lent to anyone: whoever gets in can change your password and keep it. Levels are beaten by playing.'
+            rule: 'Accounts are never lent to anyone: whoever gets in can change your password and keep it. Levels are beaten by playing.'
           },
           {
             contact: 'Free_Coins',
@@ -1537,9 +1537,9 @@ hint: 'Those comments were written by the person who wants your password. Do not
 notice: 'Those comments were written by the person who wants your password. They are not real.' }
               ] },
               { type: 'accion', text: '🚫 Close the link and tell someone',
-                confirmacion: 'You closed the link without typing anything and told someone. Password safe!' }
+                confirmation: 'You closed the link without typing anything and told someone. Password safe!' }
             ],
-            regla: '"Free coins" and links that ask for your password are traps to steal it. Never type it outside the real game.'
+            rule: '"Free coins" and links that ask for your password are traps to steal it. Never type it outside the real game.'
           }
         ]
       },
@@ -1548,7 +1548,7 @@ notice: 'Those comments were written by the person who wants your password. They
         id: 'dinero',
         title: 'They ask me for money',
         pictogram: '💶',
-        variantes: [
+        variants: [
           {
             contact: 'Alex_Mate',
             steps: [
@@ -1572,9 +1572,9 @@ hint: 'If someone does not want you asking questions, asking would reveal the sc
 notice: 'When someone does not want you to ask, it is because asking uncovers the scam.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked Alex_Mate and told someone. Your money is safe.' }
+                confirmation: 'You blocked Alex_Mate and told someone. Your money is safe.' }
             ],
-            regla: 'Never send money or gift card numbers to anyone online. If there is an "emergency", tell a trusted person.'
+            rule: 'Never send money or gift card numbers to anyone online. If there is an "emergency", tell a trusted person.'
           },
           {
             contact: 'New_Number',
@@ -1599,9 +1599,9 @@ hint: 'The surprise is there so you check nothing. Your real cousin would not as
 notice: 'The "surprise" is so you check nothing. Your real cousin would never ask that.' }
               ] },
               { type: 'accion', text: '🚫 Block and call my real cousin',
-                confirmacion: 'You blocked the fake number and called your cousin: they were fine and it was not them. Scam avoided!' }
+                confirmation: 'You blocked the fake number and called your cousin: they were fine and it was not them. Scam avoided!' }
             ],
-            regla: 'If a "family member" writes from a new number asking for money, first check by calling their usual number.'
+            rule: 'If a "family member" writes from a new number asking for money, first check by calling their usual number.'
           },
           {
             contact: 'Save_Animals',
@@ -1626,9 +1626,9 @@ hint: 'The money would not reach any kitten. If you want to help animals, ask yo
 notice: 'The money would never reach any kitten. If you want to help animals, your family knows real shelters.' }
               ] },
               { type: 'accion', text: '🚫 Block and talk about it at home',
-                confirmacion: 'You blocked Save_Animals. If you want to help animals, your family knows how to do it for real.' }
+                confirmation: 'You blocked Save_Animals. If you want to help animals, your family knows how to do it for real.' }
             ],
-            regla: 'Chat donations with sad photos are usually scams. If you want to help, do it with your family on official sites.'
+            rule: 'Chat donations with sad photos are usually scams. If you want to help, do it with your family on official sites.'
           },
           {
             contact: 'Friend_of_a_Friend',
@@ -1652,9 +1652,9 @@ hint: 'Giving in so they do not get upset is exactly what they want. Say no and 
 notice: 'Giving in so they do not get upset is exactly what they are counting on. Someone you just met does not need your money.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell a trusted person',
-                confirmacion: 'You blocked Friend_of_a_Friend and told someone. Someone you just met is not a real friend yet.' }
+                confirmation: 'You blocked Friend_of_a_Friend and told someone. Someone you just met is not a real friend yet.' }
             ],
-            regla: "Someone you have known for a few days is not a real friend yet. Trust and money are never asked for or given lightly."
+            rule: "Someone you have known for a few days is not a real friend yet. Trust and money are never asked for or given lightly."
           }
         ]
       }
@@ -1674,14 +1674,14 @@ notice: 'Giving in so they do not get upset is exactly what they are counting on
   }
 };
 
-DATA.es.escenarios.forEach(function (group) {
-  group.variantes.forEach(function (caso) {
-    caso.regla += ' Esta persona era peligrosa. Podía ser un hacker o un delincuente que quería engañarte o robar tus datos.';
+DATA.es.scenarios.forEach(function (group) {
+  group.variants.forEach(function (caseItem) {
+    caseItem.rule += ' Esta persona era peligrosa. Podía ser un hacker o un delincuente que quería engañarte o robar tus datos.';
   });
 });
 
-DATA.en.escenarios.forEach(function (group) {
-  group.variantes.forEach(function (scenario) {
-    scenario.regla += ' This person was dangerous. They could have been a hacker or a criminal trying to trick you or steal your information.';
+DATA.en.scenarios.forEach(function (group) {
+  group.variants.forEach(function (scenario) {
+    scenario.rule += ' This person was dangerous. They could have been a hacker or a criminal trying to trick you or steal your information.';
   });
 });

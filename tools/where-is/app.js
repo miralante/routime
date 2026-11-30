@@ -33,7 +33,7 @@
   /* Generates an item: the level's relation + 3 distinct objects.
      Placement: the reference is always in the center; the target on
      the side the relation says; the distractor on the opposite side. */
-  function generarItem() {
+  function generateItem() {
     var rel = App.utils.shuffle(currentLevel.relaciones)[0];
     var eje = (rel === 'izq' || rel === 'der') ? 'fila' : 'columna';
     var tres = App.utils.shuffle(bank().objects).slice(0, 3);
@@ -70,7 +70,7 @@
       levelEl.textContent = currentLevel.relaciones.length + ' ' +
         App.i18n.t(currentLevel.relaciones.length === 1 ? 'relacion' : 'relaciones');
       var out = [];
-      for (var i = 0; i < bank().porRound; i++) out.push(generarItem());
+      for (var i = 0; i < bank().perRound; i++) out.push(generateItem());
       return out;
     },
     mount: function (item, play) {

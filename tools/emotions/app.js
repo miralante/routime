@@ -20,7 +20,7 @@
   if (!Array.isArray(progress.historial)) progress.historial = [];
 
   var emotionCurrent = null;
-  var respiracionTimer = null;
+  var breathingTimer = null;
   var DATOS = DATA[App.i18n.locale()] || DATA.es;
 
   var glue = App.activityGlue({
@@ -44,7 +44,7 @@
       btn.type = 'button';
       btn.className = 'btn-emotion';
       btn.style.borderColor = emo.color;
-      btn.style.background = emo.colorSuave;
+      btn.style.background = emo.softColor;
       btn.innerHTML =
         '<span class="pictogram" aria-hidden="true">' + emo.pictogram + '</span>' +
         '<span class="name" style="color:' + emo.color + '">' + emo.name + '</span>';
@@ -57,11 +57,11 @@
     emotionCurrent = emo;
 
     /* Log it (one entry per day: the last one chosen) */
-    var hoy = App.utils.hoy();
+    var today = App.utils.hoy();
     progress.historial = progress.historial.filter(function (r) {
-      return r.date !== hoy;
+      return r.date !== today;
     });
-    progress.historial.push({ date: hoy, id: emo.id });
+    progress.historial.push({ date: today, id: emo.id });
     /* Keep only the last 30 days */
     if (progress.historial.length > 30) {
       progress.historial = progress.historial.slice(-30);
@@ -73,10 +73,10 @@
     $('#answerMessage').textContent = '';
     $('#answerMessage').style.color = emo.color;
     $('#answerSugerencia').textContent = '';
-    document.body.style.background = emo.colorSuave;
+    document.body.style.background = emo.softColor;
 
     var btnBreathe = $('#btnRespirar');
-    if (emo.sugerencia.type === 'respiracion') {
+    if (emo.suggestion.type === 'respiracion') {
       btnBreathe.classList.remove('hidden');
     } else {
       btnBreathe.classList.add('hidden');
@@ -90,23 +90,23 @@
     showScreen(breathingScreen);
     var circulo = $('#circuloRespiracion');
     var text = $('#textRespiracion');
-    var ciclosEl = $('#ciclosRespiracion');
-    var ciclo = 0;
+    var cyclesEl = $('#ciclosRespiracion');
+    var cycle = 0;
     var total = 3;
 
     /* Start small so the first "coge aire" truly animates from nothing */
     circulo.className = 'shrink';
 
-    function step(inhalar) {
-      if (ciclo >= total) {
+    function step(inhale) {
+      if (cycle >= total) {
         text.textContent = App.i18n.t('respiracionFinal');
-        ciclosEl.textContent = '';
+        cyclesEl.textContent = '';
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('respiracionFinal'));
         circulo.className = '';
         return;
       }
-      ciclosEl.textContent = '';
-      if (inhalar) {
+      cyclesEl.textContent = '';
+      if (inhale) {
         text.textContent = App.i18n.t('cogeAire');
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('cogeAire'));
         circulo.className = 'grow';
@@ -114,16 +114,16 @@
         text.textContent = App.i18n.t('sueltaAire');
         if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('sueltaAire'));
         circulo.className = 'shrink';
-        ciclo += 1;
+        cycle += 1;
       }
-      respiracionTimer = setTimeout(function () { step(!inhalar); }, 4000);
+      breathingTimer = setTimeout(function () { step(!inhale); }, 4000);
     }
 
     step(true);
   }
 
-  function exitRespiracion() {
-    clearTimeout(respiracionTimer);
+  function exitBreathing() {
+    clearTimeout(breathingTimer);
     showScreen(responseScreen);
   }
 
@@ -140,11 +140,11 @@
         String(d.getMonth() + 1).padStart(2, '0') + '-' +
         String(d.getDate()).padStart(2, '0');
 
-      var registro = null;
+      var record = null;
       for (var j = 0; j < progress.historial.length; j++) {
-        if (progress.historial[j].date === key) registro = progress.historial[j];
+        if (progress.historial[j].date === key) record = progress.historial[j];
       }
-      var emo = registro ? DATOS.emociones.filter(function (e) { return e.id === registro.id; })[0] : null;
+      var emo = record ? DATOS.emociones.filter(function (e) { return e.id === record.id; })[0] : null;
 
       var row = document.createElement('div');
       row.className = 'day-week card';
@@ -165,7 +165,7 @@
 
   /* Events */
   $('#btnRespirar').addEventListener('click', breathe);
-  $('#btnExitRespiracion').addEventListener('click', exitRespiracion);
+  $('#btnExitRespiracion').addEventListener('click', exitBreathing);
   $('#btnBackSelection').addEventListener('click', backSelection);
   $('#btnWeek').addEventListener('click', seeWeek);
   $('#btnBackDeWeek').addEventListener('click', backSelection);

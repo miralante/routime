@@ -88,18 +88,18 @@
         name.className = 'name';
         name.textContent = level.groups[groupValue];
 
-        var detalle = document.createElement('span');
-        detalle.className = 'detail';
-        detalle.textContent = App.i18n.t('numSituations').replace('{n}', entries.length);
+        var detail = document.createElement('span');
+        detail.className = 'detail';
+        detail.textContent = App.i18n.t('numSituations').replace('{n}', entries.length);
 
-        var marca = document.createElement('span');
-        marca.className = 'brand';
-        marca.textContent = done ? '✅ ' + done : '';
+        var brand = document.createElement('span');
+        brand.className = 'brand';
+        brand.textContent = done ? '✅ ' + done : '';
 
         card.appendChild(pictogram);
         card.appendChild(name);
-        card.appendChild(detalle);
-        card.appendChild(marca);
+        card.appendChild(detail);
+        card.appendChild(brand);
         card.addEventListener('click', function () { startGame(level, groupValue); });
         grid.appendChild(card);
       });

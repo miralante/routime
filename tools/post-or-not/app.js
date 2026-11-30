@@ -44,7 +44,7 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.name + ' · ' + currentLevel.description;
-      var entries = App.utils.shuffle(currentLevel.items).slice(0, bank().porRound);
+      var entries = App.utils.shuffle(currentLevel.items).slice(0, bank().perRound);
       roundSize = entries.length;
       return entries;
     },

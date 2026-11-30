@@ -45,7 +45,7 @@
   /* Each round continues where the previous one ended and wraps around at the end. */
   function roundEntries(all, start) {
     var out = [];
-    for (var i = 0; i < bank().porRound; i++) {
+    for (var i = 0; i < bank().perRound; i++) {
       out.push(all[(start + i) % all.length]);
     }
     return out;

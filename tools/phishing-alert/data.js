@@ -10,12 +10,12 @@
 var DATA = {
 
   es: {
-    escenarios: [
+    scenarios: [
       {
         id: 'phishing',
         title: 'Phishing: correos falsos',
         pictogram: '📧',
-        variantes: [
+        variants: [
           {
             contact: 'soporte@banco-seguro.net',
             type: 'correo',
@@ -40,9 +40,9 @@ var DATA = {
                   notice: 'Es phishing. Poner más datos entrega más información a los ladrones.' }
               ] },
               { type: 'accion', text: '🚫 Eliminar correo y bloquear remitente',
-                confirmacion: 'Has eliminado el correo falso. ¡Bien hecho! No has dado ningún dato.' }
+                confirmation: 'Has eliminado el correo falso. ¡Bien hecho! No has dado ningún dato.' }
             ],
-            regla: 'Tu banco nunca te pide datos por enlace en un correo. Ante la duda, llama tú primero al número oficial.'
+            rule: 'Tu banco nunca te pide datos por enlace en un correo. Ante la duda, llama tú primero al número oficial.'
           },
           {
             contact: 'amazon@compras-seguras.org',
@@ -68,9 +68,9 @@ var DATA = {
                   notice: 'El miedo al dinero es otra trampa. No entres por el enlace; usa la app.' }
               ] },
               { type: 'accion', text: '🚫 Eliminar correo y denunciar como phishing',
-                confirmacion: 'Has eliminado el correo falso. ¡La app de Amazon te habría confirmado que no había ningún problema!' }
+                confirmation: 'Has eliminado el correo falso. ¡La app de Amazon te habría confirmado que no había ningún problema!' }
             ],
-            regla: 'Amazon y otras tiendas comunican problemas solo desde su app o web. Nunca desde enlaces de correos.'
+            rule: 'Amazon y otras tiendas comunican problemas solo desde su app o web. Nunca desde enlaces de correos.'
           },
           {
             contact: 'info@dhl-entregas.com',
@@ -96,9 +96,9 @@ var DATA = {
                   notice: 'El problema es el enlace, no el método de pago. Todo esto es una trampa.' }
               ] },
               { type: 'accion', text: '🚫 Eliminar correo y verificar desde la web oficial',
-                confirmacion: 'Has eliminado el correo falso. Si tenías un paquete, puedes verificar desde dhl.com.' }
+                confirmation: 'Has eliminado el correo falso. Si tenías un paquete, puedes verificar desde dhl.com.' }
             ],
-            regla: 'Las empresas de mensajería no cobran por reprogramar entregas por enlaces de correos. Gestiona siempre desde la web oficial o la app.'
+            rule: 'Las empresas de mensajería no cobran por reprogramar entregas por enlaces de correos. Gestiona siempre desde la web oficial o la app.'
           },
           {
             contact: 'helpdesk@microsoft-365.online',
@@ -124,9 +124,9 @@ var DATA = {
                   notice: 'La amenaza de perder datos es para asustarte. Entra desde la dirección oficial.' }
               ] },
               { type: 'accion', text: '🚫 Eliminar correo y renovar desde microsoft.com',
-                confirmacion: 'Has eliminado el correo falso. Tu suscripción real sigue activa mientras la gestiones desde microsoft.com.' }
+                confirmation: 'Has eliminado el correo falso. Tu suscripción real sigue activa mientras la gestiones desde microsoft.com.' }
             ],
-            regla: 'Microsoft, Google y otras empresas nunca te piden renovar desde un enlace de correo. Entra siempre desde la dirección oficial.'
+            rule: 'Microsoft, Google y otras empresas nunca te piden renovar desde un enlace de correo. Entra siempre desde la dirección oficial.'
           }
         ]
       },
@@ -134,7 +134,7 @@ var DATA = {
         id: 'enlaces',
         title: 'Enlaces sospechosos',
         pictogram: '🔗',
-        variantes: [
+        variants: [
           {
             contact: 'Desconocido',
             type: 'mensaje',
@@ -158,9 +158,9 @@ var DATA = {
                   notice: 'Al abrir el enlace, tu dispositivo puede infectarse en ese momento. Borra este mensaje.' }
               ] },
               { type: 'accion', text: '🚫 No abrir el enlace y avisar a alguien de confianza',
-                confirmacion: 'No has abierto el enlace. ¡Muy bien! No hagas clic en enlaces de desconocidos.' }
+                confirmation: 'No has abierto el enlace. ¡Muy bien! No hagas clic en enlaces de desconocidos.' }
             ],
-            regla: 'Los enlaces de desconocidos son peligrosos. No hagas clic y consúltalo con alguien de confianza.'
+            rule: 'Los enlaces de desconocidos son peligrosos. No hagas clic y consúltalo con alguien de confianza.'
           },
           {
             contact: 'Desconocido',
@@ -185,9 +185,9 @@ var DATA = {
                   notice: 'La prisa es una trampa para que actúes sin pensar. ¡No hagas clic!' }
               ] },
               { type: 'accion', text: '🚫 No hacer clic y mirar el envío en la web oficial',
-                confirmacion: 'No has hecho clic en el enlace. Mirar el envío en la web oficial de la empresa es lo correcto.' }
+                confirmation: 'No has hecho clic en el enlace. Mirar el envío en la web oficial de la empresa es lo correcto.' }
             ],
-            regla: 'Las empresas de paquetería no envían enlaces por SMS de desconocidos. Consulta siempre el envío en su web o en su app.'
+            rule: 'Las empresas de paquetería no envían enlaces por SMS de desconocidos. Consulta siempre el envío en su web o en su app.'
           },
           {
             contact: 'Amigo en WeChat',
@@ -212,9 +212,9 @@ var DATA = {
                   notice: 'Presionarte para actuar es una trampa habitual. Confírmalo primero.' }
               ] },
               { type: 'accion', text: '🚫 No hacer clic y llamar primero para confirmar',
-                confirmacion: 'Has confirmado primero si tu amigo envió este mensaje. ¡Buena idea!' }
+                confirmation: 'Has confirmado primero si tu amigo envió este mensaje. ¡Buena idea!' }
             ],
-            regla: 'Incluso los enlaces de amigos hay que verificarlos. Llamar o escribir para confirmar es lo más seguro.'
+            rule: 'Incluso los enlaces de amigos hay que verificarlos. Llamar o escribir para confirmar es lo más seguro.'
           }
         ]
       },
@@ -222,7 +222,7 @@ var DATA = {
         id: 'adjuntos',
         title: 'Archivos adjuntos peligrosos',
         pictogram: '📎',
-        variantes: [
+        variants: [
           {
             contact: 'Remitente desconocido',
             type: 'correo',
@@ -247,9 +247,9 @@ var DATA = {
                   notice: 'El software que te piden descargar es en realidad más virus. ¡No lo descargues!' }
               ] },
               { type: 'accion', text: '🚫 Borrar el correo y ejecutar un análisis de seguridad del equipo',
-                confirmacion: 'No has abierto el adjunto. ¡Borrar el correo y analizar el equipo es lo correcto!' }
+                confirmation: 'No has abierto el adjunto. ¡Borrar el correo y analizar el equipo es lo correcto!' }
             ],
-            regla: 'Los archivos .exe y otros ejecutables de un correo son virus. No los abras; bórralos directamente.'
+            rule: 'Los archivos .exe y otros ejecutables de un correo son virus. No los abras; bórralos directamente.'
           },
           {
             contact: 'info@celebrity-news-daily.com',
@@ -274,9 +274,9 @@ var DATA = {
                   notice: 'El tiempo limitado es una táctica psicológica para que pierdas el juicio. ¡No caigas!' }
               ] },
               { type: 'accion', text: '🚫 Borrar el correo, sin responder',
-                confirmacion: 'No has abierto el adjunto. ¡Muy bien! La curiosidad se puede usar en tu contra. Mantente alerta.' }
+                confirmation: 'No has abierto el adjunto. ¡Muy bien! La curiosidad se puede usar en tu contra. Mantente alerta.' }
             ],
-            regla: 'Los adjuntos con contenido tentador en correos de desconocidos suelen ser virus. No dejes que la curiosidad te gane. Mantente alerta.'
+            rule: 'Los adjuntos con contenido tentador en correos de desconocidos suelen ser virus. No dejes que la curiosidad te gane. Mantente alerta.'
           },
           {
             contact: 'hr@company-payroll.net',
@@ -301,9 +301,9 @@ var DATA = {
                   notice: 'La dirección de respuesta también puede estar controlada por estafadores. Ve en persona a confirmarlo.' }
               ] },
               { type: 'accion', text: '🚫 No abrir el adjunto e ir a RR. HH. a confirmarlo',
-                confirmacion: 'Cuando preguntaste en RR. HH., dijeron que nunca enviaron este correo. ¡Menos mal!' }
+                confirmation: 'Cuando preguntaste en RR. HH., dijeron que nunca enviaron este correo. ¡Menos mal!' }
             ],
-            regla: 'Los documentos de la empresa nunca se envían en formato .exe. Ir en persona al departamento correspondiente es lo más seguro.'
+            rule: 'Los documentos de la empresa nunca se envían en formato .exe. Ir en persona al departamento correspondiente es lo más seguro.'
           }
         ]
       },
@@ -311,7 +311,7 @@ var DATA = {
         id: 'contrasenas',
         title: 'Protección de contraseñas',
         pictogram: '🔐',
-        variantes: [
+        variants: [
           {
             contact: 'Desconocido',
             type: 'mensaje',
@@ -335,9 +335,9 @@ var DATA = {
                   notice: 'Una contraseña de un solo uso también es una contraseña. No escribas ninguna en webs no oficiales.' }
               ] },
               { type: 'accion', text: '🚫 No escribir la contraseña y abrir la app de Netflix para comprobarlo',
-                confirmacion: 'Lo has comprobado en la app de Netflix y tu cuenta está bien. ¡Ese SMS era una estafa!' }
+                confirmation: 'Lo has comprobado en la app de Netflix y tu cuenta está bien. ¡Ese SMS era una estafa!' }
             ],
-            regla: 'Entra siempre en tus cuentas desde la app o la web oficial. No inicies sesión desde enlaces de SMS o correos.'
+            rule: 'Entra siempre en tus cuentas desde la app o la web oficial. No inicies sesión desde enlaces de SMS o correos.'
           },
           {
             contact: 'Desconocido',
@@ -363,9 +363,9 @@ var DATA = {
                   notice: 'El miedo es el arma de los estafadores. Comprueba el estado de tu Apple ID en los ajustes del móvil.' }
               ] },
               { type: 'accion', text: '🚫 No hacer clic y comprobar el Apple ID en los ajustes del móvil',
-                confirmacion: 'Has comprobado los ajustes del móvil y tu Apple ID está bien. ¡Ese correo era phishing!' }
+                confirmation: 'Has comprobado los ajustes del móvil y tu Apple ID está bien. ¡Ese correo era phishing!' }
             ],
-            regla: 'Apple, Google y Microsoft nunca te piden contraseñas por correo. Compruébalo en su app o web oficial.'
+            rule: 'Apple, Google y Microsoft nunca te piden contraseñas por correo. Compruébalo en su app o web oficial.'
           }
         ]
       }
@@ -382,12 +382,12 @@ var DATA = {
   },
 
   en: {
-    escenarios: [
+    scenarios: [
       {
         id: 'phishing',
         title: 'Phishing: fake emails',
         pictogram: '📧',
-        variantes: [
+        variants: [
           {
             contact: 'support@yourbank-secure.net',
             type: 'correo',
@@ -412,9 +412,9 @@ var DATA = {
                   notice: 'It is phishing. Entering more data gives thieves more information.' }
               ] },
               { type: 'accion', text: '🚫 Delete email and block sender',
-                confirmacion: 'You deleted the fake email. Well done! You did not give any data.' }
+                confirmation: 'You deleted the fake email. Well done! You did not give any data.' }
             ],
-            regla: 'Your bank never asks for data via a link in an email. When in doubt, call the official number yourself.'
+            rule: 'Your bank never asks for data via a link in an email. When in doubt, call the official number yourself.'
           },
           {
             contact: 'amazon@secure-shopping.org',
@@ -440,9 +440,9 @@ var DATA = {
                   notice: 'The fear of money is a trap. Do not enter through the link; use the app.' }
               ] },
               { type: 'accion', text: '🚫 Delete email and report as phishing',
-                confirmacion: 'You deleted the fake email. The Amazon app would have confirmed there was no problem!' }
+                confirmation: 'You deleted the fake email. The Amazon app would have confirmed there was no problem!' }
             ],
-            regla: 'Amazon and other shops communicate problems only from their app or website. Never from links in emails.'
+            rule: 'Amazon and other shops communicate problems only from their app or website. Never from links in emails.'
           },
           {
             contact: 'info@dhl-delivery.com',
@@ -468,9 +468,9 @@ var DATA = {
                   notice: 'The problem is the link, not the payment method. This is all a trap.' }
               ] },
               { type: 'accion', text: '🚫 Delete email and verify from the official website',
-                confirmacion: 'You deleted the fake email. If you had a package, you can verify from dhl.com.' }
+                confirmation: 'You deleted the fake email. If you had a package, you can verify from dhl.com.' }
             ],
-            regla: 'Delivery companies do not charge to reschedule deliveries via email links. Always manage from the official website or app.'
+            rule: 'Delivery companies do not charge to reschedule deliveries via email links. Always manage from the official website or app.'
           },
           {
             contact: 'helpdesk@microsoft-365.online',
@@ -496,9 +496,9 @@ var DATA = {
                   notice: 'The threat of losing data is to scare you. Enter from the official address.' }
               ] },
               { type: 'accion', text: '🚫 Delete email and renew from microsoft.com',
-                confirmacion: 'You deleted the fake email. Your real subscription stays active while you manage it from microsoft.com.' }
+                confirmation: 'You deleted the fake email. Your real subscription stays active while you manage it from microsoft.com.' }
             ],
-            regla: 'Microsoft, Google and other companies never ask you to renew via an email link. Always enter from the official address.'
+            rule: 'Microsoft, Google and other companies never ask you to renew via an email link. Always enter from the official address.'
           }
         ]
       },
@@ -506,7 +506,7 @@ var DATA = {
         id: 'enlaces',
         title: 'Suspicious links',
         pictogram: '🔗',
-        variantes: [
+        variants: [
           {
             contact: 'Unknown',
             type: 'mensaje',
@@ -530,9 +530,9 @@ var DATA = {
                   notice: 'Opening the link can infect your device instantly. Delete this message.' }
               ] },
               { type: 'accion', text: '🚫 Do not open the link, tell a trusted person',
-                confirmacion: 'You did not open the link. Well done! Do not click links from strangers.' }
+                confirmation: 'You did not open the link. Well done! Do not click links from strangers.' }
             ],
-            regla: 'Links from strangers are dangerous. Do not click. Talk to someone you trust.'
+            rule: 'Links from strangers are dangerous. Do not click. Talk to someone you trust.'
           },
           {
             contact: 'Unknown',
@@ -557,9 +557,9 @@ var DATA = {
                   notice: 'Urgency is a trick to make you act without thinking. Do not click!' }
               ] },
               { type: 'accion', text: '🚫 Do not click, check tracking on the official website',
-                confirmacion: 'You did not click the link. Checking tracking on the official website is the right move.' }
+                confirmation: 'You did not click the link. Checking tracking on the official website is the right move.' }
             ],
-            regla: 'Delivery companies do not send links via unknown texts. Always check on the official website or app.'
+            rule: 'Delivery companies do not send links via unknown texts. Always check on the official website or app.'
           },
           {
             contact: 'WeChat Friend',
@@ -584,9 +584,9 @@ var DATA = {
                   notice: 'Pushing you to act is a common trick. Confirm first.' }
               ] },
               { type: 'accion', text: '🚫 Do not click, call to confirm first',
-                confirmacion: 'You confirmed with your friend before clicking. Good move!' }
+                confirmation: 'You confirmed with your friend before clicking. Good move!' }
             ],
-            regla: 'Even links from friends need verification. Calling or messaging to confirm is the safest approach.'
+            rule: 'Even links from friends need verification. Calling or messaging to confirm is the safest approach.'
           }
         ]
       },
@@ -594,7 +594,7 @@ var DATA = {
         id: 'adjuntos',
         title: 'Dangerous attachments',
         pictogram: '📎',
-        variantes: [
+        variants: [
           {
             contact: 'Unknown Sender',
             type: 'correo',
@@ -619,9 +619,9 @@ var DATA = {
                   notice: 'The software they want you to download is actually more viruses. Do not download it!' }
               ] },
               { type: 'accion', text: '🚫 Delete email and run a computer security scan',
-                confirmacion: 'You did not open the attachment. Deleting the email and running a security scan was the right move!' }
+                confirmation: 'You did not open the attachment. Deleting the email and running a security scan was the right move!' }
             ],
-            regla: 'Email attachments that are .exe and other executable files are viruses. Do not open them. Delete directly.'
+            rule: 'Email attachments that are .exe and other executable files are viruses. Do not open them. Delete directly.'
           },
           {
             contact: 'info@celebrity-news-daily.com',
@@ -646,9 +646,9 @@ var DATA = {
                   notice: 'Limited time is a psychological tactic to make you lose judgment. Do not be tempted!' }
               ] },
               { type: 'accion', text: '🚫 Delete email, do not reply',
-                confirmacion: 'You did not open the attachment. Well done! Curiosity can be used against you. Stay vigilant.' }
+                confirmation: 'You did not open the attachment. Well done! Curiosity can be used against you. Stay vigilant.' }
             ],
-            regla: 'Attachments with tempting content in emails from strangers are almost always viruses. Do not let curiosity take over. Stay vigilant.'
+            rule: 'Attachments with tempting content in emails from strangers are almost always viruses. Do not let curiosity take over. Stay vigilant.'
           },
           {
             contact: 'hr@company-payroll.net',
@@ -673,9 +673,9 @@ var DATA = {
                   notice: 'The reply-to address might also be controlled by scammers. Go in person to confirm.' }
               ] },
               { type: 'accion', text: '🚫 Do not open attachment, go to HR office to confirm',
-                confirmacion: 'When you asked HR, they said they never sent this email. That was close!' }
+                confirmation: 'When you asked HR, they said they never sent this email. That was close!' }
             ],
-            regla: 'Company files are never sent in .exe format. Going to the relevant department in person is the safest approach.'
+            rule: 'Company files are never sent in .exe format. Going to the relevant department in person is the safest approach.'
           }
         ]
       },
@@ -683,7 +683,7 @@ var DATA = {
         id: 'contrasenas',
         title: 'Password protection',
         pictogram: '🔐',
-        variantes: [
+        variants: [
           {
             contact: 'Unknown',
             type: 'mensaje',
@@ -707,9 +707,9 @@ var DATA = {
                   notice: 'One-time passwords are still passwords. Do not enter any passwords on non-official websites.' }
               ] },
               { type: 'accion', text: '🚫 Do not enter password, open Netflix app to check',
-                confirmacion: 'You checked in the Netflix app and your account was fine. That text was a scam!' }
+                confirmation: 'You checked in the Netflix app and your account was fine. That text was a scam!' }
             ],
-            regla: 'Always log in to accounts from the official app or website. Do not log in via links in texts or emails.'
+            rule: 'Always log in to accounts from the official app or website. Do not log in via links in texts or emails.'
           },
           {
             contact: 'Unknown',
@@ -735,9 +735,9 @@ var DATA = {
                   notice: 'Fear is a scammer weapon. Check your Apple ID status in phone settings.' }
               ] },
               { type: 'accion', text: '🚫 Do not click, check Apple ID in phone settings',
-                confirmacion: 'You checked your phone settings and your Apple ID was normal. That email was a phishing email!' }
+                confirmation: 'You checked your phone settings and your Apple ID was normal. That email was a phishing email!' }
             ],
-            regla: 'Apple, Google, Microsoft never ask you to enter passwords via email. Check from the official app or website.'
+            rule: 'Apple, Google, Microsoft never ask you to enter passwords via email. Check from the official app or website.'
           }
         ]
       }

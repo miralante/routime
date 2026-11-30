@@ -22,11 +22,11 @@
 
   var starsEl = $('#stars');
 
-  var formatear = App.dinero.formatear;
-  var hablado = App.dinero.hablado;
+  var format = App.dinero.formatear;
+  var spoken = App.dinero.hablado;
   var ariaMoney = App.dinero.aria;
   var createCard = App.dinero.crearFicha;
-  var descomponer = App.dinero.descomponer;
+  var decompose = App.dinero.descomponer;
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -40,8 +40,8 @@
   });
   var save = glue.save, renderStars = glue.paintStars;
   function data() { return DATA[App.i18n.locale()] || DATA.es; }
-  function azar(list) { return list[Math.floor(Math.random() * list.length)]; }
-  function minuscula(name) { return name.charAt(0).toLowerCase() + name.slice(1); }
+  function chance(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function lowercase(name) { return name.charAt(0).toLowerCase() + name.slice(1); }
 
   /* ---- Pantallas ---- */
   var SCREENS = ['menuScreen', 'screenLevels', 'screenGameQuiz',
@@ -52,7 +52,7 @@
   }
 
   /* Amount distractors: close, different and positive. */
-  function distractoresDe(correct, stepValue) {
+  function distractorsOf(correct, stepValue) {
     var list = [];
     App.utils.shuffle([stepValue, 100, stepValue * 2]).forEach(function (d) {
       [correct + d, correct - d].forEach(function (x) {
@@ -66,7 +66,7 @@
   /* ============================================================
      Generic money quiz runner (The Purse pattern)
      ============================================================ */
-  var enunciadoQuizEl = $('#enunciadoQuiz');
+  var statementQuizEl = $('#enunciadoQuiz');
   var optionsQuizEl = $('#optionsQuiz');
   var feedbackQuizEl = $('#feedbackQuiz');
   var explanationQuizWrap = $('#explanationQuizWrap');
@@ -96,7 +96,7 @@
   }
 
   function paintProgressQuiz() {
-    var total = data().porRound;
+    var total = data().perRound;
     $('#progressQuizFill').style.width = (idxQ / total * 100) + '%';
     $('#progressQuizText').textContent = '';
   }
@@ -105,14 +105,14 @@
     levelQ = level;
     idxQ = 0;
     hitsQ = 0;
-    if (cfgCurrent().alIniciar) cfgCurrent().alIniciar();
+    if (cfgCurrent().onStart) cfgCurrent().onStart();
     show('screenGameQuiz');
     renderQuiz();
   }
 
   function renderQuiz() {
     var cfg = cfgCurrent();
-    instanceQ = cfg.generar(levelQ);
+    instanceQ = cfg.generate(levelQ);
     attemptsQ = 0;
     resueltoQ = false;
     feedbackQuizEl.textContent = '';
@@ -121,8 +121,8 @@
     explanationQuizEl.textContent = '';
     btnNextQuiz.classList.add('hidden');
 
-    enunciadoQuizEl.textContent = cfg.enunciado(instanceQ);
-    paintTableQuiz(cfg.mesa ? cfg.mesa(instanceQ) : null);
+    statementQuizEl.textContent = cfg.statement(instanceQ);
+    paintTableQuiz(cfg.table ? cfg.table(instanceQ) : null);
 
     optionsQuizEl.innerHTML = '';
     optionButtons = [];
@@ -224,7 +224,7 @@
 
   function paintKeypad() {
     if (!keypadDisplay) return;
-    keypadDisplay.textContent = keypadTyped === '' ? '' : formatear(parseInt(keypadTyped, 10));
+    keypadDisplay.textContent = keypadTyped === '' ? '' : format(parseInt(keypadTyped, 10));
   }
 
   function pressDigit(digit) {
@@ -282,7 +282,7 @@
 
   function nextQuiz() {
     idxQ += 1;
-    if (idxQ >= data().porRound) endRound(hitsQ, levelQ);
+    if (idxQ >= data().perRound) endRound(hitsQ, levelQ);
     else renderQuiz();
   }
 
@@ -300,60 +300,60 @@
       esQuiz: true,
       /* The amount left is typed on a keypad: the answer is built, not picked. */
       keypad: true,
-      correctCents: function (instance) { return instance.queda; },
+      correctCents: function (instance) { return instance.left; },
       instruction: 'instructionKeep',
       progressKey: 'completadosQuedame',
       summary: 'summaryKeep',
-      levels: function () { return data().importe.levels; },
-      alIniciar: function () { balanceQ = 0; expenseIdxQ = 0; },
-      generar: function (level) {
+      levels: function () { return data().amount.levels; },
+      onStart: function () { balanceQ = 0; expenseIdxQ = 0; },
+      generate: function (level) {
         /* Every 3 expenses a new sequence starts with a bill. */
-        var candidatos = [];
+        var candidates = [];
         var filtrar = function () {
-          return data().productos.filter(function (p) {
+          return data().products.filter(function (p) {
             return p.bucket === level.id && p.priceCent < balanceQ;
           });
         };
-        if (expenseIdxQ % 3 === 0) balanceQ = azar([1000, 2000]);
-        candidatos = filtrar();
-        if (!candidatos.length) {
+        if (expenseIdxQ % 3 === 0) balanceQ = chance([1000, 2000]);
+        candidates = filtrar();
+        if (!candidates.length) {
           /* Less left than the cheapest product: new bill. */
-          balanceQ = azar([1000, 2000]);
-          candidatos = filtrar();
+          balanceQ = chance([1000, 2000]);
+          candidates = filtrar();
         }
         expenseIdxQ += 1;
-        var product = azar(candidatos);
-        var queda = balanceQ - product.priceCent;
+        var product = chance(candidates);
+        var left = balanceQ - product.priceCent;
         var instance = {
-          saldo: balanceQ,
+          balance: balanceQ,
           pictogram: product.pictogram,
           name: product.name,
           expense: product.priceCent,
-          queda: queda,
-          importes: App.utils.shuffle([queda].concat(distractoresDe(queda, level.step)))
+          left: left,
+          amounts: App.utils.shuffle([left].concat(distractorsOf(left, level.step)))
         };
-        balanceQ = queda;   /* the next expense starts from what is left */
+        balanceQ = left;   /* the next expense starts from what is left */
         return instance;
       },
-      enunciado: function (instance) {
+      statement: function (instance) {
         return instance.pictogram + ' ' + App.i18n.t('enunciadoKeep')
-          .replace('{saldo}', formatear(instance.saldo))
-          .replace('{name}', minuscula(instance.name))
-          .replace('{gasto}', formatear(instance.expense));
+          .replace('{saldo}', format(instance.balance))
+          .replace('{name}', lowercase(instance.name))
+          .replace('{gasto}', format(instance.expense));
       },
-      mesa: function (instance) { return descomponer(instance.saldo); },
+      table: function (instance) { return decompose(instance.balance); },
       options: function (instance) {
-        return instance.importes.map(function (cent) {
-          return { text: formatear(cent), correcta: cent === instance.queda };
+        return instance.amounts.map(function (cent) {
+          return { text: format(cent), correcta: cent === instance.left };
         });
       },
       hint: function () { return App.i18n.t('hintKeep'); },
       explanation: function (instance, ok) {
         return App.i18n.t(ok ? 'explanationKeepOk' : 'explanationKeepAlmost')
-          .replace('{saldo}', formatear(instance.saldo))
+          .replace('{saldo}', format(instance.balance))
           .replace('{name}', instance.name)
-          .replace('{gasto}', formatear(instance.expense))
-          .replace('{queda}', formatear(instance.queda));
+          .replace('{gasto}', format(instance.expense))
+          .replace('{queda}', format(instance.left));
       }
     },
 
@@ -364,39 +364,39 @@
       progressKey: 'completadosMucho',
       summary: 'summaryMucho',
       levels: function () { return data().mucho.levels; },
-      generar: function (level) {
-        var product = azar(data().productos);
-        var esOk = Math.random() < 0.5;
-        var shown = esOk ? product.priceCent : product.priceCent * level.mult;
+      generate: function (level) {
+        var product = chance(data().products);
+        var isOk = Math.random() < 0.5;
+        var shown = isOk ? product.priceCent : product.priceCent * level.mult;
         return {
           pictogram: product.pictogram,
           name: product.name,
           ref: product.priceCent,
           mostrado: shown,
-          esOk: esOk
+          isOk: isOk
         };
       },
-      enunciado: function (instance) {
+      statement: function (instance) {
         return instance.pictogram + ' ' + App.i18n.t('enunciadoMucho')
           .replace('{name}', instance.name)
-          .replace('{mostrado}', formatear(instance.mostrado));
+          .replace('{mostrado}', format(instance.mostrado));
       },
-      mesa: function () { return null; },
+      table: function () { return null; },
       /* Two options in fixed order (rule 11: max 3). */
       options: function (instance) {
         return [
-          { text: App.i18n.t('thisOk'), correcta: instance.esOk },
-          { text: App.i18n.t('esDemasiado'), correcta: !instance.esOk }
+          { text: App.i18n.t('thisOk'), correcta: instance.isOk },
+          { text: App.i18n.t('esDemasiado'), correcta: !instance.isOk }
         ];
       },
       hint: function (instance) {
-        return App.i18n.t('hintMucho').replace('{name}', minuscula(instance.name));
+        return App.i18n.t('hintMucho').replace('{name}', lowercase(instance.name));
       },
       explanation: function (instance) {
-        return App.i18n.t(instance.esOk ? 'explanationMuchoOk' : 'explanationMuchoWrong')
-          .replace('{name}', minuscula(instance.name))
-          .replace('{ref}', formatear(instance.ref))
-          .replace('{mostrado}', formatear(instance.mostrado));
+        return App.i18n.t(instance.isOk ? 'explanationMuchoOk' : 'explanationMuchoWrong')
+          .replace('{name}', lowercase(instance.name))
+          .replace('{ref}', format(instance.ref))
+          .replace('{mostrado}', format(instance.mostrado));
       }
     },
 
@@ -406,16 +406,16 @@
       instruction: 'instruccionPaga',
       progressKey: 'completadosPaga',
       summary: 'resumenPaga',
-      levels: function () { return data().importe.levels; },
-      alIniciar: function () { week = null; },
-      generar: function (level) {
+      levels: function () { return data().amount.levels; },
+      onStart: function () { week = null; },
+      generate: function (level) {
         if (!week || week.day >= 6) {
           /* New week: 20 € allowance and Saturday's goal from the
              level's bucket (so the calculations respect rule 13). */
-          var objectives = data().productos.filter(function (p) {
+          var objectives = data().products.filter(function (p) {
             return p.bucket === level.id && p.priceCent >= 300 && p.priceCent <= 1000;
           });
-          week = { saldo: 2000, objective: azar(objectives), day: 0 };
+          week = { balance: 2000, objective: chance(objectives), day: 0 };
         }
         week.day += 1;
         var instance;
@@ -424,71 +424,71 @@
              (only bought if there's still enough for the goal). */
           instance = {
             day: week.day,
-            saldo: week.saldo,
+            balance: week.balance,
             pictogram: week.objective.pictogram,
             name: week.objective.name,
             price: week.objective.priceCent,
             objective: week.objective,
-            esSabado: true,
-            sePuede: true,
-            quedaria: week.saldo - week.objective.priceCent
+            isSaturday: true,
+            canDo: true,
+            wouldBeLeft: week.balance - week.objective.priceCent
           };
         } else {
-          var tentaciones = data().productos.filter(function (p) {
-            return p.bucket === level.id && p.priceCent < week.saldo && p !== week.objective;
+          var temptations = data().products.filter(function (p) {
+            return p.bucket === level.id && p.priceCent < week.balance && p !== week.objective;
           });
-          var product = azar(tentaciones);
-          var sePuede = (week.saldo - product.priceCent) >= week.objective.priceCent;
+          var product = chance(temptations);
+          var canDo = (week.balance - product.priceCent) >= week.objective.priceCent;
           instance = {
             day: week.day,
-            saldo: week.saldo,
+            balance: week.balance,
             pictogram: product.pictogram,
             name: product.name,
             price: product.priceCent,
             objective: week.objective,
-            esSabado: false,
-            sePuede: sePuede,
-            quedaria: week.saldo - product.priceCent
+            isSaturday: false,
+            canDo: canDo,
+            wouldBeLeft: week.balance - product.priceCent
           };
           /* The balance ALWAYS evolves based on the correct action:
              failing never ruins the week (rule 5). */
-          if (sePuede) week.saldo -= product.priceCent;
+          if (canDo) week.balance -= product.priceCent;
         }
         return instance;
       },
-      enunciado: function (instance) {
-        var key = instance.esSabado ? 'enunciadoPaySabado' : 'enunciadoPayDay';
+      statement: function (instance) {
+        var key = instance.isSaturday ? 'enunciadoPaySabado' : 'enunciadoPayDay';
         return instance.pictogram + ' ' + App.i18n.t(key)
           .replace('{dia}', App.i18n.t('dia' + instance.day))
-          .replace('{saldo}', formatear(instance.saldo))
-          .replace('{name}', minuscula(instance.name))
-          .replace('{precio}', formatear(instance.price));
+          .replace('{saldo}', format(instance.balance))
+          .replace('{name}', lowercase(instance.name))
+          .replace('{precio}', format(instance.price));
       },
-      mesa: function (instance) { return descomponer(instance.saldo); },
+      table: function (instance) { return decompose(instance.balance); },
       options: function (instance) {
         return [
-          { text: App.i18n.t('if'), correcta: instance.sePuede },
-          { text: App.i18n.t('no'), correcta: !instance.sePuede }
+          { text: App.i18n.t('if'), correcta: instance.canDo },
+          { text: App.i18n.t('no'), correcta: !instance.canDo }
         ];
       },
       hint: function (instance) {
-        return App.i18n.t('hintPay').replace('{objetivo}', minuscula(instance.objective.name));
+        return App.i18n.t('hintPay').replace('{objetivo}', lowercase(instance.objective.name));
       },
       explanation: function (instance) {
-        if (instance.esSabado) {
+        if (instance.isSaturday) {
           return App.i18n.t('explanationPaySabado')
-            .replace('{saldo}', formatear(instance.saldo))
-            .replace('{name}', minuscula(instance.name))
-            .replace('{precio}', formatear(instance.price))
-            .replace('{queda}', formatear(instance.quedaria));
+            .replace('{saldo}', format(instance.balance))
+            .replace('{name}', lowercase(instance.name))
+            .replace('{precio}', format(instance.price))
+            .replace('{queda}', format(instance.wouldBeLeft));
         }
-        return App.i18n.t(instance.sePuede ? 'explanationPayIf' : 'explanationPayNo')
-          .replace('{saldo}', formatear(instance.saldo))
-          .replace('{name}', minuscula(instance.name))
-          .replace('{precio}', formatear(instance.price))
-          .replace('{queda}', formatear(instance.quedaria))
-          .replace('{objetivo}', minuscula(instance.objective.name))
-          .replace('{precioObjetivo}', formatear(instance.objective.priceCent));
+        return App.i18n.t(instance.canDo ? 'explanationPayIf' : 'explanationPayNo')
+          .replace('{saldo}', format(instance.balance))
+          .replace('{name}', lowercase(instance.name))
+          .replace('{precio}', format(instance.price))
+          .replace('{queda}', format(instance.wouldBeLeft))
+          .replace('{objetivo}', lowercase(instance.objective.name))
+          .replace('{precioObjetivo}', format(instance.objective.priceCent));
       }
     },
 
@@ -499,14 +499,14 @@
       progressKey: 'completadosFiar',
       summary: 'summaryCredit',
       levels: function () { return data().credit.levels; },
-      generar: function (level) {
+      generate: function (level) {
         /* Only products with a high reference price: the bargain is perceived
            as such (≥ 4.50 €). */
-        var candidatos = data().productos.filter(function (p) { return p.priceCent >= 450; });
-        var product = azar(candidatos);
-        var esFiable = Math.random() < 0.5;
+        var candidates = data().products.filter(function (p) { return p.priceCent >= 450; });
+        var product = chance(candidates);
+        var isTrustworthy = Math.random() < 0.5;
         var shown = product.priceCent;
-        if (!esFiable) {
+        if (!isTrustworthy) {
           shown = Math.max(5, Math.round(product.priceCent / level.div / 5) * 5);
         }
         return {
@@ -514,31 +514,31 @@
           name: product.name,
           ref: product.priceCent,
           mostrado: shown,
-          esFiable: esFiable,
-          contexto: 1 + Math.floor(Math.random() * 3)
+          isTrustworthy: isTrustworthy,
+          context: 1 + Math.floor(Math.random() * 3)
         };
       },
-      enunciado: function (instance) {
+      statement: function (instance) {
         return instance.pictogram + ' ' + App.i18n.t('enunciadoCredit')
-          .replace('{contexto}', App.i18n.t('contextoFiar' + instance.contexto))
-          .replace('{name}', minuscula(instance.name))
-          .replace('{precio}', formatear(instance.mostrado));
+          .replace('{contexto}', App.i18n.t('contextoFiar' + instance.context))
+          .replace('{name}', lowercase(instance.name))
+          .replace('{precio}', format(instance.mostrado));
       },
-      mesa: function () { return null; },
+      table: function () { return null; },
       options: function (instance) {
         return [
-          { text: App.i18n.t('pareceCredit'), correcta: instance.esFiable },
-          { text: App.i18n.t('sospechoso'), correcta: !instance.esFiable }
+          { text: App.i18n.t('pareceCredit'), correcta: instance.isTrustworthy },
+          { text: App.i18n.t('sospechoso'), correcta: !instance.isTrustworthy }
         ];
       },
       hint: function (instance) {
-        return App.i18n.t('hintCredit').replace('{name}', minuscula(instance.name));
+        return App.i18n.t('hintCredit').replace('{name}', lowercase(instance.name));
       },
       explanation: function (instance) {
-        return App.i18n.t(instance.esFiable ? 'explanationCreditOk' : 'explanationCreditWrong')
+        return App.i18n.t(instance.isTrustworthy ? 'explanationCreditOk' : 'explanationCreditWrong')
           .replace('{name}', instance.name)
-          .replace('{ref}', formatear(instance.ref))
-          .replace('{mostrado}', formatear(instance.mostrado));
+          .replace('{ref}', format(instance.ref))
+          .replace('{mostrado}', format(instance.mostrado));
       }
     },
 
@@ -548,7 +548,7 @@
       instruction: 'instructionShop',
       progressKey: 'completadosTienda',
       summary: 'summaryShop',
-      levels: function () { return data().importe.levels; }
+      levels: function () { return data().amount.levels; }
     }
   };
 
@@ -586,7 +586,7 @@
     var cfg = cfgCurrent();
     progress[cfg.progressKey][level.id] = (progress[cfg.progressKey][level.id] || 0) + 1;
     save();
-    var total = cfg.esQuiz ? data().porRound : data().porRoundShop;
+    var total = cfg.esQuiz ? data().perRound : data().perRoundShop;
     $('#endSummary').textContent = App.i18n.t('roundSummary').replace('{hits}', hits).replace('{total}', total);
     show('endScreen');
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
@@ -595,7 +595,7 @@
   /* ============================================================
      A purchase — 3-step engine
      ============================================================ */
-  var enunciadoShopEl = $('#enunciadoShop');
+  var statementShopEl = $('#enunciadoShop');
   var tableShopEl = $('#mesaShop');
   var counterEl = $('#counter');
   var zonePayEl = $('#zonePayment');
@@ -612,50 +612,50 @@
   var attemptsStep = 0;
   var alContinue = null;    /* what to do when Continue is tapped */
 
-  function generarShopping(level) {
-    var bucket = data().productos.filter(function (p) { return p.bucket === level.id; });
-    var llega = Math.random() < 0.5;
-    var product, alternativo, total;
-    if (llega) {
-      product = azar(bucket);
-      alternativo = null;
-      total = product.priceCent + azar([0, 100, 200, 500]);
+  function generateShopping(level) {
+    var bucket = data().products.filter(function (p) { return p.bucket === level.id; });
+    var reaches = Math.random() < 0.5;
+    var product, alternative, total;
+    if (reaches) {
+      product = chance(bucket);
+      alternative = null;
+      total = product.priceCent + chance([0, 100, 200, 500]);
     } else {
       /* The wallet isn't enough for 'producto', but is enough for a
          cheaper one (frustration-free resolution). */
-      var ordenados = bucket.slice().sort(function (a, b) { return a.priceCent - b.priceCent; });
-      product = azar(ordenados.slice(1));
-      var baratos = ordenados.filter(function (x) { return x.priceCent < product.priceCent; });
-      alternativo = azar(baratos);
-      var gap = product.priceCent - alternativo.priceCent;
+      var sorted = bucket.slice().sort(function (a, b) { return a.priceCent - b.priceCent; });
+      product = chance(sorted.slice(1));
+      var cheap = sorted.filter(function (x) { return x.priceCent < product.priceCent; });
+      alternative = chance(cheap);
+      var gap = product.priceCent - alternative.priceCent;
       /* Better with some leftover: this way the change step is
          also practiced in the "not enough" branch. */
       var extras = [level.step, 100, 200].filter(function (e) { return e < gap; });
-      total = alternativo.priceCent + (extras.length ? azar(extras) : 0);
+      total = alternative.priceCent + (extras.length ? chance(extras) : 0);
     }
     return {
       producto: product,
-      alternativo: alternativo,
-      llega: llega,
-      monedero: App.utils.shuffle(descomponer(total)),
-      enCounter: [],
-      pagado: 0,
-      changeBueno: 0,
-      changeMostrado: [],
-      changeEsOk: true,
+      alternative: alternative,
+      reaches: reaches,
+      purse: App.utils.shuffle(decompose(total)),
+      onCounter: [],
+      paid: 0,
+      changeGood: 0,
+      changeShown: [],
+      changeIsOk: true,
       miss: false
     };
   }
 
-  function totalMonedero() {
-    return purchase.monedero.reduce(function (s, c) { return s + c; }, 0);
+  function totalPurse() {
+    return purchase.purse.reduce(function (s, c) { return s + c; }, 0);
   }
   function totalCounter() {
-    return purchase.enCounter.reduce(function (s, c) { return s + c; }, 0);
+    return purchase.onCounter.reduce(function (s, c) { return s + c; }, 0);
   }
 
   function paintProgressShop() {
-    var total = data().porRoundShop;
+    var total = data().perRoundShop;
     $('#progressShopFill').style.width = (purchaseIdx / total * 100) + '%';
     $('#progressShopText').textContent = '';
   }
@@ -663,7 +663,7 @@
   /* The sign shows the product being bought: its picture, and its name and price. */
   function paintSign() {
     $('#productoShop').textContent = purchase.producto.pictogram;
-    $('#priceShop').textContent = purchase.producto.name + ' · ' + formatear(purchase.producto.priceCent);
+    $('#priceShop').textContent = purchase.producto.name + ' · ' + format(purchase.producto.priceCent);
     $('#cartelProducto').classList.remove('hidden');
   }
 
@@ -682,21 +682,21 @@
     explanationShopWrap.classList.remove('hidden');
   }
 
-  function ofrecerContinue(fn) {
+  function offerContinue(fn) {
     alContinue = fn;
     actionsShopEl.innerHTML = '';
     btnContinueShop.classList.remove('hidden');
     btnContinueShop.focus();
   }
 
-  function buttonsIfNo(alResponder) {
+  function buttonsIfNo(onAnswer) {
     actionsShopEl.innerHTML = '';
     [{ key: 'if', value: true }, { key: 'no', value: false }].forEach(function (op) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-option';
       btn.textContent = App.i18n.t(op.key);
-      btn.addEventListener('click', function () { alResponder(btn, op.value); });
+      btn.addEventListener('click', function () { onAnswer(btn, op.value); });
       actionsShopEl.appendChild(btn);
     });
   }
@@ -710,49 +710,49 @@
   }
 
   function newerPurchase() {
-    purchase = generarShopping(levelT);
+    purchase = generateShopping(levelT);
     paintProgressShop();
     renderStars();
-    montarPaso1();
+    buildStep1();
   }
 
   /* ---- Step 1: is there enough? ---- */
-  function montarPaso1() {
+  function buildStep1() {
     clearStepShop();
     paintSign();
     zonePayEl.classList.add('hidden');
-    App.dinero.pintarFichas(tableShopEl, purchase.monedero);
+    App.dinero.pintarFichas(tableShopEl, purchase.purse);
     tableShopEl.classList.remove('hidden');
     var text = App.i18n.t('paso1Enunciado')
       .replace('{name}', purchase.producto.name)
-      .replace('{precio}', formatear(purchase.producto.priceCent));
-    enunciadoShopEl.textContent = text;
-    buttonsIfNo(responderPaso1);
+      .replace('{precio}', format(purchase.producto.priceCent));
+    statementShopEl.textContent = text;
+    buttonsIfNo(answerStep1);
   }
 
-  function resolvePaso1() {
-    var key = purchase.llega ? 'explicaLlega' : 'explicaNoLlega';
+  function resolveStep1() {
+    var key = purchase.reaches ? 'explicaLlega' : 'explicaNoLlega';
     var text = App.i18n.t(key)
-      .replace('{total}', formatear(totalMonedero()))
-      .replace('{precio}', formatear(purchase.producto.priceCent));
-    if (!purchase.llega) {
+      .replace('{total}', format(totalPurse()))
+      .replace('{precio}', format(purchase.producto.priceCent));
+    if (!purchase.reaches) {
       text += ' ' + App.i18n.t('resolucionNoLlega')
-        .replace('{name}', minuscula(purchase.alternativo.name))
-        .replace('{precio}', formatear(purchase.alternativo.priceCent));
+        .replace('{name}', lowercase(purchase.alternative.name))
+        .replace('{precio}', format(purchase.alternative.priceCent));
     }
     showTextShop(text);
-    ofrecerContinue(function () {
-      if (!purchase.llega) {
-        purchase.producto = purchase.alternativo;   /* you choose the cheap one */
+    offerContinue(function () {
+      if (!purchase.reaches) {
+        purchase.producto = purchase.alternative;   /* you choose the cheap one */
       }
-      montarPaso2();
+      buildStep2();
     });
   }
 
-  function responderPaso1(btn, dijoIf) {
-    if (dijoIf === purchase.llega) {
+  function answerStep1(btn, saidIf) {
+    if (saidIf === purchase.reaches) {
       App.feedback.success(feedbackShopEl);
-      resolvePaso1();
+      resolveStep1();
       return;
     }
     attemptsStep += 1;
@@ -764,16 +764,16 @@
       showTextShop(App.i18n.t('hintPaso1'));
       App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
     } else {
-      resolvePaso1();
+      resolveStep1();
     }
   }
 
   /* ---- Paso 2: pay (monedero finito) ---- */
-  function montarPaso2() {
+  function buildStep2() {
     clearStepShop();
     paintSign();
-    enunciadoShopEl.textContent = App.i18n.t('paso2Enunciado')
-      .replace('{precio}', formatear(purchase.producto.priceCent));
+    statementShopEl.textContent = App.i18n.t('paso2Enunciado')
+      .replace('{precio}', format(purchase.producto.priceCent));
     zonePayEl.classList.remove('hidden');
     paintPay();
     var btnPay = document.createElement('button');
@@ -789,23 +789,23 @@
      side. Each token exists ONCE, as in real life. */
   function paintPay() {
     tableShopEl.innerHTML = '';
-    purchase.monedero.forEach(function (cent, i) {
+    purchase.purse.forEach(function (cent, i) {
       var btn = createCard(cent, true);
       btn.setAttribute('aria-label', ariaMoney(cent));
       btn.addEventListener('click', function () {
-        purchase.monedero.splice(i, 1);
-        purchase.enCounter.push(cent);
+        purchase.purse.splice(i, 1);
+        purchase.onCounter.push(cent);
         paintPay();
       });
       tableShopEl.appendChild(btn);
     });
     counterEl.innerHTML = '';
-    purchase.enCounter.forEach(function (cent, i) {
+    purchase.onCounter.forEach(function (cent, i) {
       var btn = createCard(cent, true);
       btn.setAttribute('aria-label', App.i18n.t('ariaRemoveDelCounter').replace('{d}', ariaMoney(cent)));
       btn.addEventListener('click', function () {
-        purchase.enCounter.splice(i, 1);
-        purchase.monedero.push(cent);
+        purchase.onCounter.splice(i, 1);
+        purchase.purse.push(cent);
         paintPay();
       });
       counterEl.appendChild(btn);
@@ -815,72 +815,72 @@
 
   function pay() {
     var priceValue = purchase.producto.priceCent;
-    var puesto = totalCounter();
-    if (puesto < priceValue) {
+    var spot = totalCounter();
+    if (spot < priceValue) {
       attemptsStep += 1;
       purchase.miss = true;
       App.feedback.encourage(feedbackShopEl);
       var text = attemptsStep === 1 ? App.i18n.t('faltaDinero1') :
-        App.i18n.t('faltaDinero2').replace('{dif}', hablado(priceValue - puesto));
+        App.i18n.t('faltaDinero2').replace('{dif}', spoken(priceValue - spot));
       showTextShop(text);
       return;
     }
-    purchase.pagado = puesto;
-    purchase.changeBueno = puesto - priceValue;
+    purchase.paid = spot;
+    purchase.changeGood = spot - priceValue;
     App.feedback.success(feedbackShopEl);
-    if (purchase.changeBueno === 0) {
+    if (purchase.changeGood === 0) {
       /* Exact payment: no change to check. */
       showTextShop(App.i18n.t('paymentJusto'));
-      ofrecerContinue(finishPurchase);
+      offerContinue(finishPurchase);
       return;
     }
-    montarPaso3();
+    buildStep3();
   }
 
   /* ---- Step 3: is the change correct? ---- */
-  function montarPaso3() {
+  function buildStep3() {
     clearStepShop();
     $('#cartelProducto').classList.add('hidden');
     zonePayEl.classList.add('hidden');
 
-    purchase.changeEsOk = Math.random() < 0.5;
-    var shown = purchase.changeBueno;
-    if (!purchase.changeEsOk) {
+    purchase.changeIsOk = Math.random() < 0.5;
+    var shown = purchase.changeGood;
+    if (!purchase.changeIsOk) {
       var deltas = App.utils.shuffle([levelT.step, -levelT.step, 100, -100]);
       for (var k = 0; k < deltas.length; k++) {
-        var m = purchase.changeBueno + deltas[k];
-        if (m > 0 && m !== purchase.changeBueno) { shown = m; break; }
+        var m = purchase.changeGood + deltas[k];
+        if (m > 0 && m !== purchase.changeGood) { shown = m; break; }
       }
-      purchase.changeEsOk = shown === purchase.changeBueno;
+      purchase.changeIsOk = shown === purchase.changeGood;
     }
-    purchase.changeMostrado = descomponer(shown);
+    purchase.changeShown = decompose(shown);
 
-    App.dinero.pintarFichas(tableShopEl, purchase.changeMostrado);
+    App.dinero.pintarFichas(tableShopEl, purchase.changeShown);
     tableShopEl.classList.remove('hidden');
-    enunciadoShopEl.textContent = App.i18n.t('paso3Enunciado')
-      .replace('{pagado}', formatear(purchase.pagado))
-      .replace('{precio}', formatear(purchase.producto.priceCent));
-    buttonsIfNo(responderPaso3);
+    statementShopEl.textContent = App.i18n.t('paso3Enunciado')
+      .replace('{pagado}', format(purchase.paid))
+      .replace('{precio}', format(purchase.producto.priceCent));
+    buttonsIfNo(answerStep3);
   }
 
-  function resolvePaso3() {
-    var shown = purchase.changeMostrado.reduce(function (s, c) { return s + c; }, 0);
-    var text = App.i18n.t(purchase.changeEsOk ? 'explicaChangeOk' : 'explicaChangeWrong')
-      .replace('{bueno}', formatear(purchase.changeBueno))
-      .replace('{mostrado}', formatear(shown));
-    text += ' ' + App.i18n.t(purchase.changeEsOk ? 'resolucionChangeOk' : 'resolucionChangeWrong');
-    if (!purchase.changeEsOk) {
+  function resolveStep3() {
+    var shown = purchase.changeShown.reduce(function (s, c) { return s + c; }, 0);
+    var text = App.i18n.t(purchase.changeIsOk ? 'explicaChangeOk' : 'explicaChangeWrong')
+      .replace('{bueno}', format(purchase.changeGood))
+      .replace('{mostrado}', format(shown));
+    text += ' ' + App.i18n.t(purchase.changeIsOk ? 'resolucionChangeOk' : 'resolucionChangeWrong');
+    if (!purchase.changeIsOk) {
       /* The shopkeeper corrects it on the spot. */
-      App.dinero.pintarFichas(tableShopEl, descomponer(purchase.changeBueno));
+      App.dinero.pintarFichas(tableShopEl, decompose(purchase.changeGood));
     }
     showTextShop(text);
-    ofrecerContinue(finishPurchase);
+    offerContinue(finishPurchase);
   }
 
-  function responderPaso3(btn, dijoIf) {
-    if (dijoIf === purchase.changeEsOk) {
+  function answerStep3(btn, saidIf) {
+    if (saidIf === purchase.changeIsOk) {
       App.feedback.success(feedbackShopEl);
-      resolvePaso3();
+      resolveStep3();
       return;
     }
     attemptsStep += 1;
@@ -892,7 +892,7 @@
       showTextShop(App.i18n.t('hintPaso3'));
       App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
     } else {
-      resolvePaso3();
+      resolveStep3();
     }
   }
 
@@ -905,7 +905,7 @@
       renderStars();
     }
     purchaseIdx += 1;
-    if (purchaseIdx >= data().porRoundShop) endRound(hitsT, levelT);
+    if (purchaseIdx >= data().perRoundShop) endRound(hitsT, levelT);
     else newerPurchase();
   }
 

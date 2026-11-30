@@ -24,28 +24,28 @@
 (function () {
   'use strict';
 
-  var GIRO = [
-    { pictogram: '✈️', distractores: ['🚁', '🚗'] },
-    { pictogram: '🚗', distractores: ['🚌', '🚲'] },
-    { pictogram: '🐘', distractores: ['🐕', '🐄'] },
-    { pictogram: '🦆', distractores: ['🐦', '🐔'] },
-    { pictogram: '🐟', distractores: ['🐬', '🦈'] },
-    { pictogram: '🔑', distractores: ['🔧', '✏️'] },
-    { pictogram: '✏️', distractores: ['🖊️', '🔑'] },
-    { pictogram: '👟', distractores: ['🥾', '🧦'] },
-    { pictogram: '🚲', distractores: ['🛵', '🚗'] },
-    { pictogram: '🐢', distractores: ['🐊', '🦎'] },
-    { pictogram: '🚌', distractores: ['🚗', '🚚'] },
-    { pictogram: '☕', distractores: ['🍺', '🥤'] }
+  var TURN = [
+    { pictogram: '✈️', distractors: ['🚁', '🚗'] },
+    { pictogram: '🚗', distractors: ['🚌', '🚲'] },
+    { pictogram: '🐘', distractors: ['🐕', '🐄'] },
+    { pictogram: '🦆', distractors: ['🐦', '🐔'] },
+    { pictogram: '🐟', distractors: ['🐬', '🦈'] },
+    { pictogram: '🔑', distractors: ['🔧', '✏️'] },
+    { pictogram: '✏️', distractors: ['🖊️', '🔑'] },
+    { pictogram: '👟', distractors: ['🥾', '🧦'] },
+    { pictogram: '🚲', distractors: ['🛵', '🚗'] },
+    { pictogram: '🐢', distractors: ['🐊', '🦎'] },
+    { pictogram: '🚌', distractors: ['🚗', '🚚'] },
+    { pictogram: '☕', distractors: ['🍺', '🥤'] }
   ];
 
-  var ESPEJO = [
+  var MIRROR = [
     { pictogram: '✈️' }, { pictogram: '🚗' }, { pictogram: '🐘' }, { pictogram: '🦆' },
     { pictogram: '🐟' }, { pictogram: '🔑' }, { pictogram: '✏️' }, { pictogram: '👟' },
     { pictogram: '🚲' }, { pictogram: '🐢' }, { pictogram: '🛵' }, { pictogram: '☕' }
   ];
 
-  var LETRAS = [
+  var LETTERS = [
     { modelo: 'b', options: ['b', 'd', 'p'], correct: 0 },
     { modelo: 'd', options: ['d', 'b', 'q'], correct: 0 },
     { modelo: 'p', options: ['p', 'q', 'b'], correct: 0 },
@@ -62,17 +62,17 @@
     es: {
       porRound: 8,
       levels: [
-        { id: 1, type: 'giro', name: 'Nivel 1', description: 'Figuras giradas', items: GIRO },
-        { id: 2, type: 'espejo', name: 'Nivel 2', description: 'Reflejos en el espejo', items: ESPEJO },
-        { id: 3, type: 'letras', name: 'Nivel 3', description: 'Letras que se parecen', items: LETRAS }
+        { id: 1, type: 'giro', name: 'Nivel 1', description: 'Figuras giradas', items: TURN },
+        { id: 2, type: 'espejo', name: 'Nivel 2', description: 'Reflejos en el espejo', items: MIRROR },
+        { id: 3, type: 'letras', name: 'Nivel 3', description: 'Letras que se parecen', items: LETTERS }
       ]
     },
     en: {
       porRound: 8,
       levels: [
-        { id: 1, type: 'giro', name: 'Level 1', description: 'Rotated shapes', items: GIRO },
-        { id: 2, type: 'espejo', name: 'Level 2', description: 'Mirror reflections', items: ESPEJO },
-        { id: 3, type: 'letras', name: 'Level 3', description: 'Look-alike letters', items: LETRAS }
+        { id: 1, type: 'giro', name: 'Level 1', description: 'Rotated shapes', items: TURN },
+        { id: 2, type: 'espejo', name: 'Level 2', description: 'Mirror reflections', items: MIRROR },
+        { id: 3, type: 'letras', name: 'Level 3', description: 'Look-alike letters', items: LETTERS }
       ]
     }
   };

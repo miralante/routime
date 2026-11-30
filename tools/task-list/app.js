@@ -80,10 +80,10 @@
   function startGame() {
     currentLevel = levelBasedOnProgress();
     if (currentLevel.listsFree) {
-      abrirScreenCrear();
+      openCreateScreen();
       return;
     }
-    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.porRound);
+    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.perRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -95,10 +95,10 @@
   function startLevel(n) {
     currentLevel = n;
     if (n.listsFree) {
-      abrirScreenCrear();
+      openCreateScreen();
       return;
     }
-    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.porRound);
+    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.perRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -107,7 +107,7 @@
   }
 
   function renderProgress() {
-    progressFill.style.width = ((idx / DATOS.porRound) * 100) + '%';
+    progressFill.style.width = ((idx / DATOS.perRound) * 100) + '%';
     progressText.textContent = '';
   }
 
@@ -185,7 +185,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= DATOS.porRound) {
+    if (idx >= DATOS.perRound) {
       endRound();
     } else {
       render();
@@ -222,7 +222,7 @@
      ============================================================ */
   var listCreate = { name: '', items: [], selected: -1 };
 
-  function abrirScreenCrear() {
+  function openCreateScreen() {
     listCreate = { name: '', items: [], selected: -1 };
     showScreen('pantallaCrear');
     $('#panelName').classList.remove('hidden');
@@ -237,7 +237,7 @@
     inputName.focus();
   }
 
-  function confirmarNameList() {
+  function confirmNameList() {
     var inputName = $('#inputNameListCrear');
     var name = inputName.value.trim().slice(0, 30);
     if (!name) {
@@ -332,13 +332,13 @@
 
     var done = listCreate.items.filter(function (x) { return x.done; }).length;
     var total = listCreate.items.length;
-    var progEl = $('#progressListCrear');
+    var progressEl = $('#progressListCrear');
     if (total === 0) {
-      progEl.textContent = '';
+      progressEl.textContent = '';
     } else if (done === total) {
-      progEl.textContent = App.i18n.t('progressCrearCompleta');
+      progressEl.textContent = App.i18n.t('progressCrearCompleta');
     } else {
-      progEl.textContent = '';
+      progressEl.textContent = '';
     }
 
     $('#btnSaveListCrear').disabled = listCreate.items.length === 0;
@@ -425,26 +425,26 @@
 
   function saveListCreate() {
     if (listCreate.items.length === 0) return;
-    var entradas = listCreate.items.map(function (it) {
+    var entries = listCreate.items.map(function (it) {
       return { text: itemText(it), done: Boolean(it.done) };
     });
     /* If the list already existed (same name), we update it instead of duplicating. */
-    var idxExistente = -1;
+    var idxExisting = -1;
     for (var i = 0; i < progress.myLists.length; i++) {
-      if (progress.myLists[i].name === listCreate.name) { idxExistente = i; break; }
+      if (progress.myLists[i].name === listCreate.name) { idxExisting = i; break; }
     }
-    var esNueva = idxExistente === -1;
-    if (esNueva) {
+    var isNew = idxExisting === -1;
+    if (isNew) {
       progress.myLists.push({
         name: listCreate.name,
-        items: entradas,
+        items: entries,
         saved: App.utils.hoy()
       });
       progress.stars += 1;
       if (App.feedback && App.feedback.star) App.feedback.star(); /* Award a star only when a new list is saved. */
     } else {
-      progress.myLists[idxExistente].items = entradas;
-      progress.myLists[idxExistente].saved = App.utils.hoy();
+      progress.myLists[idxExisting].items = entries;
+      progress.myLists[idxExisting].saved = App.utils.hoy();
     }
     save();
     renderStars();
@@ -487,13 +487,13 @@
       var actions = document.createElement('div');
       actions.className = 'saved-list-actions';
 
-      var btnAbrir = document.createElement('button');
-      btnAbrir.type = 'button';
-      btnAbrir.textContent = '✏️';
-      btnAbrir.setAttribute('aria-label', App.i18n.t('ariaAbrirList').replace('{name}', list.name));
-      btnAbrir.addEventListener('click', function (e) {
+      var btnOpen = document.createElement('button');
+      btnOpen.type = 'button';
+      btnOpen.textContent = '✏️';
+      btnOpen.setAttribute('aria-label', App.i18n.t('ariaAbrirList').replace('{name}', list.name));
+      btnOpen.addEventListener('click', function (e) {
         e.stopPropagation();
-        abrirListSaved(i);
+        openSavedList(i);
       });
 
       var btnErase = document.createElement('button');
@@ -509,7 +509,7 @@
         feedbackCreateEl.textContent = App.i18n.t('listDeletedFeedback');
       });
 
-      actions.appendChild(btnAbrir);
+      actions.appendChild(btnOpen);
       actions.appendChild(btnErase);
 
       row.appendChild(info);
@@ -540,7 +540,7 @@
      another list can be created, another saved one opened or one deleted
      without losing the place (the unsaved changes of the current list are lost,
      just as when pressing "Back": saving the list here is explicit). */
-  function backAmisLists() {
+  function backMyLists() {
     $('#panelEditor').classList.add('hidden');
     $('#panelName').classList.remove('hidden');
     var inputName = $('#inputNameListCrear');
@@ -553,7 +553,7 @@
     inputName.focus();
   }
 
-  function abrirListSaved(i) {
+  function openSavedList(i) {
     var list = progress.myLists[i];
     if (!list) return;
     listCreate = {
@@ -579,15 +579,15 @@
 
   /* Level 3 events — "Create your list". */
   var btnStartCreate = $('#btnStartCrear');
-  if (btnStartCreate) btnStartCreate.addEventListener('click', confirmarNameList);
+  if (btnStartCreate) btnStartCreate.addEventListener('click', confirmNameList);
   var inputNameListCreate = $('#inputNameListCrear');
   if (inputNameListCreate) inputNameListCreate.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); confirmarNameList(); }
+    if (e.key === 'Enter') { e.preventDefault(); confirmNameList(); }
   });
   var btnAddItemCreate = $('#btnAddItemCrear');
   if (btnAddItemCreate) btnAddItemCreate.addEventListener('click', addItemCreate);
-  var inputNuevoItemCrear = $('#inputNuevoItemCrear');
-  if (inputNuevoItemCrear) inputNuevoItemCrear.addEventListener('keydown', function (e) {
+  var inputNewItemCreate = $('#inputNuevoItemCrear');
+  if (inputNewItemCreate) inputNewItemCreate.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); addItemCreate(); }
   });
   var btnEmptyListCreate = $('#btnClearListCrear');
@@ -595,7 +595,7 @@
   if ($('#btnSaveListCrear')) $('#btnSaveListCrear').addEventListener('click', saveListCreate);
   if ($('#btnUpItemCrear')) $('#btnUpItemCrear').addEventListener('click', function () { moveItemCreate(-1); });
   if ($('#btnDownItemCrear')) $('#btnDownItemCrear').addEventListener('click', function () { moveItemCreate(1); });
-  if ($('#btnMisLists')) $('#btnMisLists').addEventListener('click', backAmisLists);
+  if ($('#btnMisLists')) $('#btnMisLists').addEventListener('click', backMyLists);
 
   /* Contextual "Back": if the person is in the middle of "Create your
      list", the first press takes them to the level menu (not to the

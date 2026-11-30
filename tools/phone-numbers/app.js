@@ -25,7 +25,7 @@
 
   var cardsProgressFill = $('#cardsProgressFill');
   var cardsProgressText = $('#cardsProgressText');
-  var cardPicto = $('#cardPicto');
+  var cardPictogram = $('#cardPicto');
   var cardName = $('#cardName');
   var cardSituation = $('#cardSituation');
   var cardNumber = $('#cardNumber');
@@ -36,7 +36,7 @@
 
   var quizProgressFill = $('#quizProgressFill');
   var quizProgressText = $('#quizProgressText');
-  var quizPicto = $('#quizPicto');
+  var quizPictogram = $('#quizPicto');
   var quizSituation = $('#quizSituation');
   var quizOptions = $('#quizOptions');
   var quizFeedback = $('#quizFeedback');
@@ -81,7 +81,7 @@
 
   function renderCard() {
     var card = DATA.cards[cardIdx];
-    cardPicto.textContent = card.pictogram;
+    cardPictogram.textContent = card.pictogram;
     cardName.textContent = t('card.' + card.id + '.name');
     cardSituation.textContent = t('card.' + card.id + '.situation');
     cardNumber.textContent = t('numberLabel') + ' ' + DATA.number;
@@ -133,7 +133,7 @@
   var quizAttempts = 0;
 
   function startQuiz() {
-    quizItems = App.utils.shuffle(quizBank()).slice(0, DATA.porRound);
+    quizItems = App.utils.shuffle(quizBank()).slice(0, DATA.perRound);
     quizIdx = 0;
     quizCorrectCount = 0;
     show(quizScreen);
@@ -141,7 +141,7 @@
   }
 
   function paintQuizProgress() {
-    var total = DATA.porRound;
+    var total = DATA.perRound;
     quizProgressFill.style.width = ((quizIdx / total) * 100) + '%';
     quizProgressText.textContent = '';
   }
@@ -150,7 +150,7 @@
     var item = quizItems[quizIdx];
     quizResolved = false;
     quizAttempts = 0;
-    quizPicto.textContent = item.pictogram;
+    quizPictogram.textContent = item.pictogram;
     quizSituation.textContent = item.situation;
     quizFeedback.textContent = '';
     quizFeedback.className = 'feedback';
@@ -281,7 +281,7 @@
 
   function nextQuiz() {
     quizIdx += 1;
-    if (quizIdx >= DATA.porRound) {
+    if (quizIdx >= DATA.perRound) {
       finishQuiz();
     } else {
       renderQuiz();

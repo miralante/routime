@@ -22,9 +22,9 @@
   var endScreen = $('#endScreen');
   var selectionScreen = $('#selectionScreen');
   var shapeTitleEl = $('#formaTitle');
-  var lienzo = $('#canvas');
+  var canvas = $('#canvas');
   var guiaPath = $('#guia');
-  var trazoPath = $('#trazoUsuario');
+  var strokePath = $('#trazoUsuario');
   var feedbackEl = $('#feedback');
   var btnErase = $('#btnErase');
   var btnCheck = $('#btnCheck');
@@ -32,7 +32,7 @@
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
   var starsEl = $('#stars');
-  var gridMayus = $('#gridMayus');
+  var gridUpper = $('#gridMayus');
   var gridMinus = $('#gridMinus');
   var selectionSummary = $('#selectionSummary');
 
@@ -50,19 +50,19 @@
   var totalRound = 0;       /* dynamic: porRonda or porRondaLibre */
   var solved = false;
   var trazos = [];       /* array of strokes; each one, an array of [x,y] */
-  var dibujando = false;
+  var drawing = false;
   var DATOS = DATA[App.i18n.locale()] || DATA.es;
 
   /* Letters chosen in free mode. Each entry is { id, ref }. */
-  var lettersSeleccionadas = [];
+  var selectedLetters = [];
 
   /* Resolves the geometry (points) of a shape: accepts both the new
      { ref } format and the old direct { puntos } one, so that earlier
      scripts or extensions do not break. */
   function pointsOfShape(shape) {
     if (Array.isArray(shape.puntos)) return shape.puntos;
-    if (shape.ref && FORMAS_COMUNES && FORMAS_COMUNES[shape.ref]) {
-      return FORMAS_COMUNES[shape.ref].puntos;
+    if (shape.ref && COMMON_SHAPES && COMMON_SHAPES[shape.ref]) {
+      return COMMON_SHAPES[shape.ref].puntos;
     }
     return [];
   }
@@ -82,9 +82,9 @@
      is a button with a pressed/not-pressed state. The accessible label
      announces the name of the letter and whether it is chosen. */
   function paintGridLetters() {
-    gridMayus.innerHTML = '';
+    gridUpper.innerHTML = '';
     gridMinus.innerHTML = '';
-    paintGroupLetters(gridMayus, DATOS.alfabeto.mayusculas, 'Mayúscula');
+    paintGroupLetters(gridUpper, DATOS.alfabeto.mayusculas, 'Mayúscula');
     paintGroupLetters(gridMinus, DATOS.alfabeto.minusculas, 'Minúscula');
     /* Restores the visual selection when the screen is opened again. */
     markSelectionCurrent();
@@ -109,15 +109,15 @@
   }
 
   function toggleLetter(letter, btn) {
-    var i = lettersSeleccionadas.findIndex(function (l) {
+    var i = selectedLetters.findIndex(function (l) {
       return l.id === letter.id && l.ref === letter.ref;
     });
     if (i === -1) {
-      lettersSeleccionadas.push(letter);
+      selectedLetters.push(letter);
       btn.classList.add('selected');
       btn.setAttribute('aria-pressed', 'true');
     } else {
-      lettersSeleccionadas.splice(i, 1);
+      selectedLetters.splice(i, 1);
       btn.classList.remove('selected');
       btn.setAttribute('aria-pressed', 'false');
     }
@@ -125,20 +125,20 @@
   }
 
   function selectGroup(group, value) {
-    var cont = group === 'mayusculas' ? gridMayus : gridMinus;
+    var cont = group === 'mayusculas' ? gridUpper : gridMinus;
     var items = group === 'mayusculas'
       ? DATOS.alfabeto.mayusculas
       : DATOS.alfabeto.minusculas;
     items.forEach(function (letter) {
-      var idx2 = lettersSeleccionadas.findIndex(function (l) {
+      var idx2 = selectedLetters.findIndex(function (l) {
         return l.id === letter.id && l.ref === letter.ref;
       });
-      if (value && idx2 === -1) lettersSeleccionadas.push(letter);
-      if (!value && idx2 !== -1) lettersSeleccionadas.splice(idx2, 1);
+      if (value && idx2 === -1) selectedLetters.push(letter);
+      if (!value && idx2 !== -1) selectedLetters.splice(idx2, 1);
     });
     /* Refresca marcas visuales */
     Array.prototype.forEach.call(cont.children, function (btn) {
-      var on = lettersSeleccionadas.some(function (l) {
+      var on = selectedLetters.some(function (l) {
         return l.id === btn.dataset.id && l.ref === btn.dataset.ref;
       });
       btn.classList.toggle('selected', on);
@@ -147,10 +147,10 @@
   }
 
   function markSelectionCurrent() {
-    [['mayusculas', gridMayus], ['minusculas', gridMinus]].forEach(
+    [['mayusculas', gridUpper], ['minusculas', gridMinus]].forEach(
       function (par) {
         Array.prototype.forEach.call(par[1].children, function (btn) {
-          var on = lettersSeleccionadas.some(function (l) {
+          var on = selectedLetters.some(function (l) {
             return l.id === btn.dataset.id && l.ref === btn.dataset.ref;
           });
           btn.classList.toggle('selected', on);
@@ -161,7 +161,7 @@
   }
 
   function paintSummarySelection() {
-    var n = lettersSeleccionadas.length;
+    var n = selectedLetters.length;
     var template = App.i18n.t('selectionSummary') || '{n} letters';
     selectionSummary.textContent = template.replace('{n}', n);
   }
@@ -176,7 +176,7 @@
   function startGame() {
     currentLevel = levelBasedOnProgress();
     mode = 'guiado';
-    shapes = App.utils.shuffle(currentLevel.formas).slice(0, DATOS.porRound);
+    shapes = App.utils.shuffle(currentLevel.formas).slice(0, DATOS.perRound);
     totalRound = shapes.length;
     idx = 0;
     roundHits = 0;
@@ -195,8 +195,8 @@
     /* We build shapes from the chosen letters. As they can repeat from
        round to round, we shuffle them and keep porRondaLibre (or fewer if
        there are few letters). */
-    var tam = Math.min(DATOS.porRoundFree, selection.length);
-    shapes = App.utils.shuffle(selection).slice(0, tam).map(function (it) {
+    var size = Math.min(DATOS.perRoundFree, selection.length);
+    shapes = App.utils.shuffle(selection).slice(0, size).map(function (it) {
       return { name: it.id, ref: it.ref };
     });
     totalRound = shapes.length;
@@ -214,7 +214,7 @@
     progressText.textContent = '';
   }
 
-  function cadenaFromPuntos(points) {
+  function stringFromPoints(points) {
     return 'M ' + points.map(function (p) { return p[0] + ',' + p[1]; }).join(' L ');
   }
 
@@ -226,84 +226,84 @@
     feedbackEl.className = 'feedback';
     btnNext.classList.add('hidden');
     shapeTitleEl.textContent = shape.name;
-    guiaPath.setAttribute('d', cadenaFromPuntos(pointsOfShape(shape)));
-    trazoPath.setAttribute('d', '');
+    guiaPath.setAttribute('d', stringFromPoints(pointsOfShape(shape)));
+    strokePath.setAttribute('d', '');
 
     renderProgress();
     renderStars();
   }
 
   /* ---- Drawing with pointer (mouse, finger, or pen) ---- */
-  function coordenadas(evt) {
-    var rect = lienzo.getBoundingClientRect();
+  function coordinates(evt) {
+    var rect = canvas.getBoundingClientRect();
     var x = ((evt.clientX - rect.left) / rect.width) * 100;
     var y = ((evt.clientY - rect.top) / rect.height) * 100;
     return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
   }
 
-  function pintarTrazoUsuario() {
+  function paintUserStroke() {
     var d = trazos
       .filter(function (t) { return t.length > 0; })
-      .map(cadenaFromPuntos)
+      .map(stringFromPoints)
       .join(' ');
-    trazoPath.setAttribute('d', d);
+    strokePath.setAttribute('d', d);
   }
 
   function startStroke(evt) {
     if (solved) return;
     evt.preventDefault();
-    dibujando = true;
-    try { lienzo.setPointerCapture(evt.pointerId); } catch (e) { /* ignorar */ }
-    trazos.push([coordenadas(evt)]);
+    drawing = true;
+    try { canvas.setPointerCapture(evt.pointerId); } catch (e) { /* ignorar */ }
+    trazos.push([coordinates(evt)]);
   }
 
-  function continueTrazo(evt) {
-    if (!dibujando || solved) return;
+  function continueStroke(evt) {
+    if (!drawing || solved) return;
     evt.preventDefault();
-    trazos[trazos.length - 1].push(coordenadas(evt));
-    pintarTrazoUsuario();
+    trazos[trazos.length - 1].push(coordinates(evt));
+    paintUserStroke();
   }
 
   function finishStroke() {
-    dibujando = false;
+    drawing = false;
   }
 
   /* ---- Coverage check ---- */
-  function puntosFinos(points, steps) {
-    var finos = [];
+  function finePoints(points, steps) {
+    var fine = [];
     for (var i = 0; i < points.length - 1; i++) {
       var a = points[i], b = points[i + 1];
       for (var j = 0; j <= steps; j++) {
-        finos.push([
+        fine.push([
           a[0] + ((b[0] - a[0]) * j) / steps,
           a[1] + ((b[1] - a[1]) * j) / steps
         ]);
       }
     }
-    return finos;
+    return fine;
   }
 
-  function distancia(p1, p2) {
+  function distance(p1, p2) {
     return Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
   }
 
   function check() {
     if (solved) return;
     var shape = shapes[idx];
-    var goal = puntosFinos(pointsOfShape(shape), 6);
-    var dibujados = trazos.reduce(function (acc, t) { return acc.concat(t); }, []);
+    var goal = finePoints(pointsOfShape(shape), 6);
+    var drawn = trazos.reduce(function (acc, t) { return acc.concat(t); }, []);
 
-    if (!dibujados.length) {
+    if (!drawn.length) {
       App.feedback.encourage(feedbackEl);
       return;
     }
 
-    var cubiertos = goal.filter(function (obj) {
-      return dibujados.some(function (d) { return distancia(obj, d) <= DATOS.tolerancia; });
+    var covered = goal.filter(function (obj) {
+      return drawn.some(function (d) { return distance(obj, d) <= DATOS.tolerance; });
     }).length;
-    var porcentaje = cubiertos / goal.length;
+    var percentage = covered / goal.length;
 
-    if (porcentaje >= 0.75) {
+    if (percentage >= 0.75) {
       solved = true;
       App.feedback.success(feedbackEl);
       progress.stars += 1;
@@ -321,7 +321,7 @@
   function erase() {
     if (solved) return;
     trazos = [];
-    trazoPath.setAttribute('d', '');
+    strokePath.setAttribute('d', '');
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
   }
@@ -348,16 +348,16 @@
   }
 
   /* Events */
-  lienzo.addEventListener('pointerdown', startStroke);
-  lienzo.addEventListener('pointermove', continueTrazo);
-  lienzo.addEventListener('pointerup', finishStroke);
-  lienzo.addEventListener('pointercancel', finishStroke);
+  canvas.addEventListener('pointerdown', startStroke);
+  canvas.addEventListener('pointermove', continueStroke);
+  canvas.addEventListener('pointerup', finishStroke);
+  canvas.addEventListener('pointercancel', finishStroke);
   btnErase.addEventListener('click', erase);
   btnCheck.addEventListener('click', check);
   if (btnNext) btnNext.addEventListener('click', next);
   $('#repeatBtn').addEventListener('click', function () {
     if (mode === 'libre') {
-      startPracticeFree(lettersSeleccionadas);
+      startPracticeFree(selectedLetters);
     } else if (currentLevel) {
       startGame();
     }
@@ -386,8 +386,8 @@
     paintSummarySelection();
   });
   $('#btnIniciarPractica').addEventListener('click', function () {
-    var selection = lettersSeleccionadas.filter(function (l) {
-      return FORMAS_COMUNES && FORMAS_COMUNES[l.ref];
+    var selection = selectedLetters.filter(function (l) {
+      return COMMON_SHAPES && COMMON_SHAPES[l.ref];
     });
     if (!selection.length) {
       App.feedback.encourage(feedbackEl);

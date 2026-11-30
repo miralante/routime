@@ -9,7 +9,7 @@
    To extend: add emojis to simbolos or new levels.
    app.js uses DATA[App.i18n.locale()].
    ============================================================ */
-const SIMBOLOS = [
+const SYMBOLS = [
   '🐶', '🐱', '🐰', '🐟', '🐥', '🦋',
   '🍎', '🍌', '🍓', '🥕', '🍞', '🧀',
   '🏠', '🚗', '⚽', '🌞', '🌈', '⭐',
@@ -23,6 +23,6 @@ const NIVELES = [
 ];
 
 const DATA = {
-  es: { simbolos: SIMBOLOS, levels: NIVELES },
-  en: { simbolos: SIMBOLOS, levels: NIVELES }
+  es: { symbols: SYMBOLS, levels: NIVELES },
+  en: { symbols: SYMBOLS, levels: NIVELES }
 };

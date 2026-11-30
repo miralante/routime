@@ -22,7 +22,7 @@
 (function () {
   'use strict';
 
-  var PIEZAS = {
+  var PIECES = {
     /* duo: 2 cells */
     duo: [
       [[0, 0], [1, 0]],
@@ -66,7 +66,7 @@
       porRound: 4,
       columnas: 6,
       rows: 5,
-      pieces: PIEZAS,
+      pieces: PIECES,
       levels: [
         { id: 1, name: 'Nivel 1', description: 'Piezas de 2', pieces: ['duo'] },
         { id: 2, name: 'Nivel 2', description: 'Piezas de 3', pieces: ['triI', 'triL'] },
@@ -77,7 +77,7 @@
       porRound: 4,
       columnas: 6,
       rows: 5,
-      pieces: PIEZAS,
+      pieces: PIECES,
       levels: [
         { id: 1, name: 'Level 1', description: '2-cell pieces', pieces: ['duo'] },
         { id: 2, name: 'Level 2', description: '3-cell pieces', pieces: ['triI', 'triL'] },

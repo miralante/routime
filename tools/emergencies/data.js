@@ -106,8 +106,8 @@ const DATA = {
        has its hint (Socratic method, rule 12). Second person and
        genderless. */
     ascensor: {
-      titleEscenario: 'El ascensor se para',
-      titleLlamada: 'La llamada por el interfono',
+      titleScenario: 'El ascensor se para',
+      titleCall: 'La llamada por el interfono',
       escenario: {
         steps: [
           { type: 'narracion', pictogram: '🛗', text: 'Entras en el ascensor. Pulsas el botón de la planta. El ascensor arranca y se para. Las puertas no se abren.' },
@@ -135,7 +135,7 @@ const DATA = {
             { text: 'Llorar y gritar', correct: false, explanation: '', hint: 'Los nervios pasan. Respira, siéntate y sigue hablando con quien te ayuda.' }
           ] }
         ],
-        regla: '⭐ Para recordar: pide ayuda con la alarma, el interfono, el teléfono o el 112. Di tu nombre, qué pasa y en qué edificio y planta estás. Espera dentro, con calma y sin forzar la puerta.'
+        rule: '⭐ Para recordar: pide ayuda con la alarma, el interfono, el teléfono o el 112. Di tu nombre, qué pasa y en qué edificio y planta estás. Espera dentro, con calma y sin forzar la puerta.'
       },
       llamada: {
         steps: [
@@ -158,7 +158,7 @@ const DATA = {
             { text: 'No saber el nombre del edificio ni la planta', correct: false, explanation: '', hint: 'Si no lo sabes, dilo. Ellos lo pueden buscar. Para saberlo, mira el cartel del portal antes de subir.' }
           ] }
         ],
-        regla: '⭐ Para recordar: en la llamada dices tu nombre, qué pasa (estoy en el ascensor y no puedo salir) y dónde estás (edificio y planta).'
+        rule: '⭐ Para recordar: en la llamada dices tu nombre, qué pasa (estoy en el ascensor y no puedo salir) y dónde estás (edificio y planta).'
       }
     }
   },
@@ -227,8 +227,8 @@ const DATA = {
       ] }
     ],
     ascensor: {
-      titleEscenario: 'The lift stops',
-      titleLlamada: 'The intercom call',
+      titleScenario: 'The lift stops',
+      titleCall: 'The intercom call',
       escenario: {
         steps: [
           { type: 'narracion', pictogram: '🛗', text: 'You get into the lift. You press the floor button. The lift starts and then stops. The doors do not open.' },
@@ -256,7 +256,7 @@ const DATA = {
             { text: 'Cry and shout', correct: false, explanation: '', hint: 'The nerves pass. Breathe, sit down and keep talking to the person helping you.' }
           ] }
         ],
-        regla: '⭐ To remember: ask for help with the alarm, the intercom, the phone or 112. Say your name, what happened and which building and floor you are on. Wait inside, calmly, without forcing the doors.'
+        rule: '⭐ To remember: ask for help with the alarm, the intercom, the phone or 112. Say your name, what happened and which building and floor you are on. Wait inside, calmly, without forcing the doors.'
       },
       llamada: {
         steps: [
@@ -279,7 +279,7 @@ const DATA = {
             { text: 'Not knowing the name of the building or the floor', correct: false, explanation: '', hint: 'If you do not know it, say so. They can look it up. To know it, check the sign at the entrance before you go up.' }
           ] }
         ],
-        regla: '⭐ To remember: in the call you say your name, what happened (I am in the lift and I cannot get out) and where you are (building and floor).'
+        rule: '⭐ To remember: in the call you say your name, what happened (I am in the lift and I cannot get out) and where you are (building and floor).'
       }
     }
   }

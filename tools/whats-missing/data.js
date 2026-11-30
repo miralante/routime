@@ -23,6 +23,6 @@ const NIVELES = [
 ];
 
 const DATA = {
-  es: { porRound: 6, pool: POOL, levels: NIVELES },
-  en: { porRound: 6, pool: POOL, levels: NIVELES }
+  es: { perRound: 6, pool: POOL, levels: NIVELES },
+  en: { perRound: 6, pool: POOL, levels: NIVELES }
 };

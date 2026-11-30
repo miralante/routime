@@ -22,7 +22,7 @@
    ============================================================ */
 const DATA = {
   es: {
-    porRound: 8,
+    perRound: 8,
     objects: [
       { pictogram: '🏠', el: 'la casa', del: 'de la casa' },
       { pictogram: '🌳', el: 'el árbol', del: 'del árbol' },
@@ -42,7 +42,7 @@ const DATA = {
     ]
   },
   en: {
-    porRound: 8,
+    perRound: 8,
     objects: [
       { pictogram: '🏠', el: 'the house', del: 'the house' },
       { pictogram: '🌳', el: 'the tree', del: 'the tree' },

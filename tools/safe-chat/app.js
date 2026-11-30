@@ -24,11 +24,11 @@
   var scenario = null;
   var idx = 0;
   var attempts = 0;   /* Socratic counter per option (rule 12) */
-  var despuesDeAnswer = false; /* the next message follows a chosen answer */
-  var ultimoRemitente = null;     /* who sent the last bubble (group chats show names) */
-  var NOMBRES_GRUPO = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
+  var afterAnswer = false; /* the next message follows a chosen answer */
+  var lastSender = null;     /* who sent the last bubble (group chats show names) */
+  var GROUP_NAMES = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
   /* A group has several people writing; a chat with one person does not. */
-  function esGroup(contact) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contact); }
+  function isGroup(contact) { return /(^|\s)(group|compañeros|chat de|friends|equipo)\b/i.test(contact); }
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -45,7 +45,7 @@
   function renderMenu() {
     var cont = $('#listChats');
     cont.innerHTML = '';
-    DATOS.escenarios.forEach(function (esc) {
+    DATOS.scenarios.forEach(function (esc) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chat-card';
@@ -54,7 +54,7 @@
         '<span class="pictogram" aria-hidden="true">' + esc.pictogram + '</span>' +
         '<span class="name">' + esc.title + '</span>' +
         '<span class="done">' + done + '</span>';
-      b.addEventListener('click', function () { abrirChat(esc); });
+      b.addEventListener('click', function () { openChat(esc); });
       cont.appendChild(b);
     });
     renderStars();
@@ -82,31 +82,31 @@
 
   /* ---------- Chat: burbujas ---------- */
   /* Chat bubble. In a group, the name and avatar show at the start of each run of messages from one person. */
-  function burbuja(quien, text, remitente) {
+  function bubble(who, text, sender) {
     var row = document.createElement('div');
-    row.className = 'bubble-row ' + (quien === 'ellos' ? 'them' : 'me');
+    row.className = 'bubble-row ' + (who === 'ellos' ? 'them' : 'me');
     var columna = document.createElement('div');
     columna.className = 'bubble-column';
-    if (quien === 'ellos' && scenario && scenario.group) {
-      var inicio = remitente !== ultimoRemitente;
+    if (who === 'ellos' && scenario && scenario.group) {
+      var inicio = sender !== lastSender;
       var avatar = document.createElement('span');
       avatar.className = 'avatar-sender' + (inicio ? '' : ' empty');
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = inicio ? remitente.charAt(0) : '';
+      avatar.textContent = inicio ? sender.charAt(0) : '';
       row.appendChild(avatar);
       if (inicio) {
         var name = document.createElement('span');
         name.className = 'sender';
-        name.textContent = remitente;
+        name.textContent = sender;
         columna.appendChild(name);
       }
     }
     var b = document.createElement('div');
-    b.className = 'bubble ' + (quien === 'ellos' ? 'them' : 'me');
+    b.className = 'bubble ' + (who === 'ellos' ? 'them' : 'me');
     b.textContent = text;
     columna.appendChild(b);
     row.appendChild(columna);
-    if (quien === 'yo') {
+    if (who === 'yo') {
       var state = document.createElement('span');
       state.className = 'status-line';
       state.setAttribute('aria-hidden', 'true');
@@ -115,11 +115,11 @@
     }
     $('#chatMessages').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });
-    ultimoRemitente = quien === 'ellos' ? (remitente || null) : null;
+    lastSender = who === 'ellos' ? (sender || null) : null;
   }
 
   /* Typing indicator: the other person is writing (a bubble with no text yet). */
-  function indicadorEscribiendo() {
+  function typingIndicator() {
     var row = document.createElement('div');
     row.className = 'bubble-row them';
     var b = document.createElement('div');
@@ -134,20 +134,20 @@
 
   /* Quoted text is what the other person wrote (a bubble). Anything around the
      quotes is narration: it goes to a labelled context note, not to the chat. */
-  function partesMessage(text) {
+  function messageParts(text) {
     var out = [];
     var re = /["“]([^"”]+)["”]/g;
     var last = 0;
     var m;
     while ((m = re.exec(text)) !== null) {
-      var antes = text.slice(last, m.index).replace(/[\s:]+$/, '');
-      if (antes) out.push({ type: 'context', text: antes });
+      var before = text.slice(last, m.index).replace(/[\s:]+$/, '');
+      if (before) out.push({ type: 'context', text: before });
       out.push({ type: 'ellos', text: m[1] });
       last = re.lastIndex;
     }
     if (last === 0) return [{ type: 'ellos', text: text }];
-    var despues = text.slice(last).trim();
-    if (despues) out.push({ type: 'ellos', text: despues });
+    var after = text.slice(last).trim();
+    if (after) out.push({ type: 'ellos', text: after });
     return out;
   }
 
@@ -157,27 +157,27 @@
     var n = scenario.names.length;
     var name = scenario.names[scenario.emisor % n];
     scenario.emisor += 1;
-    if (name === ultimoRemitente) {
+    if (name === lastSender) {
       name = scenario.names[scenario.emisor % n];
       scenario.emisor += 1;
     }
     return name;
   }
 
-  function mostrarMessage(step) {
+  function showMessage(step) {
     if (step.type === 'context') {
       context(step.text);
       return;
     }
-    partesMessage(step.text).forEach(function (p) {
+    messageParts(step.text).forEach(function (p) {
       if (p.type === 'context') context(p.text);
-      else burbuja('ellos', p.text, nextRemitente());
+      else bubble('ellos', p.text, nextRemitente());
     });
   }
 
   /* Context note: labelled and boxed, so it never reads as a message. */
   function context(text) {
-    ultimoRemitente = null;
+    lastSender = null;
     var row = document.createElement('div');
     row.className = 'note-context';
     var etiqueta = document.createElement('span');
@@ -192,8 +192,8 @@
   }
 
   /* Context separator: a dashed rule with a label, not a bubble. */
-  function separador(text) {
-    ultimoRemitente = null;
+  function separator(text) {
+    lastSender = null;
     var row = document.createElement('div');
     row.className = 'separator-context';
     var label = document.createElement('span');
@@ -215,18 +215,18 @@
   }
 
   /* ---------- Chat: steps engine ---------- */
-  function abrirChat(esc) {
+  function openChat(esc) {
     /* Each menu card is a topic group with several variants
        (cases); ONE is played at random so the script isn't memorized.
        The star (progress.completed) is still tracked per group. */
-    var v = esc.variantes[Math.floor(Math.random() * esc.variantes.length)];
-    scenario = { id: esc.id, contact: v.contact, steps: v.steps, regla: v.regla };
+    var v = esc.variants[Math.floor(Math.random() * esc.variants.length)];
+    scenario = { id: esc.id, contact: v.contact, steps: v.steps, rule: v.rule };
     idx = 0;
-    despuesDeAnswer = false;
-    scenario.group = esGroup(v.contact);
-    scenario.names = App.utils.shuffle(NOMBRES_GRUPO).slice(0, 3);
+    afterAnswer = false;
+    scenario.group = isGroup(v.contact);
+    scenario.names = App.utils.shuffle(GROUP_NAMES).slice(0, 3);
     scenario.emisor = 0;
-    ultimoRemitente = null;
+    lastSender = null;
     $('#chatAlias').textContent = v.contact;
     $('#chatMessages').innerHTML = '';
     $('#reglaFinal').classList.add('hidden');
@@ -237,7 +237,7 @@
 
   /* A message or context note stays on screen until «Entendido», so the person can read
      it before the next one arrives. The button sits in its own zone at the end of the log. */
-  function esperarEntendido() {
+  function waitGotIt() {
     var zone = document.createElement('div');
     zone.className = 'chat-got-it';
     $('#chatMessages').appendChild(zone);
@@ -256,16 +256,16 @@
     var step = scenario.steps[idx];
     idx += 1;
     if (step.type === 'msg' || step.type === 'context') {
-      var write = step.type === 'msg' ? indicadorEscribiendo() : null;
+      var write = step.type === 'msg' ? typingIndicator() : null;
       setTimeout(function () {
         if (write) write.remove();
         if (!scenario) return;
-        if (despuesDeAnswer) {
-          separador(App.i18n.t('separadorDespues'));
-          despuesDeAnswer = false;
+        if (afterAnswer) {
+          separator(App.i18n.t('separadorDespues'));
+          afterAnswer = false;
         }
-        mostrarMessage(step);
-        esperarEntendido();
+        showMessage(step);
+        waitGotIt();
       }, DELAY);
     } else if (step.type === 'eleccion') {
       paintChoice(step);
@@ -294,9 +294,9 @@
       App.feedback.markCorrect(btn, $$('#chatOptions .btn-option'));
       btn.classList.add('correct');
       App.feedback.success($('#feedback'));
-      separador(App.i18n.t('separadorElegiste'));
-      burbuja('yo', op.text);
-      despuesDeAnswer = true;
+      separator(App.i18n.t('separadorElegiste'));
+      bubble('yo', op.text);
+      afterAnswer = true;
       if (op.noticeSafe) {
         $('#consejoSafeText').textContent = op.noticeSafe;
         $('#consejoSafe').classList.remove('hidden');
@@ -325,7 +325,7 @@
     btn.textContent = step.text;
     btn.addEventListener('click', function () {
       btn.disabled = true;
-      separador(step.confirmacion);
+      separator(step.confirmation);
       App.feedback.success($('#feedback'));
       App.feedback.waitAck($('#feedback'), function () {
         clearZoneAnswer();
@@ -345,7 +345,7 @@
       save();
       renderStars();
     }
-    $('#reglaText').textContent = esc.regla;
+    $('#reglaText').textContent = esc.rule;
     $('#reglaFinal').classList.remove('hidden');
     App.feedback.celebrate(App.i18n.t('chatSuperado'));
   }
