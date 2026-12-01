@@ -10,11 +10,6 @@
 
   window.App = window.App || {};
 
-  function alAzar(key) {
-    if (window.App.i18n) return window.App.i18n.pick(key);
-    return '';
-  }
-
   /* Soft sound with Web Audio (no audio files). Fails silently.
      Honors the "Sounds" preference from /preferencias/ (on by default:
      only muted if someone has explicitly turned it off). */
@@ -82,7 +77,7 @@
    * @returns {string} the message used
    */
   function success(zona, detail) {
-    var msg = alAzar('feedback.success');
+    var msg = window.App.i18n ? App.i18n.t('feedback.success') : '';
     if (zona) {
       zona.textContent = '';
       var span = document.createElement('span');
