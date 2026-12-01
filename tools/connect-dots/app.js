@@ -164,15 +164,18 @@
 
   function onWrongTap() {
     mistakes += 1;
-    App.feedback.encourage(feedbackEl);
+    /* The phrase of encouragement and the hint of the activity are two lines:
+       the first mistake shows the hint and the second one the explanation. */
+    var hint = '';
     if (mistakes === 1) {
-      feedbackEl.textContent += ' ' + fill('hint', { n: nextNumber });
+      hint = fill('hint', { n: nextNumber });
     } else if (!hintShown) {
       hintShown = true;
-      feedbackEl.textContent += ' ' + fill('explanation', { n: nextNumber });
+      hint = fill('explanation', { n: nextNumber });
       var correctDot = dots.filter(function (d) { return d.number === nextNumber; })[0];
       if (correctDot) correctDot.el.classList.add('dot-hint');
     }
+    App.feedback.encourage(feedbackEl, hint);
   }
 
   function finish() {
