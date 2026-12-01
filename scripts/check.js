@@ -320,8 +320,9 @@ common.checkFileSizes(report, ROOT, sizeFiles);
 /* 13. Zero-mention rule over the public UI: the landing, the legal page, every
    activity page and the UI strings they load. Two things are out of scope, by
    the suite convention (see sinonimia/scripts/check.js): about/index.html is
-   the project presentation, and the activity content (data.js, app.js) names
-   real-world concepts, which is content, not an audience label. */
+   the project presentation, and the activity content (tools/<slug>/data.js,
+   app.js) names real-world concepts. Activity content is content, not an
+   audience label, so those files are not scanned. */
 const visibleFiles = [path.join(ROOT, 'index.html'), path.join(ROOT, 'legal', 'index.html')]
   .concat(slugs.map((slug) => path.join(toolsDir, slug, 'index.html')))
   .concat(common.listDir(ROOT, /^strings\.[a-zA-Z0-9-]+\.js$/))
