@@ -757,7 +757,7 @@ Already defined in `assets/js/i18n.js` (don't redefine in `strings.<locale>.js`)
 | `core.understood` | Entendido | Got it |
 | `core.listen` | 🔊 Escuchar | 🔊 Listen |
 | `feedback.success` | [array] | [array] |
-| `feedback.encourage` | [array] | [array] |
+| `feedback.encourage` | [text] | [text] |
 
 ### 6.4 Adding a new language (steps)
 

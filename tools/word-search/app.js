@@ -256,8 +256,7 @@
   function check(a, b) {
     var cells = line(a, b);
     if (!cells) {
-      feedbackEl.textContent = t('notAligned');
-      feedbackEl.className = 'feedback encourage';
+      App.feedback.encourage(feedbackEl, t('notAligned'));
       clearSelection();
       return;
     }

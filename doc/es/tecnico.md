@@ -772,7 +772,7 @@ Ya están definidas en `assets/js/i18n.js` (no redefinir en `strings.<locale>.js
 | `core.understood` | Entendido | Got it |
 | `core.listen` | 🔊 Escuchar | 🔊 Listen |
 | `feedback.success` | [array] | [array] |
-| `feedback.encourage` | [array] | [array] |
+| `feedback.encourage` | [texto] | [text] |
 
 ### 6.4 Añadir un idioma nuevo (pasos)
 

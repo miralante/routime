@@ -97,14 +97,17 @@
   /**
    * Encouragement message after a mistake. Never punitive.
    * @param {Element} [zona]
+   * @param {string} [hint] - the hint of the activity, written after the phrase
    * @returns {string} the message used
    */
-  function encourage(zona) {
-    var msg = alAzar('feedback.encourage');
+  function encourage(zona, hint) {
+    /* One phrase for the whole suite: the same gentle nudge every time. */
+    var msg = window.App.i18n ? App.i18n.t('feedback.encourage') : '';
     if (zona) {
       zona.textContent = '';
       var span = document.createElement('span');
       span.textContent = msg + ' 👀';
+      if (hint) span.appendChild(document.createTextNode(' ' + hint));
       zona.appendChild(span);
       zona.classList.remove('success');
       zona.classList.add('encourage');
