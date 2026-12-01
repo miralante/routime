@@ -1,0 +1,86 @@
+name: Deploy to Cloudflare Workers
+
+# Routime is a Cloudflare Worker with static assets (see wrangler.toml), NOT a
+# classic Pages project: `wrangler pages deploy` would publish to a Pages
+# project that does not exist and would leave routime.apptonomia.uk untouched.
+#
+# Two deployment paths are supported. Pick ONE and skip the other.
+#
+# 1) RECOMMENDED -- Cloudflare Workers Builds (the Git connector).
+#    Connect the repository in the Cloudflare dashboard: Workers & Pages ->
+#    routime -> Builds -> Connect repository (miralante/routime), branch main,
+#    empty build command, deploy command `npx wrangler deploy`. Workers Builds
+#    then deploys the repo on every push to main and no GitHub secret is
+#    needed; the deploy job below simply has nothing to do.
+#
+# 2) SELF-HOSTED -- this workflow deploys with the official Wrangler Action,
+#    which uses the CLOUDFLARE_API_TOKEN secret to push the repository root as
+#    the Worker assets. Use it if you prefer not to give Cloudflare access to
+#    GitHub.
+#
+# Secrets (option 2 only) -- configure them under
+# Settings -> Secrets and variables -> Actions. Never commit them.
+#   CLOUDFLARE_API_TOKEN    Cloudflare dashboard -> profile -> API Tokens ->
+#                           "Edit Cloudflare Workers" template.
+#   CLOUDFLARE_ACCOUNT_ID   Copy from the right sidebar of any zone. Only
+#                           needed when the token cannot resolve the account
+#                           on its own.
+#
+# The deploy waits for `Validate` to succeed, so a broken build never reaches
+# production. Without the token the job is skipped and the workflow ends in
+# green: a missing secret must not look like a failed build.
+
+on:
+  workflow_run:
+    workflows: ["Validate"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: wrangler deploy
+    runs-on: ubuntu-latest
+    # Reference the secret directly so the job is skipped cleanly when the
+    # token is not configured. GitHub evaluates the expression and treats the
+    # missing secret as an empty string, so repositories using the Cloudflare
+    # Git connector are unaffected.
+    if: >-
+      ${{ secrets.CLOUDFLARE_API_TOKEN != '' &&
+          (github.event_name == 'workflow_dispatch' ||
+           github.event.workflow_run.conclusion == 'success') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # On a workflow_run event the validated commit is the one to publish.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        env:
+          # The action installs wrangler with npx. In a non-interactive runner
+          # npm refuses to install a package it has not got cached ("no YES
+          # option"), and the action fell back to wrangler 3. NPM_CONFIG_YES
+          # lets npx install the pinned version itself.
+          NPM_CONFIG_YES: 'true'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+
+  skipped:
+    name: Deploy skipped (no Cloudflare token)
+    # Nothing to deploy from here: the production app is published by Workers
+    # Builds, or by the deploy job once the token is configured.
+    if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain
+        run: |
+          echo "CLOUDFLARE_API_TOKEN no está configurado: no se despliega desde GitHub Actions."
+          echo "Despliega con Workers Builds (Workers & Pages -> routime -> Builds) o configura el secreto."
