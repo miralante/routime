@@ -15,7 +15,7 @@
     "cardTapada": "Card face down",
     "cardWithSimbolo": "Card showing {picto}",
     "counter": "{n} of {total} pairs",
-    "finalTitle": "You did it!",
+    "finalTitle": "Well done!",
     "summaryFinalUna": "You found all the pairs. You win 1 star.",
     "summaryFinalVarias": "You found all the pairs. You win {n} stars.",
     "proximoLevel": "Next: {n} pairs",

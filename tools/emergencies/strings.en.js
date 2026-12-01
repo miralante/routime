@@ -38,7 +38,7 @@
     "ariaStep": "Call step",
     "ascensorContinue": "Continue →",
     "ascensorHint": "🤔 Try again. Think of the safest thing.",
-    "ascensorSuperado": "You did it!",
+    "ascensorSuperado": "Well done!",
     "ascensorParaRecordar": "⭐ To remember",
     "transfer": "What you practice here also works in everyday life: spotting a real emergency, calling 112 with clear information and staying calm are things that may be needed at home, at school or on the street."
   }, 'en');

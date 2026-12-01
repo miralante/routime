@@ -47,7 +47,7 @@
     "plantillaPuente": "Bridge",
     "plantillaCiudad": "City",
     "plantillaRio": "River with bridges",
-    "summaryFree": "You placed {n} blocks. Great!",
+    "summaryFree": "You placed {n} blocks. Well done!",
     "summaryPlantilla": "You completed the model with {n} blocks."
   ,
   "transfer": "This helps you imagine and build things on your own."

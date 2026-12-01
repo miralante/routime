@@ -15,7 +15,7 @@
     "cardTapada": "Carta tapada",
     "cardWithSimbolo": "Carta con {picto}",
     "counter": "{n} de {total} parejas",
-    "finalTitle": "¡Lo has conseguido!",
+    "finalTitle": "¡Muy bien!",
     "summaryFinalUna": "Has encontrado todas las parejas. Ganas 1 estrella.",
     "summaryFinalVarias": "Has encontrado todas las parejas. Ganas {n} estrellas.",
     "proximoLevel": "Siguiente: {n} parejas",

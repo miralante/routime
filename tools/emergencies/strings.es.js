@@ -38,7 +38,7 @@
     "ariaStep": "Paso de la llamada",
     "ascensorContinue": "Continuar →",
     "ascensorHint": "🤔 Prueba otra vez. Piensa en lo más seguro.",
-    "ascensorSuperado": "¡Lo has conseguido!",
+    "ascensorSuperado": "¡Muy bien!",
     "ascensorParaRecordar": "⭐ Para recordar",
     "transfer": "Lo que practicas aquí también vale para el día a día: reconocer una emergencia real, llamar al 112 con los datos claros y mantener la calma son cosas que pueden hacer falta en casa, en el cole o en la calle."
   }, 'es');

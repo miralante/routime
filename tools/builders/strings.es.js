@@ -23,7 +23,7 @@
     "btnLimpiarAll": "🧹 Empezar de nuevo",
     "confirmLimpiar": "¿Seguro? Toca otra vez para borrar todo.",
     "btnTerminado": "✔ ¡Listo!",
-    "finalTitle": "¡Bravo!",
+    "finalTitle": "¡Muy bien!",
     "btnSeguirCreando": "Seguir creando",
     "btnCambiarPlantilla": "Cambiar modelo",
     "construccionFree": "Construcción libre",
@@ -47,7 +47,7 @@
     "plantillaPuente": "Puente",
     "plantillaCiudad": "Ciudad",
     "plantillaRio": "Río con puentes",
-    "summaryFree": "Has puesto {n} bloques. ¡Qué bien!",
+    "summaryFree": "Has puesto {n} bloques. ¡Muy bien!",
     "summaryPlantilla": "Has completado el modelo con {n} bloques."
   ,
   "transfer": "Esto te ayuda a imaginar y a montar cosas por ti mismo/a."

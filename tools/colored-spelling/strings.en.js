@@ -17,7 +17,7 @@
     "check": "Check",
     "clear": "Clear",
     "space": "space",
-    "correctFull": "✅ Perfect! Every letter is in the right place.",
+    "correctFull": "✅ Well done! Every letter is in the right place.",
     "transfer": "Now you can write paying attention to each letter. It will help you spell, write messages and not make mistakes.",
     "wrongVisual": "👀 Look at the colors. Each letter has a color.",
     "colorOk": "green",

@@ -88,7 +88,7 @@
     feedback: {
       correct: '¡Muy bien! Esa es la respuesta correcta.',
       hint: 'Piensa en la frase que usa la gente cuando quiere ser amable.',
-      explanation: 'Esa es la forma correcta de ser amable en esta situación. Bravo.'
+      explanation: 'Esa es la forma correcta de ser amable en esta situación. ¡Muy bien!'
     },
     answerCorrect: 'La respuesta correcta es:',
     fin_ronda: 'Ronda terminada. Muy bien.',
@@ -98,7 +98,7 @@
     total: 'Total:',
     star: 'estrella',
     stars: 'estrellas',
-    excelente: '¡Excelente!',
+    excelente: '¡Muy bien!',
     context: 'Estás en una situación con otra persona. Tienes que elegir qué decir o hacer para que la otra se sienta bien.',
     hint: '🤔 Piensa cómo te gustaría que te hablaran a ti, y qué le dirías.',
     explanation: '✅ Así se dice con educación. Las personas se sienten a gusto cuando se las trata así.',

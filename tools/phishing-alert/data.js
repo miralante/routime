@@ -40,7 +40,7 @@ var DATA = {
                   notice: 'Es phishing. Poner más datos entrega más información a los ladrones.' }
               ] },
               { type: 'accion', text: '🚫 Eliminar correo y bloquear remitente',
-                confirmation: 'Has eliminado el correo falso. ¡Bien hecho! No has dado ningún dato.' }
+                confirmation: 'Has eliminado el correo falso. ¡Muy bien! No has dado ningún dato.' }
             ],
             rule: 'Tu banco nunca te pide datos por enlace en un correo. Ante la duda, llama tú primero al número oficial.'
           },

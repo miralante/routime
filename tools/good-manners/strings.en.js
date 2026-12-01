@@ -88,7 +88,7 @@
     feedback: {
       correct: 'Very good! That is the correct answer.',
       hint: 'Think about the phrase people use when they want to be polite.',
-      explanation: 'That is the right way to be polite in this situation. Great!'
+      explanation: 'That is the right way to be polite in this situation. Well done!'
     },
     answerCorrect: 'The correct answer is:',
     fin_ronda: 'Round finished. Very good.',
@@ -98,7 +98,7 @@
     total: 'Total:',
     star: 'star',
     stars: 'stars',
-    excelente: 'Excellent!',
+    excelente: 'Well done!',
     context: 'You are in a situation with another person. You have to choose what to say or do so they feel good.',
     hint: '🤔 Think how you would like people to talk to you, and what you would say.',
     explanation: '✅ That is polite. People feel comfortable when you treat them this way.',

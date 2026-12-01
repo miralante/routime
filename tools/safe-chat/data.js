@@ -68,7 +68,7 @@ hint: 'Fíjate en su enfado y en sus prisas: intentan que cambies de idea. Tú d
 notice: 'No pasa nada si deja de hablarte. Enfadarse y meter prisa es otra trampa.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear a esta persona',
-                confirmation: 'Has bloqueado a Leo_23. ¡Muy bien hecho!' }
+                confirmation: 'Has bloqueado a Leo_23. ¡Muy bien!' }
             ],
             rule: 'Tus fotos son tuyas. No las envíes a personas que no conoces. Si alguien insiste, cuéntaselo a una persona de confianza.'
           },
@@ -122,7 +122,7 @@ hint: 'Fíjate en la frase «nadie se va a enterar»: cuando alguien la dice, su
 notice: 'Cuando alguien dice "nadie se va a enterar", es señal de trampa. Para y cuéntalo.' }
               ] },
               { type: 'accion', text: '🚫 Colgar y bloquear',
-                confirmation: 'Has colgado y bloqueado a Vera_Directo. ¡Bien hecho!' }
+                confirmation: 'Has colgado y bloqueado a Vera_Directo. ¡Muy bien!' }
             ],
             rule: 'Con personas que no conoces, la cámara siempre apagada. Si insisten, cuelga y cuéntalo.'
           },
@@ -323,7 +323,7 @@ notice: 'Te meten miedo para que no pienses. Para, respira y pregunta a una pers
           {
             contact: 'Premios_Ya',
             steps: [
-              { type: 'msg', text: '🎉 ¡Enhorabuena! Has ganado un teléfono nuevo.' },
+              { type: 'msg', text: '🎉 ¡Muy bien! Has ganado un teléfono nuevo.' },
               { type: 'msg', text: 'Para enviarte el premio, dame los números de la tarjeta del banco de tu familia.' },
               { type: 'eleccion', options: [
                 { text: 'No. Esto es un engaño.', safe: true,
@@ -343,7 +343,7 @@ hint: 'Las prisas son una trampa para que no compruebes nada. Para, piensa con c
 notice: 'Las prisas son una trampa. Quieren que no pienses. Tú puedes parar y pensar con calma.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y avisar a una persona de confianza',
-                confirmation: 'Has bloqueado a Premios_Ya y has avisado a una persona de confianza. ¡Genial!' }
+                confirmation: 'Has bloqueado a Premios_Ya y has avisado a una persona de confianza. ¡Muy bien!' }
             ],
             rule: 'Si te regalan algo a cambio de datos o dinero, es un engaño. Para, no contestes y avisa a una persona de confianza.'
           },
@@ -538,7 +538,7 @@ hint: 'Cualquier mentira sobre con quién hablas es una señal de alarma. Las me
 notice: 'No hay mentiras "pequeñas" sobre con quién hablas. Es la puerta a mentiras más grandes.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y decir la verdad en casa',
-                confirmation: 'Has bloqueado a Rober_Bici y lo has contado en casa tal cual. ¡Perfecto!' }
+                confirmation: 'Has bloqueado a Rober_Bici y lo has contado en casa tal cual. ¡Muy bien!' }
             ],
             rule: 'Si alguien te pide mentir a tu familia sobre él, ya sabes que es peligroso. Cuenta siempre la verdad en casa.'
           }
@@ -600,7 +600,7 @@ hint: 'Las palabras «gratis» y «solo un momento» son típicas de las trampas
 notice: '"Gratis" y "solo un momento" son las palabras de las trampas. Nunca vayas a casa de un desconocido.' }
               ] },
               { type: 'accion', text: '🚫 Bloquear y enseñar el chat en casa',
-                confirmation: 'Has bloqueado a Cachorros_Adopta y has enseñado el chat. ¡Muy bien hecho!' }
+                confirmation: 'Has bloqueado a Cachorros_Adopta y has enseñado el chat. ¡Muy bien!' }
             ],
             rule: 'Nunca vayas a casa de alguien que conociste por internet, dé igual lo que ofrezca. Enséñale el chat a una persona de confianza.'
           },
@@ -1359,7 +1359,7 @@ hint: 'Any lie about who you talk to is a warning sign. Small lies lead to bigge
 notice: 'There are no "tiny" lies about who you talk to. It is the door to bigger lies.' }
               ] },
               { type: 'accion', text: '🚫 Block and tell the truth at home',
-                confirmation: 'You blocked Robbie_Bike and told the whole truth at home. Perfect!' }
+                confirmation: 'You blocked Robbie_Bike and told the whole truth at home. Well done!' }
             ],
             rule: 'If someone asks you to lie to your family about them, you already know they are dangerous. Always tell the truth at home.'
           }
@@ -1421,7 +1421,7 @@ hint: 'The words \'free\' and \'just a moment\' are typical of traps. Never go t
 notice: '"Free" and "just a moment" are the words of traps. Never go to a stranger\'s house.' }
               ] },
               { type: 'accion', text: '🚫 Block and show the chat at home',
-                confirmation: 'You blocked Puppy_Adopt and showed the chat at home. Very well done!' }
+                confirmation: 'You blocked Puppy_Adopt and showed the chat at home. Well done!' }
             ],
             rule: "Never go to the house of someone you met online, whatever they offer. Show the chat to a trusted person."
           },
