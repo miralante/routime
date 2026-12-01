@@ -296,7 +296,7 @@ Sistema ES/EN. Idioma activo: `localStorage['routime:locale']`, o se detecta de
 | `lang` | `() → 'es-ES'\|'en-US'` | Código BCP-47 para `App.tts.speak` |
 | `register` | `(dict, locale)` | Registra el diccionario de un solo idioma desde `strings.<locale>.js`. La firma antigua `({es:{…}, en:{…}})` sigue disponible por compatibilidad |
 | `t` | `(clave) → string` | Busca `clave` (con puntos, p. ej. `'core.back'` o `'nivel.c1'`) en el idioma activo; si falta, cae a español; si no existe, devuelve la propia clave |
-| `pick` | `(clave) → string` | Como `t`, pero si el valor es un array (p. ej. `feedback.success`) devuelve un elemento al azar |
+| `pick` | `(clave) → string` | Como `t`, pero si el valor es un array devuelve un elemento al azar (devuelve `''` si la clave no existe o no es un array) |
 | `apply` | `([raíz])` | Aplica `data-i18n` (textContent) y `data-i18n-aria` (aria-label) a todo el DOM bajo `raíz` (por defecto, `document`) |
 
 Claves comunes ya registradas en `core.*` (no redefinir en los archivos de cada
@@ -342,7 +342,7 @@ actividad. Ejemplo típico: `{ estrellas: 3, completado: { nivel1: true }, opcio
 
 | Función | Firma | Descripción |
 |---|---|---|
-| `success` | `([zona]) → string` | Mensaje positivo aleatorio + sonido suave. Escribe en `zona` (elemento con `aria-live="polite"`) y le pone clase `.success` |
+| `success` | `([zona]) → string` | Mensaje positivo fijo («¡Muy bien!») + sonido suave. Escribe en `zona` (elemento con `aria-live="polite"`) y le pone clase `.success` |
 | `encourage` | `([zona]) → string` | Mensaje de ánimo tras fallo (nunca punitivo) + tono neutro. Clase `.encourage` |
 | `celebrar` | `(mensaje, [despues])` | Capa de celebración a pantalla completa ≤ 2 s (1,2 s con reduced motion); llama a `despues` al ocultarse |
 | `lockUntilAck` | `(botones, zona, [alConfirmar])` | Tras un fallo, oculta las opciones de la ronda mientras se ve la pista, bloquea las que no se han probado y muestra un botón "Entendido" (con foco automático) dentro de `zona`; al pulsarlo vuelven las opciones y la pista se oculta — pausa de lectura del método socrático (regla 12), nunca limita los reintentos |
@@ -771,7 +771,7 @@ Ya están definidas en `assets/js/i18n.js` (no redefinir en `strings.<locale>.js
 | `core.next` | Siguiente → | Next → |
 | `core.understood` | Entendido | Got it |
 | `core.listen` | 🔊 Escuchar | 🔊 Listen |
-| `feedback.success` | [array] | [array] |
+| `feedback.success` | [texto] | [text] |
 | `feedback.encourage` | [texto] | [text] |
 
 ### 6.4 Añadir un idioma nuevo (pasos)

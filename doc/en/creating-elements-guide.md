@@ -507,8 +507,8 @@ honour these four **meaningful-learning anchors**:
 - **Positive surprise, never negative**: introduce a new visual
   element on the final screen every few sessions (a cat that
   appears and says "Well done!" — not a failure that scares).
-- **Variable reinforcement**: not always the same "Very well!"; use
-  the `feedback.success` array of `App.i18n` to vary.
+- **Fixed reinforcement**: always the same "Very well!";
+  `feedback.success` is a single text in `App.i18n`, not a list of variants.
 - **Invisible progression**: the person should not feel that level
   2 is "harder", but "more interesting".
 - **Progress without marking regression**: never show "you lost what

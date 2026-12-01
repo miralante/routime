@@ -506,8 +506,8 @@ estos cuatro **anclajes del aprendizaje significativo**:
 - **Sorpresa positiva, nunca negativa**: introduce un elemento visual
   nuevo en la pantalla final cada pocas sesiones (un gato que aparece
   y dice "¡Bien!" — no un fallo que asuste).
-- **Refuerzo variable**: no siempre el mismo "¡Muy bien!"; usa el
-  array `feedback.success` de `App.i18n` para variar.
+- **Refuerzo fijo**: siempre el mismo "¡Muy bien!"; `feedback.success` es
+  un texto único en `App.i18n`, no una lista de variantes.
 - **Progresión invisible**: la persona no debería sentir que el nivel
   2 es "más difícil", sino "más interesante".
 - **Avance sin marcar regresión**: nunca mostrar "has perdido lo que

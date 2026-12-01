@@ -288,7 +288,7 @@ from `navigator.language` if nothing is saved. Changing language reloads the pag
 | `lang` | `() → 'es-ES'\|'en-US'` | BCP-47 code for `App.tts.speak` |
 | `register` | `(dict, locale)` | Registers one language dictionary from `strings.<locale>.js`. The old `({es:{…}, en:{…}})` signature remains for compatibility |
 | `t` | `(key) → string` | Looks up `key` (with dots, e.g. `'core.back'` or `'nivel.c1'`) in the active language; falls back to Spanish; returns the key if not found |
-| `pick` | `(key) → string` | Like `t`, but if the value is an array (e.g. `feedback.success`) returns a random element |
+| `pick` | `(key) → string` | Like `t`, but if the value is an array returns a random element (returns `''` if the key is missing or is not an array) |
 | `apply` | `([root])` | Applies `data-i18n` (textContent) and `data-i18n-aria` (aria-label) to all DOM under `root` (default, `document`) |
 
 Common keys already registered in `core.*` (do not redefine them in activity
@@ -335,7 +335,7 @@ per activity. Typical example: `{ estrellas: 3, completado: { nivel1: true }, op
 
 | Function | Signature | Description |
 |---|---|---|
-| `success` | `([zone]) → string` | Random positive message + soft sound. Writes to `zone` (element with `aria-live="polite"`) and adds `.success` class |
+| `success` | `([zone]) → string` | Fixed positive message ("¡Muy bien!") + soft sound. Writes to `zone` (element with `aria-live="polite"`) and adds `.success` class |
 | `encourage` | `([zone]) → string` | Encouragement message after failure (never punitive) + neutral tone. Class `.encourage` |
 | `celebrar` | `(message, [after])` | Fullscreen celebration layer ≤ 2s (1.2s with reduced motion); calls `after` when hidden |
 | `lockUntilAck` | `(buttons, zone, [onConfirm])` | After a wrong answer, hides the round's option buttons while the hint shows, locks the not-yet-tried ones, and shows a "Got it" button (auto-focused) inside `zone`; tapping it brings the options back and hides the hint — a Socratic reading pause (rule 12), never a retry cap |
@@ -756,7 +756,7 @@ Already defined in `assets/js/i18n.js` (don't redefine in `strings.<locale>.js`)
 | `core.next` | Siguiente → | Next → |
 | `core.understood` | Entendido | Got it |
 | `core.listen` | 🔊 Escuchar | 🔊 Listen |
-| `feedback.success` | [array] | [array] |
+| `feedback.success` | [text] | [text] |
 | `feedback.encourage` | [text] | [text] |
 
 ### 6.4 Adding a new language (steps)
