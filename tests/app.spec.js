@@ -140,7 +140,7 @@ test('an activity plays a round and saves the star it wins', async ({ page }) =>
 
   // The round starts on its own: the word and its boxes are on screen.
   await expect(page.locator('#gameScreen')).toBeVisible();
-  await expect(page.locator('#categoriaPrompt')).not.toBeEmpty();
+  await expect(page.locator('#categoryPrompt')).not.toBeEmpty();
   const boxes = page.locator('#options .box');
   await expect(boxes.first()).toBeVisible();
   expect(await boxes.count()).toBeGreaterThan(1);
@@ -149,11 +149,11 @@ test('an activity plays a round and saves the star it wins', async ({ page }) =>
   // test answers correctly instead of guessing.
   const categoria = await page.evaluate(() => {
     const data = DATA[App.i18n.locale()] || DATA.es;
-    const prompt = (document.querySelector('#categoriaPrompt').textContent || '').trim();
+    const prompt = (document.querySelector('#categoryPrompt').textContent || '').trim();
     const levelName = (document.querySelector('#level').textContent || '').trim();
-    const level = data.niveles.find((l) => l.name === levelName) || data.niveles[0];
-    const item = level.items.find((i) => prompt.indexOf(i.palabra) !== -1);
-    return item ? item.categoria : '';
+    const level = data.levels.find((l) => l.name === levelName) || data.levels[0];
+    const item = level.items.find((i) => prompt.indexOf(i.word) !== -1);
+    return item ? item.category : '';
   });
   expect(categoria).not.toBe('');
 
@@ -178,24 +178,24 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
   const errors = watchErrors(page);
   await page.goto('./tools/safe-chat/');
 
-  const cards = page.locator('#listaChats .chat-card');
+  const cards = page.locator('#listChats .chat-card');
   await expect(cards.first()).toBeVisible();
   await cards.first().click();
-  await expect(page.locator('#pantallaChat')).toBeVisible();
+  await expect(page.locator('#screenChat')).toBeVisible();
 
   // A scenario may open with messages, with an action ("block the contact")
   // or with both: the loop presses what has to be pressed until the scenario
   // offers its replies. Every message waits for «Entendido» before the next.
   for (let round = 0; round < 40; round += 1) {
-    const replies = page.locator('#chatOpciones .btn-option');
+    const replies = page.locator('#chatOptions .btn-option');
     if (await replies.count() > 0 && await replies.first().isVisible()) break;
-    const ack = page.locator('#chatMensajes .chat-got-it .btn-entendido');
+    const ack = page.locator('#chatMessages .chat-got-it .btn-entendido');
     if (await ack.count() > 0 && await ack.first().isVisible()) {
       await ack.first().click();
       await expect(ack.first()).toBeHidden({ timeout: NAV_TIMEOUT });
       continue;
     }
-    const action = page.locator('#chatOpciones button.btn-block');
+    const action = page.locator('#chatOptions button.btn-block');
     if (await action.count() > 0 && await action.first().isVisible()) {
       await action.first().click();
       // The chat moves on by itself; the button goes with the step.
@@ -205,7 +205,7 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
     // The next message is still arriving.
     await page.waitForTimeout(300);
   }
-  const replies = page.locator('#chatOpciones .btn-option');
+  const replies = page.locator('#chatOptions .btn-option');
   await expect(replies.first()).toBeVisible({ timeout: NAV_TIMEOUT });
 
   // The data of the app says which reply of this step is the risky one.
@@ -213,33 +213,33 @@ test('the safe chat explains the mistake and waits for "Entendido"', async ({ pa
     if (typeof DATA === 'undefined') return '';
     const data = DATA[App.i18n.locale()] || DATA.es;
     const alias = (document.querySelector('#chatAlias').textContent || '').trim();
-    const group = data.escenarios.find((item) => item.variantes.some((v) => v.contacto === alias));
-    const variant = group && group.variantes.find((v) => v.contacto === alias);
+    const group = data.scenarios.find((item) => item.variants.some((v) => v.contact === alias));
+    const variant = group && group.variants.find((v) => v.contact === alias);
     if (!variant) return '';
-    const bubbles = document.querySelectorAll('#chatMensajes .bubble.them');
+    const bubbles = document.querySelectorAll('#chatMessages .bubble.them');
     const last = bubbles.length ? (bubbles[bubbles.length - 1].textContent || '').trim() : '';
     let index = -1;
     variant.steps.forEach((step, i) => {
-      if (step.tipo === 'msg' && (step.text || '').trim() === last) index = i;
+      if (step.type === 'msg' && (step.text || '').trim() === last) index = i;
     });
-    const step = variant.steps.slice(index + 1).find((s) => s.tipo === 'eleccion');
-    const wrong = step && step.options.find((option) => !option.segura);
+    const step = variant.steps.slice(index + 1).find((s) => s.type === 'eleccion');
+    const wrong = step && step.options.find((option) => !option.safe);
     return wrong ? wrong.text : '';
   });
   expect(risky).not.toBe('');
 
-  const riskyButton = page.locator('#chatOpciones').getByRole('button', { name: risky, exact: true });
+  const riskyButton = page.locator('#chatOptions').getByRole('button', { name: risky, exact: true });
   await riskyButton.click();
 
   // The mistake is never punished: it is explained and the round waits.
   await expect(page.locator('#consejo')).toBeVisible();
-  await expect(page.locator('#consejoTexto')).not.toBeEmpty();
+  await expect(page.locator('#consejoText')).not.toBeEmpty();
   // While the hint is on screen the answers are hidden: the pause is the rule.
-  await expect(page.locator('#chatOpciones .btn-option:visible')).toHaveCount(0);
+  await expect(page.locator('#chatOptions .btn-option:visible')).toHaveCount(0);
 
   await page.locator('#consejo .btn-entendido').click();
   await expect(page.locator('#consejo')).toBeHidden();
-  expect(await page.locator('#chatOpciones .btn-option:visible').count()).toBeGreaterThan(0);
+  expect(await page.locator('#chatOptions .btn-option:visible').count()).toBeGreaterThan(0);
   // The reply that was already tried stays blocked, so the person does not
   // fall again in the same mistake.
   await expect(riskyButton).toBeDisabled();
