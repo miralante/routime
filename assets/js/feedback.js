@@ -385,11 +385,11 @@
       if (alConfirmar) alConfirmar();
       return;
     }
-    var boton = zona.querySelector('.btn-entendido');
+    var boton = zona.querySelector('.btn-got-it');
     if (!boton) {
       boton = document.createElement('button');
       boton.type = 'button';
-      boton.className = 'btn btn-entendido';
+      boton.className = 'btn btn-got-it';
       zona.appendChild(boton);
     }
     boton.textContent = understoodLabel();

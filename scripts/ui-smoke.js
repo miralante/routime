@@ -1010,7 +1010,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
       /* Historias coloca una viñeta cada vez y sigue con la siguiente,
          así que acertar una no termina la pregunta. */
       if (classes.includes(SIMPLE_STARTS[path].accepted)) { accepted += 1; continue; }
-      const ack = page.locator('#explanationWrap .btn-entendido');
+      const ack = page.locator('#explanationWrap .btn-got-it');
       if (await ack.count() && await ack.first().isVisible().catch(() => false)) {
         await ack.first().click({ force: true });
       }
@@ -1690,7 +1690,7 @@ async function exerciseRoutimeSafeChat(page) {
 
   /* After every message of the contact the chat waits for «Entendido»: the button sits in
      its own zone at the end of the log (#chatMessages), not in the answer area. */
-  const messageAck = page.locator('#chatMessages .chat-got-it .btn-entendido:visible').first();
+  const messageAck = page.locator('#chatMessages .chat-got-it .btn-got-it:visible').first();
 
   /* The chat needs one turn per message and one per answer, so the bound is wider than
      the number of steps of a variant. */
@@ -1747,7 +1747,7 @@ async function exerciseRoutimeSafeChat(page) {
           'Un fallo debe mostrar una pista socrática');
         assert.equal(await page.locator('#chatOptions .btn-option:visible').count(), 0,
           'Mientras se ve la pista, las respuestas deben quedar ocultas');
-        await hintZone.locator('.btn-entendido').click({ timeout: 3000 });
+        await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
         assert.equal(await safeButton.isEnabled(), true,
           '«Entendido» debe volver a mostrar y reactivar la respuesta segura');
@@ -1758,7 +1758,7 @@ async function exerciseRoutimeSafeChat(page) {
       await page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
       /* The praise and the advice wait for «Entendido» before the chat moves on. */
-      await page.locator('#consejoSafe .btn-entendido:visible, #feedback .btn-entendido:visible').first()
+      await page.locator('#consejoSafe .btn-got-it:visible, #feedback .btn-got-it:visible').first()
         .click({ timeout: NAV_TIMEOUT });
       await page.waitForTimeout(300);
       continue;
@@ -1767,7 +1767,7 @@ async function exerciseRoutimeSafeChat(page) {
     const action = page.locator('#chatOptions button:visible').first();
     if (await action.count() && await action.isVisible().catch(() => false)) {
       await action.click({ timeout: 3000 });
-      await page.locator('#feedback .btn-entendido:visible').first().click({ timeout: NAV_TIMEOUT });
+      await page.locator('#feedback .btn-got-it:visible').first().click({ timeout: NAV_TIMEOUT });
       await page.waitForTimeout(300);
       continue;
     }
@@ -1964,7 +1964,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       return 1;
     }
     let label = '';
-    if (await safeClick('.btn-entendido')) label = 'ack';
+    if (await safeClick('.btn-got-it')) label = 'ack';
     else if (await safeClick('#btnPlay, #btnContinueIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
