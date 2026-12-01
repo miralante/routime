@@ -85,7 +85,7 @@
     if (zona) {
       zona.textContent = '';
       var span = document.createElement('span');
-      span.textContent = msg + ' 👏';
+      span.textContent = msg + ' 👍';
       zona.appendChild(span);
       zona.classList.remove('encourage');
       zona.classList.add('success');
