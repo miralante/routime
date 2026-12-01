@@ -27,8 +27,13 @@ name: Deploy to Cloudflare Workers
 #                           on its own.
 #
 # The deploy waits for `Validate` to succeed, so a broken build never reaches
-# production. Without the token the job is skipped and the workflow ends in
-# green: a missing secret must not look like a failed build.
+# production. Without the token the job explains that it skipped the deploy
+# and ends in green: a missing secret must not look like a failed build.
+#
+# The token is checked INSIDE the job on purpose: `secrets` is not available
+# in a job-level `if` (only `github`, `needs`, `vars` and `inputs` are), so a
+# condition like `secrets.CLOUDFLARE_API_TOKEN != ''` there is always false
+# and the job would never run at all.
 
 on:
   workflow_run:
@@ -45,14 +50,9 @@ jobs:
   deploy:
     name: wrangler deploy
     runs-on: ubuntu-latest
-    # Reference the secret directly so the job is skipped cleanly when the
-    # token is not configured. GitHub evaluates the expression and treats the
-    # missing secret as an empty string, so repositories using the Cloudflare
-    # Git connector are unaffected.
     if: >-
-      ${{ secrets.CLOUDFLARE_API_TOKEN != '' &&
-          (github.event_name == 'workflow_dispatch' ||
-           github.event.workflow_run.conclusion == 'success') }}
+      ${{ github.event_name == 'workflow_dispatch' ||
+          github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,7 +60,19 @@ jobs:
           # On a workflow_run event the validated commit is the one to publish.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
+      - name: Check the Cloudflare token
+        id: token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Deploy to Cloudflare Workers
+        if: steps.token.outputs.has_token == 'true'
         uses: cloudflare/wrangler-action@v3
         env:
           # The action installs wrangler with npx. In a non-interactive runner
@@ -73,14 +85,8 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4'
 
-  skipped:
-    name: Deploy skipped (no Cloudflare token)
-    # Nothing to deploy from here: the production app is published by Workers
-    # Builds, or by the deploy job once the token is configured.
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Explain
+      - name: Deploy skipped (no Cloudflare token)
+        if: steps.token.outputs.has_token != 'true'
         run: |
           echo "CLOUDFLARE_API_TOKEN no está configurado: no se despliega desde GitHub Actions."
           echo "Despliega con Workers Builds (Workers & Pages -> routime -> Builds) o configura el secreto."
