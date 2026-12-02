@@ -72,8 +72,12 @@
 
   function renderProgress() {
     var perRound = bank().porRound;
-    progressFill.style.width = ((pathIdx / perRound) * 100) + '%';
-    progressText.textContent = (pathIdx + 1) + ' / ' + perRound;
+    /* The bar says the same as the text next to it: the item on screen out of
+       the items of the round. At the end of the round the index is already the
+       number of paths done, so the count is held at the last one. */
+    var done = Math.min(pathIdx + 1, perRound);
+    progressFill.style.width = ((done / perRound) * 100) + '%';
+    progressText.textContent = done + ' / ' + perRound;
   }
 
   /* Renders the level selection buttons. */

@@ -71,8 +71,12 @@
 
   function renderProgress() {
     var perRound = bank().porRound;
-    progressFill.style.width = ((modelIdx / perRound) * 100) + '%';
-    progressText.textContent = (modelIdx + 1) + ' / ' + perRound;
+    /* The bar says the same as the text next to it: the item on screen out of
+       the items of the round. At the end of the round the index is already the
+       number of models answered, so the count is held at the last one. */
+    var done = Math.min(modelIdx + 1, perRound);
+    progressFill.style.width = ((done / perRound) * 100) + '%';
+    progressText.textContent = done + ' / ' + perRound;
   }
 
   function selectLevel(level) {

@@ -102,8 +102,14 @@
 
     function paintProgress() {
       var total = items.length;
-      if (el.progressFill) el.progressFill.style.width = ((idx / total) * 100) + '%';
-      if (el.progressText) el.progressText.textContent = (idx + 1) + ' / ' + total;
+      /* The bar says the same as the text next to it: the item on screen out of
+         the items of the round. With the count of the items already answered the
+         bar was one step behind its own text and it never reached the end.
+         At the end of the round idx is already the number of items answered,
+         so the count is held at the last one. */
+      var done = Math.min(idx + 1, total);
+      if (el.progressFill) el.progressFill.style.width = ((done / total) * 100) + '%';
+      if (el.progressText) el.progressText.textContent = done + ' / ' + total;
     }
 
     function showGame() {

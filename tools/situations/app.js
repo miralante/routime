@@ -126,7 +126,9 @@
 
   function renderProgress() {
     var total = items.length;
-    progressFill.style.width = ((index / total) * 100) + '%';
+    /* The bar says the same as the text next to it: the item on screen out of
+       the items of the round. */
+    progressFill.style.width = (((index + 1) / total) * 100) + '%';
     progressText.textContent = (index + 1) + ' / ' + total;
   }
 
