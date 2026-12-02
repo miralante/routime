@@ -2,12 +2,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-coordinacion);
-}
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .difficulty { color: var(--color-texto-suave, #666); }
 
@@ -49,7 +44,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
 
 .emoji-large { font-size: 96px; }
 

@@ -7,15 +7,9 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-secuencia);
-}
-
 .instruction-text { font-size: var(--texto-base); }
 
-
 .btn-level { min-width: 300px; align-self: center; }
-
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -27,8 +21,6 @@
 .card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
 
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
-
-
 
 /* ---- Activity 1: Which section? (large boxes in a column) ---- */
 #boxesSections .row-box {
@@ -45,7 +37,6 @@
 
 /* ---- Activity 2: my shopping list (columns with a list) ---- */
 
-
 .column-day .row-box {
   display: flex;
   align-items: center;
@@ -58,7 +49,6 @@
   min-height: 64px;
   font-size: var(--texto-base);
 }
-
 
 .tasks-list li {
   font-size: var(--texto-base);

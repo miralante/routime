@@ -3,12 +3,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-secuencia);
-}
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .progress-bar { margin-top: var(--espacio); }
 
@@ -22,8 +17,6 @@
 
 /* ---- Actividad 1: ¿Es una emergencia? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
-
-
 
 .question-prompt { color: var(--color-texto-suave); }
 
@@ -50,7 +43,6 @@
 .task-btn { color: var(--color-text); }
 
 .task-pictogram { font-size: 32px; }
-
 
 .task-btn.placed { opacity: 0.35; }
 

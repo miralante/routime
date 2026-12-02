@@ -62,7 +62,7 @@
 
 .anchor-sibling:hover,
 .anchor-sibling:focus-visible {
-  border-color: var(--mod-coordinacion);
+  border-color: var(--accent);
 }
 
 .logo { margin: 0 auto; }

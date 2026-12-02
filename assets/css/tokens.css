@@ -93,8 +93,11 @@
   --radio-grande: 28px;
   --sombra: 0 2px 8px rgba(26, 26, 46, 0.12);
 
-  /* Visible focus */
-  --color-foco: #1B6CA8;
+  /* Visible focus. The ring is interface, so it follows the branding colour of
+     the app (the green of brand.css), not a module colour. The literal value
+     is repeated here on purpose: tokens.css must not depend on brand.css
+     being loaded, or the ring would fall back to the inherited outline. */
+  --color-foco: #08553D;
 
   /* Texto legible ENCIMA de los acentos sólidos (botones primarios).
      En oscuro y contraste los acentos se aclaran, así que el texto tiene
@@ -156,7 +159,7 @@
   --acento-2-suave: #3A2C1E;
 
   --sombra: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --color-foco: #6BB4F2;
+  --color-foco: #8ADBBB;
 
   --texto-sobre-acento: #14161E;
   --texto-sobre-acierto: #14161E;

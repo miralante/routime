@@ -3,10 +3,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-lenguaje);
-}
-
 .instruction { font-size: var(--texto-base); }
 
 .center-row { justify-content: center; }

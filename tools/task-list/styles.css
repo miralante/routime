@@ -3,17 +3,11 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-secuencia);
-}
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
-
 
 .tag { color: var(--color-texto-suave); margin-top: var(--espacio); }
 
@@ -36,7 +30,6 @@
 .task-btn { color: var(--color-text); }
 
 .task-pictogram { font-size: 32px; }
-
 
 .task-btn.placed {
   opacity: 0.35;
@@ -276,7 +269,6 @@
   color: var(--color-text);
 }
 
-
 .saved-list-row { flex-wrap: wrap; }
 
 .saved-list-info { flex: 1; color: var(--color-text); }
@@ -285,7 +277,6 @@
   font-size: var(--texto-pequeno);
   color: var(--color-texto-suave);
 }
-
 
 .saved-list-actions button {
   min-width: var(--boton-min);

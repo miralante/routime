@@ -2,11 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-emocional); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-emocional);
-}
-
-
 body { transition: background 0.5s ease; }
 
 /* Grid of 6 emotions (very large buttons, min. 120 px) */

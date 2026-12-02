@@ -15,17 +15,11 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.btn:not(.btn-secondary-surface):not(.btn-control) {
-  background: var(--mod-memoria);
-}
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
-
 
 /* ---- Piece palette, classic tetromino style ---- */
 .board-pieces {

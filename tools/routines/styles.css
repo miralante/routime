@@ -2,10 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-secuencia);
-}
-
 .instruction-text { flex: 1; min-width: 200px; }
 
 .routine-tabs {
@@ -508,7 +504,6 @@
 
 .saved-list-editing { outline: 3px solid var(--mod-secuencia); outline-offset: 2px; }
 
-
 .input-list {
   flex: 1;
   min-width: 200px;
@@ -528,7 +523,6 @@
 
 .input-list-name { display: block; width: 100%; max-width: 420px; margin: 0 auto; min-height: var(--boton-min); padding: 8px 16px; font-family: inherit; font-size: 24px; font-weight: 700; color: var(--color-text); background: var(--color-superficie); border: 3px solid var(--color-borde); border-radius: var(--radio); }
 
-
 .saved-lists h3 {
   margin: 0 0 var(--espacio) 0;
   font-size: var(--texto-base);
@@ -537,11 +531,8 @@
 
 .saved-list { margin-bottom: 8px; }
 
-
-
 .saved-list-info .name { font-weight: 700; color: var(--color-text); }
 .saved-list-info .count { font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
-
 
 .saved-list-actions button {
   min-width: var(--boton-min);

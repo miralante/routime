@@ -5,6 +5,13 @@
    surfaces. The high-contrast mode keeps that light green-teal on pure black
    (the shared language picker no longer sets its own blue). The ink on the
    accent lives here too, next to the accent it belongs to.
+
+   This is the BRANDING colour of Routime, and it is the only colour of the
+   interface: the "← Menú" button of the header, the buttons and the progress
+   bar. The module colours (--mod-*) in tokens.css are NOT interface colours:
+   they mark the identity of a section or of an activity (the title, the
+   cards, the drawings). Nothing in the interface paints with them, so a page
+   never mixes a foreign blue with the green of the app.
    ========================================================================== */
 
 :root {

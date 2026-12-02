@@ -2,16 +2,11 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-lenguaje);
-}
-
 .instruction-text { flex: 1; min-width: 200px; }
 
 .progress-bar { margin-top: var(--espacio); }
 
 main { margin-top: var(--espacio-grande); }
-
 
 .card { border-color: var(--mod-lenguaje-suave); }
 

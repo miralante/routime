@@ -2,12 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-lenguaje);
-}
-
-
-
 .btn-topic,
 .btn-level { min-width: 300px; align-self: center; }
 
@@ -82,7 +76,6 @@
 }
 
 .btn-hint { margin-top: var(--espacio); }
-
 
 @media (prefers-reduced-motion: no-preference) {
   .cell.hint { animation: pulse 1.2s ease-in-out 3; }

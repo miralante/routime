@@ -2,12 +2,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-emocional); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-emocional);
-}
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .difficulty { color: var(--color-texto-suave, #666); }
 
@@ -15,15 +10,16 @@
 
 .card { border-color: var(--mod-emocional-suave); margin-top: var(--espacio-grande); }
 
-
-
 .question-prompt { color: var(--color-texto-suave); }
 
 .emoji-large { font-size: 96px; }
 
 #endScreen { padding-top: 48px; }
 
-#endScreen .btn { align-self: center; min-width: 280px; 
+/* La llave de esta regla estaba sin cerrar: la regla siguiente
+   (#endScreen .transferencia) quedaba dentro de esta y el navegador la
+   descartaba entera. */
+#endScreen .btn { align-self: center; min-width: 280px; }
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;

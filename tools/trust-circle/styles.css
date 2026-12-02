@@ -2,21 +2,13 @@
 
 .suite-chrome-activity h1 { color: var(--mod-emocional); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-emocional);
-}
-
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }
 
 .card { border-color: var(--mod-emocional-suave); margin-top: var(--espacio-grande); }
-
-
 
 .question-prompt { color: var(--color-texto-suave); }
 

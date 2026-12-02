@@ -3,12 +3,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-secuencia);
-}
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .difficulty { color: var(--color-texto-suave, #666); }
 
@@ -16,10 +11,7 @@
 
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-
-
 /* ---- The 3 time-of-day boxes, each with its own list ---- */
-
 
 .box {
   width: 100%;
@@ -35,7 +27,6 @@
 .box.encourage {
   background: var(--color-animo);
 }
-
 
 .tasks-list li {
   font-size: var(--texto-base);

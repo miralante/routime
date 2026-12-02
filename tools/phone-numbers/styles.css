@@ -3,17 +3,10 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-secuencia);
-}
-
-
-
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Fichas ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
-
 
 .card-situation {
   font-size: var(--texto-base);
@@ -44,9 +37,7 @@
 
 /* ---- Test ---- */
 
-
 .quiz-question { color: var(--color-texto-suave); }
-
 
 #endScreen { padding-top: 48px; }
 
@@ -66,8 +57,6 @@
   border-style: solid;
   border-color: var(--color-acierto);
 }
-
-
 
 .answer-key:disabled {
   opacity: 0.6;

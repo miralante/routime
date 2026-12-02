@@ -2,12 +2,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-coordinacion);
-}
-
 .instruction-text { font-size: var(--texto-base); }
-
 
 .card-tile-drawing {
   display: flex;
@@ -81,7 +76,6 @@
 .color-btn.selected {
   box-shadow: 0 0 0 3px var(--color-text);
 }
-
 
 .emoji-large { font-size: 96px; }
 

@@ -3,12 +3,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-coordinacion);
-}
-
-
-
 .progress-bar { margin-top: var(--espacio); }
 
 #playArea {
@@ -79,7 +73,6 @@
 }
 
 .dot-hint { animation: connectDotsHintGlow 1.6s ease-in-out infinite; }
-
 
 #finishScreen { padding-top: 48px; }
 

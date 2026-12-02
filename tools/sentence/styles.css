@@ -2,19 +2,13 @@
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
-.btn:not(.btn-secondary-surface) {
-  background: var(--mod-lenguaje);
-}
-
 .instruction-text { flex: 1; min-width: 200px; }
 
 .progress-bar { margin-top: var(--espacio); }
 
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
 
-
 .question-prompt { color: var(--color-texto-suave); }
-
 
 .difficulty { color: var(--color-texto-suave, #666); }
 

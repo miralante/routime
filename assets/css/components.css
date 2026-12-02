@@ -31,7 +31,7 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   padding: 12px 28px;
   border: 3px solid transparent;
   border-radius: var(--radio);
-  background: var(--mod-coordinacion);
+  background: var(--accent);
   color: var(--texto-sobre-acento, #FFFFFF);
   font-size: var(--texto-base);
   font-weight: 700;
@@ -120,11 +120,15 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   overflow: hidden;
 }
 
+/* The progress bar carries the BRANDING colour of the app (--accent, from
+   brand.css), the same one as the buttons and the header's "← Menú" button.
+   The module colours (--mod-*) mark the identity of an activity: its title,
+   its cards, its drawings. They never paint the interface. */
 .progress-fill,
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--mod-coordinacion);
+  background: var(--accent);
   background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px);
   border-radius: 4px;
   transition: width 0.4s ease;
@@ -389,7 +393,7 @@ button.blocked {
   cursor: pointer;
 }
 .btn-option:hover { border-color: var(--accent, #005A9C); }
-.btn-option:focus-visible { outline: 3px solid var(--color-focus, #1B6CA8); outline-offset: 3px; }
+.btn-option:focus-visible { outline: 3px solid var(--color-focus, var(--color-foco, var(--accent, #1B6CA8))); outline-offset: 3px; }
 .btn-option.correct {
   border-color: var(--color-acierto, var(--color-success, #2E7D32));
   background: var(--color-acierto-suave, var(--color-success-soft, #E6F2E6));
