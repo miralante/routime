@@ -32,13 +32,6 @@
 }
 
 
-.instruction-text {
-  text-align: center;
-  font-size: var(--texto-base);
-  margin: var(--espacio) 0;
-  color: var(--color-texto-suave);
-}
-
 .progress-bar {
   margin: var(--espacio) 0;
 }

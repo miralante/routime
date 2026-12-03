@@ -7,8 +7,6 @@
    El comentario que antes habia aqui describia el color del modulo sobre el
    boton; ese color ya no se usa en la interfaz, solo en el contenido. */
 
-.instruction-text { font-size: var(--texto-base); }
-
 .difficulty { color: var(--color-texto-suave, #666); }
 
 .progress-bar { margin-top: var(--espacio); }

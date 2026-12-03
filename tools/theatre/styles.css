@@ -6,8 +6,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.instruction-text { font-size: var(--texto-base); }
-
 .progress-bar {
   margin-top: var(--espacio);
 }

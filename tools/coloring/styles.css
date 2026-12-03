@@ -2,8 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.instruction-text { font-size: var(--texto-base); }
-
 .card-tile-drawing {
   display: flex;
   flex-direction: column;

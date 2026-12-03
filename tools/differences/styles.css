@@ -2,8 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.instruction-text { font-size: var(--texto-base); }
-
 .scene-title {
   font-size: var(--texto-grande);
   font-weight: 700;

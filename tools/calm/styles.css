@@ -2,8 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-emocional); }
 
-.instruction-text { font-size: var(--texto-base); }
-
 .difficulty { color: var(--color-texto-suave, #666); }
 
 /* Breathing circle: app.js sets className to .grow (inhale, 4 s) or .shrink (exhale, 4 s),

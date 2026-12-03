@@ -4,8 +4,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.instruction-text { font-size: var(--texto-base); }
-
 .btn-level { min-width: 300px; align-self: center; }
 
 /* ---- Selector de modo (pantalla inicial) ---- */

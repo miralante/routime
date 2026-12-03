@@ -1,6 +1,5 @@
 /* Chat Acoso: chat bubbles and response area. */
 .centered, .centered-row { text-align: center; justify-content: center; }
-.instruction-text { font-weight: 700; }
 .question-prompt { font-size: var(--texto-grande); font-weight: 800; }
 .cards-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .chat-card:hover { border-color: var(--mod-secuencia); }

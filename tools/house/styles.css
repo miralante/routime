@@ -288,8 +288,6 @@
    STEP-ORDERING SCREEN (kept from the original house activity)
    ================================================================= */
 
-.instruction-text { font-size: var(--texto-base); }
-
 .progress-bar { margin-top: var(--espacio); }
 
 .btn-back-to-list {

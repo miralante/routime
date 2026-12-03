@@ -4,8 +4,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.instruction-text { font-size: var(--texto-base); }
-
 .progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 2 activities ---- */

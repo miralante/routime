@@ -258,7 +258,6 @@
     section.appendChild(heading);
 
     var description = document.createElement('p');
-    description.className = 'instruction-text';
     description.textContent = App.i18n.t('freeListsDescription');
     section.appendChild(description);
 

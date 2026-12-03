@@ -45,7 +45,7 @@
     <!-- Ordenar steps de una rutina -->
     <section id="orderScreen" class="hidden stack-list">
       <h2 id="orderTitle" class="centered"></h2>
-      <p class="instruction-text centered" id="orderInstruction" data-i18n="orderInstruction">Toca los steps en el orden correct, de primero a último.</p>
+      <p class="instruction" id="orderInstruction" data-i18n="orderInstruction">Toca los steps en el orden correct, de primero a último.</p>
 
       <div class="order-two-columns">
         <div class="order-col order-col-your">
@@ -73,7 +73,7 @@
     <!-- Crea tu lista libre -->
     <section id="freeListScreen" class="hidden stack-list" role="tabpanel" aria-labelledby="ownTab">
       <h2 data-i18n="freeListTitle">📝 Crea tu lista</h2>
-      <p class="instruction-text centered" data-i18n="freeListInstruction">Escribe las cosas de tu lista. Tú decides el orden.</p>
+      <p class="instruction" data-i18n="freeListInstruction">Escribe las cosas de tu lista. Tú decides el orden.</p>
       <p class="transferencia centered" data-i18n="freeListTransfer"></p>
 
       <div id="editingNotice" class="editing-notice hidden">
@@ -94,7 +94,7 @@
       </div>
 
       <div id="nameList" class="name-list hidden stack-list">
-        <label for="inputListName" class="instruction-text centered" data-i18n="promptListName">¿Cómo quieres llamar a tu lista?</label>
+        <label for="inputListName" class="centered" data-i18n="promptListName">¿Cómo quieres llamar a tu lista?</label>
         <input id="inputListName" class="input-list-name" type="text" maxlength="30" autocomplete="off" data-i18n-aria="ariaNombreLista">
         <div class="row centered">
           <button type="button" class="btn" id="btnConfirmSaveList" data-i18n="btnConfirmSaveList">✅ Guardar</button>

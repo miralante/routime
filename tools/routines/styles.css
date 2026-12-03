@@ -2,8 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.instruction-text { flex: 1; min-width: 200px; }
-
 .routine-tabs {
   display: flex;
   gap: var(--espacio);
@@ -370,8 +368,6 @@
 /* Ordenar rutina: en teléfonos cada acción debe ser fácil de localizar,
    tocar y leer sin obligar a hacer zoom ni desplazar horizontalmente. */
 @media (max-width: 640px) {
-  #orderScreen .instruction-text { min-width: 0; }
-
   #orderScreen .order-two-columns {
     gap: var(--espacio);
   }

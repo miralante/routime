@@ -43,14 +43,6 @@
 }
 
 
-.instruction-text {
-  text-align: center;
-  font-size: var(--texto-base);
-  margin: var(--espacio) auto;
-  color: var(--color-texto-suave);
-  max-width: 60ch;
-}
-
 .progress-bar {
   margin: var(--espacio) 0;
 }

@@ -2,8 +2,6 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.instruction-text { font-size: var(--texto-base); }
-
 .counter { margin-bottom: 4px; }
 
 .difficulty { color: var(--color-texto-suave, #666); margin-bottom: var(--espacio); }

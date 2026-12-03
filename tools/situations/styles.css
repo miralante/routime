@@ -2,7 +2,6 @@
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 .btn:not(.btn-secondary-surface) { transition: none; }
 .centered, .centered-row { text-align: center; justify-content: center; }
-.instruction-text { font-size: var(--texto-base); }
 .progress-bar { margin-top: var(--espacio); }
 .progress-bar .difficulty { display: block; margin-top: 10px; font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }

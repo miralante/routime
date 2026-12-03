@@ -8,8 +8,6 @@
   border-color: var(--mod-secuencia);
 }
 
-.instruction { max-width: 620px; }
-
 .level-button {
   width: min(100%, 560px);
   align-self: center;

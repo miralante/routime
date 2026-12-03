@@ -328,7 +328,7 @@ button.money:disabled { cursor: default; }
   .activity { padding-top: calc(var(--espacio) * 0.75); }
   .activity .suite-chrome-activity { margin-bottom: var(--espacio-3); }
   .activity-objective { margin-bottom: var(--espacio-3); padding: var(--espacio-3); }
-  .activity .instruction-text { margin: var(--espacio-3) auto var(--espacio-2); }
+  .activity .instruction { margin: var(--espacio-3) auto var(--espacio-2); }
   .activity > .scene { min-height: 120px; padding: var(--espacio-3) var(--espacio-2); }
   .activity > .options-list { gap: var(--espacio-2); margin-top: var(--espacio-3); }
   .activity > .options-list .option-btn { min-height: 76px; padding: var(--espacio-3) var(--espacio-2); }
@@ -1013,7 +1013,8 @@ main.is-celebrating > :not(.celebration) {
 .tip { padding: var(--espacio); background: var(--color-animo-suave); border-radius: var(--radio); }
 .rule { display: flex; align-items: center; gap: var(--espacio); padding: var(--espacio); background: var(--color-superficie); border: 3px solid var(--color-borde); border-radius: var(--radio); }
 .row-box { display: flex; align-items: center; gap: var(--espacio); }
-.instruction { font-size: var(--texto-base); }
+/* The instruction line is always left-aligned, and spans its row so the text starts at the left edge. */
+.instruction { font-size: var(--texto-base); text-align: left; width: 100%; max-width: none; }
 .center-row { justify-content: center; }
 .word-pictogram { font-size: 56px; }
 .text-input { width: 100%; min-height: var(--boton-min); padding: 12px 16px; font-size: var(--texto-grande); font-family: 'Atkinson Hyperlegible', monospace; text-align: center; border-radius: var(--radio); background: var(--color-superficie); color: var(--color-text); margin-top: var(--espacio); box-sizing: border-box; }
