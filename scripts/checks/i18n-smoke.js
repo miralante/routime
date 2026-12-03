@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/i18n-smoke.js
+   Routime — scripts/checks/i18n-smoke.js
    Runtime smoke for the i18n refactor.
    Loads tools/<slug>/data.js + strings.es.js + strings.en.js in
    a vm sandbox that mimics the browser's script loading order,
@@ -12,8 +12,8 @@
      - normas[].texto is defined
    Exits 0 on OK, 1 on any failure (with a summary).
    Usage:
-     node scripts/i18n-smoke.js bullying-chat
-     node scripts/i18n-smoke.js   (all 44)
+     node scripts/checks/i18n-smoke.js bullying-chat
+     node scripts/checks/i18n-smoke.js   (all 44)
    ============================================================ */
 'use strict';
 
@@ -21,7 +21,7 @@ var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
 
-var RAIZ = path.resolve(__dirname, '..');
+var RAIZ = path.resolve(__dirname, '..', '..');
 
 function cargar(slug, loc) {
   var dir = path.join(RAIZ, 'tools', slug);

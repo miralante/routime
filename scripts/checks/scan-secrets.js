@@ -15,9 +15,9 @@
 //   - .env files with values    .env / .env.* containing KEY=VALUE non-comments
 //
 // Usage:
-//   node scripts/scan-secrets.js                 # scan staged changes
-//   node scripts/scan-secrets.js --all           # scan full working tree
-//   node scripts/scan-secrets.js --pre-push      # scan commits about to be pushed
+//   node scripts/checks/scan-secrets.js                 # scan staged changes
+//   node scripts/checks/scan-secrets.js --all           # scan full working tree
+//   node scripts/checks/scan-secrets.js --pre-push      # scan commits about to be pushed
 //
 // Hook install (optional):
 //   npm run scan:secrets:install    # installs .git/hooks/pre-commit & pre-push
@@ -28,7 +28,7 @@ var fs = require('fs');
 var path = require('path');
 var cp = require('child_process');
 
-var ROOT = path.resolve(__dirname, '..');
+var ROOT = path.resolve(__dirname, '..', '..');
 
 var PATTERNS = [
   { name: 'Google API key',         re: /AIza[0-9A-Za-z_-]{35}/g },
@@ -176,9 +176,9 @@ function scanPrePush() {
 function installHooks() {
   var preCommit = [
     '#!/usr/bin/env node',
-    '// Installed by scripts/scan-secrets.js',
+    '// Installed by scripts/checks/scan-secrets.js',
     "var cp = require('child_process');",
-    "var res = cp.spawnSync(process.execPath, [require('path').resolve(__dirname, '..', '..', 'scripts', 'scan-secrets.js')], { stdio: 'inherit' });",
+    "var res = cp.spawnSync(process.execPath, [require('path').resolve(__dirname, '..', '..', 'scripts', 'checks', 'scan-secrets.js')], { stdio: 'inherit' });",
     'process.exit(res.status || 0);',
     ''
   ].join('\n');

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/cross-browser.js
+   Routime — scripts/browser/cross-browser.js
    Cross-browser and cross-device functional test: launches every
    activity in Chromium (Chrome), Firefox and WebKit (Safari), on
    desktop and on two emulated mobile devices (iPhone 12 and Pixel 5).
@@ -13,11 +13,11 @@
    - The "Back" button leads to the landing page
    - On mobile: fits in 360 px with no horizontal scroll
 
-   Complements scripts/smoke.js (which only tests Chromium in ES/EN
-   on desktop) and scripts/check.js (static).
+   Complements scripts/browser/smoke.js (which only tests Chromium in ES/EN
+   on desktop) and scripts/checks/check.js (static).
 
    Usage:
-     node scripts/cross-browser.js [slug1 slug2 ...]
+     node scripts/browser/cross-browser.js [slug1 slug2 ...]
    With no arguments, tests all 57 activities. With arguments, only
    those slugs (useful to debug a single one).
 
@@ -31,7 +31,7 @@ var fs = require('fs');
 var path = require('path');
 var http = require('http');
 
-var RAIZ = path.join(__dirname, '..');
+var RAIZ = path.join(__dirname, '..', '..');
 var PUERTO = 5185;
 var TIMEOUT_NAV = 15000;
 var ESPERA_ASENTAR = 350;
@@ -198,7 +198,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
         function urlDestino() {
             /* Canonical directory URL: Cloudflare 307s "/tools/<slug>/index.html",
                and a service worker cannot hand that followed response to a
-               navigation. Same reason as in scripts/smoke.js. */
+               navigation. Same reason as in scripts/browser/smoke.js. */
             return 'http://localhost:' + PUERTO + '/tools/' + slug + '/';
         }
 

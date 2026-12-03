@@ -2,7 +2,7 @@
    Routime — Textos de la-casa (ES)
    Archivo específico del idioma. Se carga antes de data.js
    y app.js. Cada clave se mantiene en paralelo con strings.en.js
-   (scripts/check.js comprueba la paridad es/en).
+   (scripts/checks/check.js comprueba la paridad es/en).
    ============================================================ */
 (function () {
   'use strict';

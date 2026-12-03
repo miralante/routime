@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/i18n-clean-trailing.js
+   Routime — scripts/content/i18n-clean-trailing.js
    Removes trailing runtime/DOM code at the bottom of any
    tools/<slug>/data.js whose leading shape is a monolito {es, en}.
    The split only works on pure data trees, so any post-processing
@@ -9,7 +9,7 @@
    be stripped before splitting.
 
    For safe-chat specifically the `regla += ' ...'` text was inlined
-   into each regla by scripts/i18n-safe-chat-fix.js — that script
+   into each regla by scripts/content/i18n-safe-chat-fix.js — that script
    must run AFTER this one.
    ============================================================ */
 'use strict';
@@ -17,7 +17,7 @@
 var fs = require('fs');
 var path = require('path');
 
-var RAIZ = path.resolve(__dirname, '..');
+var RAIZ = path.resolve(__dirname, '..', '..');
 
 function walk(d, out) {
   fs.readdirSync(d, { withFileTypes: true }).forEach(function (e) {

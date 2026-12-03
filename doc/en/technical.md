@@ -116,7 +116,7 @@ Practical rules that follow from that:
   `assets/js/` and loaded with relative paths.
 - **Cross-browser verification is a manual check for relevant changes.**
   For a new activity or a change to navigation, the service worker, or
-  layout, run `node scripts/cross-browser.js <slug>` before merging.
+  layout, run `node scripts/browser/cross-browser.js <slug>` before merging.
   It covers Chromium, Firefox and WebKit on desktop and mobile sizes.
   CI separately installs Playwright and runs the Chromium UI suite,
   crawler and service-worker checks; see [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).
@@ -189,7 +189,7 @@ no code per module:
 > therapeutic modules exist for navigation; cross-area work is reflected
 > in the description of each activity in [`team.md`](team.md). The global
 > catalog is rebuilt from the actual slugs in `tools/` (checked by
-> `scripts/check.js`).
+> `scripts/checks/check.js`).
 
 Each token has its soft pair: `--mod-<x>` and `--mod-<x>-suave` (backgrounds).
 The functional catalog is in [`activities.md`](activities.md), and therapeutic
@@ -297,7 +297,7 @@ files): `back`, `backToMenu`, `playAgain`, `next`, `listen`,
 
 Each `strings.<locale>.js` registers `{ title, instruccion, … }` with its locale,
 and `strings.es.js` / `strings.en.js` must keep exactly the same keys.
-`scripts/check.js` checks that parity. Brace placeholders (`'{n} times'`) are
+`scripts/checks/check.js` checks that parity. Brace placeholders (`'{n} times'`) are
 substituted in `app.js` with `.replace('{n}', value)`. Translatable data patterns
 and rules for numbers and dates are documented in [`doc/en/I18N.md`](I18N.md).
 
@@ -543,7 +543,7 @@ var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue
 - `levelFromProgress()` returns `levels()[min(progress.roundsCompleted, last)]`.
   The field is `roundsCompleted` unless `roundsKey` says otherwise.
 
-The validator (`scripts/check.js`, section 8b) forbids a local `save()` or
+The validator (`scripts/checks/check.js`, section 8b) forbids a local `save()` or
 `renderStars()` with the same body, and requires `activity-glue.js` in the
 `index.html` of any activity that calls `App.activityGlue`.
 
@@ -632,7 +632,7 @@ page (the question generators, the drawings as HTML text, the level rules), the
 activity splits in two. The non-DOM part goes to `model.js`, which only
 publishes its names as `App.<name>Model` and can be checked in Node. `app.js`
 keeps the page and reads the model's names through aliases at the top of the
-file. The model file is added to the validator's list of extra modules when the split is first used (calculia's `EXTRA_MODULES` in `scripts/check.js` is the reference), and to
+file. The model file is added to the validator's list of extra modules when the split is first used (calculia's `EXTRA_MODULES` in `scripts/checks/check.js` is the reference), and to
 `sw.js`, and loaded by `index.html` before `app.js`. Routime has no activity
 split this way yet; it is the convention for the first one that needs it.
 
@@ -767,9 +767,9 @@ Already defined in `assets/js/i18n.js` (don't redefine in `strings.<locale>.js`)
 4. Create `strings.<locale>.js`
 5. Create `tools/<slug>/strings.<locale>.js` for each activity (same keys)
 6. Bump `VERSION` in `sw.js` and add the new files to `ARCHIVOS`
-7. Add `'<locale>'` to `STRING_LOCALES` in `scripts/check.js`
-8. Run `node scripts/check.js` (validates key parity)
-9. Run `node scripts/smoke.js --lang <locale>` (validates loading in browsers)
+7. Add `'<locale>'` to `STRING_LOCALES` in `scripts/checks/check.js`
+8. Run `node scripts/checks/check.js` (validates key parity)
+9. Run `node scripts/browser/smoke.js --lang <locale>` (validates loading in browsers)
 
 Detailed recipe and considerations (numbers, hours, cultural content) in
 `doc/en/I18N.md` §5.
@@ -870,7 +870,7 @@ from activities (access only by known URL), they carry
 pages where clinical or device-administration language is allowed, and they
 follow the same multi-language pattern as the rest of the site
 (`strings.es.js` / `strings.en.js`, `data-i18n`, language selector) — checked
-by `scripts/check.js` the same way as `tools/`.
+by `scripts/checks/check.js` the same way as `tools/`.
 
 ### 8.2 `/settings/`
 
@@ -923,7 +923,7 @@ other page's footer (`settings/`, `about/` and all
 `assets/js/suite-chrome.js`), it carries no `noindex` meta, and its
 language stays plain and accessible rather than clinical, since anyone —
 including the end user — may land on it. Still follows the
-`strings.es.js`/`strings.en.js` pattern checked by `scripts/check.js`.
+`strings.es.js`/`strings.en.js` pattern checked by `scripts/checks/check.js`.
 
 Keep it up to date, in both languages, whenever what the app stores
 locally changes (new tool asking for a name/personal data, new `settings/`
@@ -1053,10 +1053,10 @@ npx serve .                         # alternative if no Python
 node --check tools/<slug>/app.js
 
 # Complete structural check
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
-`scripts/check.js` checks, among other things:
+`scripts/checks/check.js` checks, among other things:
 - JavaScript syntax
 - Activity folder structure
 - Key parity between `strings.es.js` and `strings.en.js`
@@ -1065,7 +1065,7 @@ node scripts/check.js
 ### 12.3 Smoke test
 
 ```bash
-node scripts/smoke.js
+node scripts/browser/smoke.js
 ```
 
 Opens all 68 activities in Chromium (ES and EN) and verifies there are no console errors.
@@ -1077,7 +1077,7 @@ npm install --no-audit --no-fund
 npx playwright install --with-deps chromium
 npm run lint
 npm run lint:markup
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 npm run test:ui
 npm run test:crawl
 npm run test:sw
@@ -1085,8 +1085,8 @@ npm run test:sw-redirects
 ```
 
 These are the required validation and browser checks in
-`.github/workflows/validate.yml`. `node scripts/i18n-keys-smoke.js` is also run
-there as an informational report, and `node scripts/scan-secrets.js` scans for
+`.github/workflows/validate.yml`. `node scripts/checks/i18n-keys-smoke.js` is also run
+there as an informational report, and `node scripts/checks/scan-secrets.js` scans for
 accidentally committed secrets. The browser checks use the repository's
 development dependencies; they are not app runtime dependencies. The complete
 suite matrix and release flow are in [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).

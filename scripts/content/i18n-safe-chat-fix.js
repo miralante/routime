@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/i18n-safe-chat-fix.js
+   Routime — scripts/content/i18n-safe-chat-fix.js
    Inlines the two `regla +=` post-processing blocks that used to
    live at the bottom of tools/safe-chat/data.js into each `regla`
    string inside DATA.es / DATA.en. After this, data.js is a pure
@@ -14,14 +14,14 @@
    skipped. Safe to run multiple times.
 
    Usage:
-     node scripts/i18n-safe-chat-fix.js
+     node scripts/content/i18n-safe-chat-fix.js
    ============================================================ */
 'use strict';
 
 var fs = require('fs');
 var path = require('path');
 
-var RAIZ = path.resolve(__dirname, '..');
+var RAIZ = path.resolve(__dirname, '..', '..');
 var DATA_FILE = path.join(RAIZ, 'tools', 'safe-chat', 'data.js');
 
 var SUFIJOS = {

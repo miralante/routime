@@ -103,7 +103,7 @@ de abajo la cubran sin una revisión arquitectónica aparte.
 2. Refleja el cambio en todos los demás ficheros de strings
    (`en` como mínimo).
 3. Si el cambio toca estructura HTML visible, ejecuta
-   `node scripts/check.js` para verificar la paridad de claves.
+   `node scripts/checks/check.js` para verificar la paridad de claves.
 4. Abre un PR con una descripción de una línea.
 
 ### Nuevo idioma
@@ -130,7 +130,7 @@ casi nunca lo es — abre un issue antes.
 
 ## ✅ Checklist antes de abrir PR
 
-- [ ] `node scripts/check.js` pasa en local.
+- [ ] `node scripts/checks/check.js` pasa en local.
 - [ ] Si este PR toca un fichero cacheado, bumpeaste `VERSION` en
       `sw.js`.
 - [ ] Si añadiste cadenas de UI, todos los locales soportados están en

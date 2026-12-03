@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/i18n-split.js
+   Routime — scripts/content/i18n-split.js
    Refactor helper: takes a tools/<slug>/data.js with the legacy
    form `const DATA = { es: {...}, en: {...} }` and rewrites it
    so that:
@@ -22,8 +22,8 @@
    ids, missing keys) it refuses to split and prints the diff.
 
    Usage:
-     node scripts/i18n-split.js tools/bullying-chat
-     node scripts/i18n-split.js tools/bullying-chat --dry-run
+     node scripts/content/i18n-split.js tools/bullying-chat
+     node scripts/content/i18n-split.js tools/bullying-chat --dry-run
    ============================================================ */
 'use strict';
 
@@ -31,7 +31,7 @@ var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
 
-var RAIZ = path.resolve(__dirname, '..');
+var RAIZ = path.resolve(__dirname, '..', '..');
 
 /* Fields kept in data.js (non-translatable, structure-only). */
 var NEUTRAL_FIELDS = ['id', 'tipo', 'segura', 'picto'];
@@ -376,7 +376,7 @@ var args = process.argv.slice(2);
 var dryRun = args.indexOf('--dry-run') !== -1;
 var targets = args.filter(function (a) { return a !== '--dry-run'; });
 if (targets.length === 0) {
-  console.error('uso: node scripts/i18n-split.js <slug> [--dry-run]');
+  console.error('uso: node scripts/content/i18n-split.js <slug> [--dry-run]');
   process.exit(2);
 }
 var ok = true;

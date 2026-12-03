@@ -294,8 +294,8 @@ correcta en el primer fallo.
 Ejecuta antes de cerrar la tarea:
 
 ```bash
-node scripts/check.js
-node scripts/smoke.js
+node scripts/checks/check.js
+node scripts/browser/smoke.js
 ```
 
 Si la actividad tiene banco de simulaciones ≥ 25, comprueba también el
@@ -712,8 +712,8 @@ Checklist final (combina [`tecnico.md` §9](tecnico.md) con esta guía):
 - [ ] Animaciones respetan `prefers-reduced-motion`.
 - [ ] Actividad registrada en los 6 puntos canónicos
       ([`tecnico.md` §9 paso 8](tecnico.md)).
-- [ ] `node scripts/check.js` pasa sin errores.
-- [ ] `node scripts/smoke.js` pasa sin errores.
+- [ ] `node scripts/checks/check.js` pasa sin errores.
+- [ ] `node scripts/browser/smoke.js` pasa sin errores.
 - [ ] Commit pequeño, mensaje en inglés.
 
 ---

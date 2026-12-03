@@ -7,7 +7,7 @@
 var fs = require('fs');
 var path = require('path');
 
-var RAIZ = path.join(__dirname, '..');
+var RAIZ = path.join(__dirname, '..', '..');
 var TOOLS = path.join(RAIZ, 'tools');
 
 function rel(p) { return path.relative(RAIZ, p).split(path.sep).join('/'); }

@@ -19,7 +19,7 @@ Run the checks required by `.github/workflows/validate.yml` from this repository
 | Framework preset | None |
 | Build command | (empty) |
 | Output / root | `.` / repository root |
-| GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — `node scripts/check.js`, i18n smoke, and secrets scan on pushes and pull requests |
+| GitHub workflow | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — `node scripts/checks/check.js`, i18n smoke, and secrets scan on pushes and pull requests |
 
 `wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Workers Builds reads it directly. `wrangler.toml` was re-added on 2026-08-21 to enable the 404 fallback; keep it.
 
@@ -33,7 +33,7 @@ The root and each `tools/<slug>/`, `about/`, `config/`, and `legal/` directory h
 
 ## Cache and service worker
 
-`sw.js` uses network-first with cache fallback: online clients receive the server copy; cache is used offline. It declares a `VERSION` and a `FILES` (or `ARCHIVOS`) precache list. Bump `VERSION` in the same commit whenever a listed file changes; `scripts/check-version-bump.js` enforces this in CI. Bump liberally so installed clients receive fixes. See `CLAUDE.md` §B.1. `_headers` applies `no-cache, must-revalidate` to every file.
+`sw.js` uses network-first with cache fallback: online clients receive the server copy; cache is used offline. It declares a `VERSION` and a `FILES` (or `ARCHIVOS`) precache list. Bump `VERSION` in the same commit whenever a listed file changes; `scripts/checks/check-version-bump.js` enforces this in CI. Bump liberally so installed clients receive fixes. See `CLAUDE.md` §B.1. `_headers` applies `no-cache, must-revalidate` to every file.
 
 ## Deploy, rollback, and domains
 

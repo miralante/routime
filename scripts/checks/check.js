@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime: scripts/check.js
+   Routime: scripts/checks/check.js
    Structural check with no dependencies (plain Node only).
-   Usage: node scripts/check.js
+   Usage: node scripts/checks/check.js
 
    Shared rules (Cloudflare limits, CSP quoting, inline scripts, the
-   zero-mention rule, es/en parity) come from scripts/check-common.js.
+   zero-mention rule, es/en parity) come from scripts/checks/check-common.js.
 
    Checks:
    1. Every .js file under tools/, the landing strings, assets/js/, about/
@@ -44,7 +44,7 @@ const vm = require('vm');
 const { execFileSync } = require('child_process');
 const common = require('./check-common.js');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const report = common.newReport();
 
 /* Slugs under tools/ that deliberately have no card on the landing. Empty
@@ -319,7 +319,7 @@ common.checkFileSizes(report, ROOT, sizeFiles);
 
 /* 13. Zero-mention rule over the public UI: the landing, the legal page, every
    activity page and the UI strings they load. Two things are out of scope, by
-   the suite convention (see sinonimia/scripts/check.js): about/index.html is
+   the suite convention (see sinonimia/scripts/checks/check.js): about/index.html is
    the project presentation, and the activity content (tools/<slug>/data.js,
    app.js) names real-world concepts. Activity content is content, not an
    audience label, so those files are not scanned. */

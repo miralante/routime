@@ -13,8 +13,8 @@
 # crawler that walks every route (npm run test:crawl).
 #
 # Job list:
-#   1. check         — runs scripts/check.js (structural + i18n).
-#   2. cache-bump    — runs scripts/check-version-bump.js. Fails
+#   1. check         — runs scripts/checks/check.js (structural + i18n).
+#   2. cache-bump    — runs scripts/checks/check-version-bump.js. Fails
 #                       the PR if a sw.js-cached file changed but
 #                       VERSION was not bumped (see CLAUDE.md §B.1).
 #   3. i18n-smoke    — informational per-tool missing-key report
@@ -72,7 +72,7 @@ jobs:
 
       - name: Verify VERSION was bumped when a cached file changed
         # DIFF_BASE matches the script's documented contract — see
-        # the header comment in scripts/check-version-bump.js.
+        # the header comment in scripts/checks/check-version-bump.js.
         #
         # Special cases handled in two layers:
         #  1. On a PR, use the PR's base SHA (always a real commit,
@@ -90,7 +90,7 @@ jobs:
         # avoid that false positive.
         env:
           DIFF_BASE: ${{ github.event.pull_request.base.sha || (github.event.before == '0000000000000000000000000000000000000000' && 'HEAD~1') || github.event.before }}
-        run: node scripts/check-version-bump.js
+        run: node scripts/checks/check-version-bump.js
 
   i18n-smoke:
     name: i18n smoke (es/en key parity)
@@ -110,7 +110,7 @@ jobs:
           node-version: "20"
 
       - name: i18n keys smoke test
-        run: node scripts/i18n-keys-smoke.js
+        run: node scripts/checks/i18n-keys-smoke.js
 
   secrets-scan:
     name: secrets scan
@@ -125,7 +125,7 @@ jobs:
           node-version: "20"
 
       - name: Scan for accidentally committed secrets
-        run: node scripts/scan-secrets.js
+        run: node scripts/checks/scan-secrets.js
 
   ui-smoke:
     name: Playwright UI and service-worker smoke

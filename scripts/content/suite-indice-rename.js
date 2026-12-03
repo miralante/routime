@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/suite-indice-rename.js
+   Routime — scripts/content/suite-indice-rename.js
    ------------------------------------------------------------
    Suite-wide restructure: rename doc/<locale>/README.md →
    doc/<locale>/indice.md | index.md, replace the presentation
@@ -31,9 +31,9 @@
    still exist).
 
    Usage:
-     node scripts/suite-indice-rename.js                # all 5 siblings
-     node scripts/suite-indice-rename.js calculia      # one repo
-     node scripts/suite-indice-rename.js --dry-run     # no writes
+     node scripts/content/suite-indice-rename.js                # all 5 siblings
+     node scripts/content/suite-indice-rename.js calculia      # one repo
+     node scripts/content/suite-indice-rename.js --dry-run     # no writes
    ============================================================ */
 'use strict';
 

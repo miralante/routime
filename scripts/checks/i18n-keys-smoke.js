@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/i18n-keys-smoke.js
+   Routime — scripts/checks/i18n-keys-smoke.js
    UI key parity smoke: extracts every App.i18n.t('key') call from
    tools/<slug>/app.js and verifies each key is registered in BOTH
    strings.es.js and strings.en.js. Fails if any UI text referenced
    from app.js is missing in any locale.
 
    Run over all tools by default:
-     node scripts/i18n-keys-smoke.js
+     node scripts/checks/i18n-keys-smoke.js
    Or a single tool:
-     node scripts/i18n-keys-smoke.js bullying-chat
+     node scripts/checks/i18n-keys-smoke.js bullying-chat
 
    Detected key forms:
      App.i18n.t('foo')
@@ -27,7 +27,7 @@ var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
 
-var RAIZ = path.resolve(__dirname, '..');
+var RAIZ = path.resolve(__dirname, '..', '..');
 
 function loadAppKeys(slug) {
   var app = path.join(RAIZ, 'tools', slug, 'app.js');

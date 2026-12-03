@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/check.js
+   Routime — scripts/checks/check.js
    Structural check with no dependencies (plain Node only).
-   Usage: node scripts/check.js
+   Usage: node scripts/checks/check.js
    Checks:
    1. That every .js file in tools/, the landing strings and assets/js/ parses
       (equivalent to `node --check`).
@@ -61,7 +61,7 @@ var path = require('path');
 var vm = require('vm');
 var execFileSync = require('child_process').execFileSync;
 
-var RAIZ = path.join(__dirname, '..');
+var RAIZ = path.join(__dirname, '..', '..');
 var fallos = [];
 var avisosTamano = [];
 var checks = 0;
@@ -159,7 +159,7 @@ slugs.forEach(function (slug) {
   CANONICOS_BASE.concat(STRING_LOCALES.map(function (loc) { return 'strings.' + loc + '.js'; }))
     .forEach(function (archivo) {
       /* Canonical directory URL for the landing page: "./tools/<slug>/",
-         never "./tools/<slug>/index.html". See the note in scripts/check.js. */
+         never "./tools/<slug>/index.html". See the note in scripts/checks/check.js. */
       var ruta = './tools/' + slug + (archivo === 'index.html' ? '/' : '/' + archivo);
       if (rutasSw.indexOf(ruta) === -1) {
         fallos.push('sw.js: falta ' + ruta + ' en ARCHIVOS');
@@ -265,7 +265,7 @@ var portadaHtml = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 var slugsEnPortada = [];
 /* Canonical link form only: Cloudflare 307s ".../tools/<slug>/index.html"
    to the directory, and a service worker cannot hand that followed response
-   to a navigation. See the identical note in scripts/check.js. */
+   to a navigation. See the identical note in scripts/checks/check.js. */
 var reHref = /href="tools\/([^/]+)\/"/g;
 var mh;
 while ((mh = reHref.exec(portadaHtml)) !== null) {
@@ -504,7 +504,7 @@ var fileSizeExcludedFiles = [
       // nested copies).
       if (dir === RAIZ && fileSizeExcludedFiles.indexOf(entrada.name) !== -1) return;
       // Skip one-shot migration helpers (scripts/_fix-*.js) and the
-      // smoke output redirected there by scripts/smoke.js.
+      // smoke output redirected there by scripts/browser/smoke.js.
       if (/^scripts[\\/].*\.smoke\.out$/.test(full)) return;
       if (/^scripts[\\/]_fix-.*\.js$/.test(full)) return;
       checks += 1;

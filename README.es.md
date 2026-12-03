@@ -227,7 +227,7 @@ Para añadir una actividad nueva:
    con `tecnico.md`, gana `tecnico.md`.
 
 Para ampliar el **contenido** de una actividad existente, edita su
-`data.js` (más `data.js` dividido por idioma si lo hay) — `node scripts/check.js`
+`data.js` (más `data.js` dividido por idioma si lo hay) — `node scripts/checks/check.js`
 impone paridad de claves entre `strings.es.js` y `strings.en.js`.
 
 ---
@@ -235,7 +235,7 @@ impone paridad de claves entre `strings.es.js` y `strings.en.js`.
 ## ✅ Validar los cambios
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No hace falta 

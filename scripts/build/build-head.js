@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/build-head.js
+   Routime — scripts/build/build-head.js
    Regenerate the SEO / OG / Twitter Card / theme-color block in
    `index.html` from the project metadata in `app.config.json`.
 
@@ -18,7 +18,7 @@
           <!-- build:head:start -->
           ...
           <!-- build:head:end -->
-     2. Run `node scripts/build-head.js`. The block between the
+     2. Run `node scripts/build/build-head.js`. The block between the
         markers is replaced with the generated version, using values
         from `app.config.json` and `https://<domain>/...` URLs.
      3. Inspect the diff and commit.
@@ -26,15 +26,15 @@
    The script is idempotent: running it twice with no config change
    produces a byte-identical file.
 
-   Usage: node scripts/build-head.js
-   No dependencies — plain Node stdlib only, like scripts/check.js.
+   Usage: node scripts/build/build-head.js
+   No dependencies — plain Node stdlib only, like scripts/checks/check.js.
    ============================================================ */
 'use strict';
 
 var fs = require('fs');
 var path = require('path');
 
-var RAIZ = path.join(__dirname, '..');
+var RAIZ = path.join(__dirname, '..', '..');
 var CONFIG = path.join(RAIZ, 'app.config.json');
 var TARGET = path.join(RAIZ, 'index.html');
 

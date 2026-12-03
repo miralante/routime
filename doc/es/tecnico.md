@@ -123,7 +123,7 @@ Reglas prácticas que se derivan de esto:
   relativas.
 - **La comprobación cross-browser es manual para cambios relevantes.**
   En actividades nuevas o cambios de navegación, service worker o
-  layout, ejecuta `node scripts/cross-browser.js <slug>` antes del
+  layout, ejecuta `node scripts/browser/cross-browser.js <slug>` antes del
   merge. Comprueba Chromium, Firefox y WebKit en escritorio y tamaños
   móviles. CI instala Playwright y ejecuta la suite UI de Chromium,
   el crawler y los checks del service worker; consulta [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).
@@ -196,7 +196,7 @@ no hay código por módulo:
 > principal**: el que mejor representa su objetivo principal. Los módulos
 > terapéuticos sirven para navegar; las áreas se reflejan en la descripción de
 > cada actividad en [`equipo.md`](equipo.md). El catálogo global se reconstruye a
-> partir de los slugs reales en `tools/` (verificado por `scripts/check.js`).
+> partir de los slugs reales en `tools/` (verificado por `scripts/checks/check.js`).
 
 Cada token tiene su par suave: `--mod-<x>` y `--mod-<x>-suave` (fondos).
 El catálogo funcional está en [`actividades.md`](actividades.md) y el propósito
@@ -305,7 +305,7 @@ actividad): `back`, `backToMenu`, `playAgain`, `next`, `listen`,
 
 Cada `strings.<locale>.js` registra `{ title, instruccion, … }` con su locale, y
 `strings.es.js` / `strings.en.js` deben conservar exactamente las mismas claves.
-`scripts/check.js` comprueba esa paridad. Los placeholders con llaves
+`scripts/checks/check.js` comprueba esa paridad. Los placeholders con llaves
 (`'{n} veces'`) se sustituyen en `app.js` con `.replace('{n}', valor)`. La
 arquitectura, los patrones de datos traducibles y las reglas para números y fechas
 están desarrollados en [`I18N.md`](I18N.md).
@@ -551,7 +551,7 @@ var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue
 - `levelFromProgress()` devuelve `levels()[min(progress.roundsCompleted, último)]`.
   El campo es `roundsCompleted`, salvo que `roundsKey` indique otro.
 
-El validador (`scripts/check.js`, sección 8b) prohíbe un `save()` o un
+El validador (`scripts/checks/check.js`, sección 8b) prohíbe un `save()` o un
 `renderStars()` locales con el mismo cuerpo, y exige que `activity-glue.js` esté
 en el `index.html` de toda actividad que llame a `App.activityGlue`.
 
@@ -643,7 +643,7 @@ publica sus nombres como `App.<nombre>Model` y se puede comprobar en Node.
 `app.js` conserva la página y lee los nombres del modelo mediante alias al
 principio del fichero. El fichero del modelo se añade a la lista de módulos extra
 del validador cuando se usa la división por primera vez (la referencia es
-`EXTRA_MODULES` en `scripts/check.js` de calculia), y a `sw.js`, y lo carga
+`EXTRA_MODULES` en `scripts/checks/check.js` de calculia), y a `sw.js`, y lo carga
 `index.html` antes de `app.js`. Routime todavía no tiene ninguna actividad partida
 así; es la convención para la primera que la necesite.
 
@@ -782,9 +782,9 @@ Ya están definidas en `assets/js/i18n.js` (no redefinir en `strings.<locale>.js
 4. Crear `strings.<locale>.js`
 5. Crear `tools/<slug>/strings.<locale>.js` para cada actividad (mismas claves)
 6. Subir `VERSION` en `sw.js` y añadir los nuevos archivos a `ARCHIVOS`
-7. Añadir `'fr'` (o el nuevo idioma) a `STRING_LOCALES` en `scripts/check.js`
-8. Ejecutar `node scripts/check.js` (valida paridad de claves)
-9. Ejecutar `node scripts/smoke.js --lang <locale>` (valida carga en navegadores)
+7. Añadir `'fr'` (o el nuevo idioma) a `STRING_LOCALES` en `scripts/checks/check.js`
+8. Ejecutar `node scripts/checks/check.js` (valida paridad de claves)
+9. Ejecutar `node scripts/browser/smoke.js --lang <locale>` (valida carga en navegadores)
 
 Receta detallada y consideraciones (números, horas, contenido cultural) en
 `I18N.md` §5.
@@ -891,7 +891,7 @@ no para la persona usuaria. Reglas comunes a todas: **no enlazarlas nunca** desd
 `<meta name="robots" content="noindex, nofollow">`, son las únicas páginas del
 producto donde se permite lenguaje clínico o de administración del dispositivo, y
 siguen el mismo patrón multiidioma que el resto del sitio (`strings.es.js` /
-`strings.en.js`, `data-i18n`, selector de idioma) — verificado por `scripts/check.js`
+`strings.en.js`, `data-i18n`, selector de idioma) — verificado por `scripts/checks/check.js`
 igual que en `tools/`.
 
 ### 8.2 `/settings/`
@@ -946,7 +946,7 @@ pie compartido de `assets/js/suite-chrome.js`), no
 lleva `noindex`, y su lenguaje se mantiene claro y accesible en vez de
 clínico, porque cualquiera —incluida la persona usuaria— puede llegar a
 ella. Sigue igualmente el patrón `strings.es.js`/`strings.en.js`
-verificado por `scripts/check.js`.
+verificado por `scripts/checks/check.js`.
 
 Mantenerla actualizada, en los dos idiomas, cada vez que cambie lo que la
 aplicación guarda localmente (una herramienta nueva que pida un nombre o
@@ -1084,10 +1084,10 @@ npx serve .                         # alternativa si no hay Python
 node --check tools/<slug>/app.js
 
 # Check estructural completo
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
-`scripts/check.js` comprueba, entre otros aspectos:
+`scripts/checks/check.js` comprueba, entre otros aspectos:
 - Sintaxis JavaScript
 - Estructura de carpetas de actividades
 - Paridad de claves entre `strings.es.js` y `strings.en.js`
@@ -1096,7 +1096,7 @@ node scripts/check.js
 ### 12.3 Smoke test
 
 ```bash
-node scripts/smoke.js
+node scripts/browser/smoke.js
 ```
 
 Abre las 68 actividades en Chromium (ES y EN) y verifica que no hay errores de consola.
@@ -1108,7 +1108,7 @@ npm install --no-audit --no-fund
 npx playwright install --with-deps chromium
 npm run lint
 npm run lint:markup
-node scripts/check-version-bump.js
+node scripts/checks/check-version-bump.js
 npm run test:ui
 npm run test:crawl
 npm run test:sw
@@ -1116,8 +1116,8 @@ npm run test:sw-redirects
 ```
 
 Son los checks de validación y navegador de `.github/workflows/validate.yml`.
-El workflow también ejecuta `node scripts/i18n-keys-smoke.js` como informe
-informativo y `node scripts/scan-secrets.js` para buscar secretos subidos por
+El workflow también ejecuta `node scripts/checks/i18n-keys-smoke.js` como informe
+informativo y `node scripts/checks/scan-secrets.js` para buscar secretos subidos por
 error. Las pruebas de navegador usan las dependencias de desarrollo del repo;
 no son dependencias de ejecución de la app. La matriz completa de la suite y el
 flujo de publicación están en [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).

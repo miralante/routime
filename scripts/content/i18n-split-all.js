@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/i18n-split-all.js
-   Apply scripts/i18n-split.js to every tools/<slug>/data.js
+   Routime — scripts/content/i18n-split-all.js
+   Apply scripts/content/i18n-split.js to every tools/<slug>/data.js
    with the legacy form `const DATA = { es:..., en:... }`.
    Refuses to touch files whose es/en shapes differ.
    Exits 0 if all were split, 1 otherwise (and lists the
@@ -13,7 +13,7 @@ var fs = require('fs');
 var path = require('path');
 var cp = require('child_process');
 
-var RAIZ = path.resolve(__dirname, '..');
+var RAIZ = path.resolve(__dirname, '..', '..');
 
 function listarMonoliticos() {
   var out = [];

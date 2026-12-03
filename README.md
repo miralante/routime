@@ -184,7 +184,7 @@ To add a new activity:
 
 To expand the **content** of an existing activity, edit its
 `data.js` (plus locale-split if any) — 
-ode scripts/check.js`
+ode scripts/checks/check.js`
 enforces key parity between `strings.es.js` and `strings.en.js`.
 
 ---
@@ -192,7 +192,7 @@ enforces key parity between `strings.es.js` and `strings.en.js`.
 ## ✅ Validating changes
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No 

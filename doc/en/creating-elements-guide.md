@@ -295,8 +295,8 @@ correct answer on the first mistake.
 Run before closing the task:
 
 ```bash
-node scripts/check.js
-node scripts/smoke.js
+node scripts/checks/check.js
+node scripts/browser/smoke.js
 ```
 
 If the activity has a simulation bank ≥ 25, also check the §7
@@ -718,8 +718,8 @@ guide):
 - [ ] Animations respect `prefers-reduced-motion`.
 - [ ] Activity registered in the 6 canonical points
       ([`technical.md` §9 step 8](technical.md)).
-- [ ] `node scripts/check.js` passes without errors.
-- [ ] `node scripts/smoke.js` passes without errors.
+- [ ] `node scripts/checks/check.js` passes without errors.
+- [ ] `node scripts/browser/smoke.js` passes without errors.
 - [ ] Small commit, message in English.
 
 ---

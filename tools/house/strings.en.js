@@ -1,7 +1,7 @@
 /* ============================================================
    Routime — Text of la-casa (EN)
    Language-specific file. Loaded before data.js and app.js.
-   Every key is mirrored in strings.es.js (scripts/check.js
+   Every key is mirrored in strings.es.js (scripts/checks/check.js
    enforces the es/en parity).
    ============================================================ */
 (function () {

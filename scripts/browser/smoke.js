@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /* ============================================================
-   Routime — scripts/smoke.js
+   Routime — scripts/browser/smoke.js
    Dynamic smoke test of all activities with Playwright: opens
    every tools/<slug>/index.html in Spanish and English, clicks the
    first level if there is one, and fails if any console or page
-   error shows up. Complements scripts/check.js (static): this
+   error shows up. Complements scripts/checks/check.js (static): this
    catches the "loads fine but breaks when used" class of bug (the
    real la-frase/palabras crash only showed up when clicking "Next"
    after the last question, invisible to any static check).
 
-   Usage: node scripts/smoke.js [slug1 slug2 ...]
+   Usage: node scripts/browser/smoke.js [slug1 slug2 ...]
    With no arguments, tests all of them. With arguments, only those
    slugs (handy for quickly debugging a single one).
 
@@ -25,7 +25,7 @@ var fs = require('fs');
 var path = require('path');
 var http = require('http');
 
-var RAIZ = path.join(__dirname, '..');
+var RAIZ = path.join(__dirname, '..', '..');
 var PUERTO = 5183;
 var TIMEOUT_NAV = 15000;
 var ESPERA_ASENTAR = 350;
