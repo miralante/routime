@@ -6,10 +6,6 @@
    mediante --acento; aqui asumimos que el body viene sin esa
    variable y usamos el color institucional por defecto. */
 
-.suite-chrome-activity h1 {
-  margin: 0 0 var(--espacio-2);
-}
-
 .blocks-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
