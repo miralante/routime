@@ -203,7 +203,7 @@
       });
     } else if (state.attempts === 1) {
       // First attempt: show hint (Socratic rule 12)
-      btnEl.classList.add('error');
+      btnEl.classList.add('encourage');
       btnEl.disabled = true;
       App.feedback.encourage(feedbackZone);
       feedbackZone.textContent = App.i18n.t('hint');
@@ -212,7 +212,7 @@
       });
     } else {
       // Second attempt: show explanation and correct answer
-      btnEl.classList.add('error');
+      btnEl.classList.add('encourage');
       App.feedback.encourage(feedbackZone);
       feedbackZone.textContent = App.i18n.t('hint');
       App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {

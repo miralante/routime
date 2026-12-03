@@ -238,7 +238,7 @@
 
     if (state.attempts === 1) {
       // First mistake: Socratic hint (rule 12)
-      btn.classList.add('error');
+      btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackZone);
       var hint = App.i18n.t(state.currentSituation.hint);
@@ -248,7 +248,7 @@
       });
     } else {
       // Second mistake: show explanation and the correct answer
-      btn.classList.add('error');
+      btn.classList.add('encourage');
       App.feedback.encourage(feedbackZone);
       var explanation = App.i18n.t('feedback.explanation') + ' ' +
         App.i18n.t(state.currentSituation.correct || state.currentSituation.correct) + '.';
