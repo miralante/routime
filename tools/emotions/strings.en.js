@@ -8,6 +8,7 @@
 
   App.i18n.register({
     "title": "How do I feel?",
+    "instruction": "Choose how you feel today.",
     "question": "How do you feel today?",
     "ariaQuestion": "Listen to the question",
     "seeWeek": "📅 See my week",

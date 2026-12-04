@@ -78,6 +78,17 @@
       cont.appendChild(b);
     });
     renderStars();
+    paintChatProgress();
+  }
+
+  /* The bar counts the chats done, out of all the chats of the menu. */
+  function paintChatProgress() {
+    var total = DATOS.scenarios.length;
+    var done = DATOS.scenarios.filter(function (esc) { return progress.completed[esc.id]; }).length;
+    var fill = $('#progressFill');
+    var text = $('#progressText');
+    if (fill) fill.style.width = (total ? (done / total) * 100 : 0) + '%';
+    if (text) text.textContent = done + ' / ' + total;
   }
 
   function goMenu() {

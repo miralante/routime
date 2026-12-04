@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-suite-kind="activity">
   <div class="container">
     <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline></div>
     <div class="suite-chrome-activity" data-suite-activity>
@@ -35,6 +35,10 @@
 
     <!-- Pantalla de escritura -->
     <section id="quizScreen" class="hidden stack-list">
+      <div class="progress-bar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText"></span>
+      </div>
       <div class="card centered stack-list">
         <div class="word-pictogram" id="sentencePicto" aria-hidden="true"></div>
         <div class="hint-line" id="hintLine" aria-hidden="true"></div>

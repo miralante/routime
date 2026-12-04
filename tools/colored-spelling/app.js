@@ -186,6 +186,7 @@
     clearBtn.classList.remove('hidden');
 
     paintStars();
+    paintRoundProgress();
     // refocus the input for physical or mobile keyboards
     setTimeout(function () { inputEl.focus(); }, 50);
   }
@@ -240,6 +241,15 @@
       span.textContent = ch;
       hintLine.appendChild(span);
     });
+  }
+
+  /* The bar counts the sentences of this round already written, out of all of them. */
+  function paintRoundProgress() {
+    var total = items.length;
+    var fill = $('#progressFill');
+    var text = $('#progressText');
+    if (fill) fill.style.width = (total ? (idx / total) * 100 : 0) + '%';
+    if (text) text.textContent = idx + ' / ' + total;
   }
 
   function next() {

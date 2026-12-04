@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-suite-kind="activity">
   <div class="container">
     <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline></div>
     <div class="suite-chrome-activity" data-suite-activity>
@@ -21,16 +21,12 @@
     </div>
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
-    <div class="row">
-      <p class="instruction" id="instruction" data-i18n="instruction">Lee el dicho. Después elige qué significa.</p>
-    </div>
-
-    <div class="progress-bar" data-suite-progress>
-      <div class="progress-fill" id="progressFill"></div>
-      <span class="progress-text" id="progressText">0 / 8</span>
-    </div>
-
     <main id="gameScreen" class="suite-body stack-list">
+      <div class="progress-bar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">0 / 8</span>
+      </div>
+      <p class="instruction" id="instruction" data-i18n="instruction">Lee el dicho. Después elige qué significa.</p>
       <div class="card centered stack-list">
         <p class="text-primary" id="textQuestion"></p>      </div>
       <h2 class="question-prompt centered" data-i18n="question">¿Qué significa?</h2>
