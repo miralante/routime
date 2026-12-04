@@ -55,7 +55,7 @@
     ctx.className = 'instruction';
     ctx.setAttribute('data-i18n', 'context');
     ctx.textContent = App.i18n.t('context');
-    app.appendChild(ctx);
+    app.insertBefore(ctx, heading);
 
     var levelsContainer = document.createElement('div');
     levelsContainer.className = 'stack centered';

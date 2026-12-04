@@ -37,7 +37,7 @@
     instruction.className = 'instruction';
     instruction.textContent = App.i18n.t('instruction');
     instruction.setAttribute('data-i18n', 'instruction');
-    app.appendChild(instruction);
+    app.insertBefore(instruction, heading);
 
     var levelsContainer = document.createElement('div');
     levelsContainer.className = 'stack-list centered';
