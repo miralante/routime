@@ -15,6 +15,7 @@
   var endScreen = $('#endScreen');
   var orderScreen = $('#orderScreen');
   var freeListScreen = $('#freeListScreen');
+  var screenInstruction = $('#screenInstruction');
   var routinesList = $('#routinesList');
   var stepsList = $('#stepsList');
   var routineTitle = $('#routineTitle');
@@ -96,7 +97,17 @@
     return bank.filter(function (r) { return r.timeOfDay === timeOfDayId; });
   }
 
+  /* One instruction line for the whole page, first in the body: it sits above
+     the tabs and says what to do on the screen being shown. No key, no line. */
+  function setInstruction(key) {
+    screenInstruction.classList.toggle('hidden', !key);
+    if (!key) return;
+    screenInstruction.setAttribute('data-i18n', key);
+    screenInstruction.textContent = App.i18n.t(key);
+  }
+
   function renderMenu() {
+    setInstruction('menuInstruction');
     routineScreen.classList.add('hidden');
     endScreen.classList.add('hidden');
     orderScreen.classList.add('hidden');
@@ -229,6 +240,7 @@
 
   function showTab(tab) {
     var own = tab === 'propias';
+    setInstruction(own ? 'freeListInstruction' : 'menuInstruction');
     routineScreen.classList.add('hidden');
     endScreen.classList.add('hidden');
     orderScreen.classList.add('hidden');
@@ -307,6 +319,7 @@
   /* ---- View of a routine ---- */
   function openRoutine(routine) {
     currentRoutine = routine;
+    setInstruction(null);
     menuScreen.classList.add('hidden');
     freeListScreen.classList.add('hidden');
     routineScreen.classList.remove('hidden');
@@ -367,6 +380,7 @@
 
   function endRoutine() {
     renderSteps();
+    setInstruction(null);
     routineScreen.classList.add('hidden');
     endScreen.classList.remove('hidden');
     $('#finalSummary').textContent = App.i18n.t('finalSummary').replace('{name}', currentRoutine.name);
@@ -421,6 +435,7 @@
     endScreen.classList.add('hidden');
     freeListScreen.classList.add('hidden');
     orderScreen.classList.remove('hidden');
+    setInstruction('orderInstruction');
     orderTitle.textContent = App.i18n.t('orderTitle').replace('{name}', routine.pictogram + ' ' + routine.name);
     orderFeedback.textContent = '';
     orderFeedback.className = 'feedback';
@@ -737,6 +752,7 @@
     freeList.items = [];
     freeList.editing = null;
     freeList.originalName = null;
+    setInstruction('freeListInstruction');
     menuScreen.classList.add('hidden');
     freeListScreen.classList.remove('hidden');
     $('#nameList').classList.add('hidden');

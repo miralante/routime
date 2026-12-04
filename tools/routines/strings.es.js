@@ -10,6 +10,7 @@
     "title": "📋 Mis Rutinas",
     "predefinedTab": "Rutinas predefinidas",
     "ownTab": "Mis listas",
+    "menuInstruction": "Elige una rutina.",
     "sectionMorning": "🌅 Por la mañana",
     "sectionLunch": "🍽️ Comidas",
     "sectionCleaning": "🧹 Tareas de la casa",

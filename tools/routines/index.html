@@ -22,6 +22,8 @@
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
+    <p class="instruction" id="screenInstruction" data-i18n="menuInstruction">Elige una rutina.</p>
+
     <div class="routine-tabs" role="tablist" aria-label="Secciones de rutinas">
       <button type="button" class="routine-tab active" id="predefinedTab" role="tab" aria-selected="true" aria-controls="menuScreen" data-i18n="predefinedTab">Rutinas predefinidas</button>
       <button type="button" class="routine-tab" id="ownTab" role="tab" aria-selected="false" aria-controls="freeListScreen" data-i18n="ownTab">Mis listas</button>
@@ -44,7 +46,6 @@
 
     <!-- Ordenar steps de una rutina -->
     <section id="orderScreen" class="hidden stack-list">
-      <p class="instruction" id="orderInstruction" data-i18n="orderInstruction">Toca los steps en el orden correct, de primero a último.</p>
       <h2 id="orderTitle" class="centered"></h2>
 
       <div class="order-two-columns">
@@ -72,7 +73,6 @@
 
     <!-- Crea tu lista libre -->
     <section id="freeListScreen" class="hidden stack-list" role="tabpanel" aria-labelledby="ownTab">
-      <p class="instruction" data-i18n="freeListInstruction">Escribe las cosas de tu lista. Tú decides el orden.</p>
       <h2 data-i18n="freeListTitle">📝 Crea tu lista</h2>
       <p class="transferencia centered" data-i18n="freeListTransfer"></p>
 
