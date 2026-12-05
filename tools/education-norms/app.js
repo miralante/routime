@@ -84,6 +84,7 @@
       app.appendChild(starsEl);
     }
 
+    paintRoundProgress(false);
     App.i18n.apply(app);
   }
 
@@ -110,6 +111,17 @@
     showSituation();
   }
 
+  /* The round progress bar lives in the page (index.html), under the header. It shows
+     while a round is on screen and counts the situations done in this level. */
+  function paintRoundProgress(visible) {
+    var bar = document.getElementById('roundProgress');
+    bar.classList.toggle('hidden', !visible);
+    if (!visible) return;
+    var total = (DATA.niveles || DATA.levels)[state.currentLevel].maxSituations;
+    document.getElementById('roundProgressFill').style.width = (state.completedRounds / total * 100) + '%';
+    document.getElementById('roundProgressText').textContent = state.completedRounds + ' / ' + total;
+  }
+
   function showSituation() {
     var app = App.utils.$('#app');
     app.innerHTML = '';
@@ -127,17 +139,8 @@
     heading.textContent = App.i18n.t('title');
     app.appendChild(heading);
 
-    // Progress bar (rule 13: gradual progression)
-    var levels = DATA.niveles || DATA.levels || [];
-    var lvl = levels[state.currentLevel];
-    var total = lvl.maxSituations || lvl.maxSituations;
-    var progress = document.createElement('div');
-    progress.className = 'progress-bar';
-    var fill = document.createElement('div');
-    fill.className = 'progress-fill';
-    fill.style.width = (state.completedRounds / total * 100) + '%';
-    progress.appendChild(fill);
-    app.appendChild(progress);
+    // Progress bar (rule 13: gradual progression), kept in the page under the header
+    paintRoundProgress(true);
 
     // Scenario card (context -> decision, SPEC §3.6)
     var scene = document.createElement('div');
@@ -271,6 +274,7 @@
   }
 
   function showCompletion() {
+    paintRoundProgress(false);
     var app = App.utils.$('#app');
     app.innerHTML = '';
 
