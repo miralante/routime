@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-suite-kind="activity" data-suite-flow="single">
+<body data-suite-kind="activity">
   <div class="container">
     <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline></div>
     <div class="suite-chrome-activity" data-suite-activity>
@@ -33,7 +33,10 @@
       </section>
 
       <section id="caseScreen" class="hidden stack-list" aria-labelledby="questionHeading">
-        <div class="progress-bar" aria-hidden="true">
+        <!-- The cases' progress is the activity's bar: data-suite-progress tells the
+             shared chrome to place it in its own row, right under the header, and to
+             make it follow this screen. -->
+        <div class="progress-bar" data-suite-progress aria-hidden="true">
           <div class="progress-fill" id="progressFill"></div>
           <span class="progress-text" id="progressText">1 / 5</span>
         </div>
