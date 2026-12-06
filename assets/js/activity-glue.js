@@ -22,6 +22,33 @@
 
   window.App = window.App || {};
 
+  /* The name of the activity you are in.
+     A tool with a menu of activities shows the tool's name in the header, so
+     the screen must say WHICH activity of the menu it is: the name comes from
+     the tile of the menu (already translated), with its pictogram. It is the
+     same line as the one of the flow of Calculia.
+     The line is hidden while the menu is on screen (the menu lists them all);
+     that is the rule of the shared stylesheet, so a tool does not have to
+     hide it when it goes back to the menu. */
+  window.App.activityName = {
+    show: function (tile) {
+      var el = document.querySelector('#activityTitle');
+      if (!el) return;
+      if (!tile) { el.classList.add('hidden'); return; }
+      var picto = tile.querySelector('.pictogram');
+      var name = tile.querySelector('.name');
+      var label = (name ? (name.textContent || '').trim() : '');
+      var icon = (picto ? (picto.textContent || '').trim() : '');
+      /* Some tools write the pictogram inside the name of the tile ("🚨 ¿Es una
+         emergencia?"). Then the line takes the name as it is: the pictogram
+         would appear twice. */
+      if (icon && label.indexOf(icon) !== 0) label = icon + ' ' + label;
+      if (!label) { el.classList.add('hidden'); return; }
+      el.textContent = label;
+      el.classList.remove('hidden');
+    }
+  };
+
   window.App.activityGlue = function (host) {
     var roundsKey = host.roundsKey || 'roundsCompleted';
 

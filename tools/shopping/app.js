@@ -68,6 +68,8 @@
   }
 
   function startSections() {
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardSections'));
     levelS = levelForSectionsProgress();
     itemsS = App.utils.shuffle(levelS.items).slice(0, bank().sections.perRound);
     indexS = 0;
@@ -227,6 +229,8 @@
   }
 
   function startList() {
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardList'));
     levelL = levelForListProgress();
     itemsL = App.utils.shuffle(levelL.items).slice(0, bank().list.perRound);
     indexL = 0;

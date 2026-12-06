@@ -558,6 +558,8 @@
   function abrirActivity(id) {
     activityCurrent = id;
     var cfg = cfgCurrent();
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show(document.querySelector('.card-tile-activity[data-actividad="' + id + '"]'));
     $('#instructionActivity').textContent = '';
     renderLevels();
     show('screenLevels');

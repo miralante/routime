@@ -89,6 +89,8 @@
 
   function startKnowledge() {
     activityCurrent = 'knowledge';
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardKnowledge'));
     itemsKnowledge = App.utils.shuffle(bank().knowledge).slice(0, bank().perRound);
     indexS = 0;
     hitsS = 0;
@@ -198,6 +200,8 @@
 
   function startChecklist() {
     activityCurrent = 'checklist';
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardChecklist'));
     /* Deep-clone so we don't mutate the catalogue */
     itemsChecklist = bank().checklist.map(function (it) {
       return { id: it.id, pictogram: it.pictogram, name: it.name, marked: !!progress.checklistMarked[it.id] };

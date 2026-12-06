@@ -93,6 +93,8 @@
 
   function startRecognize() {
     activityCurrent = 'reconocer';
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardReconocer'));
     itemsRecognize = App.utils.shuffle(bank().reconocer).slice(0, bank().porRound);
     idxR = 0;
     hitsR = 0;
@@ -260,6 +262,8 @@ $('#transfer').textContent = '';
 
   function startCall() {
     activityCurrent = 'llamada';
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardLlamada'));
     listsCall = App.utils.shuffle(bank().llamadas);
     idxL = 0;
     hitsL = 0;
@@ -379,6 +383,8 @@ $('#transfer').textContent = '';
 
   function startElevator() {
     activityCurrent = 'ascensor';
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardAscensor'));
     var data = bank().ascensor;
     stepsElevator = data.escenario.steps.concat(data.llamada.steps);
     idxA = 0;

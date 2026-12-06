@@ -21,6 +21,8 @@
     </div>
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">&starf; 0</span>
+    <!-- The activity you are in: the header only says the tool, so the screen says this too. -->
+    <h2 class="activity-title hidden" id="activityTitle"></h2>
 
     <!-- Start screen: choose an activity -->
     <section id="startScreen" class="stack-list centered">
@@ -29,14 +31,14 @@
       </div>
       <div class="row" style="justify-content: center; gap: var(--espacio); flex-wrap: wrap;">
         <div class="card-tile-activity" id="cardSections" role="button" tabindex="0">
-          <span class="card-tile-icon" aria-hidden="true">🏪</span>
-          <strong data-i18n="menuSections">¿En qué sección?</strong>
-          <span class="card-tile-description" data-i18n="menuSectionsDetail">Cada producto a su sección del súper.</span>
+          <span class="pictogram" aria-hidden="true">🏪</span>
+          <strong class="name" data-i18n="menuSections">¿En qué sección?</strong>
+          <span class="detail" data-i18n="menuSectionsDetail">Cada producto a su sección del súper.</span>
         </div>
         <div class="card-tile-activity" id="cardList" role="button" tabindex="0">
-          <span class="card-tile-icon" aria-hidden="true">📝</span>
-          <strong data-i18n="menuList">Mi lista de la compra</strong>
-          <span class="card-tile-description" data-i18n="menuListDetail">Cada producto para su comida del día.</span>
+          <span class="pictogram" aria-hidden="true">📝</span>
+          <strong class="name" data-i18n="menuList">Mi lista de la compra</strong>
+          <span class="detail" data-i18n="menuListDetail">Cada producto para su comida del día.</span>
         </div>
       </div>
     </section>

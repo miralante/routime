@@ -58,13 +58,13 @@
 
 .card-tile-intro h3 {
   margin: 0 0 4px;
-  font-size: var(--texto-base);
+  font-size: var(--texto-grande);
   color: var(--color-texto);
 }
 
 .card-tile-intro p {
   margin: 0;
-  font-size: var(--texto-pequeno);
+  font-size: var(--texto-base);
   color: var(--color-texto-suave);
   line-height: 1.5;
 }

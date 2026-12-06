@@ -83,6 +83,8 @@
 
   function startWhatToDo() {
     activityCurrent = 'queHago';
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardQueHago'));
     itemsWhatToDo = App.utils.shuffle(bank().queHago).slice(0, bank().porRound);
     idxQ = 0;
     hitsQ = 0;
@@ -196,6 +198,8 @@
 
   function startSort() {
     activityCurrent = 'ordenar';
+    /* The name of the activity, above the screen: the header only says the tool. */
+    App.activityName.show($('#cardArrange'));
     listsSort = App.utils.shuffle(bank().steps);
     idxO = 0;
     hitsO = 0;

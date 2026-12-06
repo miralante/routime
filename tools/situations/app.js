@@ -100,7 +100,11 @@
         card.appendChild(name);
         card.appendChild(detail);
         card.appendChild(brand);
-        card.addEventListener('click', function () { startGame(level, groupValue); });
+        card.addEventListener('click', function () {
+          /* The name of the activity, above the screen: the header only says the tool. */
+          App.activityName.show(card);
+          startGame(level, groupValue);
+        });
         grid.appendChild(card);
       });
       block.appendChild(grid);

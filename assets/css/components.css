@@ -1151,3 +1151,24 @@ main.is-celebrating > :not(.celebration) {
 .card-menu[data-level="4"] > .card-menu-title,
 .card-menu[data-level="5"] > .card-menu-title { font-size: var(--texto-pequeno, 1rem); font-weight: 700; }
 /* suite:screen-menu:end */
+
+/* ---- The name of the activity you are in -------------------------------------
+   A tool with a menu of activities shows the tool's name in the header, so
+   the screen has to say WHICH activity of the menu it is. The line is the
+   one of the flow of Calculia (the same idea, the same look): the name of
+   the activity with its pictogram, centred above the screen.
+   It is hidden while the menu of activities is on screen: the menu lists
+   them all, so the line would be a leftover. */
+.activity-title {
+  margin: 0;
+  text-align: center;
+  font-size: var(--texto-grande);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--mod-secuencia);
+}
+.suite-body:has(> #menuScreen:not(.hidden)) #activityTitle { display: none; }
+/* Shopping: its menu is the start screen, and the engine pairs that screen
+   with the game, so the start screen stays on screen while the game is played
+   (with its cards hidden). The line is hidden while its CARDS are on screen. */
+.suite-body:has(#cardSections:not(.hidden)) #activityTitle { display: none; }

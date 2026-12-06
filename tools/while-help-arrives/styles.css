@@ -44,7 +44,7 @@
 .task-pictogram { font-size: 32px; }
 
 .task-text {
-  font-size: var(--texto-pequeno);
+  font-size: var(--texto-base);
   font-weight: 700;
   text-align: center;
   line-height: 1.2;
