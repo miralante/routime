@@ -36,3 +36,4 @@
 **/service-account*.json
 **/firebase-adminsdk*.json
 **/gha-creds-*.json
+app.config.json
