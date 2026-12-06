@@ -199,7 +199,7 @@
   <link rel="stylesheet" href="assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-suite-kind="home">
+<body data-suite-kind="home" data-suite-blocks>
   <div class="container suite-home">
     <header>
       <div data-suite-header data-suite-logo="assets/img/icono.svg" data-suite-name="Routime" data-suite-heading data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
@@ -220,7 +220,8 @@
       <a href="#mod-cuerpo" class="anchor-module hidden" style="--acento: var(--mod-cuerpo);"><span data-i18n="modCuerpo">💗 Cuerpo y relaciones</span></a>
     </nav>
 
-    <main class="suite-body stack-list modules">
+    <main class="suite-body">
+    <div data-suite-block="catalogue" class="stack-list modules">
 
       <!-- Módulo: Autonomía y hogar -->
       <section class="module" id="mod-secuencia" style="--acento: var(--mod-secuencia); --acento-suave: var(--mod-secuencia-suave);">
@@ -598,7 +599,8 @@
           </a>
         </div>
       </section>
-    </main>
+        </div>
+  </main>
 
     <footer data-suite-footer data-suite-base="./" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
