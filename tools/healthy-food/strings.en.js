@@ -3,7 +3,7 @@ App.i18n.register({
   "title": "Healthy Food",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
-  "hint": "🤔 Think about whether it is a food for every day or now and then.",
+  "hint": "🤔 Think about how often this food is best eaten.",
   "acierto": "✅ Correct!",
   "incorrectoA": "❌ That is not its box. It goes in: ",
   "listenCategory": "Listen to {categoria}",

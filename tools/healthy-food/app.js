@@ -60,7 +60,17 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn box';
-        btn.textContent = category;
+        /* A pictogram before the text helps a reader who is still learning words.
+           It is decorative (aria-hidden): the screen reader reads only the category. */
+        var icon = (currentLevel.icons || {})[category];
+        if (icon) {
+          var picto = document.createElement('span');
+          picto.className = 'box-picto';
+          picto.setAttribute('aria-hidden', 'true');
+          picto.textContent = icon;
+          btn.appendChild(picto);
+        }
+        btn.appendChild(document.createTextNode(category));
         btn.addEventListener('click', function () {
           /* The explanation of a right try adds the food's effect on the body. */
           var isCorrect = category === item.category;

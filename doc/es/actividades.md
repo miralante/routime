@@ -27,7 +27,7 @@ Routime tiene **68 actividades** organizadas en **7 módulos** según el tipo de
 | **Antes de la Emergencia** | Prepara en casa con la familia lo que tiene que estar listo: 112 escrito, dirección visible, detector de humo, pastillas fuera de alcance, llaves de luz y gas |
 | **Teléfonos Importantes** | Aprende que el 112 sirve para policía, bomberos y emergencia médica, y escríbelo tú con los botones |
 | **Mis Datos** | Repasa tu dirección y tu teléfono, y los de tu familia (configurados antes por quien te ayuda) |
-| **Comida Sana** | Clasifica alimentos en "cada día" o "de vez en cuando" y descubre cómo te sientan |
+| **Comida Sana** | Clasifica alimentos en "cada día", "algunas veces a la semana" o "de vez en cuando" (raciones según la tabla de planificación de Sanidad) y descubre cómo te sientan |
 | **Se lo Cuento al Médico** | Practica poner en palabras sencillas en primera persona un síntoma del cuerpo (dónde, qué, desde cuándo) para que el médico lo entienda |
 | **Mi Botiquín** | Practica el cuidado cotidiano en casa (lavar, frío, tirita, descansar) y aprende cuándo pedir ayuda a una persona de confianza o llamar al 112. Toca lo que harías y se guarda en tu lista del botiquín |
 | **Normas del Cole y Civismo** | Practica las normas del aula, del cole y de los sitios públicos (pedir la palabra, hacer cola, reciclar, cruzar con el semáforo en verde, apagar la luz, mediar en una pelea, incluir a alguien excluido) |

@@ -28,7 +28,7 @@ Routime has **68 activities** organized into **7 modules** according to the type
 | **Before the Emergency** | Prepare at home with the family what to have ready: 112 written down, address visible, smoke detector, pills out of reach, gas and electricity shut-off |
 | **Important Phone Numbers** | Learn that 112 is the number for police, firefighters and medical emergencies, and type it yourself with the keys |
 | **My Details** | Review your address and phone number, and your family's (set up beforehand by whoever helps you) |
-| **Healthy Food** | Sort foods into "every day" or "now and then" and discover how they make you feel |
+| **Healthy Food** | Sort foods into "every day", "a few times a week" or "now and then" (portions from the Ministry of Health's planning table) and discover how they make you feel |
 | **I Tell the Doctor** | Practise putting a body symptom into simple first-person words so a doctor can understand (location, type, since when) |
 | **My First-Aid Kit** | Practise everyday self-care at home (washing, cold, plaster, rest) and learn when to ask a trusted person or call 112. Tap what you would do and it goes into your kit list |
 | **School Rules and Civics** | Practise the rules of the classroom, school and public places (asking to speak, queueing, recycling, crossing on green, switching off the lights, mediating an argument, including an excluded classmate) |

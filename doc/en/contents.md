@@ -79,7 +79,7 @@ is rebalanced, this is the document to read first.
 | My Details | `my-details/` | Reviewing own and family address and phone (set up beforehand by a supporter). | dirección, teléfono, nombre, familia. |
 | The Shopping | `shopping/` | Supermarket sections and the shopping list. | tienda, sección, lista, compra, pasillo. |
 | The Shop | `shop/` | Using real money: paying, receiving change, managing expenses. | dinero, pagar, vuelta, gasto, moneda, billete. |
-| Healthy Food | `healthy-food/` | Sorting foods into "every day" or "now and then" and how they make you feel. | comida, saludable, día, a veces, energía. |
+| Healthy Food | `healthy-food/` | Sorting foods into "every day", "a few times a week" or "now and then" and how they make you feel. | comida, saludable, día, semana, a veces, energía. |
 | I Tell the Doctor | `doctor-visit/` | Putting a symptom into simple first-person words (location, type, since when). | médico, síntoma, dolor, desde, contar. |
 | My First-Aid Kit | `first-aid-kit/` | Everyday self-care at home (washing, cold, plaster, rest) and when to ask a trusted person or call 112. | herida, lavar, frío, tirita, descanso, pedir ayuda. |
 

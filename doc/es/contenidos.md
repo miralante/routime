@@ -80,7 +80,7 @@ primero.
 | Mis datos | `my-details/` | Repasar dirección y teléfono propios y de la familia (preparados antes por quien acompaña). | dirección, teléfono, nombre, familia. |
 | La compra | `shopping/` | Secciones del supermercado y lista de la compra. | tienda, sección, lista, compra, pasillo. |
 | La tienda | `shop/` | Usar dinero real: pagar, recibir vueltas, gestionar gastos. | dinero, pagar, vuelta, gasto, moneda, billete. |
-| Comida saludable | `healthy-food/` | Clasificar alimentos en "cada día" o "de vez en cuando" y cómo nos sientan. | comida, saludable, día, a veces, energía. |
+| Comida saludable | `healthy-food/` | Clasificar alimentos en "cada día", "algunas veces a la semana" o "de vez en cuando" y cómo nos sientan. | comida, saludable, día, semana, a veces, energía. |
 | Se lo cuento al médico | `doctor-visit/` | Poner un síntoma en palabras sencillas en primera persona (dónde, qué, desde cuándo). | médico, síntoma, dolor, desde, contar. |
 | Mi botiquín | `first-aid-kit/` | Autocuidado cotidiano en casa (lavar, frío, tirita, descanso) y cuándo pedir ayuda o llamar al 112. | herida, lavar, frío, tirita, descanso, pedir ayuda. |
 
