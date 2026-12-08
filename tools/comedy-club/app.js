@@ -21,7 +21,7 @@
     toolId: 'comedy-club',
     roundsKey: 'rounds',
     ui: {
-      game: '#gameScreen',
+      game: '#content',
       end: '#endScreen',
       feedback: '#feedback',
       explanationWrap: '#explanationWrap',
