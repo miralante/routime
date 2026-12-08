@@ -39,13 +39,13 @@
     </section>
 
     <!-- Pantalla 2: fichas -->
-    <section id="cardsScreen" class="hidden stack-list centered">
+    <section data-suite-bar id="cardsScreen" class="hidden stack-list centered">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="backLevelsBtnCards" data-i18n="core.back">← Volver</button>
       </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="cardsProgressFill"></div>
-        <span class="progress-text" id="cardsProgressText">1 / 8</span>
+      <div id="progressBar" class="progress-bar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">1 / 8</span>
       </div>
       <div class="card centered stack-list">
         <div class="word-display" id="wordDisplay"></div>
@@ -56,13 +56,9 @@
     </section>
 
     <!-- Pantalla 3: test -->
-    <section id="quizScreen" class="hidden stack-list">
+    <section data-suite-bar id="quizScreen" class="hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="backLevelsBtnQuiz" data-i18n="core.back">← Volver</button>
-      </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="quizProgressFill"></div>
-        <span class="progress-text" id="quizProgressText">0 / 8</span>
       </div>
       <div class="card centered stack-list">
         <div class="word-display" id="quizWordDisplay"></div>      </div>

@@ -89,12 +89,12 @@
   /* The round progress bar lives in the page (index.html), under the header. It shows
      while a round is on screen and counts the situations done in this level. */
   function paintRoundProgress(visible) {
-    var bar = document.getElementById('roundProgress');
+    var bar = document.getElementById('progressBar');
     bar.classList.toggle('hidden', !visible);
     if (!visible) return;
     var total = DATA.levels[state.currentLevel].maxSituations;
-    document.getElementById('roundProgressFill').style.width = (state.completedRounds / total * 100) + '%';
-    document.getElementById('roundProgressText').textContent = state.completedRounds + ' / ' + total;
+    document.getElementById('progressFill').style.width = (state.completedRounds / total * 100) + '%';
+    document.getElementById('progressText').textContent = state.completedRounds + ' / ' + total;
   }
 
   function showSituation() {

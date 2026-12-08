@@ -45,13 +45,13 @@
     </section>
 
     <!-- Pantalla: ¿Qué hago ahora? (quiz) -->
-    <section id="screenQueHago" class="screen-body hidden stack-list">
+    <section data-suite-bar id="screenQueHago" class="screen-body hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnBackQueHago" data-i18n="backMenu">← Volver</button>
       </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressQueHagoFill"></div>
-        <span class="progress-text" id="progressQueHagoText">0 / 8</span>
+      <div id="progressBar" class="progress-bar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">0 / 8</span>
       </div>
 
       <div class="card centered stack-list">
@@ -66,16 +66,12 @@
     </section>
 
     <!-- Pantalla: ordena los pasos (motor de ordenar) -->
-    <section id="screenArrange" class="screen-body hidden stack-list">
+    <section data-suite-bar id="screenArrange" class="screen-body hidden stack-list">
       <div class="row centered-row">
         <p class="instruction" id="instructionArrange" data-i18n="instructionArrange">Toca los pasos en el orden correcto para actuar mientras esperas a la ayuda.</p>
       </div>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnBackArrange" data-i18n="backMenu">← Volver</button>
-      </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressArrangeFill"></div>
-        <span class="progress-text" id="progressArrangeText">0 / 4</span>
       </div>
 
       <p class="list-title centered" id="listTitle"></p>

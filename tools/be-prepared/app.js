@@ -83,8 +83,8 @@
   var feedbackSEl = $('#feedbackKnowledge');
   var explanationSWrap = $('#explanationKnowledgeWrap');
   var explanationSEl = $('#explanationKnowledge');
-  var progressSFill = $('#progressKnowledgeFill');
-  var progressSText = $('#progressKnowledgeText');
+  var progressSFill = $('#progressFill');
+  var progressSText = $('#progressFill');
   var btnNextKnow = $('#btnNextKnowledge');
 
   function startKnowledge() {
@@ -194,8 +194,8 @@
   var hitsC = 0;
   var checklistEl = $('#checklist');
   var feedbackCEl = $('#feedbackChecklist');
-  var progressCFill = $('#progressChecklistFill');
-  var progressCText = $('#progressChecklistText');
+  var progressCFill = $('#progressFill');
+  var progressCText = $('#progressFill');
   var checklistTitleEl = $('#checklistTitle');
 
   function startChecklist() {

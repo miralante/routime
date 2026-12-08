@@ -44,13 +44,13 @@
     </section>
 
     <!-- Screen: do I have it already? (3-option quiz) -->
-    <section id="screenKnowledge" class="screen-body hidden stack-list">
+    <section data-suite-bar id="screenKnowledge" class="screen-body hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnBackKnowledge" data-i18n="backMenu">← Volver</button>
       </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressKnowledgeFill"></div>
-        <span class="progress-text" id="progressKnowledgeText">0 / 8</span>
+      <div id="progressBar" class="progress-bar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">0 / 8</span>
       </div>
 
       <div class="card centered stack-list">
@@ -65,16 +65,12 @@
     </section>
 
     <!-- Screen: my home list (checklist using the task-list engine) -->
-    <section id="screenChecklist" class="screen-body hidden stack-list">
+    <section data-suite-bar id="screenChecklist" class="screen-body hidden stack-list">
       <div class="row centered-row">
         <p class="instruction" id="instructionChecklist" data-i18n="instructionChecklist">Marca lo que ya está en tu casa. Lo que no, lo apuntas para hacerlo con tu familia esta semana.</p>
       </div>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnBackChecklist" data-i18n="backMenu">← Volver</button>
-      </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressChecklistFill"></div>
-        <span class="progress-text" id="progressChecklistText">0 / 8</span>
       </div>
 
       <p class="list-title centered" id="checklistTitle"></p>

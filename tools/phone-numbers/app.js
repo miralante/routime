@@ -23,8 +23,8 @@
   var endScreen = $('#endScreen');
   var starsEl = $('#stars');
 
-  var cardsProgressFill = $('#cardsProgressFill');
-  var cardsProgressText = $('#cardsProgressText');
+  var cardsProgressFill = $('#progressFill');
+  var cardsProgressText = $('#progressFill');
   var cardPictogram = $('#cardPicto');
   var cardName = $('#cardName');
   var cardSituation = $('#cardSituation');
@@ -34,8 +34,8 @@
   var summaryCard = $('#summaryCard');
   var startQuizBtn = $('#startQuizBtn');
 
-  var quizProgressFill = $('#quizProgressFill');
-  var quizProgressText = $('#quizProgressText');
+  var quizProgressFill = $('#progressFill');
+  var quizProgressText = $('#progressFill');
   var quizPictogram = $('#quizPicto');
   var quizSituation = $('#quizSituation');
   var quizOptions = $('#quizOptions');

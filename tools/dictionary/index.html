@@ -34,10 +34,10 @@
     </section>
 
     <!-- Pantalla 1: fichas de la palabra -->
-    <section id="cardsScreen" class="hidden stack-list centered">
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="cardsProgressFill"></div>
-        <span class="progress-text" id="cardsProgressText">1 / 8</span>
+    <section data-suite-bar id="cardsScreen" class="hidden stack-list centered">
+      <div id="progressBar" class="progress-bar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">1 / 8</span>
       </div>
       <div class="card centered stack-list">
         <div class="word-display" id="wordDisplay"></div>
@@ -47,11 +47,7 @@
     </section>
 
     <!-- Pantalla 2: test -->
-    <section id="quizScreen" class="hidden stack-list">
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="quizProgressFill"></div>
-        <span class="progress-text" id="quizProgressText">0 / 8</span>
-      </div>
+    <section data-suite-bar id="quizScreen" class="hidden stack-list">
       <div class="card centered stack-list">
         <div class="word-display" id="quizWordDisplay"></div>      </div>
       <h2 class="question centered" data-i18n="quizQuestion">¿Qué significa esta palabra?</h2>

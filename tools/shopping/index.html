@@ -41,13 +41,13 @@
       </div>
     </section>
 
-    <section id="gameScreen" class="hidden stack-list centered">
+    <section data-suite-bar id="gameScreen" class="hidden stack-list centered">
 
       <!-- Sections mode -->
       <div class="sections-screen" id="screenGameSections">
-        <div class="progress-bar" data-suite-progress>
-          <div class="progress-fill" id="progressSectionsFill"></div>
-          <span class="progress-text" id="progressSectionsText"></span>
+        <div id="progressBar" class="progress-bar" data-suite-progress>
+          <div class="progress-fill" id="progressFill"></div>
+          <span class="progress-text" id="progressText"></span>
         </div>
         <div class="card centered stack">
           <span id="itemPictoSections" class="pictogram-large"></span>
@@ -63,10 +63,6 @@
 
       <!-- List mode -->
       <div class="list-screen" id="screenGameList">
-        <div class="progress-bar" data-suite-progress>
-          <div class="progress-fill" id="progressListFill"></div>
-          <span class="progress-text" id="progressListText"></span>
-        </div>
         <div class="card centered stack">
           <span id="itemPictoList" class="pictogram-large"></span>
           <span id="itemWordList" class="word-item"></span>

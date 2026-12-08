@@ -57,8 +57,8 @@
   var feedbackSEl = $('#feedbackSections');
   var explanationSWrap = $('#explanationSectionsWrap');
   var explanationSEl = $('#explanationSections');
-  var progressSFill = $('#progressSectionsFill');
-  var progressSText = $('#progressSectionsText');
+  var progressSFill = $('#progressFill');
+  var progressSText = $('#progressFill');
   var btnNextSections = $('#btnNextSections');
 
   function levelForSectionsProgress() {
@@ -189,8 +189,8 @@
   var feedbackLEl = $('#feedbackList');
   var explanationLWrap = $('#explanationListWrap');
   var explanationLEl = $('#explanationList');
-  var progressLFill = $('#progressListFill');
-  var progressLText = $('#progressListText');
+  var progressLFill = $('#progressFill');
+  var progressLText = $('#progressFill');
   var btnNextList = $('#btnNextList');
 
   function levelForListProgress() {

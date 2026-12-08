@@ -31,8 +31,8 @@
   var starsEl = $('#stars');
   var finalSummary = $('#finalSummary');
 
-  var cardsProgressFill = $('#cardsProgressFill');
-  var cardsProgressText = $('#cardsProgressText');
+  var cardsProgressFill = $('#progressFill');
+  var cardsProgressText = $('#progressFill');
   var wordDisplay = $('#wordDisplay');
   var definitionText = $('#definitionText');
   var exampleText = $('#exampleText');
@@ -40,8 +40,8 @@
   var tierDisplay = $('#tierDisplay');
   var nextCardBtn = $('#nextCardBtn');
 
-  var quizProgressFill = $('#quizProgressFill');
-  var quizProgressText = $('#quizProgressText');
+  var quizProgressFill = $('#progressFill');
+  var quizProgressText = $('#progressFill');
   var quizWordDisplay = $('#quizWordDisplay');
   var quizOptions = $('#quizOptions');
   var quizFeedback = $('#quizFeedback');

@@ -77,8 +77,8 @@
   var feedbackQEl = $('#feedbackQueHago');
   var explanationQWrap = $('#explanationQueHagoWrap');
   var explanationQEl = $('#explanationQueHago');
-  var progressQFill = $('#progressQueHagoFill');
-  var progressQText = $('#progressQueHagoText');
+  var progressQFill = $('#progressFill');
+  var progressQText = $('#progressFill');
   var btnNextWhatToDo = $('#btnNextQueHago');
 
   function startWhatToDo() {
@@ -193,8 +193,8 @@
   var sequenceEl = $('#sequence');
   var disponiblesEl = $('#disponibles');
   var feedbackOEl = $('#feedbackArrange');
-  var progressOFill = $('#progressArrangeFill');
-  var progressOText = $('#progressArrangeText');
+  var progressOFill = $('#progressFill');
+  var progressOText = $('#progressFill');
 
   function startSort() {
     activityCurrent = 'ordenar';

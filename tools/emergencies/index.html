@@ -50,13 +50,13 @@
     </section>
 
     <!-- Pantalla: ¿Es una emergencia? -->
-    <section id="screenReconocer" class="screen-body hidden stack-list">
+    <section data-suite-bar id="screenReconocer" class="screen-body hidden stack-list">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnBackReconocer" data-i18n="backMenu">← Volver</button>
       </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressReconocerFill"></div>
-        <span class="progress-text" id="progressReconocerText">0 / 8</span>
+      <div id="progressBar" class="progress-bar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">0 / 8</span>
       </div>
 
       <div class="card centered stack-list">
@@ -73,16 +73,12 @@
     </section>
 
     <!-- Pantalla: practica la llamada -->
-    <section id="screenLlamada" class="screen-body hidden stack-list">
+    <section data-suite-bar id="screenLlamada" class="screen-body hidden stack-list">
       <div class="row centered-row">
         <p class="instruction" id="instructionLlamada" data-i18n="instructionLlamada">Toca los steps en el orden correct para pedir ayuda: primero quién eres, luego qué pasa, luego dónde estás.</p>
       </div>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnBackLlamada" data-i18n="backMenu">← Volver</button>
-      </div>
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressLlamadaFill"></div>
-        <span class="progress-text" id="progressLlamadaText">0 / 4</span>
       </div>
 
       <p class="list-title centered" id="listTitle"></p>

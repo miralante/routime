@@ -97,8 +97,8 @@
 
   function paintProgressQuiz() {
     var total = data().perRound;
-    $('#progressQuizFill').style.width = (idxQ / total * 100) + '%';
-    $('#progressQuizText').textContent = '';
+    $('#progressFill').style.width = (idxQ / total * 100) + '%';
+    $('#progressFill').textContent = '';
   }
 
   function startRoundQuiz(level) {
@@ -658,8 +658,8 @@
 
   function paintProgressShop() {
     var total = data().perRoundShop;
-    $('#progressShopFill').style.width = (purchaseIdx / total * 100) + '%';
-    $('#progressShopText').textContent = '';
+    $('#progressFill').style.width = (purchaseIdx / total * 100) + '%';
+    $('#progressFill').textContent = '';
   }
 
   /* The sign shows the product being bought: its picture, and its name and price. */

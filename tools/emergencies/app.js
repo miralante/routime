@@ -80,8 +80,8 @@
   var feedbackREl = $('#feedbackReconocer');
   var explanationRWrap = $('#explanationReconocerWrap');
   var explanationREl = $('#explanationReconocer');
-  var progressRFill = $('#progressReconocerFill');
-  var progressRText = $('#progressReconocerText');
+  var progressRFill = $('#progressFill');
+  var progressRText = $('#progressFill');
   var btnNextRecognize = $('#btnNextReconocer');
   var faseReconocerEl = $('#faseReconocer');
   var boxesReconocerEl = $('#boxesReconocer');
@@ -257,8 +257,8 @@ $('#transfer').textContent = '';
   var sequenceEl = $('#sequence');
   var disponiblesEl = $('#disponibles');
   var feedbackLEl = $('#feedbackLlamada');
-  var progressLFill = $('#progressLlamadaFill');
-  var progressLText = $('#progressLlamadaText');
+  var progressLFill = $('#progressFill');
+  var progressLText = $('#progressFill');
 
   function startCall() {
     activityCurrent = 'llamada';
