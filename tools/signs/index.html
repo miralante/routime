@@ -15,16 +15,16 @@
 <body data-suite-kind="activity">
   <div class="container">
     <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-    <div class="suite-chrome-activity" data-suite-activity>
+    <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🚦">
       <a href="../../" class="back-link" data-i18n="core.back">Menú de Routime</a>
-      <h1>Routime</h1>
+      <h1 data-i18n="title">Signs</h1>
     </div>
-    <main class="suite-body">
+    <main class="suite-main">
     <span class="stars" data-suite-stars id="stars">&starf; 0</span>
 
     <section id="startScreen" class="hidden stack-list centered">
       <div class="row centered-row">
-        <p class="instruction" data-i18n="instruction">Pulsa Jugar para empezar.</p>
+        <p data-suite-instruction class="instruction" data-i18n="instruction">Pulsa Jugar para empezar.</p>
       </div>
       <button type="button" class="btn btn-primary" id="btnPlay">
         <span data-i18n="btnPlay">Jugar!</span>
@@ -38,7 +38,7 @@
         <span class="progress-text" id="progressText"></span>
         <span class="difficulty" id="level"></span>
       </div>
-      <p class="instruction" id="boardInstruction" aria-live="polite"></p>
+      <p data-suite-instruction class="instruction" id="boardInstruction" aria-live="polite"></p>
       <div class="board-area" id="board">
         <div class="board-signals" id="signs"></div>
         <div class="board-meanings" id="significados"></div>

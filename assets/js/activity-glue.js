@@ -51,11 +51,9 @@
       var name = tile.querySelector('.name');
       var label = (name ? (name.textContent || '').trim() : '');
       var icon = (picto ? (picto.textContent || '').trim() : '');
-      /* Some tools write the pictogram inside the name of the tile ("🚨 ¿Es una
-         emergencia?"). Then the line takes the name as it is: the pictogram
-         would appear twice. */
-      if (icon && label.indexOf(icon) !== 0) label = icon + ' ' + label;
-      App.suiteChrome.setSubtitle(label);
+      /* Some tools write the pictogram inside the name of the tile: the header splits it
+         from the name, so it is drawn once. */
+      App.suiteChrome.setSubtitle(label, icon);
     }
   };
 

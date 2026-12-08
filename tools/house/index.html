@@ -15,11 +15,11 @@
 <body data-suite-kind="activity">
   <div class="container">
     <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-    <div class="suite-chrome-activity" data-suite-activity>
+    <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🏠">
       <a href="../../" class="back-link" data-i18n="core.back">Menú de Routime</a>
       <h1 data-i18n="title">🏠 La Casa</h1>
     </div>
-    <main class="suite-body">
+    <main class="suite-main">
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <!-- =========================================================
@@ -29,7 +29,7 @@
          either column opens the step-ordering screen for it.
          ========================================================= -->
     <section id="listScreen" class="stack-list">
-      <p class="instruction" data-i18n="instructionList">
+      <p data-suite-instruction class="instruction" data-i18n="instructionList">
         Elige las tareas que vas a hacer y ordénalas. Toca una tarea para ver sus steps.
       </p>
 
@@ -90,7 +90,7 @@
          ========================================================= -->
 
     <section id="gameScreen" class="hidden stack-list" aria-labelledby="taskTitle">
-      <p class="instruction" data-i18n="instruction">Toca los steps en el orden correct, de primero a último.</p>
+      <p data-suite-instruction class="instruction" data-i18n="instruction">Toca los steps en el orden correct, de primero a último.</p>
       <button type="button" class="btn btn-secondary btn-back-to-list" id="btnBackToList" data-i18n="backList">← Volver a la lista</button>
 
       <div id="progressBar" class="progress-bar" data-suite-progress>

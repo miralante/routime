@@ -15,18 +15,18 @@
 <body data-suite-kind="activity">
   <div class="container piano-container">
     <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-    <div class="suite-chrome-activity" data-suite-activity>
+    <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🎹">
       <a href="../../" class="back-link" data-i18n="core.back">Menú de Routime</a>
       <h1 data-i18n="title">🎹 Piano</h1>
     </div>
-    <main class="suite-body">
+    <main class="suite-main">
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
 
     <!-- Pantalla: name -->
     <section id="nameScreen" class="hidden stack-list">
       <div class="row centered-row">
-        <p class="instruction" id="textName" data-i18n="saludoInicial">¡Hola, futuro músico! 🎵 ¿Cómo te llamas?</p>
+        <p data-suite-instruction class="instruction" id="textName" data-i18n="saludoInicial">¡Hola, futuro músico! 🎵 ¿Cómo te llamas?</p>
       </div>
       <input id="inputName" class="input-name" type="text" maxlength="15" autocomplete="off" spellcheck="false" data-i18n-aria="tuNombreAria" aria-label="Tu name">
       <div class="row centered-row">
@@ -37,7 +37,7 @@
 
     <!-- Screen: main menu -->
     <section id="menuScreen" class="hidden stack-list screen-body">
-      <p class="instruction" data-i18n="chooseMode">Elige cómo quieres tocar 🎶</p>
+      <p data-suite-instruction class="instruction" data-i18n="chooseMode">Elige cómo quieres tocar 🎶</p>
       <div class="row centered-row">
         <h2 id="saludo" data-i18n="saludoMusico">¡Hola, músico!</h2>
       </div>
@@ -80,7 +80,7 @@
 
     <!-- Pantalla: piano libre -->
     <section id="freeScreen" class="hidden stack-list">
-      <p class="instruction" id="instructionFree" data-i18n="instructionFree">¡Toca las teclas de tu teclado como si fuera un piano! 🎹</p>
+      <p data-suite-instruction class="instruction" id="instructionFree" data-i18n="instructionFree">¡Toca las teclas de tu teclado como si fuera un piano! 🎹</p>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnExitFree" data-i18n="menu">← Menú</button>
         <h2 class="title-game" data-i18n="modeFreeName">Toca libre</h2>
@@ -120,7 +120,7 @@
 
     <!-- Screen: follow the melody -->
     <section id="followScreen" class="hidden stack-list">
-      <p class="instruction" id="instructionSeguir" data-i18n="instructionSeguirDefault">Escucha la melodía y repítela.</p>
+      <p data-suite-instruction class="instruction" id="instructionSeguir" data-i18n="instructionSeguirDefault">Escucha la melodía y repítela.</p>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnExitSeguir" data-i18n="menu">← Menú</button>
         <h2 class="title-game" data-i18n="seguirHeaderTitle">Sigue la melodía</h2>
@@ -156,7 +156,7 @@
 
     <!-- Screen: Simon says -->
     <section id="simonScreen" class="hidden stack-list">
-      <p class="instruction" id="instructionSimon" data-i18n="instructionSimon">Observa la secuencia y repítela.</p>
+      <p data-suite-instruction class="instruction" id="instructionSimon" data-i18n="instructionSimon">Observa la secuencia y repítela.</p>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnExitSimon" data-i18n="menu">← Menú</button>
         <h2 class="title-game" data-i18n="simonHeaderTitle">🔮 Simón dice</h2>
@@ -179,7 +179,7 @@
 
     <!-- Pantalla: canciones -->
     <section id="songsScreen" class="hidden stack-list">
-      <p class="instruction" data-i18n="chooseCancion">Elige una canción para aprender 🎤</p>
+      <p data-suite-instruction class="instruction" data-i18n="chooseCancion">Elige una canción para aprender 🎤</p>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnExitCanciones" data-i18n="menu">← Menú</button>
         <h2 class="title-game" data-i18n="cancionesHeaderTitle">Canciones</h2>
@@ -189,7 +189,7 @@
 
     <!-- Pantalla: compositor -->
     <section id="composerScreen" class="hidden stack-list">
-      <p class="instruction" data-i18n="crearMelodia">Crea tu propia melodía. ¡Sé creativo!</p>
+      <p data-suite-instruction class="instruction" data-i18n="crearMelodia">Crea tu propia melodía. ¡Sé creativo!</p>
       <div class="row">
         <button type="button" class="btn btn-secondary" id="btnExitCompositor" data-i18n="menu">← Menú</button>
         <h2 class="title-game" data-i18n="compositorHeaderTitle">✍️ Compositor</h2>
