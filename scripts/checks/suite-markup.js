@@ -210,6 +210,78 @@ function mountProblems(file, appRoot, appName, html) {
 /* A script that draws through the shared header (App.chrome.*) must load after suite-chrome.js.
    Returns the problem for the first body script before suite-chrome.js that calls App.chrome,
    or null. Only the scripts that use the header are named: the others may load in any order. */
+const FOOTER_EXEMPT = {
+  apptonomia: { 'project/index.html': 'slide deck: it has its own footer (the slide footer)' }
+};
+
+/* The footer's rules are the same in every page of every app, so this block
+   does not borrow anything from the rest of the gate: it carries its own list
+   of empty tags, its own way of reading an attribute and its own way of
+   dropping the comments. A gate of any age can take it as it is. */
+const FOOTER_VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+
+function footerAttrOf(attrs, name) {
+  const m = attrs.match(new RegExp('\\b' + name + '\\s*=\\s*"([^"]*)"'));
+  return m ? m[1] : null;
+}
+
+/* The elements the footer rules need: the ones that carry data-suite-footer and
+   the <footer> elements, with the tags still open around them (a mount inside a
+   footer is inside a footer). */
+function pageFooters(html) {
+  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const tagRe = /<(\/?)([a-zA-Z][\w-]*)\b([^>]*)>/g;
+  const stack = [];
+  const mounts = [];
+  const footers = [];
+  let m;
+  while ((m = tagRe.exec(clean)) !== null) {
+    const closing = m[1] === '/';
+    const tag = m[2].toLowerCase();
+    const attrs = m[3];
+    if (closing) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) { stack.length = i; break; }
+      }
+      continue;
+    }
+    if (FOOTER_VOID_TAGS.has(tag) || /\/\s*$/.test(attrs)) continue;
+    const el = { tag, attrs, inFooter: stack.some((s) => s.tag === 'footer') };
+    if (/\bdata-suite-footer\b/.test(attrs)) mounts.push(el);
+    if (tag === 'footer') footers.push(el);
+    stack.push(el);
+  }
+  return { mounts, footers };
+}
+
+/* The footer problems of one page: none when the page conforms. */
+function footerProblems(html, rel, appName) {
+  const out = [];
+  const { mounts, footers } = pageFooters(html);
+  /* A page with no mount at all is reported by the caller (it has no shared
+     footer at all), and a page that may not carry one is skipped upstream. */
+  if (mounts.length === 0) return out;
+  if (mounts.length > 1) {
+    out.push('the page has ' + mounts.length + ' footer mounts (data-suite-footer): one is enough');
+    return out;
+  }
+  const mount = mounts[0];
+  if (mount.tag !== 'footer') {
+    out.push('the shared footer mount is a <' + mount.tag + '>, not a <footer>');
+  }
+  if (mount.inFooter) {
+    out.push('the shared footer mount is inside another <footer>: the page has one footer, the shared one');
+  }
+  if (footerAttrOf(mount.attrs, 'data-suite-contact') === null) {
+    out.push('the shared footer mount has no data-suite-contact: the mailto link of the suite is missing');
+  }
+  const exempt = FOOTER_EXEMPT[appName] || {};
+  if (!exempt[rel] && footers.length > 1) {
+    out.push('the page has ' + footers.length + ' <footer> elements: only the shared one is allowed');
+  }
+  return out;
+}
+
 function chromeOrderProblem(html, file, appRoot) {
   const bodyAt = html.search(/<body\b/);
   const chromeAt = html.search(/<script\b[^>]*\bsuite-chrome\.js/);
@@ -257,7 +329,6 @@ const SHELL_KINDS = ['home', 'info', 'hub', 'error', 'celebration'];
 const SHELL_EXEMPT_APPS = ['apptonomia', 'ludia', 'sinonimia'];
 const STARS_EXEMPT_APPS = ['apptonomia', 'ludia', 'sinonimia'];
 const SHELL_HEADER_ATTRS = ['data-suite-logo', 'data-suite-byline', 'data-suite-portal'];
-const SHELL_FOOTER_ATTRS = ['data-suite-base', 'data-suite-contact'];
 
 /* The parts of one page that the shell requires. Returns the missing ones (empty when it conforms). */
 function shellProblems(html, kind, appName) {
@@ -270,9 +341,6 @@ function shellProblems(html, kind, appName) {
     for (const a of SHELL_HEADER_ATTRS) if (attrOf(header, a) === null) out.push('shell: header lacks ' + a);
     if (kind === 'home' && attrOf(header, 'data-suite-heading') === null) out.push('shell: home header lacks data-suite-heading');
   }
-  if (!/<footer\b[^>]*\bdata-suite-footer\b/.test(html)) out.push('shell: the footer is not a <footer data-suite-footer> element');
-  const footer = mountTag(html, 'data-suite-footer');
-  if (footer !== null) for (const a of SHELL_FOOTER_ATTRS) if (attrOf(footer, a) === null) out.push('shell: footer lacks ' + a);
   if (!/<main\b[^>]*\bclass="[^"]*\bsuite-body\b/.test(html)) out.push('shell: no <main class="suite-body"> (the body)');
   if (kind === 'home') {
     if (!/\bdata-suite-details\b/.test(html)) out.push('shell: home has no details row (data-suite-details: the greeting)');
@@ -431,6 +499,7 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   if (order) out.push(order);
   const back = backLinkProblem(file, clean, isActivity);
   if (back) out.push(back);
+  out.push(...footerProblems(html, path.relative(appRoot, file).split(path.sep).join('/'), appName));
   return out.concat(mountProblems(file, appRoot, appName, clean));
 }
 

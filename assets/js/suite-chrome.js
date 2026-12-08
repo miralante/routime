@@ -23,7 +23,6 @@
      <main> ... </main>
      <footer data-suite-footer
              data-suite-base="./"
-             data-suite-settings
              data-suite-contact="hello@apptonomia.uk"></footer>
 
    Both mounts are optional. A header mount that already has content of its own is
@@ -53,7 +52,6 @@
      has no button.
      footer:
        data-suite-base     relative path from the page to the app root (default "./")
-       data-suite-settings present: show a link to <base>config/
        data-suite-contact  e-mail address shown as a mailto: link (optional)
 
    STRINGS
@@ -61,7 +59,6 @@
                            defines it in its own locale files (es and en)
      core.chrome.about     link to <base>about/
      core.chrome.legal     link to <base>legal/
-     core.chrome.settings  link to <base>config/ (only with data-suite-settings)
      core.chrome.byline    the words before "Apptonomia" in the byline
    The labels above have built-in es and en defaults below, so an app needs
    no strings for them. An app may still define its own wording for any of
@@ -87,14 +84,12 @@
     es: {
       'core.chrome.about': 'Sobre la app',
       'core.chrome.legal': 'Protección de datos',
-      'core.chrome.settings': 'Ajustes',
       'core.chrome.byline': 'Una app de',
       'core.chrome.menu': '← Menú'
     },
     en: {
       'core.chrome.about': 'About the app',
       'core.chrome.legal': 'Data protection',
-      'core.chrome.settings': 'Settings',
       'core.chrome.byline': 'An app by',
       'core.chrome.menu': '← Menu'
     }
