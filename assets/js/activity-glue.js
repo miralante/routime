@@ -30,11 +30,23 @@
      The line is hidden while the menu is on screen (the menu lists them all);
      that is the rule of the shared stylesheet, so a tool does not have to
      hide it when it goes back to the menu. */
+  /* The tools show and hide their own screens, so the menu of activities is watched rather
+     than called: when it comes back on screen, no activity is on, and the header names none. */
+  function watchMenu() {
+    var menu = document.getElementById('menuScreen');
+    if (!menu || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      if (!menu.classList.contains('hidden') && window.App.suiteChrome) App.suiteChrome.setSubtitle('');
+    }).observe(menu, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchMenu);
+  else watchMenu();
+
   window.App.activityName = {
+    /* The name goes to the SUBTITLE of the header (App.suiteChrome), under the title row. */
     show: function (tile) {
-      var el = document.querySelector('#activityTitle');
-      if (!el) return;
-      if (!tile) { el.classList.add('hidden'); return; }
+      if (!window.App.suiteChrome) return;
+      if (!tile) { App.suiteChrome.setSubtitle(''); return; }
       var picto = tile.querySelector('.pictogram');
       var name = tile.querySelector('.name');
       var label = (name ? (name.textContent || '').trim() : '');
@@ -43,9 +55,7 @@
          emergencia?"). Then the line takes the name as it is: the pictogram
          would appear twice. */
       if (icon && label.indexOf(icon) !== 0) label = icon + ' ' + label;
-      if (!label) { el.classList.add('hidden'); return; }
-      el.textContent = label;
-      el.classList.remove('hidden');
+      App.suiteChrome.setSubtitle(label);
     }
   };
 
