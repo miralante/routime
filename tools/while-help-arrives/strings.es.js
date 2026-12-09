@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "⏱️ Mientras Llega la Ayuda",
-    "instruction": "Acabas de llamar al 112. Ahora toca esperar unos minutos. Mientras tanto, ¿qué haces? Esto es lo que se aprende aquí.",
+    "instruction": "Acabas de llamar al 112. Ahora toca esperar unos minutos: ¿qué haces mientras tanto? Esto es lo que se aprende aquí.",
     "menuQueHago": "🤔 ¿Qué hago ahora?",
     "menuQueHagoDetalle": "Elige qué hacer mientras llega la ayuda.",
     "menuArrange": "📋 Ordena los pasos",

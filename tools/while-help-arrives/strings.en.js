@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "⏱️ While Help Is on Its Way",
-    "instruction": "You have just called 112. Now you have to wait a few minutes. What do you do while you wait? That is what you learn here.",
+    "instruction": "You have just called 112. Now you have to wait a few minutes: what do you do while you wait? That is what you learn here.",
     "menuQueHago": "🤔 What do I do now?",
     "menuQueHagoDetalle": "Choose what to do while help is on its way.",
     "menuArrange": "📋 Put the steps in order",
