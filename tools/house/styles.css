@@ -1,10 +1,7 @@
 /* The House — tool-specific styles. Shared styles live in assets/css/. */
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
-.btn:not(.btn-secondary) {
-  background: var(--mod-secuencia);
-}
+/* The buttons take the app's brand colour (--accent, from brand.css), not the module's colour. */
 
 /* =================================================================
    LIST SCREEN — two columns, task rows

@@ -1,6 +1,6 @@
 /* Routime - Sentence strings EN */
 App.i18n.register({
-  "title": "Sentence",
+  "title": "💬 The Sentence",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "explanationCorrect": "✅ Correct! The sentence says: ",

@@ -1,6 +1,6 @@
 /* Routime - My Body strings ES */
 App.i18n.register({
-  "title": "My Body",
+  "title": "💗 Mi Cuerpo Me Avisa",
   "instruction": "Pulsa Jugar para empezar.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",

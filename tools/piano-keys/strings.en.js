@@ -7,6 +7,10 @@
   'use strict';
 
   App.i18n.register({
+    "tuNombreAria": "Your name",
+    "notaMi": "Note E",
+    "notaSi": "Note B",
+    "nombreCancionAria": "Song name",
     "title": "🎹 Piano",
     "saludoInicial": "Hi, future musician! 🎵 What's your name?",
     "listenAria": "Listen",

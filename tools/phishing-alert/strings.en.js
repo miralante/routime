@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   App.i18n.register({
+    "desconocado": "Unknown sender",
     "hint": "🤔 Think: look at what the message asks for and who is asking, and check before you act.",
     title: '🚨 Phishing Alert',
     instruction: 'These emails and messages are simulations. They help you practice how to spot traps: phishing, suspicious links and dangerous attachments.',

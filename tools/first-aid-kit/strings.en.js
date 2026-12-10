@@ -1,6 +1,6 @@
 /* Routime - First Aid Kit strings EN */
 App.i18n.register({
-  "title": "First Aid Kit",
+  "title": "🧰 My First-Aid Kit",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "explanationCorrect": "✅ Correct! That is what to do.",

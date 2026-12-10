@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "tableroAria": "Tablero de cartas",
     "title": "🃏 Parejas",
     "instruction": "Busca las dos cartas iguales. Toca una carta para verla.",
     "btnPlay": "¡Jugar!",

@@ -1,6 +1,6 @@
 /* Routime - Signs strings EN */
 App.i18n.register({
-  "title": "Signs",
+  "title": "🚦 Signs",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "explanationCorrect": "✅ Correct! That is how that sign is understood.",

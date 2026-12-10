@@ -21,7 +21,7 @@ App.i18n.register({
     "elementsCount": "{n} tasks",
     "ariaAbrirList": "Open the list {name}",
     "ariaDeleteList": "Delete the list {name}",
-  "title": "Task List",
+  "title": "🗒️ Task List",
   "instruction": "Put the day's tasks in their logical order: first what comes first.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",

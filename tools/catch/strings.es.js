@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    "areaJuegoAria": "Zona de juego. Toca el dibujo.",
+    "objetivoAria": "Objetivo. Tócalo.",
     "title": "⚽ Atrapa",
     "instruction": "Toca el dibujo. Se mueve cuando lo tocas.",
     "areaGameAria": "Zona de juego. Toca el dibujo.",

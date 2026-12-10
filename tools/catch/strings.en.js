@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    "areaJuegoAria": "Play area. Touch the picture.",
+    "objetivoAria": "Target. Touch it.",
     "title": "⚽ Catch It",
     "instruction": "Touch the picture. It moves when you touch it.",
     "areaGameAria": "Play area. Touch the picture.",

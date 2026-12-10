@@ -1,6 +1,6 @@
 /* Routime - Street strings EN */
 App.i18n.register({
-  "title": "Street",
+  "title": "🚸 The Street",
   "instruction": "Look at the street. Choose what is safest for you.",
   "btnPlay": "Play!",
   "explanationCorrect": "✅ Correct! That is the safest option.",

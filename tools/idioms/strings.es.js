@@ -7,7 +7,7 @@
   'use strict';
 
   App.i18n.register({
-    "title": "Dichos de España",
+    "title": "🗣️ Dichos",
     "instruction": "Lee el dicho. Después elige qué significa.",
     "question": "¿Qué significa?",
     "roundCompletadaTitle": "¡Ronda completada!",

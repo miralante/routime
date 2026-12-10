@@ -4,7 +4,7 @@ App.i18n.register({
     "selectionSummary": "{n} letters selected",
     "summaryFinal": "You traced {n} letters.",
     "finalTitle": "Tracing complete!",
-  "title": "Tracing",
+  "title": "✏️ Tracing",
   "instruction": "Trace the shape with your finger or mouse, without leaving the line.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",

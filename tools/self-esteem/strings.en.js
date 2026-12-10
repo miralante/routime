@@ -1,6 +1,6 @@
 /* Routime - Self Esteem strings EN */
 App.i18n.register({
-  "title": "Self Esteem",
+  "title": "🙋 This Is Me",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",

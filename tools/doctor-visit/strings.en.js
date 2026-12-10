@@ -1,6 +1,6 @@
 /* Routime - Doctor Visit strings EN */
 App.i18n.register({
-  "title": "Doctor Visit",
+  "title": "🩺 Telling the Doctor",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "explanationCorrect": "✅ Correct! It is the sentence that best describes what is happening to you.",

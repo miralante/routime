@@ -1,6 +1,6 @@
 /* Routime - Times Of Day strings EN */
 App.i18n.register({
-  "title": "Times Of Day",
+  "title": "🌗 Times of Day",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "explanationCorrect": "✅ Correct! That task goes in that part of the day.",

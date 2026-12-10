@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   App.i18n.register({
+    "desconocado": "Remitente desconocido",
     "hint": "🤔 Piensa: mira qué te pide el mensaje y quién te lo pide, y compruébalo antes de actuar.",
     title: '🚨 Alerta Phishing',
     instruction: 'Estos correos y mensajes son simulaciones. Sirven para practicar cómo detectar trampas: phishing, enlaces sospechosos y archivos adjuntos peligrosos.',

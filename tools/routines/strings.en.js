@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    "ariaVaciarLista": "Clear the list",
+    "ariaNombreLista": "List name",
     "title": "📋 My Routines",
     "predefinedTab": "Preset routines",
     "ownTab": "My lists",

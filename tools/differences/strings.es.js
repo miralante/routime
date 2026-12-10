@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "siguienteEscenaAria": "Siguiente escena",
     "title": "🔍 Diferencias",
     "instruction": "Mira los dos dibujos. Toca en el de la derecha lo que es distinto.",
     "start": "Empezar",

@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "tableroAria": "Cards board",
     "title": "🃏 Pairs",
     "instruction": "Find the two matching cards. Touch a card to see it.",
     "btnPlay": "Play!",

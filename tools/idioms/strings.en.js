@@ -7,7 +7,7 @@
   'use strict';
 
   App.i18n.register({
-    "title": "English idioms",
+    "title": "🗣️ Idioms",
     "instruction": "Read the idiom. Then choose what it means.",
     "question": "What does it mean?",
     "roundCompletadaTitle": "Round complete!",

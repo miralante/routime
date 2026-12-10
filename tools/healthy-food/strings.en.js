@@ -1,6 +1,6 @@
 /* Routime - Healthy Food strings EN */
 App.i18n.register({
-  "title": "Healthy Food",
+  "title": "🥗 Healthy Food",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "hint": "🤔 Think about how often this food is best eaten.",

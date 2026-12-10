@@ -1,6 +1,6 @@
 /* Routime - Friends strings EN */
 App.i18n.register({
-  "title": "Friends",
+  "title": "🧑‍🤝‍🧑 Between Friends",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",

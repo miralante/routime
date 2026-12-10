@@ -1,6 +1,6 @@
 /* Routime - Resilience strings EN */
 App.i18n.register({
-  "title": "Resilience",
+  "title": "💪 When It's Hard",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",

@@ -1,6 +1,6 @@
 /* Routime - Categories strings EN */
 App.i18n.register({
-  "title": "Categories",
+  "title": "🏷️ Categories",
   "instruction": "Press Play to start.",
   "btnPlay": "Play!",
   "explanationCorrect": "✅ Correct! That word goes in that group.",
