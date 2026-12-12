@@ -374,11 +374,11 @@ Available classes — **don't duplicate them** in local `styles.css`:
   `.feedback` (aria-live zone; states `.success` / `.encourage`), `.celebration`
   (created by feedback.js), `.tool-header`, `.grid-cards-large`.
 
-**Main tokens** (`tokens.css`): base colors (`--color-fondo/superficie/texto/
+**Main tokens** (`tokens.css`): base colors (`--color-bg/superficie/texto/
 texto-suave/borde`), 6 module pairs (`--mod-*` / `--mod-*-suave`), feedback
-(`--color-acierto`, `--color-animo` — orange, never aggressive red —, `--color-estrella`),
-typography (`--texto-base` 20px, `--texto-pequeno` 17px, `--texto-grande`, `--texto-titulo`),
-touch (`--boton-min` 64px, `--espacio` 16px, `--radio`, `--sombra`).
+(`--color-success`, `--color-animo` — orange, never aggressive red —, `--color-star`),
+typography (`--texto-base` 20px, `--text-small` 17px, `--text-large`, `--texto-titulo`),
+touch (`--button-min` 64px, `--espacio` 16px, `--radius`, `--shadow`).
 
 ---
 
@@ -995,9 +995,9 @@ Only if the area does not fit the 9 existing modules (check coverage in
 
 1. Add the token pair in `assets/css/tokens.css`:
    `--mod-<name>: <AA color over white>;` and `--mod-<name>-suave: <light background>;`.
-   Verify AA contrast of the color against `--color-superficie`.
+   Verify AA contrast of the color against `--color-surface`.
 2. Add the `<section class="module">` in `index.html` with
-   `style="--acento: var(--mod-<name>); --acento-suave: var(--mod-<name>-suave);"`,
+   `style="--accent: var(--mod-<name>); --accent-soft: var(--mod-<name>-suave);"`,
    an `<h2>` with emoji + name in Easy Reading, and its `grid-cards-large`.
 3. Document the module in `activities.md`, `team.md` and
    §2.2 of this document.

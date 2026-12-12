@@ -2,11 +2,10 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
-.tag { font-size: var(--texto-grande); color: var(--mod-memoria); }
+.tag { font-size: var(--text-large); color: var(--mod-memoria); }
 
 .grid-objects {
   display: flex;
@@ -14,19 +13,19 @@
   justify-content: center;
   gap: var(--espacio);
   background: var(--mod-memoria-suave);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   padding: var(--espacio-grande);
 }
 
-.object { min-width: 72px; min-height: 72px; font-size: 44px; background: var(--color-superficie); }
+.object { min-width: 72px; min-height: 72px; font-size: 44px; background: var(--color-surface); }
 
 .object.empty {
-  border: 3px dashed var(--color-borde);
+  border: 3px dashed var(--color-border);
   background: transparent;
 }
 
-.question-prompt { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-text-soft); }
 
 .option-pictogram {
   text-align: center;
@@ -41,7 +40,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 

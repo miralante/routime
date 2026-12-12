@@ -2,9 +2,8 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 .signal-card { 
   border-color: var(--mod-secuencia-suave); 
@@ -24,13 +23,13 @@
 }
 
 .signal-name {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   margin: 0 auto;
   text-align: center;
 }
 
-.question-prompt { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-text-soft); }
 
 .emoji-large { font-size: 96px; }
 
@@ -54,7 +53,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 
@@ -82,26 +81,26 @@
   min-width: 80px;
   min-height: 80px;
   padding: 6px;
-  border: 3px solid var(--color-borde);
+  border: 3px solid var(--color-border);
   border-radius: var(--radio-grande);
   font-size: 2.6rem;
   line-height: 1;
 }
 .sign-tile.is-selected {
-  outline: 3px solid var(--color-foco);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 .sign-tile.is-matched {
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
-  color: var(--color-texto);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-text);
 }
 .sign-tile.is-matched::after {
   content: '✓';
   position: absolute;
   top: 2px;
   right: 6px;
-  color: var(--color-acierto);
+  color: var(--color-success);
   font-size: 1rem;
   font-weight: 800;
 }

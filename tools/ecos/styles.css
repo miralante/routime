@@ -2,11 +2,10 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
-.tag { font-size: var(--texto-grande); color: var(--mod-memoria); }
+.tag { font-size: var(--text-large); color: var(--mod-memoria); }
 
 .grid-pads {
   display: grid;
@@ -19,8 +18,8 @@
 .pad {
   min-height: 120px;
   border: 4px solid transparent;
-  border-radius: var(--radio);
-  font-size: var(--texto-grande);
+  border-radius: var(--radius);
+  font-size: var(--text-large);
   font-weight: 800;
   color: #FFFFFF;
   transition: transform 0.1s ease, opacity 0.1s ease;
@@ -45,6 +44,6 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

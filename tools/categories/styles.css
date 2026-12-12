@@ -3,24 +3,23 @@
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
 /* Los botones llenos llevan el color de branding de la app (--accent, en
-   assets/css/brand.css) y el texto que se lee encima: --texto-sobre-acento.
+   assets/css/brand.css) y el texto que se lee encima: --color-on-accent.
    El comentario que antes habia aqui describia el color del modulo sobre el
    boton; ese color ya no se usa en la interfaz, solo en el contenido. */
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
 
 .box {
   flex: 1;
   min-height: 88px;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
 }
 
 .box.correct {
-  background: var(--color-acierto);
+  background: var(--color-success);
 }
 
 .box.encourage {
@@ -35,6 +34,6 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

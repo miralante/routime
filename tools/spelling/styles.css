@@ -7,7 +7,6 @@
 
 .level-info { display: block; font-weight: 400; opacity: 0.9; }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- Palabra con hueco ---- */
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
@@ -34,14 +33,14 @@
 
 .tile.blank {
   border: 3px dashed var(--mod-lenguaje);
-  background: var(--color-superficie);
+  background: var(--color-surface);
   color: var(--mod-lenguaje);
 }
 
 .tile.blank.correct {
   border-style: solid;
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
   color: var(--color-text);
 }
 
@@ -50,7 +49,7 @@
 
 .letter-option {
   width: auto;
-  min-width: var(--boton-min);
+  min-width: var(--button-min);
   text-align: center;
   font-size: 24px;
   font-weight: 800;
@@ -62,7 +61,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

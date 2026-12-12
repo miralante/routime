@@ -3,12 +3,11 @@
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
 .scene-title {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-memoria);
 }
 
-.progress-bar { margin-top: var(--espacio); }
 
 .scenes {
   display: flex;
@@ -21,7 +20,7 @@
 
 .panel-tag {
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   margin-bottom: 8px;
 }
 
@@ -31,8 +30,8 @@
   grid-template-rows: repeat(4, 72px);
   gap: var(--espacio);
   background: var(--mod-memoria-suave);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   padding: var(--espacio);
 }
 
@@ -50,15 +49,15 @@
   font-size: 40px;
   border: none;
   background: transparent;
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.object-btn:hover { background: var(--color-superficie); transform: scale(1.05); }
+.object-btn:hover { background: var(--color-surface); transform: scale(1.05); }
 
 .object-btn.found {
-  background: var(--color-acierto-suave);
-  border: 3px solid var(--color-acierto);
+  background: var(--color-success-soft);
+  border: 3px solid var(--color-success);
   cursor: default;
 }
 
@@ -67,7 +66,7 @@
 }
 
 @keyframes parpadeo {
-  0%, 100% { background: var(--color-superficie); }
+  0%, 100% { background: var(--color-surface); }
   50% { background: var(--color-animo-suave); }
 }
 
@@ -84,7 +83,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

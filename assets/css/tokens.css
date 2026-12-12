@@ -5,22 +5,11 @@
 
 :root {
   /* Base colors — accessible light theme */
-  --color-fondo: #FAF7F2;
-  --color-superficie: #FFFFFF;
-  --color-texto: #1A1A2E;
-  --color-texto-suave: #4A4A68;
-  --color-borde: #D8D2C8;
-
-  /* Alias en inglés de la paleta propia, para el componente compartido
-     (cajón de ajustes). Sin ellos el cajón se quedaba blanco con texto
-     oscuro en TODOS los temas, y en oscuro la opción pulsada quedaba con
-     el verde oscuro de --accent-soft debajo del texto oscuro: ilegible.
-     Con el alias el cajón sigue al tema, como en las demás apps de la
-     suite. */
-  --color-surface: var(--color-superficie);
-  --color-text: var(--color-texto);
-  --color-text-soft: var(--color-texto-suave);
-  --color-border: var(--color-borde);
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A2E;
+  --color-text-soft: #4A4A68;
+  --color-border: #D8D2C8;
 
   /* Module colors */
   --mod-coordinacion: #1B6CA8;   /* blue */
@@ -43,9 +32,9 @@
   --mod-calle-suave: #FFF4D6;
 
   /* Feedback */
-  --color-acierto: #2E7D32;
-  --color-acierto-suave: #E6F2E6;
-    --color-superficie-2: #F7F4EF;
+  --color-success: #2E7D32;
+  --color-success-soft: #E6F2E6;
+    --color-surface-2: #F7F4EF;
     --color-exito-suave: #F0FAF2;
     --color-banda-cielo: #DCEBF5;
     --color-banda-suelo: #E8E3D5;
@@ -55,34 +44,34 @@
   /* tools/house los usaba sin definirlos: el borde y el color de la
      pieza que se puede mover se quedaban sin valor. */
   --color-error: #B3261E;
-  --acento-suave: #E6F2F2;
+  --accent-soft: #E6F2F2;
   --color-animo: #C05621;        /* never an aggressive red for mistakes */
   --color-animo-suave: #F9EBE2;
   /* El dorado de estrella necesita ser legible como TEXTO sobre crema:
      #B8860B original daba 2.84:1. Este dorado oscuro da 4.6:1 y sigue
      leyendose como estrella. */
-  --color-estrella: #8A6208;
+  --color-star: #8A6208;
   /* Fondo de la píldora de estrellas. Tiene que existir en TODOS los
      temas: si falta en dark, la píldora cae al valor del tema claro
      (crema) y el dorado claro encima queda ilegible. */
-  --acento-2-suave: #F7EFDD;
+  --accent-2-soft: #F7EFDD;
 
   /* Typography. --escala-texto is applied by assets/js/storage.js based
      on the preference saved in /preferencias/ (Normal=1/Large/Extra large);
      defaults to 1, so anyone who hasn't touched that preference sees
      no change. */
-  --fuente: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-text: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
   --escala-texto: 1;
   --texto-base: calc(20px * var(--escala-texto));
-  --texto-pequeno: calc(17px * var(--escala-texto));
-  --texto-grande: calc(28px * var(--escala-texto));
+  --text-small: calc(17px * var(--escala-texto));
+  --text-large: calc(28px * var(--escala-texto));
   --texto-titulo: calc(36px * var(--escala-texto));
 
   /* Touch and spacing */
-  --boton-min: 64px;
+  --button-min: 64px;
   --espacio: 16px;
   --espacio-grande: 24px;
-  --radio: 16px;
+  --radius: 16px;
   /* Escala de espaciado y radios. Las hojas de herramientas usaban
      --espacio-2 / --espacio-3 / --espacio-medio / --radio-grande, que
      nunca se definieron: la declaracion entera quedaba invalida y el
@@ -91,19 +80,19 @@
   --espacio-3: 28px;
   --espacio-medio: 12px;
   --radio-grande: 28px;
-  --sombra: 0 2px 8px rgba(26, 26, 46, 0.12);
+  --shadow: 0 2px 8px rgba(26, 26, 46, 0.12);
 
   /* Visible focus. The ring is interface, so it follows the branding colour of
      the app (the green of brand.css), not a module colour. The literal value
      is repeated here on purpose: tokens.css must not depend on brand.css
      being loaded, or the ring would fall back to the inherited outline. */
-  --color-foco: #08553D;
+  --color-focus: #08553D;
 
   /* Texto legible ENCIMA de los acentos sólidos (botones primarios).
      En oscuro y contraste los acentos se aclaran, así que el texto tiene
      que volverse oscuro o los botones Primario/Acierto quedarían
      blancos sobre fondo claro, ilegibles. */
-  --texto-sobre-acento: #FFFFFF;
+  --color-on-accent: #FFFFFF;
   --texto-sobre-acierto: #FFFFFF;
 }
 
@@ -113,11 +102,11 @@
    dejaba el atributo sin poner y en un equipo en oscuro el sitio salía
    oscuro sin que nadie lo hubiera pedido. */
 [data-theme="dark"] {
-  --color-fondo: #14161E;
-  --color-superficie: #1E2230;
-  --color-texto: #F2F0EA;
-  --color-texto-suave: #B3B0C8;
-  --color-borde: #39405A;
+  --color-bg: #14161E;
+  --color-surface: #1E2230;
+  --color-text: #F2F0EA;
+  --color-text-soft: #B3B0C8;
+  --color-border: #39405A;
 
   --mod-coordinacion: #6BB4F2;
   --mod-coordinacion-suave: #19354D;
@@ -138,15 +127,15 @@
   --mod-calle: #F5C36B;
   --mod-calle-suave: #3A2F12;
 
-  --color-acierto: #7BD389;
-  --color-acierto-suave: #1E3D24;
+  --color-success: #7BD389;
+  --color-success-soft: #1E3D24;
   --color-animo: #F2B07A;
   --color-animo-suave: #3A2C1E;
-  --color-estrella: #E0B85C;
+  --color-star: #E0B85C;
   /* Superfices que las hojas de /tools/ tenían fijas en claro: la banda
      del teatro, la tarjeta completada, la pista y la barra de progreso.
      Sin estos valores, "auto" con sistema oscuro las dejaba claras. */
-  --color-superficie-2: #232833;
+  --color-surface-2: #232833;
   --color-exito-suave: #1E3D24;
   --color-banda-cielo: #1B2A38;
   --color-banda-suelo: #2A2519;
@@ -154,24 +143,24 @@
   --color-barra: #2E2C3C;
   --color-barra-fill: #A99BE0;
   /* Fondo de la píldora de estrellas: sin esto caía al crema claro del
-     tema claro (--acento-2-suave no existe en dark) y el dorado claro
+     tema claro (--accent-2-soft no existe en dark) y el dorado claro
      encima quedaba ilegible. */
-  --acento-2-suave: #3A2C1E;
+  --accent-2-soft: #3A2C1E;
 
-  --sombra: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --color-foco: #8ADBBB;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --color-focus: #8ADBBB;
 
-  --texto-sobre-acento: #14161E;
+  --color-on-accent: #14161E;
   --texto-sobre-acierto: #14161E;
 }
 
 /* -------- Alto contraste -------- */
 [data-theme="contrast"] {
-  --color-fondo: #000000;
-  --color-superficie: #000000;
-  --color-texto: #FFFFFF;
-  --color-texto-suave: #FFFFFF;
-  --color-borde: #FFFFFF;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-text: #FFFFFF;
+  --color-text-soft: #FFFFFF;
+  --color-border: #FFFFFF;
 
   --mod-coordinacion: #FFFF00;
   --mod-coordinacion-suave: #000000;
@@ -192,9 +181,9 @@
   --mod-calle: #FFD54F;
   --mod-calle-suave: #000000;
 
-  --color-acierto: #00FF66;
-  --color-acierto-suave: #000000;
-    --color-superficie-2: #000000;
+  --color-success: #00FF66;
+  --color-success-soft: #000000;
+    --color-surface-2: #000000;
     --color-exito-suave: #000000;
     --color-banda-cielo: #000000;
     --color-banda-suelo: #000000;
@@ -202,16 +191,16 @@
     --color-barra: #000000;
     --color-barra-fill: #00FFFF;
   --color-error: #FF6B6B;
-  --acento-suave: #000000;
+  --accent-soft: #000000;
   --color-animo: #FF8800;
   --color-animo-suave: #000000;
-  --color-estrella: #FFFF00;
-  --acento-2-suave: #000000;
+  --color-star: #FFFF00;
+  --accent-2-soft: #000000;
 
-  --sombra: none;
-  --color-foco: #FFFF00;
+  --shadow: none;
+  --color-focus: #FFFF00;
 
-  --texto-sobre-acento: #000000;
+  --color-on-accent: #000000;
   --texto-sobre-acierto: #000000;
 }
 

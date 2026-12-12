@@ -15,9 +15,8 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- Piece palette, classic tetromino style ---- */
 .board-pieces {
@@ -42,7 +41,7 @@
     linear-gradient(160deg, #171532, #0B0A1C);
   background-size: 14px 14px, 14px 14px, 100% 100%;
   border: 5px solid #2C2854;
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   box-shadow:
     0 0 0 3px #0B0A1C,
     inset 0 0 0 2px rgba(255, 255, 255, 0.04),
@@ -91,7 +90,7 @@
   box-shadow:
     inset 2px 2px 0 rgba(255, 255, 255, 0.45),
     inset -2px -2px 0 rgba(0, 0, 0, 0.3),
-    inset 0 0 0 3px var(--color-acierto),
+    inset 0 0 0 3px var(--color-success),
     0 0 14px currentColor;
 }
 
@@ -151,7 +150,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

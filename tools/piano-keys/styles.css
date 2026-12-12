@@ -10,10 +10,10 @@
 .input-name,
 .input-name-song {
   display: block; width: 100%; max-width: 420px; margin: 0 auto;
-  min-height: var(--boton-min); padding: 8px 16px;
+  min-height: var(--button-min); padding: 8px 16px;
   font-family: inherit; font-size: 28px; font-weight: 700; text-align: center;
-  color: var(--color-text); background: var(--color-superficie);
-  border: 3px solid var(--color-borde); border-radius: var(--radio);
+  color: var(--color-text); background: var(--color-surface);
+  border: 3px solid var(--color-border); border-radius: var(--radius);
 }
 
 .name-song { gap: var(--espacio); margin: var(--espacio) 0; }
@@ -32,8 +32,8 @@
   margin: var(--espacio-grande) auto;
   padding: var(--espacio);
   background: linear-gradient(180deg, #8B7355 0%, #6B5344 100%);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra), 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), 0 4px 12px rgba(0,0,0,0.15);
   position: relative;
 }
 
@@ -47,7 +47,7 @@
   width: 56px;
   height: 200px;
   background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F5 90%);
-  border: 2px solid var(--color-borde);
+  border: 2px solid var(--color-border);
   border-radius: 0 0 10px 10px;
   margin: 0 2px;
   display: flex;
@@ -57,7 +57,7 @@
   font-family: inherit;
   font-weight: 700;
   font-size: 18px;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   cursor: pointer;
   transition: all 0.08s ease;
   position: relative;
@@ -108,7 +108,7 @@
 /* ---- Nota current ---- */
 .note-current {
   text-align: center;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 800;
   color: var(--mod-coordinacion);
   min-height: 60px;
@@ -153,16 +153,16 @@
   max-width: 360px;
   margin: var(--espacio-grande) auto;
   padding: var(--espacio);
-  background: var(--color-superficie);
+  background: var(--color-surface);
   border-radius: 24px;
-  box-shadow: var(--sombra);
+  box-shadow: var(--shadow);
 }
 
 .simon-key {
   width: 150px;
   height: 150px;
-  border-radius: var(--radio);
-  border: 3px solid var(--color-borde);
+  border-radius: var(--radius);
+  border: 3px solid var(--color-border);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -192,7 +192,7 @@
   display: flex;
   justify-content: center;
   gap: var(--espacio-grande);
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-coordinacion);
   margin: var(--espacio) 0;
@@ -201,7 +201,7 @@
 .score-simon span {
   padding: 8px 20px;
   background: var(--mod-coordinacion-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
 }
 
 /* ---- Canciones ---- */
@@ -218,9 +218,9 @@
   align-items: center;
   gap: 8px;
   padding: var(--espacio);
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   font-family: inherit;
   color: var(--color-text);
   transition: all 0.2s ease;
@@ -228,7 +228,7 @@
 
 .btn-song:hover {
   border-color: var(--mod-coordinacion);
-  box-shadow: var(--sombra);
+  box-shadow: var(--shadow);
 }
 
 .btn-song .icon {
@@ -236,13 +236,13 @@
 }
 
 .btn-song .title {
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
 }
 
 .btn-song .difficulty {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
 }
 
 /* ---- Compositor ---- */
@@ -269,13 +269,13 @@
   min-height: 70px;
   padding: var(--espacio);
   background: var(--mod-coordinacion-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   margin: var(--espacio) auto;
   max-width: 500px;
 }
 
 .sequence-current .placeholder-text {
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-style: italic;
 }
 
@@ -284,20 +284,20 @@
   flex-direction: column;
   align-items: center;
   padding: 8px 12px;
-  background: var(--color-superficie);
+  background: var(--color-surface);
   border-radius: 10px;
   animation: notaPop 0.2s ease;
 }
 
 .note-secondary .name {
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--color-text);
 }
 
 .note-secondary .key {
   font-size: 12px;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 
 .controls-composer {
@@ -310,9 +310,9 @@
 .songs-saved {
   margin-top: var(--espacio-grande);
   padding: var(--espacio);
-  background: var(--color-superficie);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .songs-saved h3 {
@@ -342,11 +342,11 @@
 }
 
 .song-saved .actions button {
-  min-width: var(--boton-min);
-  min-height: var(--boton-min);
+  min-width: var(--button-min);
+  min-height: var(--button-min);
   font-size: 22px;
-  background: var(--color-superficie);
-  border: 2px solid var(--color-borde);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.2s;
@@ -368,7 +368,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--color-borde);
+  background: var(--color-border);
   transition: all 0.2s ease;
 }
 
@@ -378,7 +378,7 @@
 }
 
 .progress-dot.done {
-  background: var(--color-acierto);
+  background: var(--color-success);
 }
 
 @keyframes dotPulse {
@@ -421,7 +421,7 @@
 .feedback { min-height: 50px; }
 
 .feedback.success {
-  color: var(--color-acierto);
+  color: var(--color-success);
 }
 
 .feedback.encourage {
@@ -475,6 +475,6 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   max-width: 480px;
 }

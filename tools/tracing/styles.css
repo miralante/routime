@@ -2,12 +2,11 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 .shape-title {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-coordinacion);
 }
@@ -21,15 +20,15 @@
 #lienzo {
   width: 100%;
   aspect-ratio: 1;
-  background: var(--color-superficie);
+  background: var(--color-surface);
   border: 3px solid var(--mod-coordinacion-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   touch-action: none;
   cursor: crosshair;
 }
 
 #guia {
-  stroke: var(--color-borde);
+  stroke: var(--color-border);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -52,7 +51,7 @@
 #screenFinal .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 
@@ -70,13 +69,13 @@
 
 .btn-shortcut {
   min-width: 0;
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   padding: 12px 16px;
 }
 
 .group-letters {
   border: 2px solid var(--mod-coordinacion-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   padding: var(--espacio);
   margin: 0;
   width: 100%;
@@ -103,15 +102,15 @@
 
 .btn-letter {
   min-width: 0;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   aspect-ratio: 1;
   padding: 0;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
 }
@@ -120,7 +119,7 @@
 
 .btn-letter.selected {
   background: var(--mod-coordinacion);
-  color: var(--texto-sobre-acento);
+  color: var(--color-on-accent);
   border-color: var(--mod-coordinacion);
 }
 
@@ -131,6 +130,6 @@
 
 .selection-summary {
   font-size: var(--texto-base);
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   min-height: 1.5em;
 }

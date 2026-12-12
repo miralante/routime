@@ -382,11 +382,11 @@ Clases disponibles — **no duplicarlas** en los `styles.css` locales:
   `.feedback` (zona aria-live; estados `.success` / `.encourage`), `.celebration`
   (la crea feedback.js), `.tool-header`, `.grid-cards-large`.
 
-**Tokens principales** (`tokens.css`): colores base (`--color-fondo/superficie/texto/
+**Tokens principales** (`tokens.css`): colores base (`--color-bg/superficie/texto/
 texto-suave/borde`), 6 pares de módulo (`--mod-*` / `--mod-*-suave`), feedback
-(`--color-acierto`, `--color-animo` — naranja, nunca rojo agresivo —, `--color-estrella`),
-tipografía (`--texto-base` 20px, `--texto-pequeno` 17px, `--texto-grande`, `--texto-titulo`),
-táctil (`--boton-min` 64px, `--espacio` 16px, `--radio`, `--sombra`).
+(`--color-success`, `--color-animo` — naranja, nunca rojo agresivo —, `--color-star`),
+tipografía (`--texto-base` 20px, `--text-small` 17px, `--text-large`, `--texto-titulo`),
+táctil (`--button-min` 64px, `--espacio` 16px, `--radius`, `--shadow`).
 
 ---
 
@@ -1022,9 +1022,9 @@ Solo si el área no encaja en los 9 módulos existentes (comprobar la cobertura 
 
 1. Añadir el par de tokens en `assets/css/tokens.css`:
    `--mod-<nombre>: <color AA sobre blanco>;` y `--mod-<nombre>-suave: <fondo claro>;`.
-   Verificar contraste AA del color sobre `--color-superficie`.
+   Verificar contraste AA del color sobre `--color-surface`.
 2. Añadir la `<section class="module">` en `index.html` con
-   `style="--acento: var(--mod-<nombre>); --acento-suave: var(--mod-<nombre>-suave);"`,
+   `style="--accent: var(--mod-<nombre>); --accent-soft: var(--mod-<nombre>-suave);"`,
    un `<h2>` con emoji + nombre en Lectura Fácil, y su `grid-cards-large`.
 3. Documentar el módulo en `actividades.md` / `activities.md`, `equipo.md` /
    `team.md` y §2.2 de esta documentación.

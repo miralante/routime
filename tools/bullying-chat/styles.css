@@ -1,21 +1,21 @@
 /* Chat Acoso: chat bubbles and response area. */
 .centered, .centered-row { text-align: center; justify-content: center; }
-.question-prompt { font-size: var(--texto-grande); font-weight: 800; }
+.question-prompt { font-size: var(--text-large); font-weight: 800; }
 .cards-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .chat-card:hover { border-color: var(--mod-secuencia); }
 .chat-card .pictogram { font-size: 44px; }
 .chat-card .name { font-weight: 800; font-size: var(--texto-base); }
-.chat-card .done { min-height: 24px; color: var(--color-estrella); font-weight: 700; }
+.chat-card .done { min-height: 24px; color: var(--color-star); font-weight: 700; }
 .bubble-row.them { justify-content: flex-start; }
 .bubble-row.me { justify-content: flex-end; }
 .bubble-row.system { justify-content: center; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } }
-.bubble.them { background: var(--color-fondo); border: 2px solid var(--color-borde); border-bottom-left-radius: 6px; }
+.bubble.them { background: var(--color-bg); border: 2px solid var(--color-border); border-bottom-left-radius: 6px; }
 .bubble.me { background: var(--mod-secuencia-suave); border: 2px solid var(--mod-secuencia); border-bottom-right-radius: 6px; font-weight: 700; }
-.bubble.system { background: var(--color-acierto-suave); border: 2px solid var(--color-acierto); color: var(--color-acierto); font-weight: 700; text-align: center; }
+.bubble.system { background: var(--color-success-soft); border: 2px solid var(--color-success); color: var(--color-success); font-weight: 700; text-align: center; }
 .tip { display: flex; align-items: center; gap: var(--espacio); border: 3px solid var(--color-animo); }
-.tip p { flex: 1; font-weight: 700; color: var(--color-texto); }
-.rule-final h3 { color: var(--color-acierto); }
-.rule-final p { font-size: var(--texto-grande); font-weight: 700; }
+.tip p { flex: 1; font-weight: 700; color: var(--color-text); }
+.rule-final h3 { color: var(--color-success); }
+.rule-final p { font-size: var(--text-large); font-weight: 700; }
 .rule p { flex: 1; font-weight: 700; }
 @media (max-width: 640px) { .bubble { max-width: 94%; } .chat-frame { min-height: 160px; } }

@@ -3,11 +3,10 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
-.tag { color: var(--color-texto-suave); margin-top: var(--espacio); }
+.tag { color: var(--color-text-soft); margin-top: var(--espacio); }
 
 .sequence-stack, .available-stack {
   display: flex;
@@ -16,12 +15,12 @@
   gap: var(--espacio);
 }
 
-.slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--texto-pequeno); font-weight: 700; text-align: center; color: var(--color-texto-suave); }
+.slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--text-small); font-weight: 700; text-align: center; color: var(--color-text-soft); }
 
 .slot.filled {
   border-style: solid;
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
   color: var(--color-text);
 }
 
@@ -42,7 +41,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 
@@ -62,7 +61,7 @@
 
 .tip-list {
   background: var(--mod-secuencia-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   padding: var(--espacio);
 }
 
@@ -87,18 +86,18 @@
 .input-list {
   display: block;
   width: 100%;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   padding: 8px 16px;
   font-family: inherit;
   font-size: var(--texto-base);
   font-weight: 600;
   color: var(--color-text);
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
 }
 
-.input-list-name { font-size: var(--texto-grande); }
+.input-list-name { font-size: var(--text-large); }
 
 .input-list-name:focus-visible,
 .input-list:focus-visible {
@@ -131,13 +130,13 @@
   flex-direction: column;
   gap: 8px;
   background: var(--mod-secuencia-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   min-height: 80px;
 }
 
 .list-items-create .item-empty {
   margin: 0;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-style: italic;
   text-align: center;
   padding: var(--espacio);
@@ -149,9 +148,9 @@
   align-items: center;
   gap: var(--espacio);
   padding: 10px 12px;
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -165,14 +164,14 @@
 }
 
 .item-create.done {
-  background: var(--color-acierto-suave);
-  border-color: var(--color-acierto);
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
   opacity: 0.85;
 }
 
 .item-create.done .item-text {
   text-decoration: line-through;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 
 .item-pos {
@@ -186,8 +185,8 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 50%;
-  border: 3px solid var(--color-borde);
-  background: var(--color-superficie);
+  border: 3px solid var(--color-border);
+  background: var(--color-surface);
   color: var(--mod-secuencia);
   font-size: 24px;
   font-weight: 800;
@@ -195,8 +194,8 @@
 }
 .item-check:hover { border-color: var(--mod-secuencia); }
 .item-create.done .item-check {
-  background: var(--color-acierto);
-  border-color: var(--color-acierto);
+  background: var(--color-success);
+  border-color: var(--color-success);
   color: var(--texto-sobre-acierto);
 }
 
@@ -212,18 +211,18 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 8px;
-  border: 2px solid var(--color-borde);
-  background: var(--color-superficie);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
   color: var(--color-text);
   font-size: 20px;
   font-weight: 800;
   cursor: pointer;
 }
 .item-select:hover { border-color: var(--mod-secuencia); }
-.item-remove:hover { background: var(--color-borde); }
+.item-remove:hover { background: var(--color-border); }
 .item-create.selected .item-select {
   background: var(--mod-secuencia);
-  color: var(--texto-sobre-acento);
+  color: var(--color-on-accent);
   border-color: var(--mod-secuencia);
 }
 
@@ -237,9 +236,9 @@
 .btn-arrow-slot:disabled {
   opacity: 0.35;
   cursor: not-allowed;
-  background: var(--color-superficie);
+  background: var(--color-surface);
   color: var(--mod-secuencia);
-  border-color: var(--color-borde);
+  border-color: var(--color-border);
 }
 .btn-arrow-slot:focus-visible {
   outline: 3px solid var(--mod-secuencia);
@@ -272,35 +271,35 @@
 .saved-list-info { flex: 1; color: var(--color-text); }
 .saved-list-info .name { font-weight: 700; }
 .saved-list-info .count {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
 }
 
 .saved-list-actions button {
-  min-width: var(--boton-min);
-  min-height: var(--boton-min);
+  min-width: var(--button-min);
+  min-height: var(--button-min);
   font-size: 22px;
-  background: var(--color-superficie);
-  border: 2px solid var(--color-borde);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
   border-radius: 8px;
   cursor: pointer;
 }
 .saved-list-actions button:hover {
-  background: var(--color-superficie-2, #f7f4ef);
+  background: var(--color-surface-2, #f7f4ef);
 }
 
 .saved-list-items li {
   padding: 4px 0;
   color: var(--color-text);
-  border-top: 1px solid var(--color-borde);
+  border-top: 1px solid var(--color-border);
 }
 .saved-list-items li:first-child { border-top: none; }
 .saved-list-items li.done {
   text-decoration: line-through;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 
-.transferencia { margin: 8px auto 24px; color: var(--color-texto-suave, #555); max-width: 480px; }
+.transferencia { margin: 8px auto 24px; color: var(--color-text-soft, #555); max-width: 480px; }
 
 @media (prefers-reduced-motion: reduce) {
   .item-create { transition: none; }

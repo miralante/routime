@@ -170,7 +170,7 @@ Operational summary (full source: [`technical.md` §5](technical.md)):
 |---|---|---|
 | 1 | Easy Reading | Short sentences; one idea per sentence; no jargon. |
 | 2 | Buttons ≥ 64×64 px, gap ≥ 16 px | Measure the `.btn` in the activity with DevTools. |
-| 3 | High contrast WCAG AA | Check the module colour against `--color-superficie`. |
+| 3 | High contrast WCAG AA | Check the module colour against `--color-surface`. |
 | 4 | No audio for reading texts | No 🔊 buttons and no `App.tts.speak()` calls for text. Text-to-speech is parked suite-wide (`App.tts.enabled = false`). |
 | 5 | No pressure | Zero timers; zero "game over". |
 | 6 | Positive reinforcement | `App.feedback.success()` on a correct answer. |

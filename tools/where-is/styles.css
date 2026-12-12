@@ -3,11 +3,10 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
-.brief { font-size: var(--texto-grande); }
+.brief { font-size: var(--text-large); }
 
 .scene {
   display: flex;
@@ -15,22 +14,22 @@
   justify-content: center;
   align-items: center;
   padding: var(--espacio);
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   margin: 0 auto;
 }
 
 .scene.in-row { flex-direction: row; }
 .scene.in-column { flex-direction: column; }
 
-.object { min-width: 100px; min-height: 100px; font-size: 56px; background: var(--color-fondo); border: 3px solid var(--color-borde); font-family: inherit; cursor: pointer; }
+.object { min-width: 100px; min-height: 100px; font-size: 56px; background: var(--color-bg); border: 3px solid var(--color-border); font-family: inherit; cursor: pointer; }
 
 .object:not(:disabled):hover { border-color: var(--mod-memoria); }
 
 .object.correct {
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
 }
 
 .object.encourage {
@@ -56,7 +55,7 @@
 #screenFinal .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

@@ -18,8 +18,8 @@
 
 .message-dialogs .character {
   margin: 0;
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
   font-weight: 600;
 }
 
@@ -50,11 +50,11 @@
 .total-stars {
   text-align: center;
   font-size: var(--texto-base);
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   margin: 0 0 calc(var(--espacio) * 2);
 }
 
-.transferencia { margin: calc(var(--espacio) * 2) auto; color: var(--color-texto-suave); max-width: 50ch; line-height: 1.5; font-style: italic; }
+.transferencia { margin: calc(var(--espacio) * 2) auto; color: var(--color-text-soft); max-width: 50ch; line-height: 1.5; font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
   * {

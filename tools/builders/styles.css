@@ -26,8 +26,8 @@
 
 .btn-mode {
   min-width: 200px;
-  min-height: var(--boton-min);
-  font-size: var(--texto-grande);
+  min-height: var(--button-min);
+  font-size: var(--text-large);
   padding: var(--espacio) calc(var(--espacio) * 2);
 }
 
@@ -47,9 +47,9 @@
   align-items: center;
   gap: calc(var(--espacio) / 2);
   padding: var(--espacio);
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
   min-height: 120px;
@@ -59,12 +59,12 @@
 .card-tile-template:hover,
 .card-tile-template:focus {
   transform: translateY(-2px);
-  box-shadow: var(--sombra);
-  border-color: var(--color-foco);
+  box-shadow: var(--shadow);
+  border-color: var(--color-focus);
 }
 
 .card-tile-template:focus {
-  outline: 3px solid var(--color-foco);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -109,14 +109,14 @@
 }
 
 .build-title {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: bold;
   margin: 0;
 }
 
 .counter-blocks {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
 }
 
 /* --- El mundo: cielo azul con marco de tierra --- */
@@ -156,7 +156,7 @@
 }
 
 .cell:focus {
-  outline: 3px solid var(--color-foco);
+  outline: 3px solid var(--color-focus);
   outline-offset: -3px;
 }
 
@@ -260,7 +260,7 @@
 }
 
 .tag-palette {
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   margin-bottom: calc(var(--espacio) / 2);
 }
 
@@ -273,7 +273,7 @@
 .block-btn {
   width: 64px;
   height: 64px;
-  border: 4px solid var(--color-borde);
+  border: 4px solid var(--color-border);
   border-radius: 10px;
   cursor: pointer;
   transition: transform 0.1s, border-color 0.15s;
@@ -286,14 +286,14 @@
 
 .block-btn.selected {
   border-color: var(--color-text);
-  box-shadow: 0 0 0 4px var(--color-foco),
+  box-shadow: 0 0 0 4px var(--color-focus),
     inset 3px 3px 0 rgba(255, 255, 255, 0.28),
     inset -3px -3px 0 rgba(0, 0, 0, 0.28);
   transform: scale(1.1);
 }
 
 .block-btn:focus {
-  outline: 3px solid var(--color-foco);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -306,14 +306,14 @@
 }
 
 .btn-tool {
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   padding: calc(var(--espacio) / 2) var(--espacio);
 }
 
 .btn-tool.mode-delete-active {
   background: var(--color-animo);
   border-color: var(--color-animo);
-  color: var(--texto-sobre-acento);
+  color: var(--color-on-accent);
 }
 
 /* --- Pantalla final --- */
@@ -375,7 +375,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

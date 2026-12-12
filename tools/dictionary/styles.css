@@ -5,7 +5,6 @@
 
 .center-row { justify-content: center; }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- Fichas ---- */
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
@@ -25,10 +24,10 @@
   margin: 0;
 }
 
-.example-text { color: var(--color-texto-suave); font-style: italic; }
+.example-text { color: var(--color-text-soft); font-style: italic; }
 
 /* ---- Test ---- */
-.question { color: var(--color-texto-suave); }
+.question { color: var(--color-text-soft); }
 
 .big-emoji { font-size: 96px; }
 
@@ -39,7 +38,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 

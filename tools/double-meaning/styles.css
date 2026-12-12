@@ -7,7 +7,6 @@
 
 .level-info { display: block; font-weight: 400; opacity: 0.9; }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- Frase ---- */
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
@@ -15,7 +14,7 @@
 .sentence-pictogram { font-size: 48px; }
 
 .sentence-text {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   text-align: center;
   max-width: 520px;
@@ -27,7 +26,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

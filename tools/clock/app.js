@@ -91,7 +91,7 @@
     ].map(function (p) {
       return '<text x="' + p.x + '" y="' + p.y + '" text-anchor="middle" ' +
         'font-size="12" font-weight="700" fill="var(--color-text)" ' +
-        'style="font-family:var(--fuente)">' + p.n + '</text>';
+        'style="font-family:var(--font-text)">' + p.n + '</text>';
     }).join('');
     return '<svg viewBox="0 0 100 100" width="120" height="120" role="img" aria-hidden="true">' +
       '<circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="var(--color-text)" stroke-width="4"/>' +

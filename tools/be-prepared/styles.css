@@ -4,20 +4,19 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 2 activities ---- */
 .card-tile-activity { position: relative; color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
 .card-tile-activity .pictogram { font-size: 48px; }
 .card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
-.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
+.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
+.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-star); font-weight: 700; }
 
 /* ---- Activity 1: do I have it already? (quiz engine) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.question-prompt { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-text-soft); }
 
 /* ---- Activity 2: my home list (checklist) ---- */
 
@@ -37,9 +36,9 @@
   width: 100%;
   min-height: 72px;
   padding: 12px 16px;
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   font-family: inherit;
   font-size: var(--texto-base);
   font-weight: 700;
@@ -51,8 +50,8 @@
 .checklist-item:hover { border-color: var(--mod-secuencia); }
 
 .checklist-item.marked {
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
 }
 
 .check-pictogram {
@@ -76,6 +75,6 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

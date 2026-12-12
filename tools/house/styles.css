@@ -23,9 +23,9 @@
 }
 
 .column {
-  background: var(--color-superficie);
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
   padding: var(--espacio);
   min-height: 240px;
   display: flex;
@@ -35,7 +35,7 @@
 .column-destination { border-color: var(--mod-secuencia); }
 
 .column-title {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   margin: 0 0 var(--espacio) 0;
   color: var(--mod-secuencia);
@@ -55,7 +55,7 @@
 
 .empty-message {
   text-align: center;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-size: var(--texto-base);
   margin-top: var(--espacio);
 }
@@ -65,9 +65,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--color-fondo);
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
   padding: 8px 10px;
   min-height: 56px;
 }
@@ -126,9 +126,9 @@
   height: 40px;
   min-width: 40px;
   min-height: 40px;
-  border-radius: var(--radio);
-  border: 2px solid var(--color-borde);
-  background: var(--color-superficie);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
@@ -139,7 +139,7 @@
   padding: 0;
 }
 
-.row-btn:hover:not(:disabled) { background: var(--color-fondo); }
+.row-btn:hover:not(:disabled) { background: var(--color-bg); }
 .row-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .row-btn:focus-visible {
   outline: 3px solid var(--mod-secuencia);
@@ -180,10 +180,10 @@
 .field input {
   font-size: var(--texto-base);
   padding: 12px 14px;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
   font-family: inherit;
-  background: var(--color-superficie);
+  background: var(--color-surface);
   color: var(--color-text);
 }
 
@@ -197,10 +197,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
   gap: 6px;
-  background: var(--color-fondo);
+  background: var(--color-bg);
   padding: 8px;
-  border-radius: var(--radio);
-  border: 2px solid var(--color-borde);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
 }
 
 .icon-option {
@@ -209,9 +209,9 @@
   min-width: 48px;
   min-height: 48px;
   font-size: 24px;
-  border: 2px solid var(--color-borde);
-  background: var(--color-superficie);
-  border-radius: var(--radio);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius);
   cursor: pointer;
   padding: 0;
   display: inline-flex;
@@ -244,13 +244,13 @@
   align-items: center;
   gap: 8px;
   padding: 6px;
-  background: var(--color-fondo);
-  border-radius: var(--radio);
+  background: var(--color-bg);
+  border-radius: var(--radius);
 }
 
 .step-number {
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   min-width: 24px;
   text-align: right;
 }
@@ -261,9 +261,9 @@
   min-width: 56px;
   min-height: 56px;
   font-size: 32px;
-  border: 2px solid var(--color-borde);
-  background: var(--color-superficie);
-  border-radius: var(--radio);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius);
   cursor: pointer;
   padding: 0;
   font-family: inherit;
@@ -285,7 +285,6 @@
    STEP-ORDERING SCREEN (kept from the original house activity)
    ================================================================= */
 
-.progress-bar { margin-top: var(--espacio); }
 
 .btn-back-to-list {
   align-self: flex-start;
@@ -304,7 +303,7 @@
 }
 
 .task-title {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-secuencia);
   margin: 0;
@@ -312,7 +311,7 @@
 
 .label {
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   margin-top: var(--espacio);
 }
 
@@ -327,8 +326,8 @@
 
 .slot.filled {
   border-style: solid;
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
 }
 
 .step {
@@ -353,7 +352,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: var(--texto-base);
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   max-width: 480px;
 }
-.theme-title { list-style: none; font-weight: 700; color: var(--color-texto-suave); margin: var(--espacio) 0 0; padding: 0 4px; }
+.theme-title { list-style: none; font-weight: 700; color: var(--color-text-soft); margin: var(--espacio) 0 0; padding: 0 4px; }

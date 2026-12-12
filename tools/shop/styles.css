@@ -6,17 +6,16 @@
 
 .btn-level { min-width: 300px; align-self: center; }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* Menu cards (same pattern as The Shop) */
 .card-tile-activity { color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
 .card-tile-activity .pictogram { font-size: 48px; }
 .card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
+.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
 
 .question-prompt {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
 }
 
@@ -25,7 +24,7 @@
 
 /* El mostrador (paso de pagar) se distingue de tu monedero */
 .table-money.counter {
-  background: var(--color-superficie);
+  background: var(--color-surface);
   border-style: dashed;
   min-height: 88px;
 }
@@ -40,12 +39,12 @@
 .product { font-size: 72px; }
 
 .price {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
 }
 
 .total {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-secuencia);
 }
@@ -58,7 +57,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }
@@ -67,7 +66,7 @@
 
 .answer-display.correct {
   border-style: solid;
-  border-color: var(--color-acierto);
+  border-color: var(--color-success);
 }
 
 .answer-key:disabled {

@@ -15,24 +15,24 @@
 .anchor-module {
   display: flex;
   align-items: center;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   padding: 8px var(--espacio);
-  font-family: var(--fuente);
-  font-size: var(--texto-pequeno);
+  font-family: var(--font-text);
+  font-size: var(--text-small);
   font-weight: 700;
   text-decoration: none;
-  color: var(--color-texto);
-  background: var(--color-superficie);
-  border: 3px solid var(--acento);
-  border-radius: var(--radio);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
 }
 
 .anchor-module:hover,
 .anchor-module:focus-visible {
-  background: var(--acento);
+  background: var(--accent);
   /* El acento de cada modulo se aclara en oscuro y en contraste: con
      blanco fijo el texto del enlace-focus quedaba ilegible. */
-  color: var(--texto-sobre-acento);
+  color: var(--color-on-accent);
 }
 
 /* Shortcuts a las apps hermanas (servicios independientes, mismo equipo) */
@@ -48,16 +48,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   padding: 8px var(--espacio);
-  font-family: var(--fuente);
-  font-size: var(--texto-pequeno);
+  font-family: var(--font-text);
+  font-size: var(--text-small);
   font-weight: 700;
   text-decoration: none;
-  color: var(--color-texto);
-  background: var(--color-superficie);
-  border: 3px dashed var(--color-borde);
-  border-radius: var(--radio);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius);
 }
 
 .anchor-sibling:hover,
@@ -71,10 +71,10 @@
 
 .modules { gap: 40px; margin-top: var(--espacio); }
 
-/* Cada módulo define --acento y --acento-suave en su style="" */
+/* Cada módulo define --accent y --accent-soft en su style="" */
 .module h2 {
-  color: var(--acento);
-  border-left: 8px solid var(--acento);
+  color: var(--accent);
+  border-left: 8px solid var(--accent);
   padding-left: 12px;
   margin-bottom: var(--espacio);
 }
@@ -87,19 +87,19 @@
   gap: 8px;
   min-height: 170px;
   padding: var(--espacio-grande);
-  background: var(--color-superficie);
-  border: 3px solid var(--acento-suave);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
+  background: var(--color-surface);
+  border: 3px solid var(--accent-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   text-decoration: none;
   text-align: center;
-  color: var(--color-texto);
+  color: var(--color-text);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .card-tile:hover {
   transform: scale(1.03);
-  border-color: var(--acento);
+  border-color: var(--accent);
 }
 
 .card-tile .pictogram { font-size: 60px; }
@@ -107,12 +107,12 @@
 .card-tile .name {
   font-size: var(--texto-base);
   font-weight: 800;
-  color: var(--acento);
+  color: var(--accent);
 }
 
 .card-tile .detail {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
 }
 
 /* Match Memofun's top inset without changing activity containers. */

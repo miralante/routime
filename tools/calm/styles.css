@@ -2,7 +2,7 @@
 
 .suite-chrome-activity h1 { color: var(--mod-emocional); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
 /* Breathing circle: app.js sets className to .grow (inhale, 4 s) or .shrink (exhale, 4 s),
    which replaces every class on the element. So the rules target the id, which stays. The shape
@@ -55,6 +55,6 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

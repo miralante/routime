@@ -1,7 +1,7 @@
 /* Ortografía en Colores — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Lenguaje y comprensión (frambuesa --mod-lenguaje).
    Paleta para los tres estados del diff:
-     - verde  (acierto, ya en tokens como --color-acierto)
+     - verde  (acierto, ya en tokens como --color-success)
      - rosa suave (error concreto: letra escrita que no coincide)
      - gris con subrayado (letra que falta en la oración)
    Nunca se usa rojo agresivo: SPEC §3.1 ("el error nunca castiga"). */
@@ -51,9 +51,9 @@
 }
 
 .diff-ok {
-  background: var(--color-acierto-suave);
+  background: var(--color-success-soft);
   color: var(--color-text);
-  border: 2px solid var(--color-acierto);
+  border: 2px solid var(--color-success);
 }
 
 .diff-bad {
@@ -64,17 +64,17 @@
 }
 
 .diff-missing {
-  background: var(--color-superficie);
-  color: var(--color-texto-suave);
-  border: 2px dashed var(--color-texto-suave);
-  text-decoration: underline wavy var(--color-texto-suave);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+  border: 2px dashed var(--color-text-soft);
+  text-decoration: underline wavy var(--color-text-soft);
 }
 
 /* Caja de entrada de text (≥64px para accesibilidad §5 regla 2) */
 .text-input { letter-spacing: 1px; border: 3px solid var(--mod-lenguaje); }
 
 .text-input:focus {
-  outline: 4px solid var(--color-foco);
+  outline: 4px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -91,7 +91,7 @@
 .explanation-box {
   margin-top: var(--espacio);
   background: var(--mod-lenguaje-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   padding: var(--espacio);
 }
 
@@ -106,7 +106,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 

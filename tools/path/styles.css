@@ -3,18 +3,17 @@
 
 .suite-chrome-activity h1 { color: var(--mod-memoria); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 .board-path {
   display: grid;
   gap: 6px;
   padding: 10px;
   margin: 0 auto;
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   max-width: 360px;
 }
 
@@ -25,7 +24,7 @@
   align-items: center;
   justify-content: center;
   font-size: 40px;
-  background: var(--color-fondo);
+  background: var(--color-bg);
   border-radius: 10px;
 }
 
@@ -59,7 +58,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

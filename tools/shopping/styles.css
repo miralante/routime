@@ -9,14 +9,13 @@
 
 .btn-level { min-width: 300px; align-self: center; }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- 2-activity menu ---- */
 .card-tile-activity { color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
 .card-tile-activity .pictogram { font-size: 48px; }
 .card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
+.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
 
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
@@ -30,7 +29,7 @@
 #boxesSections .box {
   flex: 1;
   min-height: 88px;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
 }
 
 /* ---- Activity 2: my shopping list (columns with a list) ---- */
@@ -53,11 +52,11 @@
   font-weight: 700;
   padding: 6px 10px;
   background: var(--mod-secuencia-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
 }
 
 /* ---- Compartido: estados de acierto/fallo de cualquier caja ---- */
-.box.correct { background: var(--color-acierto); }
+.box.correct { background: var(--color-success); }
 .box.encourage { background: var(--color-animo); }
 
 .emoji-large { font-size: 96px; }
@@ -71,7 +70,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

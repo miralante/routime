@@ -5,13 +5,12 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.difficulty { color: var(--color-texto-suave, #666); }
+.difficulty { color: var(--color-text-soft, #666); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.question-prompt { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-text-soft); }
 
 .emoji-large { font-size: 96px; }
 
@@ -22,6 +21,6 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

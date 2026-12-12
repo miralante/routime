@@ -3,7 +3,7 @@
    visual viene de assets/css/{tokens,base,components}.css.
    Sigue los estilos de tools/dictionary/words: la paleta del
    modulo lenguaje (frambuesa/raspberry) se aplica desde la landing
-   mediante --acento; aqui asumimos que el body viene sin esa
+   mediante --accent; aqui asumimos que el body viene sin esa
    variable y usamos el color institucional por defecto. */
 
 .blocks-grid {
@@ -19,9 +19,9 @@
   align-items: flex-start;
   text-align: left;
   padding: var(--espacio-grande);
-  border: 2px solid var(--color-borde);
+  border: 2px solid var(--color-border);
   border-radius: var(--radio-grande);
-  background: var(--color-superficie);
+  background: var(--color-surface);
   cursor: pointer;
   gap: var(--espacio-2);
   transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
@@ -39,7 +39,7 @@
 }
 
 .block-id {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-lenguaje);
   letter-spacing: 0.05em;
@@ -51,8 +51,8 @@
 }
 
 .block-meta {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
 }
 
 .tier-row {
@@ -64,9 +64,9 @@
 }
 
 .btn-tier {
-  border: 2px solid var(--color-borde);
-  background: var(--color-superficie);
-  border-radius: var(--radio);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius);
   padding: var(--espacio-2) var(--espacio-grande);
   cursor: pointer;
   font-size: var(--texto-base);
@@ -100,13 +100,13 @@
 }
 
 .meta-info {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
   margin: var(--espacio-2) 0;
   text-align: center;
 }
 
-.btn-option { display: block; padding: var(--espacio); border: 2px solid var(--color-borde); cursor: pointer; margin-bottom: var(--espacio-2); transition: background 0.15s ease, border-color 0.15s ease; }
+.btn-option { display: block; padding: var(--espacio); border: 2px solid var(--color-border); cursor: pointer; margin-bottom: var(--espacio-2); transition: background 0.15s ease, border-color 0.15s ease; }
 
 .btn-option:hover,
 .btn-option:focus-visible {
@@ -154,14 +154,14 @@
   padding: var(--espacio) var(--espacio-grande);
 }
 
-.level-info { color: var(--color-texto-suave); margin-top: var(--espacio-2); }
+.level-info { color: var(--color-text-soft); margin-top: var(--espacio-2); }
 
 .emoji-large {
   font-size: 3rem;
   margin-bottom: var(--espacio);
 }
 
-.card { border: 1px solid var(--color-borde); border-radius: var(--radio-grande); padding: var(--espacio-grande); margin: var(--espacio) 0; }
+.card { border: 1px solid var(--color-border); border-radius: var(--radio-grande); padding: var(--espacio-grande); margin: var(--espacio) 0; }
 
 .progress-bar {
   margin: var(--espacio) 0;
@@ -175,7 +175,7 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 

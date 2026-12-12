@@ -3,15 +3,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-coordinacion); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 #playArea {
   position: relative;
   height: min(60vh, 520px);
   min-height: 320px;
   background: var(--mod-coordinacion-suave);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
   overflow: hidden;
   touch-action: manipulation;
 }
@@ -48,11 +47,11 @@
   height: 64px;
   border-radius: 50%;
   border: 3px solid var(--mod-coordinacion);
-  background: var(--color-superficie);
+  background: var(--color-surface);
   color: var(--mod-coordinacion);
   font-size: 22px;
   font-weight: 800;
-  box-shadow: var(--sombra);
+  box-shadow: var(--shadow);
   transition: transform 0.15s ease;
 }
 
@@ -61,7 +60,7 @@
 
 .dot-done {
   background: var(--mod-coordinacion);
-  color: var(--color-superficie);
+  color: var(--color-surface);
   opacity: 0.6;
 }
 
@@ -81,6 +80,6 @@
 #finishScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

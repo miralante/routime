@@ -171,7 +171,7 @@ Resumen operativo (fuente completa: [`tecnico.md` §5](tecnico.md)):
 |---|---|---|
 | 1 | Lectura Fácil | Frases cortas; una idea por frase; sin tecnicismos. |
 | 2 | Botones ≥ 64×64 px, separación ≥ 16 px | Medir con DevTools el `.btn` de la actividad. |
-| 3 | Alto contraste WCAG AA | Comprobar el color del módulo sobre `--color-superficie`. |
+| 3 | Alto contraste WCAG AA | Comprobar el color del módulo sobre `--color-surface`. |
 | 4 | Sin audio para leer textos | No hay botones 🔊 ni llamadas a `App.tts.speak()` para texto. La síntesis de voz está aparcada en toda la suite (`App.tts.enabled = false`). |
 | 5 | Sin presión | Cero cronómetros; cero "game over". |
 | 6 | Refuerzo positivo | `App.feedback.success()` al acertar. |

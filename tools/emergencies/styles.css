@@ -3,24 +3,23 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 3 activities ---- */
 .card-tile-activity { position: relative; color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
 .card-tile-activity .pictogram { font-size: 48px; }
 .card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
-.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
+.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
+.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-star); font-weight: 700; }
 
 /* ---- Actividad 1: ¿Es una emergencia? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.question-prompt { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-text-soft); }
 
 /* ---- Actividad 2: practica la llamada (motor de ordenar) ---- */
 
-.tag { color: var(--color-texto-suave); margin-top: var(--espacio); }
+.tag { color: var(--color-text-soft); margin-top: var(--espacio); }
 
 .sequence-stack, .available-stack {
   display: flex;
@@ -29,12 +28,12 @@
   gap: var(--espacio);
 }
 
-.slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--texto-pequeno); font-weight: 700; text-align: center; color: var(--color-texto-suave); }
+.slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--text-small); font-weight: 700; text-align: center; color: var(--color-text-soft); }
 
 .slot.filled {
   border-style: solid;
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
   color: var(--color-text);
 }
 
@@ -55,7 +54,7 @@
   padding: var(--espacio);
   background: var(--mod-secuencia-suave);
   border: 2px solid var(--mod-secuencia);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
 }
 
 .asc-linea { display: flex; align-items: flex-start; gap: 10px; }
@@ -74,9 +73,9 @@
 
 .asc-rule {
   padding: var(--espacio);
-  background: var(--color-acierto-suave);
-  border: 2px solid var(--color-acierto);
-  border-radius: var(--radio);
+  background: var(--color-success-soft);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius);
 }
 
 .asc-rule h3 { margin-top: 0; }
@@ -95,6 +94,6 @@
 #endScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

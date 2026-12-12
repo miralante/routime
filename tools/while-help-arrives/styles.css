@@ -4,24 +4,23 @@
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* ---- Menu of the 2 activities ---- */
-.card-tile-activity { position: relative; color: var(--color-texto); }
+.card-tile-activity { position: relative; color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
 .card-tile-activity .pictogram { font-size: 48px; }
 .card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--texto-pequeno); color: var(--color-texto-suave); text-align: center; }
-.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-estrella); font-weight: 700; }
+.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
+.card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-star); font-weight: 700; }
 
 /* ---- Actividad 1: ¿Qué hago ahora? (motor de quiz) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 
-.question-prompt { color: var(--color-texto-suave); }
+.question-prompt { color: var(--color-text-soft); }
 
 /* ---- Actividad 2: ordena los pasos (motor de ordenar) ---- */
 
-.tag { color: var(--color-texto-suave); margin-top: var(--espacio); }
+.tag { color: var(--color-text-soft); margin-top: var(--espacio); }
 
 .stack-sequence, .stack-available {
   display: flex;
@@ -30,16 +29,16 @@
   gap: var(--espacio);
 }
 
-.slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--texto-pequeno); font-weight: 700; text-align: center; color: var(--color-texto-suave); }
+.slot { min-width: 150px; min-height: 96px; flex-direction: column; gap: 4px; padding: 8px; font-size: var(--text-small); font-weight: 700; text-align: center; color: var(--color-text-soft); }
 
 .slot.full {
   border-style: solid;
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
-  color: var(--color-texto);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-text);
 }
 
-.task-btn { color: var(--color-texto); }
+.task-btn { color: var(--color-text); }
 
 .task-pictogram { font-size: 32px; }
 
@@ -61,6 +60,6 @@
 #screenFinal .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

@@ -126,13 +126,6 @@
     var app = App.utils.$('#app');
     app.innerHTML = '';
 
-    var backLink = document.createElement('a');
-    backLink.href = '../../';
-    backLink.className = 'back-link';
-    backLink.setAttribute('data-i18n', 'core.back');
-    backLink.textContent = App.i18n.t('core.back');
-    app.appendChild(backLink);
-
     var heading = document.createElement('h2');
     heading.className = 'tool-header';
     heading.setAttribute('data-i18n', 'title');
