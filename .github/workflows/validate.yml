@@ -42,12 +42,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Fetch the suite canonical sources (apptonomia, public)
+        # Cloned outside the workspace, so the lint never scans it. SUITE_CANON_DIR points here.
+        run: git clone --depth 1 https://github.com/miralante/apptonomia.git "$RUNNER_TEMP/apptonomia"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Run structural and i18n checks
+        # SUITE_CANON_DIR belongs to the step: the runner context is not available
+        # in a job-level env, and the workflow file would be rejected before running.
+        env:
+          SUITE_CANON_DIR: ${{ runner.temp }}/apptonomia/scripts/suite
         run: npm run lint
 
       - name: Suite header and footer markup

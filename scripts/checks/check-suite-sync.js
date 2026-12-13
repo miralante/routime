@@ -13,8 +13,9 @@
 //   - stale: the canonical file changed but the manifest was not regenerated;
 //   - unsynced: the canonical file changed, the copy was not synced, and the manifest was not
 //     regenerated: the copy still matches the manifest, so only the canonical shows it.
-// The canonical comparison runs only when apptonomia sits next to this app (the local layout, where
-// `npm run lint` runs). In CI an app is checked alone and the manifest is its only reference.
+// The canonical comparison runs when the canonical files are reachable: through SUITE_CANON_DIR (CI
+// clones apptonomia and sets it) or through apptonomia sitting next to this app (local `npm run
+// lint`). Without either, the manifest is the only reference.
 //
 // Only the copies listed in the manifest are checked. Block entries are the text between the
 // "/* suite:<name>:begin" line and the "suite:<name>:end */" line, both included.
@@ -32,7 +33,11 @@ const crypto = require('crypto');
 
 const APP = path.resolve(__dirname, '..', '..');
 const MANIFEST = path.join(__dirname, 'suite-sync.json');
-const CANONICAL_DIR = path.resolve(APP, '..', 'apptonomia', 'scripts', 'suite');
+// SUITE_CANON_DIR points at a checkout of apptonomia's scripts/suite (the CI jobs clone it there);
+// without it, the apptonomia folder next to this app is used (the local layout).
+const CANONICAL_DIR = process.env.SUITE_CANON_DIR
+  ? path.resolve(APP, process.env.SUITE_CANON_DIR)
+  : path.resolve(APP, '..', 'apptonomia', 'scripts', 'suite');
 const HAS_CANONICAL = fs.existsSync(CANONICAL_DIR);
 
 // Line endings and trailing blank lines do not count: the copies are written with the file's own
@@ -77,8 +82,8 @@ function main() {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   let bad = 0;
   console.log(HAS_CANONICAL
-    ? 'Checking the copies against the manifest and against the canonical files in ../apptonomia.'
-    : 'apptonomia is not beside this app: checking the copies against the manifest only.');
+    ? 'Checking the copies against the manifest and against the canonical files (' + path.relative(APP, CANONICAL_DIR) + ').'
+    : 'No canonical files reachable (no SUITE_CANON_DIR, no ../apptonomia): checking the copies against the manifest only.');
 
   for (const copy of manifest.copies) {
     const label = copy.file + (copy.block ? '  [' + copy.block + ']' : '');
