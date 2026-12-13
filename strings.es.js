@@ -94,6 +94,8 @@
     "schoolrules_nombre": "Normas del Cole",
     "education-norms_nombre": "Normas de Educación",
     "schoolrules_detalle": "Aprende las normas de clase, la calle y los sitios públicos.",
+    "school_nombre": "En el Cole",
+    "school_detalle": "Las notas, los deberes, el horario y pedir ayuda.",
     "pairs_nombre": "Parejas",
     "pairs_detalle": "Busca las cartas iguales.",
     "differences_nombre": "Diferencias",

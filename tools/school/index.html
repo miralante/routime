@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-title="title">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>En el Cole | Routime</title>
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="stylesheet" href="../../assets/css/suite-base.css">
+  <link rel="stylesheet" href="../../assets/css/brand.css">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/locale-picker.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-suite-kind="activity">
+  <div class="container">
+    <header>
+      <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
+      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🎓">
+        <h1 data-i18n="title">🎓 En el Cole</h1>
+      </div>
+      <span class="stars" data-suite-stars id="stars">0 ⭐</span>
+    </header>
+    <main id="content" class="suite-main">
+
+      <!-- Pantalla: menú de subactividades -->
+      <section id="menuScreen" class="stack-list screen-body">
+        <div class="row centered-row">
+          <p data-suite-instruction class="instruction" id="instruction" data-i18n="instruction">Elige qué quieres practicar del colegio.</p>
+        </div>
+        <div class="cards-grid" id="menuCards"></div>
+      </section>
+
+      <!-- Pantalla: explicación (solo las subactividades que la traen) -->
+      <section id="explainScreen" class="screen-body hidden stack-list">
+        <div class="row">
+          <button type="button" class="btn btn-secondary" id="btnBackExplain" data-i18n="backMenu">← Volver</button>
+        </div>
+        <h2 class="title-section" id="explainTitle"></h2>
+        <p class="explain-intro" id="explainIntro"></p>
+        <div class="scale-list" id="explainRows"></div>
+        <div class="remember-box">
+          <h3 data-i18n="labelRemember">⭐ Para recordar</h3>
+          <ul id="explainRemember"></ul>
+        </div>
+        <div class="row centered-row">
+          <button type="button" class="btn" id="btnStart" data-i18n="btnStart">Empezar a practicar</button>
+        </div>
+      </section>
+
+      <!-- Pantalla: práctica (preguntas de tres opciones) -->
+      <section data-suite-bar id="playScreen" class="screen-body hidden stack-list">
+        <div class="row">
+          <button type="button" class="btn btn-secondary" id="btnBackPlay" data-i18n="backMenu">← Volver</button>
+        </div>
+        <div id="progressBar" class="progress-bar" data-suite-progress>
+          <div class="progress-fill" id="progressFill"></div>
+          <span class="progress-text" id="progressText">0 / 6</span>
+        </div>
+        <p data-suite-instruction class="instruction" data-i18n="instructionPlay">Lee la situación y toca la respuesta correcta.</p>
+
+        <div class="card centered stack-list">
+          <div class="situation-pictogram" id="situationPicto" aria-hidden="true"></div>
+          <p class="text-primary" id="situationText"></p>
+        </div>
+        <div class="stack-list" id="options"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="row explanation-box hidden" id="explanationWrap">
+          <p id="explanation" aria-live="polite"></p>
+        </div>
+        <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-i18n-aria="core.nextAria">→</button>
+      </section>
+
+      <!-- Pantalla final -->
+      <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
+        <div class="emoji-large" aria-hidden="true">🎉</div>
+        <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
+        <p id="transfer" class="transferencia"></p>
+        <button type="button" class="btn" id="btnRepeat" data-i18n="core.playAgain">Jugar otra vez</button>
+        <button type="button" class="btn btn-secondary" id="btnBackMenuFinal" data-i18n="backMenu">← Volver</button>
+      </section>
+    </main>
+    <div data-suite-flow-block data-suite-up="../../"></div>
+    <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
+  </div>
+
+  <script src="../../assets/js/utils.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/feedback.js"></script>
+  <script src="../../assets/js/suite-chrome.js"></script>
+  <script src="strings.es.js"></script>
+  <script src="strings.en.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/stars-engine.js"></script>
+  <script src="../../assets/js/stars-strings.js"></script>
+  <script src="../../assets/js/activity-glue.js"></script>
+  <script src="app.js"></script>
+  <script src="../../assets/js/sw-update.js" defer></script>
+  <script src="../../assets/js/locale-picker-config.js"></script>
+  <script src="../../assets/js/locale-picker.js" defer></script>
+</body>
+</html>

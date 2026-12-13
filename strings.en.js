@@ -94,6 +94,8 @@
     "schoolrules_nombre": "School Rules",
     "education-norms_nombre": "Education Norms",
     "schoolrules_detalle": "Learn the rules for class, the street and public places.",
+    "school_nombre": "At School",
+    "school_detalle": "Marks, homework, the timetable and asking for help.",
     "pairs_nombre": "Pairs",
     "pairs_detalle": "Find the matching cards.",
     "differences_nombre": "Differences",

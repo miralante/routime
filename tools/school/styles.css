@@ -1,0 +1,81 @@
+/* En el Cole — tool-specific styles. Shared styles live in assets/css/.
+   Acento del módulo Autonomía y hogar (verde --mod-secuencia). */
+
+.suite-chrome-activity h1 { color: var(--mod-secuencia); }
+
+/* ---- Menú de subactividades ---- */
+.card-tile-activity { position: relative; color: var(--color-text); }
+.card-tile-activity:hover { border-color: var(--mod-secuencia); }
+.card-tile-activity .pictogram { font-size: 48px; }
+.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
+.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
+
+/* ---- Pantalla de explicación: la escala de notas ---- */
+.explain-intro { font-size: var(--texto-base); margin: 0; }
+
+.scale-list { display: flex; flex-direction: column; gap: var(--espacio); }
+
+.scale-row {
+  padding: var(--espacio);
+  background: var(--color-surface, #fff);
+  border: 2px solid var(--mod-secuencia-suave);
+  border-left: 8px solid var(--mod-secuencia);
+  border-radius: var(--radius);
+}
+
+.scale-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+
+.scale-pictogram { font-size: 28px; }
+
+.scale-name { font-weight: 800; font-size: var(--texto-base); }
+
+.scale-range {
+  padding: 2px 10px;
+  background: var(--mod-secuencia-suave);
+  border-radius: var(--radius);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.scale-line { margin: 4px 0 0; line-height: 1.45; }
+
+.scale-label { font-weight: 700; color: var(--color-text-soft); }
+
+.remember-box {
+  padding: var(--espacio);
+  background: var(--color-success-soft);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius);
+}
+
+.remember-box h3 { margin-top: 0; }
+
+.remember-box ul { margin: 0; padding-left: 22px; }
+
+.remember-box li { margin: 6px 0; line-height: 1.45; }
+
+/* ---- Práctica ---- */
+/* The card of the situation: on a phone the pictogram and the question must not push
+   the options out of the screen, so both are smaller than the shared ones. */
+.card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-medio); }
+
+.situation-pictogram { font-size: 52px; }
+
+@media (max-width: 360px) {
+  .card { padding: var(--espacio-medio); }
+  #situationText { font-size: calc(var(--text-large) * 0.86); line-height: 1.35; }
+  .situation-pictogram { font-size: 44px; }
+}
+
+.emoji-large { font-size: 96px; }
+
+#endScreen { padding-top: 48px; }
+
+#endScreen .btn { align-self: center; min-width: 280px; }
+
+#endScreen .transferencia {
+  margin: 8px auto 24px;
+  font-size: 1.1rem;
+  color: var(--color-text-soft);
+  max-width: 480px;
+}
