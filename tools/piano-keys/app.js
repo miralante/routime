@@ -193,9 +193,9 @@
     updateStars();
   }
 
-  function reward(clave) {
-    if (!state.completed[clave]) {
-      state.completed[clave] = true;
+  function reward(keyName) {
+    if (!state.completed[keyName]) {
+      state.completed[keyName] = true;
       state.stars += 1;
       save();
       updateStars();

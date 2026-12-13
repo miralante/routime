@@ -21,7 +21,7 @@
 
   var emotionCurrent = null;
   var breathingTimer = null;
-  var DATOS = DATA[App.i18n.locale()] || DATA.es;
+  var ITEMS = DATA[App.i18n.locale()] || DATA.es;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -39,7 +39,7 @@
   function renderEmotions() {
     var cont = $('#emociones');
     cont.innerHTML = '';
-    DATOS.emociones.forEach(function (emo) {
+    ITEMS.emociones.forEach(function (emo) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-emotion';
@@ -144,11 +144,11 @@
       for (var j = 0; j < progress.historial.length; j++) {
         if (progress.historial[j].date === key) record = progress.historial[j];
       }
-      var emo = record ? DATOS.emociones.filter(function (e) { return e.id === record.id; })[0] : null;
+      var emo = record ? ITEMS.emociones.filter(function (e) { return e.id === record.id; })[0] : null;
 
       var row = document.createElement('div');
       row.className = 'day-week card';
-      var nameDay = (i === 0) ? App.i18n.t('today') : DATOS.days[d.getDay()];
+      var nameDay = (i === 0) ? App.i18n.t('today') : ITEMS.days[d.getDay()];
       row.innerHTML =
         '<span class="day">' + nameDay + '</span>' +
         '<span class="pictogram" aria-hidden="true">' + (emo ? emo.pictogram : '·') + '</span>' +

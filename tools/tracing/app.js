@@ -51,7 +51,7 @@
   var solved = false;
   var trazos = [];       /* array of strokes; each one, an array of [x,y] */
   var drawing = false;
-  var DATOS = DATA[App.i18n.locale()] || DATA.es;
+  var ITEMS = DATA[App.i18n.locale()] || DATA.es;
 
   /* Letters chosen in free mode. Each entry is { id, ref }. */
   var selectedLetters = [];
@@ -71,7 +71,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return DATOS.levels; }
+    levels: function () { return ITEMS.levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
 
@@ -84,8 +84,8 @@
   function paintGridLetters() {
     gridUpper.innerHTML = '';
     gridMinus.innerHTML = '';
-    paintGroupLetters(gridUpper, DATOS.alfabeto.mayusculas, 'Mayúscula');
-    paintGroupLetters(gridMinus, DATOS.alfabeto.minusculas, 'Minúscula');
+    paintGroupLetters(gridUpper, ITEMS.alfabeto.mayusculas, 'Mayúscula');
+    paintGroupLetters(gridMinus, ITEMS.alfabeto.minusculas, 'Minúscula');
     /* Restores the visual selection when the screen is opened again. */
     markSelectionCurrent();
   }
@@ -127,8 +127,8 @@
   function selectGroup(group, value) {
     var cont = group === 'mayusculas' ? gridUpper : gridMinus;
     var items = group === 'mayusculas'
-      ? DATOS.alfabeto.mayusculas
-      : DATOS.alfabeto.minusculas;
+      ? ITEMS.alfabeto.mayusculas
+      : ITEMS.alfabeto.minusculas;
     items.forEach(function (letter) {
       var idx2 = selectedLetters.findIndex(function (l) {
         return l.id === letter.id && l.ref === letter.ref;
@@ -176,7 +176,7 @@
   function startGame() {
     currentLevel = levelBasedOnProgress();
     mode = 'guiado';
-    shapes = App.utils.shuffle(currentLevel.formas).slice(0, DATOS.perRound);
+    shapes = App.utils.shuffle(currentLevel.formas).slice(0, ITEMS.perRound);
     totalRound = shapes.length;
     idx = 0;
     roundHits = 0;
@@ -195,7 +195,7 @@
     /* We build shapes from the chosen letters. As they can repeat from
        round to round, we shuffle them and keep porRondaLibre (or fewer if
        there are few letters). */
-    var size = Math.min(DATOS.perRoundFree, selection.length);
+    var size = Math.min(ITEMS.perRoundFree, selection.length);
     shapes = App.utils.shuffle(selection).slice(0, size).map(function (it) {
       return { name: it.id, ref: it.ref };
     });
@@ -299,7 +299,7 @@
     }
 
     var covered = goal.filter(function (obj) {
-      return drawn.some(function (d) { return distance(obj, d) <= DATOS.tolerance; });
+      return drawn.some(function (d) { return distance(obj, d) <= ITEMS.tolerance; });
     }).length;
     var percentage = covered / goal.length;
 

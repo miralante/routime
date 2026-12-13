@@ -44,12 +44,12 @@ var END = '<!-- build:head:end -->';
 function info(msg) { console.log('build-head.js: ' + msg); }
 function fail(msg) { console.error('build-head.js: ' + msg); process.exit(1); }
 
-function leerJSON(ruta) {
-  try { return JSON.parse(fs.readFileSync(ruta, 'utf8')); }
-  catch (e) { fail('no se pudo leer ' + path.relative(RAIZ, ruta) + ' — ' + e.message); }
+function readJSON(routePath) {
+  try { return JSON.parse(fs.readFileSync(routePath, 'utf8')); }
+  catch (e) { fail('no se pudo leer ' + path.relative(RAIZ, routePath) + ' — ' + e.message); }
 }
 
-function renderBloque(cfg) {
+function renderBlock(cfg) {
   var dominio = cfg.domain || 'routime.apptonomia.uk';
   var urlCanonical = 'https://' + dominio + '/';
   var urlOgImage = 'https://' + dominio + '/og-image.svg';
@@ -98,7 +98,7 @@ function main() {
   if (!fs.existsSync(CONFIG)) fail('no existe ' + path.relative(RAIZ, CONFIG));
   if (!fs.existsSync(TARGET)) fail('no existe ' + path.relative(RAIZ, TARGET));
 
-  var cfg = leerJSON(CONFIG);
+  var cfg = readJSON(CONFIG);
   var html = fs.readFileSync(TARGET, 'utf8');
 
   var idxStart = html.indexOf(START);
@@ -112,10 +112,10 @@ function main() {
     return;
   }
 
-  var bloque = renderBloque(cfg);
+  var block = renderBlock(cfg);
   var antes = html.slice(0, idxStart);
   var despues = html.slice(idxEnd + END.length);
-  var nuevo = antes + bloque + despues;
+  var nuevo = antes + block + despues;
 
   if (nuevo === html) {
     info(path.relative(RAIZ, TARGET) + ' ya estaba al dia — sin cambios.');

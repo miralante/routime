@@ -44,7 +44,7 @@
   var idxScene = 0;
   var roundHits = 0;
   var slots = [];           /* 8 posiciones (row*COLS+col): {pictogram, name} | null */
-  var ordenes = [];         /* [{ personaje, ref, refCol, rel }] */
+  var orders = [];         /* [{ personaje, ref, refCol, rel }] */
   var idxOrder = 0;
   var attempts = 0;
   var insideScene = false;
@@ -95,7 +95,7 @@
     var columnsOrder = App.utils.shuffle([0, 1, 2, 3]).slice(0, currentLevel.ordenes);
 
     slots = new Array(2 * COLS).fill(null);
-    ordenes = [];
+    orders = [];
     refs.forEach(function (ref, col) {
       var row = Math.random() < 0.5 ? 0 : 1;
       slots[row * COLS + col] = { pictogram: ref.pictogram, name: ref.el, ref: ref, row: row };
@@ -105,7 +105,7 @@
       /* If the reference is in the back (row 0), the character goes
          in front; if it's in front (row 1), it goes behind. */
       var rel = refSlot.row === 0 ? 'delante' : 'detras';
-      ordenes.push({ personaje: personajes[i], ref: refSlot.ref, refCol: col, rel: rel });
+      orders.push({ personaje: personajes[i], ref: refSlot.ref, refCol: col, rel: rel });
     });
 
     idxOrder = 0;
@@ -123,7 +123,7 @@
   }
 
   function slotGoal() {
-    var o = ordenes[idxOrder];
+    var o = orders[idxOrder];
     var rowGoal = o.rel === 'delante' ? 1 : 0;
     return rowGoal * COLS + o.refCol;
   }
@@ -161,7 +161,7 @@
   }
 
   function instructionText() {
-    var o = ordenes[idxOrder];
+    var o = orders[idxOrder];
     return App.i18n.t('consigna')
       .replace('{pers}', o.personaje.el)
       .replace('{rel}', App.i18n.t('rel_' + o.rel))
@@ -170,14 +170,14 @@
 
   function paintOrder() {
     attempts = 0;
-    var o = ordenes[idxOrder];
+    var o = orders[idxOrder];
     characterEl.textContent = o.personaje.pictogram;
     consignaEl.textContent = instructionText();
   }
 
   function tapPlace(i) {
     if (!insideScene || slots[i] !== null) return;
-    var o = ordenes[idxOrder];
+    var o = orders[idxOrder];
     if (i === slotGoal()) {
       slots[i] = { pictogram: o.personaje.pictogram, name: o.personaje.el };
       App.feedback.success(feedbackEl);
@@ -187,7 +187,7 @@
         .replace('{ref}', o.ref.del);
       explanationWrap.classList.remove('hidden');
       idxOrder += 1;
-      if (idxOrder >= ordenes.length) {
+      if (idxOrder >= orders.length) {
         completeScene();
       } else {
         paintScenario();

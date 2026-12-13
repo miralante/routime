@@ -18,7 +18,7 @@
 
   var TOOL_ID = 'tasks-list';
   var $ = App.utils.$;
-  var DATOS = DATA[App.i18n.locale()] || DATA.es;
+  var ITEMS = DATA[App.i18n.locale()] || DATA.es;
 
   var gameScreen = $('#gameScreen');
   var screenCreate = $('#createScreen');
@@ -56,7 +56,7 @@
     toolId: TOOL_ID,
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
-    levels: function () { return DATOS.levels; }
+    levels: function () { return ITEMS.levels; }
   });
   var save = glue.save, renderStars = glue.paintStars, levelBasedOnProgress = glue.levelFromProgress;
   function itemText(item) { return item && (item.textContent || item.text) || ''; }
@@ -83,7 +83,7 @@
       openCreateScreen();
       return;
     }
-    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.perRound);
+    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, ITEMS.perRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -98,7 +98,7 @@
       openCreateScreen();
       return;
     }
-    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, DATOS.perRound);
+    listsValue = App.utils.shuffle(currentLevel.lists).slice(0, ITEMS.perRound);
     idx = 0;
     roundHits = 0;
     showScreen('gameScreen');
@@ -107,7 +107,7 @@
   }
 
   function renderProgress() {
-    progressFill.style.width = ((idx / DATOS.perRound) * 100) + '%';
+    progressFill.style.width = ((idx / ITEMS.perRound) * 100) + '%';
     progressText.textContent = '';
   }
 
@@ -185,7 +185,7 @@
 
   function next() {
     idx += 1;
-    if (idx >= DATOS.perRound) {
+    if (idx >= ITEMS.perRound) {
       endRound();
     } else {
       render();

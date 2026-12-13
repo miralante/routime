@@ -63,14 +63,14 @@ var execFileSync = require('child_process').execFileSync;
 
 var RAIZ = path.join(__dirname, '..', '..');
 var fallos = [];
-var avisosTamano = [];
+var noticesSize = [];
 var checks = 0;
 
 function rel(p) {
   return path.relative(RAIZ, p).split(path.sep).join('/');
 }
 
-function listarJs(dir) {
+function listJs(dir) {
   var out = [];
   (function recorrer(actual) {
     var entradas = fs.readdirSync(actual, { withFileTypes: true });
@@ -91,13 +91,13 @@ function listarJs(dir) {
    site/), so they are listed explicitly: listarJs() only walks
    directories and would miss them. */
 var archivosJs = []
-  .concat(listarJs(path.join(RAIZ, 'tools')))
+  .concat(listJs(path.join(RAIZ, 'tools')))
   .concat(['strings.es.js', 'strings.en.js']
     .map(function (f) { return path.join(RAIZ, f); })
     .filter(function (f) { return fs.existsSync(f); }))
-  .concat(listarJs(path.join(RAIZ, 'assets', 'js')))
-  .concat(listarJs(path.join(RAIZ, 'about')))
-  .concat(listarJs(path.join(RAIZ, 'legal')));
+  .concat(listJs(path.join(RAIZ, 'assets', 'js')))
+  .concat(listJs(path.join(RAIZ, 'about')))
+  .concat(listJs(path.join(RAIZ, 'legal')));
 
 console.log('Lite: skipping node --check, archivo count = ' + archivosJs.length);
 
@@ -136,22 +136,22 @@ slugs.forEach(function (slug) {
 checks += 1;
 var swContenido = fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8');
 var matchArchivos = swContenido.match(/var ARCHIVOS = \[([\s\S]*?)\];/);
-var rutasSw = [];
+var swPaths = [];
 if (matchArchivos) {
   var re = /'([^']+)'/g;
   var m;
   while ((m = re.exec(matchArchivos[1])) !== null) {
-    rutasSw.push(m[1]);
+    swPaths.push(m[1]);
   }
 } else {
   fallos.push('sw.js: no se ha encontrado el array ARCHIVOS');
 }
 
-rutasSw.forEach(function (ruta) {
-  if (ruta === './') return;
-  var full = path.join(RAIZ, ruta.replace(/^\.\//, ''));
+swPaths.forEach(function (routePath) {
+  if (routePath === './') return;
+  var full = path.join(RAIZ, routePath.replace(/^\.\//, ''));
   if (!fs.existsSync(full)) {
-    fallos.push('sw.js: ARCHIVOS incluye ' + ruta + ' pero no existe en disco');
+    fallos.push('sw.js: ARCHIVOS incluye ' + routePath + ' pero no existe en disco');
   }
 });
 
@@ -160,9 +160,9 @@ slugs.forEach(function (slug) {
     .forEach(function (archivo) {
       /* Canonical directory URL for the landing page: "./tools/<slug>/",
          never "./tools/<slug>/index.html". See the note in scripts/checks/check.js. */
-      var ruta = './tools/' + slug + (archivo === 'index.html' ? '/' : '/' + archivo);
-      if (rutasSw.indexOf(ruta) === -1) {
-        fallos.push('sw.js: falta ' + ruta + ' en ARCHIVOS');
+      var routePath = './tools/' + slug + (archivo === 'index.html' ? '/' : '/' + archivo);
+      if (swPaths.indexOf(routePath) === -1) {
+        fallos.push('sw.js: falta ' + routePath + ' en ARCHIVOS');
       }
     });
 });
@@ -197,15 +197,15 @@ function extraerDictDeStrings(archivo, locale) {
   return capturado;
 }
 
-function clavesPlanas(obj, prefijo) {
+function keysFlat(obj, prefijo) {
   var out = [];
   Object.keys(obj || {}).forEach(function (k) {
-    var clave = prefijo ? prefijo + '.' + k : k;
-    var valor = obj[k];
-    if (valor && typeof valor === 'object' && !Array.isArray(valor)) {
-      out = out.concat(clavesPlanas(valor, clave));
+    var key = prefijo ? prefijo + '.' + k : k;
+    var value = obj[k];
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      out = out.concat(keysFlat(value, key));
     } else {
-      out.push(clave);
+      out.push(key);
     }
   });
   return out;
@@ -222,10 +222,10 @@ slugs.forEach(function (slug) {
     fallos.push('tools/' + slug + '/: no se han podido extraer los dicts es/en');
     return;
   }
-  var clavesEs = clavesPlanas(dictEs, '').sort();
-  var clavesEn = clavesPlanas(dictEn, '').sort();
-  var soloEs = clavesEs.filter(function (c) { return clavesEn.indexOf(c) === -1; });
-  var soloEn = clavesEn.filter(function (c) { return clavesEs.indexOf(c) === -1; });
+  var keysEs = keysFlat(dictEs, '').sort();
+  var keysEn = keysFlat(dictEn, '').sort();
+  var soloEs = keysEs.filter(function (c) { return keysEn.indexOf(c) === -1; });
+  var soloEn = keysEn.filter(function (c) { return keysEs.indexOf(c) === -1; });
   if (soloEs.length || soloEn.length) {
     var detalle = [];
     if (soloEs.length) detalle.push('solo en es: ' + soloEs.join(', '));
@@ -236,26 +236,26 @@ slugs.forEach(function (slug) {
 
 /* --- 4b. es/en key parity for the hidden routes (about/, legal/),
    which follow the same strings.<locale>.js pattern as tools/. --- */
-['about', 'legal'].forEach(function (ruta) {
-  var archivoEs = path.join(RAIZ, ruta, 'strings.es.js');
-  var archivoEn = path.join(RAIZ, ruta, 'strings.en.js');
+['about', 'legal'].forEach(function (routePath) {
+  var archivoEs = path.join(RAIZ, routePath, 'strings.es.js');
+  var archivoEn = path.join(RAIZ, routePath, 'strings.en.js');
   if (!fs.existsSync(archivoEs) || !fs.existsSync(archivoEn)) return;
   checks += 1;
   var dictEs = extraerDictDeStrings(archivoEs, 'es');
   var dictEn = extraerDictDeStrings(archivoEn, 'en');
   if (!dictEs || !dictEn) {
-    fallos.push(ruta + '/: no se han podido extraer los dicts es/en');
+    fallos.push(routePath + '/: no se han podido extraer los dicts es/en');
     return;
   }
-  var clavesEs = clavesPlanas(dictEs, '').sort();
-  var clavesEn = clavesPlanas(dictEn, '').sort();
-  var soloEs = clavesEs.filter(function (c) { return clavesEn.indexOf(c) === -1; });
-  var soloEn = clavesEn.filter(function (c) { return clavesEs.indexOf(c) === -1; });
+  var keysEs = keysFlat(dictEs, '').sort();
+  var keysEn = keysFlat(dictEn, '').sort();
+  var soloEs = keysEs.filter(function (c) { return keysEn.indexOf(c) === -1; });
+  var soloEn = keysEn.filter(function (c) { return keysEs.indexOf(c) === -1; });
   if (soloEs.length || soloEn.length) {
     var detalle = [];
     if (soloEs.length) detalle.push('solo en es: ' + soloEs.join(', '));
     if (soloEn.length) detalle.push('solo en en: ' + soloEn.join(', '));
-    fallos.push(ruta + '/: ' + detalle.join('; '));
+    fallos.push(routePath + '/: ' + detalle.join('; '));
   }
 });
 
@@ -288,9 +288,9 @@ slugsEnPortada.forEach(function (slug) {
    "(N actuales)" in their §2.2). --- */
 ['es', 'en'].forEach(function (loc) {
   checks += 1;
-  var ruta = path.join(RAIZ, 'doc', loc, loc === 'es' ? 'tecnico.md' : 'technical.md');
-  if (!fs.existsSync(ruta)) return;
-  var txt = fs.readFileSync(ruta, 'utf8');
+  var routePath = path.join(RAIZ, 'doc', loc, loc === 'es' ? 'tecnico.md' : 'technical.md');
+  if (!fs.existsSync(routePath)) return;
+  var txt = fs.readFileSync(routePath, 'utf8');
   // ES uses "(N actuales)", EN uses "(N current)" (same meaning, different word)
   var m = txt.match(/\((\d+) (?:actuales|current)\)/);
   if (!m) {
@@ -314,16 +314,16 @@ slugs.forEach(function (slug) {
   if (!/\bDATA\.porRonda\b/.test(appTxt)) return;
   var sandboxD = { window: {} };
   sandboxD.window = sandboxD;
-  var datos;
+  var data;
   try {
     vm.createContext(sandboxD);
     vm.runInContext(
       fs.readFileSync(dataFile, 'utf8') + '\nthis.__CHECK_DATA__ = (typeof DATA !== "undefined") ? DATA : undefined;',
       sandboxD, { filename: dataFile }
     );
-    datos = sandboxD.__CHECK_DATA__;
+    data = sandboxD.__CHECK_DATA__;
   } catch (e) { return; }
-  if (datos && datos.es && typeof datos.es === 'object' && typeof datos.porRonda === 'undefined') {
+  if (data && data.es && typeof data.es === 'object' && typeof data.porRonda === 'undefined') {
     fallos.push('tools/' + slug + '/app.js: usa DATA.porRonda pero data.js separa { es, en } sin porRonda de nivel superior — usar banco().porRonda (ver bug real en la-frase/palabras)');
   }
 });
@@ -338,12 +338,12 @@ slugs.forEach(function (slug) {
 */
 checks += 1;
 function setDiff(base, otros) {
-  var resultado = {};
-  Object.keys(otros).forEach(function (clave) {
-    var solo = otros[clave].filter(function (s) { return base.indexOf(s) === -1; });
-    resultado[clave] = solo.sort();
+  var result = {};
+  Object.keys(otros).forEach(function (key) {
+    var solo = otros[key].filter(function (s) { return base.indexOf(s) === -1; });
+    result[key] = solo.sort();
   });
-  return resultado;
+  return result;
 }
 var slugsSet = new Set(slugs);
 var portadaSet = new Set(slugsEnPortada);
@@ -381,11 +381,11 @@ Object.keys(destinos).forEach(function (f) {
 /* --- 9. _headers: comillado de las expresiones de origen del CSP --- */
 checks += 1;
 var contenidoHeaders = fs.readFileSync(path.join(RAIZ, '_headers'), 'utf8');
-contenidoHeaders.split('\n').filter(function (linea) {
+contenidoHeaders.split('\n').filter(function (line) {
   return /^\s*Content-Security-Policy:/i.test(linea);
-}).forEach(function (linea) {
-  var valor = linea.replace(/^\s*Content-Security-Policy:/i, '');
-  valor.split(';').forEach(function (directiva) {
+}).forEach(function (line) {
+  var value = line.replace(/^\s*Content-Security-Policy:/i, '');
+  value.split(';').forEach(function (directiva) {
     directiva.trim().split(/\s+/).filter(Boolean).forEach(function (token) {
       var numComillas = (token.match(/'/g) || []).length;
       if (numComillas === 0) return;
@@ -416,8 +416,8 @@ if (fs.existsSync(REDIRECTS_FILE)) {
   var redirLines = fs.readFileSync(REDIRECTS_FILE, 'utf8').split('\n');
   var staticCount = 0;
   var dynamicCount = 0;
-  redirLines.forEach(function (linea) {
-    var trimmed = linea.trim();
+  redirLines.forEach(function (line) {
+    var trimmed = line.trim();
     if (!trimmed || trimmed.charAt(0) === '#') return;
     var isStatic = /\s(?:200|301|302|303|307|308)\s*$/.test(trimmed) && !/:\w+\$/.test(trimmed);
     var isDynamic = /:\w+\$/.test(trimmed);
@@ -514,7 +514,7 @@ var fileSizeExcludedFiles = [
         fallos.push(rel(full) + ': pesa ' + sizeMb.toFixed(2) + ' MB, máximo por archivo es ' +
           FILE_SIZE_FAIL_MB + ' MB (Cloudflare Pages rechaza el deploy)');
       } else if (sizeMb >= FILE_SIZE_WARN_MB) {
-        avisosTamano.push(rel(full) + ': pesa ' + sizeMb.toFixed(2) + ' MB, máximo por archivo es ' +
+        noticesSize.push(rel(full) + ': pesa ' + sizeMb.toFixed(2) + ' MB, máximo por archivo es ' +
           FILE_SIZE_FAIL_MB + ' MB (aviso: todavía legal, acercándose al límite)');
       }
     }
@@ -522,9 +522,9 @@ var fileSizeExcludedFiles = [
 })(RAIZ);
 
 /* --- Result --- */
-if (avisosTamano.length) {
-  console.log('AVISOS (' + avisosTamano.length + ') - no bloqueantes, ver https://developers.cloudflare.com/pages/limits/ (limite 25 MB por archivo):');
-  avisosTamano.forEach(function (a) { console.log('  - ' + a); });
+if (noticesSize.length) {
+  console.log('AVISOS (' + noticesSize.length + ') - no bloqueantes, ver https://developers.cloudflare.com/pages/limits/ (limite 25 MB por archivo):');
+  noticesSize.forEach(function (a) { console.log('  - ' + a); });
   console.log('');
 }
 if (fallos.length) {

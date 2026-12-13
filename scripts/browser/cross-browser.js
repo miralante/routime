@@ -50,7 +50,7 @@ var MIME = {
 };
 
 /* ---- Minimal static server (no dependencies) ---- */
-function crearServidor() {
+function createServer() {
     return http.createServer(function (req, res) {
         var urlPath = decodeURIComponent(req.url.split('?')[0]);
         if (urlPath.endsWith('/')) urlPath += 'index.html';
@@ -76,7 +76,7 @@ function crearServidor() {
     });
 }
 
-function listarSlugs() {
+function listSlugs() {
     return fs.readdirSync(path.join(RAIZ, 'tools'), { withFileTypes: true })
         .filter(function (e) { return e.isDirectory(); })
         .map(function (e) { return e.name; })
@@ -147,13 +147,13 @@ function combosSegunArgs(args) {
     return combos;
 }
 
-function forzarIdioma(page, locale) {
+function forceLocale(page, locale) {
     return page.addInitScript(function (loc) {
         try { window.localStorage.setItem('routime:locale', loc); } catch (e) {}
     }, locale);
 }
 
-function nombreNavegador(codigo) {
+function browserName(codigo) {
     return { chromium: 'Chrome/Edge', firefox: 'Firefox', webkit: 'Safari' }[codigo] || codigo;
 }
 
@@ -170,7 +170,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
 
         function anotar(msg) { errores.push(msg); }
 
-        var labelNav = nombreNavegador(combo.navegador);
+        var labelNav = browserName(combo.navegador);
         var labelDisp = combo.dispositivo.preset ? combo.dispositivo.nombre : 'escritorio';
         var label = labelNav + '/' + labelDisp + '/' + combo.locale;
 
@@ -191,7 +191,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
                 var onCon = function (m) { if (m.type() === 'error') anotar('console.error: ' + m.text()); };
                 page.on('pageerror', onErr);
                 page.on('console', onCon);
-                return forzarIdioma(page, combo.locale).then(function () { return p; });
+                return forceLocale(page, combo.locale).then(function () { return p; });
             });
         }
 
@@ -202,7 +202,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
             return 'http://localhost:' + PUERTO + '/tools/' + slug + '/';
         }
 
-        function cargar() {
+        function load() {
             return page.goto(urlDestino(), { waitUntil: 'networkidle', timeout: TIMEOUT_NAV })
                 .catch(function (e) { anotar('navegación: ' + e.message); })
                 .then(function () { return page.waitForTimeout(ESPERA_ASENTAR); });
@@ -225,7 +225,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
                     return page.locator('.btn').all();
                 })
                 .then(function (botones) {
-                    var promesas = botones.map(function (loc) {
+                    var promises = botones.map(function (loc) {
                         return loc.boundingBox().then(function (box) {
                             if (!box) return null;
                             if (box.width < BOTON_MIN || box.height < BOTON_MIN) {
@@ -236,7 +236,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
                             return null;
                         }).catch(function () { return null; });
                     });
-                    return Promise.all(promesas);
+                    return Promise.all(promises);
                 })
                 .then(function (pequenos) {
                     var filtrados = pequenos.filter(function (x) { return x; });
@@ -267,7 +267,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
             }).catch(function () {});
         }
 
-        function probarIdioma() {
+        function testLocale() {
             // Only test the switch to EN if the combination is ES
             if (combo.locale !== 'es') return Promise.resolve();
             return page.locator('button[data-locale="en"], a[data-locale="en"]').first()
@@ -282,18 +282,18 @@ function probarUnaCombinacion(playwright, slug, combo) {
         }
 
         function cerrar() {
-            var promesas = [];
-            if (page) promesas.push(page.close().catch(function () {}));
-            if (context) promesas.push(context.close().catch(function () {}));
-            if (navegadorLanzado) promesas.push(navegadorLanzado.close().catch(function () {}));
-            return Promise.all(promesas);
+            var promises = [];
+            if (page) promises.push(page.close().catch(function () {}));
+            if (context) promises.push(context.close().catch(function () {}));
+            if (navegadorLanzado) promises.push(navegadorLanzado.close().catch(function () {}));
+            return Promise.all(promises);
         }
 
         lanzarNavegador()
-            .then(cargar)
+            .then(load)
             .then(verificarAccesibilidad)
             .then(verificarResponsive)
-            .then(probarIdioma)
+            .then(testLocale)
             .catch(function (e) { anotar('inesperado: ' + e.message); })
             .then(cerrar)
             .then(function () { resolve({ label: label, errores: errores }); });
@@ -302,13 +302,13 @@ function probarUnaCombinacion(playwright, slug, combo) {
 
 function ejecutar(playwright, slugs, combos) {
     var total = slugs.length * combos.length;
-    var resultados = [];
+    var results = [];
     var hechos = 0;
 
     console.log('Probando ' + slugs.length + ' actividad(es) × ' + combos.length +
                 ' combinación(es) = ' + total + ' pruebas...\n');
 
-    function siguiente() {
+    function next() {
         if (!slugs.length) {
             return Promise.resolve();
         }
@@ -317,21 +317,21 @@ function ejecutar(playwright, slugs, combos) {
         return probarUnaCombinacion(playwright, slug, combo).then(function (r) {
             hechos++;
             if (r.errores.length) {
-                resultados.push({ slug: slug, combinacion: r.label, errores: r.errores });
+                results.push({ slug: slug, combinacion: r.label, errores: r.errores });
                 process.stdout.write('X');
             } else {
                 process.stdout.write('.');
             }
             if (hechos % 50 === 0) console.log(' [' + hechos + '/' + total + ']');
-            return siguiente();
+            return next();
         });
     }
 
-    return siguiente().then(function () {
+    return next().then(function () {
         console.log('\n\n');
-        if (resultados.length) {
-            console.log('FALLOS (' + resultados.length + ' de ' + total + ' pruebas):\n');
-            resultados.forEach(function (r) {
+        if (results.length) {
+            console.log('FALLOS (' + results.length + ' de ' + total + ' pruebas):\n');
+            results.forEach(function (r) {
                 console.log('  - tools/' + r.slug + '/  [' + r.combinacion + ']');
                 r.errores.forEach(function (e) { console.log('      ' + e); });
                 console.log('');
@@ -339,7 +339,7 @@ function ejecutar(playwright, slugs, combos) {
         } else {
             console.log('OK (' + total + ' pruebas en Chrome, Firefox, Safari × escritorio/iPhone/Android × ES/EN)');
         }
-        return resultados.length > 0;
+        return results.length > 0;
     });
 }
 
@@ -354,7 +354,7 @@ function main() {
     }
 
     var args = parseArgs(process.argv.slice(2));
-    var todos = listarSlugs();
+    var todos = listSlugs();
     var slugs = args.slugs.length ? args.slugs : todos;
     var desconocidos = slugs.filter(function (s) { return todos.indexOf(s) === -1; });
     if (desconocidos.length) {
@@ -364,7 +364,7 @@ function main() {
     }
     var combos = combosSegunArgs(args);
 
-    var server = crearServidor();
+    var server = createServer();
     server.listen(PUERTO, function () {
         ejecutar(playwright, slugs, combos).then(function (huboFallos) {
             server.close();

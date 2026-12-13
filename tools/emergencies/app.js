@@ -369,7 +369,7 @@ $('#transfer').textContent = '';
   var idxA = 0;
 
   var elevatorTitleEl = $('#ascensorTitle');
-  var ascHistoriaEl = $('#ascensorHistoria');
+  var ascStoryEl = $('#ascensorHistoria');
   var elevatorFeedbackEl = $('#ascensorFeedback');
   var elevatorTipEl = $('#ascensorConsejo');
   var elevatorTipTextEl = $('#ascensorConsejoText');
@@ -389,7 +389,7 @@ $('#transfer').textContent = '';
     stepsElevator = data.escenario.steps.concat(data.llamada.steps);
     idxA = 0;
     elevatorTitleEl.textContent = data.titleScenario;
-    ascHistoriaEl.innerHTML = '';
+    ascStoryEl.innerHTML = '';
     elevatorRuleEl.classList.add('hidden');
     elevatorRuleTextEl.textContent = data.escenario.rule + ' ' + data.llamada.rule;
     hideAll();
@@ -419,8 +419,8 @@ $('#transfer').textContent = '';
     labelEl.textContent = step.text;
     row.appendChild(pictogram);
     row.appendChild(labelEl);
-    ascHistoriaEl.appendChild(row);
-    ascHistoriaEl.scrollTop = ascHistoriaEl.scrollHeight;
+    ascStoryEl.appendChild(row);
+    ascStoryEl.scrollTop = ascStoryEl.scrollHeight;
     return row;
   }
 
@@ -438,13 +438,13 @@ $('#transfer').textContent = '';
     var step = stepsElevator[idxA];
     idxA += 1;
     if (step.type === 'narracion') {
-      var linea = narracionA(step);
+      var line = narracionA(step);
       /* No timer: the story lines of a run appear at once in the history. The last line of a run
          waits for «Understood» before the next question. */
       if (stepsElevator[idxA] && stepsElevator[idxA].type === 'narracion') {
         nextStepA();
       } else {
-        App.feedback.waitAck(linea, function () {
+        App.feedback.waitAck(line, function () {
           if (activityCurrent === 'ascensor') nextStepA();
         });
       }

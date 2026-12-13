@@ -42,7 +42,7 @@ var MIME = {
 };
 
 /* ---- Minimal static server (no dependencies) ---- */
-function crearServidor() {
+function createServer() {
   return http.createServer(function (req, res) {
     var urlPath = decodeURIComponent(req.url.split('?')[0]);
     if (urlPath.endsWith('/')) urlPath += 'index.html';
@@ -68,7 +68,7 @@ function crearServidor() {
   });
 }
 
-function listarSlugs() {
+function listSlugs() {
   return fs.readdirSync(path.join(RAIZ, 'tools'), { withFileTypes: true })
     .filter(function (e) { return e.isDirectory(); })
     .map(function (e) { return e.name; })
@@ -86,8 +86,8 @@ function main() {
   }
 
   var pedidos = process.argv.slice(2);
-  var slugs = pedidos.length ? pedidos : listarSlugs();
-  var todos = listarSlugs();
+  var slugs = pedidos.length ? pedidos : listSlugs();
+  var todos = listSlugs();
   var desconocidos = slugs.filter(function (s) { return todos.indexOf(s) === -1; });
   if (desconocidos.length) {
     console.error('No existen en tools/: ' + desconocidos.join(', '));
@@ -95,7 +95,7 @@ function main() {
     return;
   }
 
-  var server = crearServidor();
+  var server = createServer();
   server.listen(PUERTO, function () {
     ejecutar(playwright, slugs).then(function (huboFallos) {
       server.close();
@@ -108,7 +108,7 @@ function main() {
   });
 }
 
-function forzarIdioma(page, locale) {
+function forceLocale(page, locale) {
   return page.addInitScript(function (loc) {
     try { window.localStorage.setItem('routime:locale', loc); } catch (e) {}
   }, locale);
@@ -148,23 +148,23 @@ function probarHerramienta(page, slug, locale) {
 }
 
 function ejecutar(playwright, slugs) {
-  var resultados = [];
+  var results = [];
   return playwright.chromium.launch().then(function (browser) {
     return browser.newContext().then(function (context) {
-      return (function siguiente(i) {
+      return (function next(i) {
         if (i >= slugs.length) return context.close().then(function () { return browser.close(); });
         var slug = slugs[i];
-        return (function porIdioma(locales) {
-          if (!locales.length) return siguiente(i + 1);
+        return (function byLocale(locales) {
+          if (!locales.length) return next(i + 1);
           var locale = locales[0];
           return context.newPage().then(function (page) {
-            return forzarIdioma(page, locale).then(function () {
+            return forceLocale(page, locale).then(function () {
               return probarHerramienta(page, slug, locale);
             }).then(function (errores) {
               return page.close().then(function () {
-                if (errores.length) resultados.push({ slug: slug, locale: locale, errores: errores });
+                if (errores.length) results.push({ slug: slug, locale: locale, errores: errores });
                 process.stdout.write(errores.length ? 'X' : '.');
-                return porIdioma(locales.slice(1));
+                return byLocale(locales.slice(1));
               });
             });
           });
@@ -173,9 +173,9 @@ function ejecutar(playwright, slugs) {
     });
   }).then(function () {
     console.log('');
-    if (resultados.length) {
-      console.log('FALLOS (' + resultados.length + ' de ' + (slugs.length * 2) + ' pruebas):');
-      resultados.forEach(function (r) {
+    if (results.length) {
+      console.log('FALLOS (' + results.length + ' de ' + (slugs.length * 2) + ' pruebas):');
+      results.forEach(function (r) {
         console.log('  - tools/' + r.slug + '/ (' + r.locale + '):');
         r.errores.forEach(function (e) { console.log('      ' + e); });
       });

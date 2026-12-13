@@ -16,13 +16,13 @@ const SYMBOLS = [
   '👕', '🔑', '📱', '🪥', '🥄', '🎈'
 ];
 
-const NIVELES = [
+const LEVELS = [
   { id: 'facil', nameKey: 'nivelFacil', pairs: 3, stars: 1, columnas: 4 },
   { id: 'medio', nameKey: 'nivelMedio', pairs: 4, stars: 2, columnas: 4 },
   { id: 'dificil', nameKey: 'nivelDificil', pairs: 6, stars: 3, columnas: 4 }
 ];
 
 const DATA = {
-  es: { symbols: SYMBOLS, levels: NIVELES },
-  en: { symbols: SYMBOLS, levels: NIVELES }
+  es: { symbols: SYMBOLS, levels: LEVELS },
+  en: { symbols: SYMBOLS, levels: LEVELS }
 };

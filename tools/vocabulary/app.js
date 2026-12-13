@@ -101,18 +101,18 @@
 
   function paintBlocks() {
     blocksEl.innerHTML = '';
-    bank().blocks.forEach(function (bloque) {
-      var countRounds = roundsOf(bloque).length;
+    bank().blocks.forEach(function (blockName) {
+      var countRounds = roundsOf(blockName).length;
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn btn-block' + (selectedBlockId === bloque.id ? ' selected' : '');
-      btn.setAttribute('aria-pressed', selectedBlockId === bloque.id ? 'true' : 'false');
+      btn.className = 'btn btn-block' + (selectedBlockId === blockName.id ? ' selected' : '');
+      btn.setAttribute('aria-pressed', selectedBlockId === blockName.id ? 'true' : 'false');
       btn.innerHTML =
-        '<span class="block-id">' + bloque.id + '</span> ' +
-        '<span class="block-name">' + nameInLocale(bloque.nombre) + '</span>' +
+        '<span class="block-id">' + blockName.id + '</span> ' +
+        '<span class="block-name">' + nameInLocale(blockName.nombre) + '</span>' +
         '<span class="block-meta">' + countRounds + ' ' + t('roundsCount') + '</span>';
       btn.addEventListener('click', function () {
-        selectedBlockId = bloque.id;
+        selectedBlockId = blockName.id;
         selectedTier = null;
         paintBlocks();
         paintTiers();
@@ -123,10 +123,10 @@
   }
 
   function tiersInBlock(blockId) {
-    var bloque = bank().blocks.filter(function (b) { return b.id === blockId; })[0];
-    if (!bloque) return [];
+    var blockName = bank().blocks.filter(function (b) { return b.id === blockId; })[0];
+    if (!blockName) return [];
     var set = {};
-     roundsOf(bloque).forEach(function (r) { set[roundTier(r)] = true; });
+     roundsOf(blockName).forEach(function (r) { set[roundTier(r)] = true; });
     return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
   }
 
@@ -150,10 +150,10 @@
 
   function roundsFiltered() {
     if (!selectedBlockId) return [];
-    var bloque = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
-    if (!bloque) return [];
-    if (selectedTier == null) return roundsOf(bloque);
-    return roundsOf(bloque).filter(function (r) { return roundTier(r) === selectedTier; });
+    var blockName = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
+    if (!blockName) return [];
+    if (selectedTier == null) return roundsOf(blockName);
+    return roundsOf(blockName).filter(function (r) { return roundTier(r) === selectedTier; });
   }
 
   function paintRounds() {
@@ -206,9 +206,9 @@
        (all the words of the block, in the active language). This always gives
        3 plausible options that are "never invented", as in
        tools/dictionary. */
-    var bloque = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
+    var blockName = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
     var pool = [];
-    roundsOf(bloque).forEach(function (r) {
+    roundsOf(blockName).forEach(function (r) {
       r.words.forEach(function (w) { pool.push(w); });
     });
     poolRound = pool;

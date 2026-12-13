@@ -109,8 +109,8 @@
   function newerPiece() {
     keyPiece = App.utils.shuffle(currentLevel.pieces)[0];
     var ors = bank().pieces[keyPiece];
-    var orFinal = Math.floor(Math.random() * ors.length);
-    var cells = ors[orFinal];
+    var orIndex = Math.floor(Math.random() * ors.length);
+    var cells = ors[orIndex];
     var xFinal = Math.floor(Math.random() * (cols() - anchura(cells) + 1));
     var offsetY = fils() - altura(cells);
 

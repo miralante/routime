@@ -16,13 +16,13 @@ const POOL = [
   '🎁', '🧩', '🖍️', '🍉'
 ];
 
-const NIVELES = [
+const LEVELS = [
   { id: 1, nameKey: 'nivel1', descriptionKey: 'descripcion4', stars: 1, cantidad: 4 },
   { id: 2, nameKey: 'nivel2', descriptionKey: 'descripcion5', stars: 2, cantidad: 5 },
   { id: 3, nameKey: 'nivel3', descriptionKey: 'descripcion6', stars: 3, cantidad: 6 }
 ];
 
 const DATA = {
-  es: { perRound: 6, pool: POOL, levels: NIVELES },
-  en: { perRound: 6, pool: POOL, levels: NIVELES }
+  es: { perRound: 6, pool: POOL, levels: LEVELS },
+  en: { perRound: 6, pool: POOL, levels: LEVELS }
 };

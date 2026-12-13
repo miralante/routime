@@ -14,7 +14,7 @@
   var $$ = App.utils.$$;
   var SCREENS = ['menuScreen', 'screenRules', 'screenChat'];
   var DELAY = App.utils.reducedMotion() ? 0 : 700;
-  var DATOS = DATA[App.i18n.locale()] || DATA.es;
+  var ITEMS = DATA[App.i18n.locale()] || DATA.es;
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -45,7 +45,7 @@
   function renderMenu() {
     var cont = $('#listChats');
     cont.innerHTML = '';
-    DATOS.scenarios.forEach(function (esc) {
+    ITEMS.scenarios.forEach(function (esc) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chat-card';
@@ -63,8 +63,8 @@
 
   /* The bar counts the chats done, out of all the chats of the menu. */
   function paintChatProgress() {
-    var total = DATOS.scenarios.length;
-    var done = DATOS.scenarios.filter(function (esc) { return progress.completed[esc.id]; }).length;
+    var total = ITEMS.scenarios.length;
+    var done = ITEMS.scenarios.filter(function (esc) { return progress.completed[esc.id]; }).length;
     var fill = $('#progressFill');
     var text = $('#progressText');
     if (fill) fill.style.width = (total ? (done / total) * 100 : 0) + '%';
@@ -81,7 +81,7 @@
   function paintRules() {
     var cont = $('#listRules');
     cont.innerHTML = '';
-    DATOS.rules.forEach(function (n) {
+    ITEMS.rules.forEach(function (n) {
       var row = document.createElement('div');
       row.className = 'rule';
       var text = document.createElement('p');
@@ -99,13 +99,13 @@
     var columna = document.createElement('div');
     columna.className = 'bubble-column';
     if (who === 'ellos' && scenario && scenario.group) {
-      var inicio = sender !== lastSender;
+      var start = sender !== lastSender;
       var avatar = document.createElement('span');
-      avatar.className = 'avatar-sender' + (inicio ? '' : ' empty');
+      avatar.className = 'avatar-sender' + (start ? '' : ' empty');
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.textContent = inicio ? sender.charAt(0) : '';
+      avatar.textContent = start ? sender.charAt(0) : '';
       row.appendChild(avatar);
-      if (inicio) {
+      if (start) {
         var name = document.createElement('span');
         name.className = 'sender';
         name.textContent = sender;
@@ -191,12 +191,12 @@
     lastSender = null;
     var row = document.createElement('div');
     row.className = 'note-context';
-    var etiqueta = document.createElement('span');
-    etiqueta.className = 'note-tag';
-    etiqueta.textContent = App.i18n.t('labelContext');
+    var tagText = document.createElement('span');
+    tagText.className = 'note-tag';
+    tagText.textContent = App.i18n.t('labelContext');
     var body = document.createElement('span');
     body.textContent = text;
-    row.appendChild(etiqueta);
+    row.appendChild(tagText);
     row.appendChild(body);
     $('#chatMessages').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });

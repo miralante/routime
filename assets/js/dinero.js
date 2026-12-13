@@ -70,49 +70,49 @@
 
   /* Number printed ON the token (inside the coin/banknote), so users
      can sum the money on the table by eye. The spoken label
-     (aria-label, hint, breakdown) is `hablado()` — it stays verbose
+     (aria-label, hint, breakdown) is `spoken()` — it stays verbose
      ("50 céntimos", "dos euros"). Keep this short: just the number,
      and only the unit when it adds clarity at a glance. */
-  function etiqueta(cent) {
+  function label(cent) {
     if (cent >= 100) return (cent / 100) + ' €';
     return String(cent);
   }
 
   /* "1,50 €" — amount with the active language's decimal separator. */
-  function formatear(cent) {
+  function format(cent) {
     var sep = App.i18n.locale() === 'en' ? '.' : ',';
     return (cent / 100).toFixed(2).replace('.', sep) + ' €';
   }
 
   /* "2 euros y 50 céntimos" — for speech and for hints. */
-  function hablado(cent) {
+  function spoken(cent) {
     var e = Math.floor(cent / 100);
     var c = cent % 100;
-    var textoE = e === 1 ? '1 ' + App.i18n.t('dinero.euro') : e + ' ' + App.i18n.t('dinero.euros');
-    var textoC = c + ' ' + App.i18n.t('dinero.centimos');
-    if (e && c) return textoE + ' ' + App.i18n.t('dinero.y') + ' ' + textoC;
-    if (e) return textoE;
-    return textoC;
+    var textEuros = e === 1 ? '1 ' + App.i18n.t('dinero.euro') : e + ' ' + App.i18n.t('dinero.euros');
+    var textCents = c + ' ' + App.i18n.t('dinero.centimos');
+    if (e && c) return textEuros + ' ' + App.i18n.t('dinero.y') + ' ' + textCents;
+    if (e) return textEuros;
+    return textCents;
   }
 
   /* "Moneda de 2 euros" / "Billete de 5 euros" (aria label). */
   function aria(cent) {
-    var clave = info(cent).tipo === 'billete' ? 'dinero.billeteDe' : 'dinero.monedaDe';
-    return App.i18n.t(clave).replace('{v}', hablado(cent));
+    var key = info(cent).tipo === 'billete' ? 'dinero.billeteDe' : 'dinero.monedaDe';
+    return App.i18n.t(key).replace('{v}', spoken(cent));
   }
 
   /* Creates the visual token (decorative span or interactive button). */
-  function crearFicha(cent, interactiva) {
+  function createCard(cent, interactiva) {
     var d = info(cent);
     var el = document.createElement(interactiva ? 'button' : 'span');
     if (interactiva) el.type = 'button';
     el.className = 'money ' + (d.tipo === 'billete' ? 'note' : 'coin') + ' ' + d.css;
-    el.textContent = etiqueta(cent);
+    el.textContent = label(cent);
     return el;
   }
 
   /* Breaks an amount into tokens, largest to smallest (greedy). */
-  function descomponer(cent) {
+  function decompose(cent) {
     var piezas = [];
     var restante = cent;
     CATALOGO.slice().sort(function (a, b) { return b.cent - a.cent; }).forEach(function (d) {
@@ -135,19 +135,19 @@
     });
     var partes = grupos.map(function (g) {
       var billete = info(g.cent).tipo === 'billete';
-      var clave = g.n === 1 ? (billete ? 'dinero.unBilleteDe' : 'dinero.unaMonedaDe')
+      var key = g.n === 1 ? (billete ? 'dinero.unBilleteDe' : 'dinero.unaMonedaDe')
         : (billete ? 'dinero.variosBilletesDe' : 'dinero.variasMonedasDe');
-      return App.i18n.t(clave).replace('{n}', g.n).replace('{v}', hablado(g.cent));
+      return App.i18n.t(key).replace('{n}', g.n).replace('{v}', spoken(g.cent));
     });
     if (partes.length === 1) return partes[0];
     return partes.slice(0, -1).join(', ') + ' ' + App.i18n.t('dinero.y') + ' ' + partes[partes.length - 1];
   }
 
   /* Paints decorative tokens inside a container (clears it first). */
-  function pintarFichas(contenedor, piezas) {
+  function paintCards(contenedor, piezas) {
     contenedor.innerHTML = '';
     (piezas || []).forEach(function (cent) {
-      var ficha = crearFicha(cent, false);
+      var ficha = createCard(cent, false);
       ficha.setAttribute('role', 'img');
       ficha.setAttribute('aria-label', aria(cent));
       contenedor.appendChild(ficha);
@@ -157,13 +157,13 @@
   window.App.dinero = {
     CATALOGO: CATALOGO,
     info: info,
-    etiqueta: etiqueta,
-    formatear: formatear,
-    hablado: hablado,
+    etiqueta: label,
+    format: format,
+    spoken: spoken,
     aria: aria,
-    crearFicha: crearFicha,
-    descomponer: descomponer,
+    createCard: createCard,
+    decompose: decompose,
     desglose: desglose,
-    pintarFichas: pintarFichas
+    paintCards: paintCards
   };
 })();

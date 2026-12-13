@@ -12,29 +12,29 @@
   var disponible = 'speechSynthesis' in window;
   var voces = [];
 
-  function idiomaActivo() {
+  function activeLocale() {
     return (window.App.i18n && window.App.i18n.lang()) || 'es-ES';
   }
 
-  function elegirVoz(prefijo) {
+  function pickVoice(prefijo) {
     var elegida = null;
     for (var i = 0; i < voces.length; i++) {
       if (voces[i].lang && voces[i].lang.indexOf(prefijo) === 0) {
         elegida = voces[i];
-        if (voces[i].lang === idiomaActivo()) break;
+        if (voces[i].lang === activeLocale()) break;
       }
     }
     return elegida;
   }
 
-  function cargarVoces() {
+  function loadVoices() {
     if (!disponible) return;
     voces = window.speechSynthesis.getVoices();
   }
 
   if (disponible) {
-    cargarVoces();
-    window.speechSynthesis.onvoiceschanged = cargarVoces;
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
   }
 
   /**
@@ -52,13 +52,13 @@
       return;
     }
     window.speechSynthesis.cancel();
-    var lang = idiomaActivo();
+    var lang = activeLocale();
     var u = new SpeechSynthesisUtterance(limpio);
     u.lang = lang;
     u.rate = 0.9;
     u.pitch = 1;
-    var voz = elegirVoz(lang.slice(0, 2));
-    if (voz) u.voice = voz;
+    var voice = pickVoice(lang.slice(0, 2));
+    if (voice) u.voice = voice;
     if (onEnd) u.onend = onEnd;
     window.speechSynthesis.speak(u);
   }

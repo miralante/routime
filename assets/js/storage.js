@@ -21,7 +21,7 @@
      new star, written by older versions; nothing writes or reads it now,
      and the settings reset still removes it). Excluded from
      totalStars() and listaToolIds(). */
-  var CLAVES_NO_HERRAMIENTA = ['locale', 'prefs', 'achievements', 'activity-days'];
+  var KEYS_NOT_TOOL = ['locale', 'prefs', 'achievements', 'activity-days'];
 
   /* Lazy one-shot migration: copies 'apptonomia:<id>' to 'routime:<id>'
      the first time the new key is read. Subsequent reads use the new
@@ -65,7 +65,7 @@
       }
       legacy.forEach(function (key) {
         var id = key.slice(PREFIJO_LEGACY.length);
-        if (!id || CLAVES_NO_HERRAMIENTA.indexOf(id) !== -1) return;
+        if (!id || KEYS_NOT_TOOL.indexOf(id) !== -1) return;
         try {
           var value = localStorage.getItem(key);
           if (localStorage.getItem(PREFIJO + id) == null) localStorage.setItem(PREFIJO + id, value);
@@ -81,7 +81,7 @@
      is loaded in the landing and in every activity before anything is
      painted). --escala-texto defaults to 1 (tokens.css), so anyone
      who hasn't touched the preference sees no change. */
-  (function aplicarTamanoLetra() {
+  (function applyTextSize() {
     try {
       var raw = migrar('prefs');
       var prefs = raw ? JSON.parse(raw) : {};
@@ -169,14 +169,14 @@
       try {
         var key = localStorage.key(i);
         if (!key || key.indexOf(PREFIJO) !== 0) continue;
-        if (CLAVES_NO_HERRAMIENTA.indexOf(key.slice(PREFIJO.length)) !== -1) continue;
-        var datos = JSON.parse(localStorage.getItem(key) || '{}');
+        if (KEYS_NOT_TOOL.indexOf(key.slice(PREFIJO.length)) !== -1) continue;
+        var dataItems = JSON.parse(localStorage.getItem(key) || '{}');
         /* Accept both 'stars' (new, Apr 2025) and 'estrellas' (legacy) so the
            menu total is correct during the migration window. */
-        if (datos && typeof datos.stars === 'number') {
-          total += datos.stars;
-        } else if (datos && typeof datos.estrellas === 'number') {
-          total += datos.estrellas;
+        if (dataItems && typeof dataItems.stars === 'number') {
+          total += dataItems.stars;
+        } else if (dataItems && typeof dataItems.estrellas === 'number') {
+          total += dataItems.estrellas;
         }
       } catch (e) { /* individual key corrupt or non-JSON: keep going with the rest */ }
     }
@@ -189,7 +189,7 @@
    * to show status and for the full reset.
    * @returns {string[]}
    */
-  function listaToolIds() {
+  function toolIdList() {
     var out = [];
     try {
       /* Sweep both new and legacy prefixes so the progress view shows legacy
@@ -203,7 +203,7 @@
         if (key.indexOf(PREFIJO) === 0) suf = key.slice(PREFIJO.length);
         else if (key.indexOf(PREFIJO_LEGACY) === 0) suf = key.slice(PREFIJO_LEGACY.length);
         else continue;
-        if (suf && CLAVES_NO_HERRAMIENTA.indexOf(suf) === -1 && out.indexOf(suf) === -1) out.push(suf);
+        if (suf && KEYS_NOT_TOOL.indexOf(suf) === -1 && out.indexOf(suf) === -1) out.push(suf);
       }
     } catch (e) { /* ignore */ }
     return out;
@@ -225,6 +225,6 @@
     /* Compatibility alias for the settings and landing pages written
        before the English API rename. */
     estrellasTotales: totalStars,
-    listaToolIds: listaToolIds
+    listaToolIds: toolIdList
   };
 })();

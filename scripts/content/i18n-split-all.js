@@ -15,7 +15,7 @@ var cp = require('child_process');
 
 var RAIZ = path.resolve(__dirname, '..', '..');
 
-function listarMonoliticos() {
+function listMonolithic() {
   var out = [];
   function walk(d) {
     fs.readdirSync(d, { withFileTypes: true }).forEach(function (e) {
@@ -35,7 +35,7 @@ function listarMonoliticos() {
   return out;
 }
 
-var archivos = listarMonoliticos();
+var archivos = listMonolithic();
 console.log('Encontrados ' + archivos.length + ' data.js monolíticos');
 var splitScript = path.join(__dirname, 'i18n-split.js');
 var ok = 0, fail = 0, fallos = [];

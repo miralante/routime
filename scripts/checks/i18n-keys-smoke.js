@@ -106,7 +106,7 @@ function extractRegisteredKeys(slug, loc) {
   return Array.from(out);
 }
 
-function clavesEnUso(slug) {
+function keysInUse(slug) {
   var fromApp = loadAppKeys(slug);
   var fromHtml = loadHtmlKeys(slug);
   var combined = new Set();
@@ -130,15 +130,15 @@ function diff(setA, setB) {
 
 function validar(slug) {
   var fallos = [];
-  var usadas = clavesEnUso(slug);
-  var clavesEs = extractRegisteredKeys(slug, 'es');
-  var clavesEn = extractRegisteredKeys(slug, 'en');
-  if (!clavesEs || !clavesEn) {
+  var usadas = keysInUse(slug);
+  var keysEs = extractRegisteredKeys(slug, 'es');
+  var keysEn = extractRegisteredKeys(slug, 'en');
+  if (!keysEs || !keysEn) {
     fallos.push('no se pudieron cargar los strings (es/en)');
     return fallos;
   }
   ['es', 'en'].forEach(function (loc) {
-    var set = new Set(loc === 'es' ? clavesEs : clavesEn);
+    var set = new Set(loc === 'es' ? clavesEs : keysEn);
     var faltan = usadas.filter(function (k) { return !set.has(k); });
     if (faltan.length) {
       /* Tolerate data-tree keys (which live under `data.*` in strings
@@ -168,7 +168,7 @@ function validar(slug) {
            considered "valid" if at least one registered key in the
            current locale starts with it -- the smoke cannot resolve the
            dynamic suffix, but it can confirm the key family exists. */
-        var setReg = new Set(loc === 'es' ? clavesEs : clavesEn);
+        var setReg = new Set(loc === 'es' ? clavesEs : keysEn);
         reales = reales.filter(function (k) {
           if (globales.indexOf(k) !== -1) return false;
           if (k.indexOf('core.') === 0 || k.indexOf('feedback.') === 0) return false;

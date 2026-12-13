@@ -22,11 +22,11 @@
 
   var starsEl = $('#stars');
 
-  var format = App.dinero.formatear;
-  var spoken = App.dinero.hablado;
+  var format = App.dinero.format;
+  var spoken = App.dinero.spoken;
   var ariaMoney = App.dinero.aria;
-  var createCard = App.dinero.crearFicha;
-  var decompose = App.dinero.descomponer;
+  var createCard = App.dinero.createCard;
+  var decompose = App.dinero.decompose;
 
   /* Persistent progress */
   var progress = App.storage.getWithStars(TOOL_ID);
@@ -82,7 +82,7 @@
   var resueltoQ = false;
   var optionButtons = [];
 
-  function cfgCurrent() { return ACTIVIDADES[activityCurrent]; }
+  function cfgCurrent() { return ACTIVITIES[activityCurrent]; }
 
   function showTextQuiz(text) {
     explanationQuizEl.textContent = text;
@@ -91,7 +91,7 @@
 
   function paintTableQuiz(pieces) {
     var tableEl = $('#mesaMoney');
-    App.dinero.pintarFichas(tableEl, pieces);
+    App.dinero.paintCards(tableEl, pieces);
     tableEl.classList.toggle('hidden', !pieces || !pieces.length);
   }
 
@@ -293,7 +293,7 @@
   var expenseIdxQ = 0;
   var week = null;   /* Weekly allowance: {saldo, objective, dia} */
 
-  var ACTIVIDADES = {
+  var ACTIVITIES = {
 
     /* --- "What's left?" — chained subtraction of real expenses --- */
     keep: {
@@ -723,7 +723,7 @@
     clearStepShop();
     paintSign();
     zonePayEl.classList.add('hidden');
-    App.dinero.pintarFichas(tableShopEl, purchase.purse);
+    App.dinero.paintCards(tableShopEl, purchase.purse);
     tableShopEl.classList.remove('hidden');
     var text = App.i18n.t('paso1Enunciado')
       .replace('{name}', purchase.producto.name)
@@ -857,7 +857,7 @@
     }
     purchase.changeShown = decompose(shown);
 
-    App.dinero.pintarFichas(tableShopEl, purchase.changeShown);
+    App.dinero.paintCards(tableShopEl, purchase.changeShown);
     tableShopEl.classList.remove('hidden');
     statementShopEl.textContent = App.i18n.t('paso3Enunciado')
       .replace('{pagado}', format(purchase.paid))
@@ -873,7 +873,7 @@
     text += ' ' + App.i18n.t(purchase.changeIsOk ? 'resolucionChangeOk' : 'resolucionChangeWrong');
     if (!purchase.changeIsOk) {
       /* The shopkeeper corrects it on the spot. */
-      App.dinero.pintarFichas(tableShopEl, decompose(purchase.changeGood));
+      App.dinero.paintCards(tableShopEl, decompose(purchase.changeGood));
     }
     showTextShop(text);
     offerContinue(finishPurchase);

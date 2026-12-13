@@ -23,7 +23,7 @@ var vm = require('vm');
 
 var RAIZ = path.resolve(__dirname, '..', '..');
 
-function cargar(slug, loc) {
+function load(slug, loc) {
   var dir = path.join(RAIZ, 'tools', slug);
   /* Load the real i18n.js so the test exercises the production merge. */
   var i18nSrc = fs.readFileSync(path.join(RAIZ, 'assets', 'js', 'i18n.js'), 'utf8');
@@ -54,45 +54,45 @@ function cargar(slug, loc) {
   return { sb: sb, neutral: sb.__DATA__, datos: sb.__DATOS__ };
 }
 
-function construirDatos(neutral, datos, loc) {
+function buildData(neutral, data, loc) {
   /* datos is the legacy {es, en} tree from App.i18n.dataByLocale() — already
      merged. We pick the active locale and return it as the unified
      data tree app.js reads. */
-  return (datos && datos[loc]) || {};
+  return (data && data[loc]) || {};
 }
 
-function validarArbol(datos, slug, loc, fallos) {
+function validarArbol(data, slug, loc, fallos) {
   /* Find the first array key (the activity's root collection). Each
      tool uses a different name: escenarios, palabras, casos, etc. */
   var rootKey = null;
-  Object.keys(datos).forEach(function (k) {
+  Object.keys(data).forEach(function (k) {
     if (rootKey) return;
-    if (Array.isArray(datos[k]) && datos[k].length) rootKey = k;
+    if (Array.isArray(data[k]) && data[k].length) rootKey = k;
   });
   if (!rootKey) {
     /* Nothing array-ish: skip if the file looks like a non-collection
        tree (e.g. it has only nested objects / primitives). */
     return;
   }
-  var coleccion = datos[rootKey];
+  var coleccion = data[rootKey];
   coleccion.forEach(function (item, i) {
     if (!item || typeof item !== 'object') return;
     /* Recursively walk the item, collecting any string field whose
        sibling is empty/missing in the neutral tree. We just check
        that every item has at least one non-empty translatable field. */
-    var tieneTexto = false;
+    var hasText = false;
     (function walk(o) {
-      if (tieneTexto) return;
+      if (hasText) return;
       if (!o || typeof o !== 'object') return;
       Object.keys(o).forEach(function (k) {
-        if (tieneTexto) return;
+        if (hasText) return;
         var v = o[k];
-        if (typeof v === 'string' && v.length > 0) tieneTexto = true;
+        if (typeof v === 'string' && v.length > 0) hasText = true;
         else if (Array.isArray(v)) v.forEach(walk);
         else if (v && typeof v === 'object') walk(v);
       });
     })(item);
-    if (!tieneTexto) {
+    if (!hasText) {
       fallos.push('[' + loc + '] ' + rootKey + '[' + i + '] sin texto traducible');
     }
   });
@@ -102,12 +102,12 @@ function validar(slug) {
   var fallos = [];
   ['es', 'en'].forEach(function (loc) {
     var r;
-    try { r = cargar(slug, loc); }
+    try { r = load(slug, loc); }
     catch (e) { fallos.push('[' + loc + '] no carga: ' + e.message); return; }
     if (!r.neutral) { fallos.push('[' + loc + '] data.js no expone DATA'); return; }
     if (!r.datos || !r.datos[loc]) { fallos.push('[' + loc + '] App.i18n.dataByLocale() no devuelve árbol para ' + loc); return; }
-    var datos = construirDatos(r.neutral, r.datos, loc);
-    validarArbol(datos, slug, loc, fallos);
+    var data = buildData(r.neutral, r.datos, loc);
+    validarArbol(data, slug, loc, fallos);
   });
   return fallos;
 }
