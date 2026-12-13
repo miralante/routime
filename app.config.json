@@ -1,5 +1,6 @@
 {
   "name": "Routime",
+  "shape": "multi-activity",
   "domain": "routime.apptonomia.uk",
   "title": "Routime — Actividades para entrenar tu mente y tus habilidades",
   "description": "Routime es una aplicación web gratuita y sin registro con actividades para entrenar tu mente y tus habilidades a tu ritmo: coordinación, razonamiento, memoria, comunicación, autorregulación y vida diaria. Parte de la suite Apptonomia.",
