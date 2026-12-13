@@ -31,7 +31,7 @@ Routime tiene **68 actividades** organizadas en **7 módulos** según el tipo de
 | **Se lo Cuento al Médico** | Practica poner en palabras sencillas en primera persona un síntoma del cuerpo (dónde, qué, desde cuándo) para que el médico lo entienda |
 | **Mi Botiquín** | Practica el cuidado cotidiano en casa (lavar, frío, tirita, descansar) y aprende cuándo pedir ayuda a una persona de confianza o llamar al 112. Toca lo que harías y se guarda en tu lista del botiquín |
 | **Normas del Cole y Civismo** | Practica las normas del aula, del cole y de los sitios públicos (pedir la palabra, hacer cola, reciclar, cruzar con el semáforo en verde, apagar la luz, mediar en una pelea, incluir a alguien excluido) |
-| **En el Cole** | Cinco subactividades de la vida escolar: **Las notas** (qué son, la escala de 0 a 10 con insuficiente, suficiente, bien, notable y sobresaliente, y qué pasa con cada una), **Los deberes**, **El horario y la mochila**, **Cuando no entiendo algo** (pedir ayuda en clase) y **En grupo y con los compañeros** |
+| **En el Cole** | Seis subactividades de la vida escolar: **Las notas** (qué son, la escala de 0 a 10 con insuficiente, suficiente, bien, notable y sobresaliente, y qué pasa con cada una), **Las notas en inglés** (el sistema de letras de Estados Unidos: A = 90-100, B = 80-89, C = 70-79, D = 60-69 y F = 0-59), **Los deberes**, **El horario y la mochila**, **Cuando no entiendo algo** (pedir ayuda en clase) y **En grupo y con los compañeros** |
 
 ---
 

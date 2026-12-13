@@ -125,6 +125,105 @@ var DATA = {
         ]
       },
       {
+        id: 'notas-en',
+        pictogram: '🔤',
+        nombre: 'Las notas en inglés',
+        detalle: 'El sistema de letras de Estados Unidos (A–F).',
+        transferencia: 'Si te dan un informe en inglés, ya sabes qué nota es y qué pasa con ella.',
+        explicacion: {
+          titulo: '¿Cómo se dice la nota en inglés?',
+          intro: 'En Estados Unidos las notas no son números: son letras, de la A a la F. Cada letra es un intervalo de puntos.',
+          filas: [
+            { pictogram: '🅰️', nombre: 'A', rango: '90 a 100', significa: 'Lo haces excelente.', pasa: 'Apruebas con la nota más alta.' },
+            { pictogram: '🅱️', nombre: 'B', rango: '80 a 89', significa: 'Lo haces muy bien.', pasa: 'Apruebas con buena nota.' },
+            { pictogram: '🅲', nombre: 'C', rango: '70 a 79', significa: 'Lo haces bien.', pasa: 'Apruebas.' },
+            { pictogram: '🅳', nombre: 'D', rango: '60 a 69', significa: 'Lo JUSTO: necesitas mejorar.', pasa: 'Apruebas, pero flojo. Pide ayuda para subir.' },
+            { pictogram: '❌', nombre: 'F', rango: '0 a 59', significa: 'No llegas al mínimo.', pasa: 'No apruebas: la asignatura queda pendiente.' }
+          ],
+          recordar: [
+            'La A es la mejor nota y la F es la peor.',
+            'En Estados Unidos el suspenso es la F; con una D se aprueba, pero por poco.',
+            'Cada letra es un intervalo de puntos: A = 90-100, B = 80-89, C = 70-79...',
+            'En los informes suele aparecer la letra con el porcentaje: «B+ (87%)».',
+            'Una nota baja no es un castigo: es una señal para pedir ayuda.'
+          ]
+        },
+        preguntas: [
+          { pictogram: '🅰️', texto: 'En un informe de Estados Unidos pone "A". ¿Qué nota es?',
+            opciones: [
+              { texto: 'La mejor: excelente (de 90 a 100).', pista: '' },
+              { texto: 'La peor: suspenso (de 0 a 59).', pista: 'La F es la peor nota.' },
+              { texto: 'Una nota intermedia: C (de 70 a 79).', pista: 'La C está en el medio de la escala.' }
+            ], correcta: 0, explicacion: 'La A es la nota más alta: va de 90 a 100.' },
+          { pictogram: '📉', texto: '¿Qué letra es la peor nota?',
+            opciones: [
+              { texto: 'La F.', pista: '' },
+              { texto: 'La A.', pista: 'La A es la mejor nota.' },
+              { texto: 'La D.', pista: 'Con una D todavía se aprueba.' }
+            ], correcta: 0, explicacion: 'La F es la peor nota: va de 0 a 59.' },
+          { pictogram: '🎯', texto: 'Tu informe dice "C (72%)". ¿Qué nota es?',
+            opciones: [
+              { texto: 'Bien: apruebas (de 70 a 79).', pista: '' },
+              { texto: 'Excelente (de 90 a 100).', pista: 'El 72 no llega al 90.' },
+              { texto: 'Suspenso (de 0 a 59).', pista: 'El 72 está por encima del 59.' }
+            ], correcta: 0, explicacion: 'El 72 cae en la C: va de 70 a 79.' },
+          { pictogram: '🅳', texto: 'Sacas una D. ¿Qué pasa?',
+            opciones: [
+              { texto: 'Apruebas, pero justito: necesitas mejorar.', pista: '' },
+              { texto: 'No apruebas: la asignatura queda pendiente.', pista: 'Con una D sí se aprueba.' },
+              { texto: 'Apruebas con la nota más alta.', pista: 'La nota más alta es la A.' }
+            ], correcta: 0, explicacion: 'Con una D apruebas, pero por poco: pide ayuda para subir.' },
+          { pictogram: '🇺🇸', texto: '¿Qué nota es un suspenso en Estados Unidos?',
+            opciones: [
+              { texto: 'La F.', pista: '' },
+              { texto: 'La D.', pista: 'Con la D se aprueba.' },
+              { texto: 'La C.', pista: 'La C aprueba.' }
+            ], correcta: 0, explicacion: 'El suspenso es la F: por debajo de 60.' },
+          { pictogram: '🔢', texto: '¿Qué porcentaje es una A?',
+            opciones: [
+              { texto: 'De 90 a 100.', pista: '' },
+              { texto: 'De 80 a 89.', pista: 'Ese es el rango de la B.' },
+              { texto: 'De 60 a 69.', pista: 'Ese es el rango de la D.' }
+            ], correcta: 0, explicacion: 'La A va de 90 a 100.' },
+          { pictogram: '📄', texto: 'En el informe pone "B+ (87%)". ¿Qué es?',
+            opciones: [
+              { texto: 'Una B con un extra: 87 puntos, muy bien.', pista: '' },
+              { texto: 'Una C.', pista: 'La C va de 70 a 79.' },
+              { texto: 'Un suspenso.', pista: 'El 87 es un 80 o más.' }
+            ], correcta: 0, explicacion: 'B+ es una B con un extra: 87 puntos, muy bien.' },
+          { pictogram: '📊', texto: 'Tu informe dice "88%". ¿Qué letra es?',
+            opciones: [
+              { texto: 'Una B (de 80 a 89).', pista: '' },
+              { texto: 'Una A (de 90 a 100).', pista: 'El 88 no llega al 90.' },
+              { texto: 'Una D (de 60 a 69).', pista: 'El 88 está por encima del 69.' }
+            ], correcta: 0, explicacion: 'El 88 cae en la B: va de 80 a 89.' },
+          { pictogram: '🗣️', texto: 'Tu profesor dice "you got an A!". ¿Qué significa?',
+            opciones: [
+              { texto: 'Has sacado la mejor nota.', pista: '' },
+              { texto: 'Has suspendido.', pista: 'Un "an A" no es un suspenso.' },
+              { texto: 'Has aprobado justo.', pista: 'Eso sería una D.' }
+            ], correcta: 0, explicacion: '"You got an A" quiere decir que has sacado la mejor nota.' },
+          { pictogram: '🔁', texto: '¿Qué pasa con una F?',
+            opciones: [
+              { texto: 'La asignatura queda pendiente: hay que recuperarla.', pista: '' },
+              { texto: 'Apruebas con un C.', pista: 'Una F no aprueba.' },
+              { texto: 'No pasa nada.', pista: 'La F sí tiene consecuencias.' }
+            ], correcta: 0, explicacion: 'Con una F la asignatura no se aprueba: queda pendiente.' },
+          { pictogram: '🤝', texto: 'Un compañero saca una F. ¿Qué le dices?',
+            opciones: [
+              { texto: '«Pedimos ayuda y lo intentamos otra vez».', pista: '' },
+              { texto: '«Enhorabuena, qué bien».', pista: 'Una F no es buena nota.' },
+              { texto: 'Me río de él.', pista: 'Así no se ayuda a nadie.' }
+            ], correcta: 0, explicacion: 'Una nota baja se supera con ayuda y otro intento.' },
+          { pictogram: '🧭', texto: '¿Para qué sirve saber la escala de letras?',
+            opciones: [
+              { texto: 'Para entender un informe o un email en inglés.', pista: '' },
+              { texto: 'Para no abrir el boletín.', pista: 'Saberlo te sirve para entenderlo.' },
+              { texto: 'Para saber la nota de cada compañero.', pista: 'Las notas son privadas.' }
+            ], correcta: 0, explicacion: 'Saber la escala te deja entender cualquier informe en inglés.' }
+        ]
+      },
+      {
         id: 'deberes',
         pictogram: '📚',
         nombre: 'Los deberes',
@@ -473,6 +572,105 @@ var DATA = {
               { texto: '“You are stupid.”', pista: 'Mean words hurt.' },
               { texto: 'I laugh at him.', pista: 'That does not help anyone.' }
             ], correcta: 0, explicacion: 'A low mark is overcome with help and another try.' }
+        ]
+      },
+      {
+        id: 'notas-en',
+        pictogram: '🔤',
+        nombre: 'The grades in English',
+        detalle: 'The letter grades used in the United States (A–F).',
+        transferencia: 'If you get a report in English, you will know what the grade means and what happens with it.',
+        explicacion: {
+          titulo: 'How do you say a grade in English?',
+          intro: 'In the United States grades are not numbers: they are letters, from A to F. Each letter is a range of points.',
+          filas: [
+            { pictogram: '🅰️', nombre: 'A', rango: '90 to 100', significa: 'You do excellent work.', pasa: 'You pass with the highest grade.' },
+            { pictogram: '🅱️', nombre: 'B', rango: '80 to 89', significa: 'You do very good work.', pasa: 'You pass with a good grade.' },
+            { pictogram: '🅲', nombre: 'C', rango: '70 to 79', significa: 'You do good work.', pasa: 'You pass.' },
+            { pictogram: '🅳', nombre: 'D', rango: '60 to 69', significa: 'Just enough: you need to improve.', pasa: 'You pass, but barely. Ask for help to go up.' },
+            { pictogram: '❌', nombre: 'F', rango: '0 to 59', significa: 'You are not at the minimum.', pasa: 'You do not pass: the subject stays pending.' }
+          ],
+          recordar: [
+            'A is the best grade and F is the worst.',
+            'In the United States an F is a fail; a D is a pass, but a low one.',
+            'Each letter is a range of points: A = 90-100, B = 80-89, C = 70-79...',
+            'Reports often show the letter with the percentage: "B+ (87%)".',
+            'A low grade is not a punishment: it is a sign to ask for help.'
+          ]
+        },
+        preguntas: [
+          { pictogram: '🅰️', texto: 'In a report from the United States you see "A". What grade is it?',
+            opciones: [
+              { texto: 'The best one: excellent (from 90 to 100).', pista: '' },
+              { texto: 'The worst one: fail (from 0 to 59).', pista: 'F is the worst grade.' },
+              { texto: 'A middle grade: C (from 70 to 79).', pista: 'C is in the middle of the scale.' }
+            ], correcta: 0, explicacion: 'A is the highest grade: it goes from 90 to 100.' },
+          { pictogram: '📉', texto: 'Which letter is the worst grade?',
+            opciones: [
+              { texto: 'F.', pista: '' },
+              { texto: 'A.', pista: 'A is the best grade.' },
+              { texto: 'D.', pista: 'With a D you still pass.' }
+            ], correcta: 0, explicacion: 'F is the worst grade: it goes from 0 to 59.' },
+          { pictogram: '🎯', texto: 'Your report says "C (72%)". What grade is it?',
+            opciones: [
+              { texto: 'Good: you pass (from 70 to 79).', pista: '' },
+              { texto: 'Excellent (from 90 to 100).', pista: '72 does not reach 90.' },
+              { texto: 'Fail (from 0 to 59).', pista: '72 is above 59.' }
+            ], correcta: 0, explicacion: '72 falls in C: from 70 to 79.' },
+          { pictogram: '🅳', texto: 'You get a D. What happens?',
+            opciones: [
+              { texto: 'You pass, but barely: you need to improve.', pista: '' },
+              { texto: 'You do not pass: the subject stays pending.', pista: 'With a D you do pass.' },
+              { texto: 'You pass with the highest grade.', pista: 'The highest grade is A.' }
+            ], correcta: 0, explicacion: 'With a D you pass, but barely: ask for help to go up.' },
+          { pictogram: '🇺🇸', texto: 'Which grade is a fail in the United States?',
+            opciones: [
+              { texto: 'F.', pista: '' },
+              { texto: 'D.', pista: 'With a D you pass.' },
+              { texto: 'C.', pista: 'C is a pass.' }
+            ], correcta: 0, explicacion: 'The fail is F: below 60.' },
+          { pictogram: '🔢', texto: 'Which percentage is an A?',
+            opciones: [
+              { texto: 'From 90 to 100.', pista: '' },
+              { texto: 'From 80 to 89.', pista: 'That is the range of B.' },
+              { texto: 'From 60 to 69.', pista: 'That is the range of D.' }
+            ], correcta: 0, explicacion: 'A goes from 90 to 100.' },
+          { pictogram: '📄', texto: 'The report says "B+ (87%)". What is that?',
+            opciones: [
+              { texto: 'A B with extra: 87 points, very good.', pista: '' },
+              { texto: 'A C.', pista: 'C goes from 70 to 79.' },
+              { texto: 'A fail.', pista: '87 is 80 or more.' }
+            ], correcta: 0, explicacion: 'B+ is a B with extra: 87 points, very good.' },
+          { pictogram: '📊', texto: 'Your report says "88%". Which letter is it?',
+            opciones: [
+              { texto: 'A B (from 80 to 89).', pista: '' },
+              { texto: 'An A (from 90 to 100).', pista: '88 does not reach 90.' },
+              { texto: 'A D (from 60 to 69).', pista: '88 is above 69.' }
+            ], correcta: 0, explicacion: '88 falls in B: from 80 to 89.' },
+          { pictogram: '🗣️', texto: 'Your teacher says "you got an A!". What does it mean?',
+            opciones: [
+              { texto: 'You got the best grade.', pista: '' },
+              { texto: 'You failed.', pista: 'An "an A" is not a fail.' },
+              { texto: 'You just passed.', pista: 'That would be a D.' }
+            ], correcta: 0, explicacion: '"You got an A" means you got the best grade.' },
+          { pictogram: '🔁', texto: 'What happens with an F?',
+            opciones: [
+              { texto: 'The subject stays pending: you have to retake it.', pista: '' },
+              { texto: 'You pass with a C.', pista: 'An F does not pass.' },
+              { texto: 'Nothing happens.', pista: 'An F does have consequences.' }
+            ], correcta: 0, explicacion: 'With an F the subject is not passed: it stays pending.' },
+          { pictogram: '🤝', texto: 'A classmate gets an F. What do you say?',
+            opciones: [
+              { texto: '“Let us ask for help and try again.”', pista: '' },
+              { texto: '“Well done, how great”.', pista: 'An F is not a good grade.' },
+              { texto: 'I laugh at him.', pista: 'That does not help anyone.' }
+            ], correcta: 0, explicacion: 'A low grade is overcome with help and another try.' },
+          { pictogram: '🧭', texto: 'What is the letter scale useful for?',
+            opciones: [
+              { texto: 'To understand a report or an email in English.', pista: '' },
+              { texto: 'To avoid opening the report card.', pista: 'Knowing it helps you understand it.' },
+              { texto: 'To know the grade of each classmate.', pista: 'Grades are private.' }
+            ], correcta: 0, explicacion: 'Knowing the scale lets you understand any report in English.' }
         ]
       },
       {

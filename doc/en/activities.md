@@ -32,7 +32,7 @@ Routime has **68 activities** organized into **7 modules** according to the type
 | **I Tell the Doctor** | Practise putting a body symptom into simple first-person words so a doctor can understand (location, type, since when) |
 | **My First-Aid Kit** | Practise everyday self-care at home (washing, cold, plaster, rest) and learn when to ask a trusted person or call 112. Tap what you would do and it goes into your kit list |
 | **School Rules and Civics** | Practise the rules of the classroom, school and public places (asking to speak, queueing, recycling, crossing on green, switching off the lights, mediating an argument, including an excluded classmate) |
-| **At School** | Five subactivities of school life: **Marks** (what they are, the 0–10 scale with fail, pass, good, very good and excellent, and what happens with each one), **Homework**, **Timetable and school bag**, **When I do not understand** (asking for help in class) and **In a group and with classmates** |
+| **At School** | Six subactivities of school life: **Marks** (what they are, the 0–10 scale with fail, pass, good, very good and excellent, and what happens with each one), **The grades in English** (the letter grades used in the United States: A = 90-100, B = 80-89, C = 70-79, D = 60-69 and F = 0-59), **Homework**, **Timetable and school bag**, **When I do not understand** (asking for help in class) and **In a group and with classmates** |
 
 ---
 
