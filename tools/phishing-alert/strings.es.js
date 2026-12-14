@@ -17,7 +17,6 @@
     chatQuestion: '¿Qué respondes?',
     reglaFinalTitle: '⭐ Para recordar',
     backAchats: 'Volver a los chats',
-    chatSuperado: '¡Muy bien! Has identificado la trampa.',
     separadorElegiste: 'Elegiste esta respuesta',
     separadorDespues: 'Después de tu respuesta',
     labelContext: 'ℹ️ Contexto',

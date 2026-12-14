@@ -256,7 +256,7 @@
       explanationWrap.classList.add('hidden');
       App.feedback.success(feedbackEl);
     }
-    App.feedback.celebrate(App.i18n.t('encajada'));
+    App.feedback.celebrate(App.i18n.t('core.roundComplete'));
     btnNext.classList.remove('hidden');
     btnNext.focus();
   }

@@ -682,7 +682,7 @@
       save();
       App.feedback.success(orderFeedback);
       orderFeedback.textContent = App.i18n.t('orderCorrect');
-      App.feedback.celebrate(App.i18n.t('orderCorrect'));
+      App.feedback.celebrate(App.i18n.t('core.roundComplete'));
       renderStars();
     } else {
       currentOrder.attempts++;

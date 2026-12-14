@@ -319,7 +319,7 @@
     app.appendChild(btns);
 
     saveProgress();
-    App.feedback.celebrate(App.i18n.t('feedback.correct'));
+    App.feedback.celebrate(App.i18n.t('core.roundComplete'));
     App.i18n.apply(app);
   }
 

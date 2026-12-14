@@ -17,7 +17,6 @@
     chatQuestion: 'What do you reply?',
     reglaFinalTitle: '⭐ To remember',
     backAchats: 'Back to chats',
-    chatSuperado: 'Well done! You identified the trap.',
     separadorElegiste: 'You chose this answer',
     separadorDespues: 'After your answer',
     labelContext: 'ℹ️ Context',

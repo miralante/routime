@@ -472,7 +472,7 @@
     $('#reglaText').textContent = esc.rule;
     $('#notaSafe').textContent = App.i18n.t('safetyNote');
     $('#reglaFinal').classList.remove('hidden');
-    App.feedback.celebrate(App.i18n.t('chatSuperado'));
+    App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
   /* ---------- Eventos ---------- */

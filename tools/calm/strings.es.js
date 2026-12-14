@@ -5,7 +5,6 @@ App.i18n.register({
     "starSingular": "estrella",
     "starPlural": "estrellas",
     "summaryFinal": "Ya tienes {n} {palabra}.",
-    "celebrarMsg": "¡Muy bien! Has respirado con calma.",
   "title": "🧘 Calma",
   "instruction": "Sigue el ritmo del círculo. Inhala cuando crezca y exhala cuando se encoja.",
   "btnPlay": "Jugar!",

@@ -225,7 +225,7 @@
     paintScenario();
     characterEl.textContent = '';
     consignaEl.textContent = App.i18n.t('sceneCompletada');
-    App.feedback.celebrate(App.i18n.t('sceneCompletada'));
+    App.feedback.celebrate(App.i18n.t('core.roundComplete'));
     btnNext.classList.remove('hidden');
     btnNext.focus();
   }

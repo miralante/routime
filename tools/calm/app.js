@@ -88,7 +88,7 @@
       word: progress.stars === 1 ? App.i18n.t('starSingular') : App.i18n.t('starPlural')
     });
     App.i18n.applyTo('#transfer');
-    App.feedback.celebrate(App.i18n.t('celebrarMsg'));
+    App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
 
   function stopEarly() {
