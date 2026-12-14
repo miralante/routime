@@ -24,8 +24,6 @@
     "backAchats": "Volver a los chats",
     "chatSuperado": "¡Chat superado!",
     "paraRecordarHablado": "Para recordar.",
-    "separadorElegiste": "Elegiste esta respuesta",
-    "separadorDespues": "Después de tu respuesta",
     "labelContext": "ℹ️ Contexto",
     "escribiendo": "Escribiendo…",
   "context": "Estás hablando por chat con alguien que no conoces. Esa persona te pide algo: una foto, un secreto o quedar.",

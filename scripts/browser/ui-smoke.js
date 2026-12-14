@@ -1919,7 +1919,7 @@ async function exerciseRoutimeSafeChat(page) {
       return 1;
     }
 
-    /* Each message, and the praise of a safe answer, stays until «Entendido». */
+    /* Only the praise of a safe answer and the hints wait for «Entendido»; messages advance by themselves. */
     const gotIt = page.locator('#screenChat .btn-got-it:visible');
     if (await gotIt.count()) {
       await gotIt.first().click({ timeout: 3000 });

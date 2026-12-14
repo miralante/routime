@@ -17,8 +17,6 @@
     chatQuestion: '¿Qué respondes?',
     reglaFinalTitle: '⭐ Para recordar',
     backAchats: 'Volver a los chats',
-    separadorElegiste: 'Elegiste esta respuesta',
-    separadorDespues: 'Después de tu respuesta',
     labelContext: 'ℹ️ Contexto',
     escribiendo: 'Escribiendo…'
   }, 'es');

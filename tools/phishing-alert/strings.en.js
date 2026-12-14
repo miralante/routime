@@ -17,8 +17,6 @@
     chatQuestion: 'What do you reply?',
     reglaFinalTitle: '⭐ To remember',
     backAchats: 'Back to chats',
-    separadorElegiste: 'You chose this answer',
-    separadorDespues: 'After your answer',
     labelContext: 'ℹ️ Context',
     escribiendo: 'Typing…'
   }, 'en');

@@ -24,8 +24,6 @@
     "backAchats": "Back to the chats",
     "chatSuperado": "Chat completed!",
     "paraRecordarHablado": "Remember this.",
-    "separadorElegiste": "You chose this answer",
-    "separadorDespues": "After your answer",
     "labelContext": "ℹ️ Context",
     "escribiendo": "Typing…",
   "context": "You are chatting online with someone you do not know. That person is asking for something: a photo, a secret or to meet up.",

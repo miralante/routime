@@ -21,8 +21,6 @@
     "backAchats": "Volver a los chats",
     "chatSuperado": "¡Chat superado!",
     "paraRecordarHablado": "Para recordar.",
-    "separadorElegiste": "Elegiste esta respuesta",
-    "separadorDespues": "Después de tu respuesta",
     "labelContext": "ℹ️ Contexto",
     "escribiendo": "Escribiendo…",
   "context": "Estás en un chat con alguien de tu clase. Te insulta, te deja de lado o te hace sentir mal.",

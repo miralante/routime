@@ -24,7 +24,6 @@
   var scenario = null;
   var idx = 0;
   var attempts = 0;   /* Socratic counter per option (rule 12) */
-  var afterAnswer = false; /* the next message follows a chosen answer */
   var lastSender = null;     /* who sent the last bubble (group chats show names) */
   var GROUP_NAMES = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
   /* A group has several people writing; a chat with one person does not. */
@@ -202,15 +201,13 @@
     row.scrollIntoView({ block: 'nearest' });
   }
 
-  /* Context separator: a dashed rule with a label, not a bubble. */
-  function separator(text) {
+  /* System line of the chat, as a real chat shows a block or a closed chat: centred, not a bubble. */
+  function systemNotice(text) {
     lastSender = null;
     var row = document.createElement('div');
-    row.className = 'separator-context';
-    var label = document.createElement('span');
-    label.className = 'separator-text';
-    label.textContent = text;
-    row.appendChild(label);
+    row.className = 'chat-system';
+    row.setAttribute('role', 'status');
+    row.textContent = text;
     $('#chatMessages').appendChild(row);
     row.scrollIntoView({ block: 'nearest' });
   }
@@ -233,7 +230,6 @@
     var v = esc.variants[Math.floor(Math.random() * esc.variants.length)];
     scenario = { id: esc.id, contact: v.contact, steps: v.steps, rule: v.rule };
     idx = 0;
-    afterAnswer = false;
     scenario.group = isGroup(v.contact);
     scenario.names = App.utils.shuffle(GROUP_NAMES).slice(0, 3);
     scenario.emisor = 0;
@@ -244,18 +240,6 @@
     clearZoneAnswer();
     showScreen('screenChat');
     nextStep();
-  }
-
-  /* A message or context note stays on screen until «Entendido», so the person can read
-     it before the next one arrives. The button sits in its own zone at the end of the log. */
-  function waitGotIt() {
-    var zone = document.createElement('div');
-    zone.className = 'chat-got-it';
-    $('#chatMessages').appendChild(zone);
-    App.feedback.waitAck(zone, function () {
-      zone.remove();
-      nextStep();
-    });
   }
 
   function nextStep() {
@@ -271,12 +255,8 @@
       setTimeout(function () {
         if (write) write.remove();
         if (!scenario) return;
-        if (afterAnswer) {
-          separator(App.i18n.t('separadorDespues'));
-          afterAnswer = false;
-        }
         showMessage(step);
-        waitGotIt();
+        nextStep();
       }, DELAY);
     } else if (step.type === 'eleccion') {
       paintChoice(step);
@@ -305,9 +285,7 @@
       App.feedback.markCorrect(btn, $$('#chatOptions .btn-option'));
       btn.classList.add('correct');
       App.feedback.success($('#feedback'));
-      separator(App.i18n.t('separadorElegiste'));
       bubble('yo', op.text);
-      afterAnswer = true;
       if (op.noticeSafe) {
         $('#consejoSafeText').textContent = op.noticeSafe;
         $('#consejoSafe').classList.remove('hidden');
@@ -336,7 +314,7 @@
     btn.textContent = step.text;
     btn.addEventListener('click', function () {
       btn.disabled = true;
-      separator(step.confirmation);
+      systemNotice(step.confirmation);
       App.feedback.success($('#feedback'));
       App.feedback.waitAck($('#feedback'), function () {
         clearZoneAnswer();

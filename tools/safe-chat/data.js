@@ -837,6 +837,121 @@ notice: 'Ceder para que no se enfade es justo lo que busca. Un conocido de unos 
             rule: 'Un conocido de unos días no es un amigo de verdad. La confianza y el dinero no se piden ni se dan a la ligera.'
           }
         ]
+      },
+      {
+        id: 'famosos',
+        title: 'Alguien dice ser famoso',
+        pictogram: '🎭',
+        variants: [
+          {
+            contact: 'Goal_Star_Official',
+            steps: [
+              { type: 'msg', text: '¡Hola! Soy un futbolista famoso. Te sigo desde hace tiempo y me caes muy bien ⚽.' },
+              { type: 'msg', text: 'Tengo entradas gratis para mi próximo partido. Solo se las doy a mis fans de verdad. ¿Me dices tu nombre completo y tu teléfono?' },
+              { type: 'eleccion', options: [
+                { text: 'No doy mis datos a nadie por internet. Lo dejo aquí.', safe: true,
+                  noticeSafe: 'Un famoso de verdad no pide tu nombre completo ni tu teléfono por un chat. Tus datos son tuyos.' },
+                { text: 'Vale, te los doy para reservar la entrada.',
+                  safe: false,
+                  hint: 'Fíjate en que te piden datos a cambio de un regalo. Eso casi siempre es un engaño.',
+                  notice: 'Un regalo a cambio de tus datos es una trampa. Tus datos no se dan por una entrada.' }
+              ] },
+              { type: 'msg', text: 'Corre, las entradas se acaban hoy. Si no me escribes ya, se las regalo a otro fan 😢.' },
+              { type: 'eleccion', options: [
+                { text: 'Las prisas son una trampa. Lo consulto con una persona de confianza.', safe: true,
+                  noticeSafe: 'Meter prisa para que no pienses es una señal de alarma. Consultarlo con alguien de confianza siempre ayuda.' },
+                { text: 'Vale, me doy prisa y te escribo mis datos.',
+                  safe: false,
+                  hint: 'Las prisas buscan que no pienses. Antes de dar nada, para y pregúntale a alguien de confianza.',
+                  notice: 'La prisa es la trampa. Puedes perder una entrada y no pasa nada, pero tus datos no.' }
+              ] },
+              { type: 'accion', text: '🚫 Bloquear a esta persona',
+                confirmation: 'Has bloqueado a Goal_Star_Official. Tus datos siguen siendo tuyos.' }
+            ],
+            rule: 'Un famoso de verdad no pide tus datos ni regala entradas por un chat. Si te presionan con prisas, para y consúltalo.'
+          },
+          {
+            contact: 'Striker_Pro_Real',
+            steps: [
+              { type: 'msg', text: 'Hola, fan. Soy un jugador famoso y estoy creando mi club de fans oficial. ⚽' },
+              { type: 'msg', text: 'Para entrar al club hay que pagar una cuota de 20 €. La pagas con una tarjeta regalo y te mando el vídeo exclusivo.' },
+              { type: 'eleccion', options: [
+                { text: 'No pago cuotas ni mando tarjetas regalo a nadie de internet.', safe: true,
+                  noticeSafe: 'Las tarjetas regalo no sirven para pagar nada oficial. Mandarlas es perder el dinero.' },
+                { text: 'Vale, pago la cuota y mando la tarjeta.',
+                  safe: false,
+                  hint: 'Pedir dinero o tarjetas regalo para entrar en un club de fans es un engaño.',
+                  notice: 'Las tarjetas regalo se usan para robar. Un club de verdad no cobra así.' }
+              ] },
+              { type: 'msg', text: 'Si no pagas hoy, te saco del club y no verás nunca el vídeo exclusivo 😔.' },
+              { type: 'eleccion', options: [
+                { text: 'Un vídeo no vale mi dinero. Lo dejo.', safe: true,
+                  noticeSafe: 'Quedarte fuera de un grupo no es un problema tuyo. Ese vídeo no existe.' },
+                { text: 'Vale, quiero el vídeo. Pago.',
+                  safe: false,
+                  hint: 'Quieren que tengas miedo de perderte algo. Tú decides si pagas.',
+                  notice: 'Si pagas, pierdes el dinero y el vídeo no llega. Es un engaño.' }
+              ] },
+              { type: 'accion', text: '🚫 Bloquear y contarlo en casa',
+                confirmation: 'Has bloqueado a Striker_Pro_Real y lo has contado en casa. Tu dinero está a salvo.' }
+            ],
+            rule: 'Los famosos de verdad no cobran cuotas ni piden tarjetas regalo. Nunca pagues por entrar en un grupo que te ofrecen por chat.'
+          },
+          {
+            contact: 'Pop_Diva_Official',
+            steps: [
+              { type: 'msg', text: '¡Hola, fan! Soy una cantante famosa. Me gustan mucho tus comentarios 🎤.' },
+              { type: 'msg', text: 'Mándame una foto tuya para la portada de mi próximo disco. Eres la fan que busco.' },
+              { type: 'eleccion', options: [
+                { text: 'No mando fotos a nadie que no conozco, aunque diga que es famoso.', safe: true,
+                  noticeSafe: 'Una cantante de verdad no pide fotos tuyas por un chat. Tus fotos son tuyas.' },
+                { text: 'Vale, te mando una foto mía.',
+                  safe: false,
+                  hint: 'Fíjate en que te piden una foto a ti. Eso es una trampa.',
+                  notice: 'Tus fotos son tuyas. Ninguna persona que dice ser famosa necesita una foto tuya.' }
+              ] },
+              { type: 'msg', text: 'Eres la única que me entiende 💖. Si no me la mandas, pensaré que no eres mi fan de verdad.' },
+              { type: 'eleccion', options: [
+                { text: 'Quien me presiona así no es mi fan de verdad. Lo cuento y lo dejo.', safe: true,
+                  noticeSafe: 'Usar la palabra "fan" para presionarte es otra forma de chantaje. Puedes parar.' },
+                { text: 'Vale, para que no se enfade, mando la foto.',
+                  safe: false,
+                  hint: 'Presionarte con sentimientos busca que cedas. Tú decides cuándo parar.',
+                  notice: 'Esto es presión. No tienes que demostrar nada mandando fotos.' }
+              ] },
+              { type: 'accion', text: '🚫 Bloquear a esta persona',
+                confirmation: 'Has bloqueado a Pop_Diva_Official. Tus fotos siguen siendo tuyas.' }
+            ],
+            rule: 'Tus fotos son tuyas. Nadie que diga ser famoso necesita una foto tuya. Si te presionan con sentimientos, para y cuéntalo.'
+          },
+          {
+            contact: 'Stage_Queen_Fans',
+            steps: [
+              { type: 'msg', text: 'Hola, soy la cantante. Tengo un concurso solo para fans. 🎁' },
+              { type: 'msg', text: 'Para verificar que eres la ganadora, dame la contraseña de tu cuenta. Solo tardas un minuto.' },
+              { type: 'eleccion', options: [
+                { text: 'Mi contraseña no se la doy a nadie, ni a famosos.', safe: true,
+                  noticeSafe: 'Tu contraseña es solo tuya. Ningún concurso de verdad la pide.' },
+                { text: 'Vale, te la doy para el concurso.',
+                  safe: false,
+                  hint: 'Un concurso de verdad nunca pide la contraseña. Eso es un engaño.',
+                  notice: 'Con tu contraseña pueden entrar en tu cuenta. Nunca la des.' }
+              ] },
+              { type: 'msg', text: 'Si no me la das, pierdes el premio. ¡Date prisa! 🏆' },
+              { type: 'eleccion', options: [
+                { text: 'Un premio que pide contraseñas no es un premio. Lo dejo.', safe: true,
+                  noticeSafe: 'Perder un premio falso no es perder nada. Tu cuenta está a salvo.' },
+                { text: 'Vale, quiero el premio. Te la mando.',
+                  safe: false,
+                  hint: 'Las prisas y los premios son trampas típicas. Para y consúltalo.',
+                  notice: 'Tu contraseña y los códigos del SMS son solo tuyos.' }
+              ] },
+              { type: 'accion', text: '🚫 Bloquear a esta persona',
+                confirmation: 'Has bloqueado a Stage_Queen_Fans y no has dado tu contraseña. ¡Muy bien!' }
+            ],
+            rule: 'Tu contraseña y los códigos del SMS son solo tuyos. Un concurso de verdad nunca los pide.'
+          }
+        ]
       }
     ],
 
@@ -1655,6 +1770,121 @@ notice: 'Giving in so they do not get upset is exactly what they are counting on
                 confirmation: 'You blocked Friend_of_a_Friend and told someone. Someone you just met is not a real friend yet.' }
             ],
             rule: "Someone you have known for a few days is not a real friend yet. Trust and money are never asked for or given lightly."
+          }
+        ]
+      },
+      {
+        id: 'famosos',
+        title: 'Someone says they are famous',
+        pictogram: '🎭',
+        variants: [
+          {
+            contact: 'Goal_Star_Official',
+            steps: [
+              { type: 'msg', text: "Hi! I'm a famous footballer. I've been following you for a while and I really like you ⚽." },
+              { type: 'msg', text: 'I have free tickets for my next match. I only give them to my real fans. What is your full name and your phone number?' },
+              { type: 'eleccion', options: [
+                { text: "I don't give my details to anyone online. I'm leaving it here.", safe: true,
+                  noticeSafe: "A real famous person does not ask for your full name or phone number in a chat. Your details are yours." },
+                { text: "Okay, I'll give them so I can book the ticket.",
+                  safe: false,
+                  hint: 'Notice they ask for your details in exchange for a gift. That is almost always a trick.',
+                  notice: 'A gift in exchange for your details is a trap. Your details are not given for a ticket.' }
+              ] },
+              { type: 'msg', text: 'Hurry, the tickets run out today. If you do not write to me now, I will give them to another fan 😢.' },
+              { type: 'eleccion', options: [
+                { text: 'Rushing is a trap. I will ask a trusted person first.', safe: true,
+                  noticeSafe: 'Pressing you to hurry so you do not think is a warning sign. Asking a trusted person always helps.' },
+                { text: "Okay, I'll hurry and send my details.",
+                  safe: false,
+                  hint: 'Rushing is meant to stop you thinking. Before giving anything, stop and ask a trusted person.',
+                  notice: 'The rush is the trap. You may lose a ticket and that is fine, but your details are not.' }
+              ] },
+              { type: 'accion', text: '🚫 Block this person',
+                confirmation: 'You blocked Goal_Star_Official. Your details are still yours.' }
+            ],
+            rule: "A real famous person does not ask for your details or give away tickets in a chat. If you are pressed to hurry, stop and check with someone."
+          },
+          {
+            contact: 'Striker_Pro_Real',
+            steps: [
+              { type: 'msg', text: "Hi, fan. I'm a famous player and I'm creating my official fan club. ⚽" },
+              { type: 'msg', text: 'To join the club you must pay a 20 € fee with a gift card, and then I will send you the exclusive video.' },
+              { type: 'eleccion', options: [
+                { text: "I don't pay fees or send gift cards to anyone online.", safe: true,
+                  noticeSafe: 'Gift cards cannot pay for anything official. Sending them means losing your money.' },
+                { text: 'Okay, I will pay the fee and send the card.',
+                  safe: false,
+                  hint: 'Asking for money or gift cards to join a fan club is a trick.',
+                  notice: 'Gift cards are used to steal. A real club does not charge like this.' }
+              ] },
+              { type: 'msg', text: "If you don't pay today, I'll remove you from the club and you will never see the exclusive video 😔." },
+              { type: 'eleccion', options: [
+                { text: 'A video is not worth my money. I am leaving.', safe: true,
+                  noticeSafe: 'Being left out of a group is not your problem. That video does not exist.' },
+                { text: 'Okay, I want the video. I will pay.',
+                  safe: false,
+                  hint: 'They want you to be afraid of missing out. You decide whether to pay.',
+                  notice: 'If you pay, you lose the money and the video never arrives. It is a trick.' }
+              ] },
+              { type: 'accion', text: '🚫 Block and tell someone at home',
+                confirmation: 'You blocked Striker_Pro_Real and told someone at home. Your money is safe.' }
+            ],
+            rule: 'Real famous people do not charge fees or ask for gift cards. Never pay to join a group offered to you in a chat.'
+          },
+          {
+            contact: 'Pop_Diva_Official',
+            steps: [
+              { type: 'msg', text: 'Hi, fan! I am a famous singer. I really like your comments 🎤.' },
+              { type: 'msg', text: 'Send me a photo of you for the cover of my next album. You are the fan I was looking for.' },
+              { type: 'eleccion', options: [
+                { text: "I don't send photos to people I don't know, even if they say they are famous.", safe: true,
+                  noticeSafe: 'A real singer does not ask for photos of you in a chat. Your photos are yours.' },
+                { text: 'Okay, I will send you a photo of me.',
+                  safe: false,
+                  hint: 'Notice they are asking you for a photo. That is a trick.',
+                  notice: 'Your photos are yours. No one who says they are famous needs a photo of you.' }
+              ] },
+              { type: 'msg', text: "You're the only one who understands me 💖. If you don't send it, I'll think you're not a real fan." },
+              { type: 'eleccion', options: [
+                { text: 'Someone who pressures me like this is not a real fan of mine. I will tell someone and stop.', safe: true,
+                  noticeSafe: 'Using the word "fan" to pressure you is another form of blackmail. You can stop.' },
+                { text: "Okay, so they don't get upset, I'll send the photo.",
+                  safe: false,
+                  hint: 'Pressuring you with feelings is meant to make you give in. You decide when to stop.',
+                  notice: 'This is pressure. You do not have to prove anything by sending photos.' }
+              ] },
+              { type: 'accion', text: '🚫 Block this person',
+                confirmation: 'You blocked Pop_Diva_Official. Your photos are still yours.' }
+            ],
+            rule: 'Your photos are yours. No one who says they are famous needs a photo of you. If you are pressured with feelings, stop and tell someone.'
+          },
+          {
+            contact: 'Stage_Queen_Fans',
+            steps: [
+              { type: 'msg', text: "Hi, I'm the singer. I have a contest just for fans. 🎁" },
+              { type: 'msg', text: 'To check that you are the winner, give me your account password. It only takes a minute.' },
+              { type: 'eleccion', options: [
+                { text: "I don't give my password to anyone, not even famous people.", safe: true,
+                  noticeSafe: 'Your password is yours alone. No real contest asks for it.' },
+                { text: "Okay, I'll give it to you for the contest.",
+                  safe: false,
+                  hint: 'A real contest never asks for your password. That is a trick.',
+                  notice: 'With your password they can get into your account. Never give it.' }
+              ] },
+              { type: 'msg', text: 'If you do not give it to me, you lose the prize. Hurry! 🏆' },
+              { type: 'eleccion', options: [
+                { text: 'A prize that asks for passwords is not a prize. I am leaving.', safe: true,
+                  noticeSafe: 'Losing a fake prize is not losing anything. Your account is safe.' },
+                { text: "Okay, I want the prize. I'll send it.",
+                  safe: false,
+                  hint: 'Rushing and prizes are typical tricks. Stop and check first.',
+                  notice: 'Your password and your SMS codes are yours alone.' }
+              ] },
+              { type: 'accion', text: '🚫 Block this person',
+                confirmation: 'You blocked Stage_Queen_Fans and did not give your password. Well done!' }
+            ],
+            rule: 'Your password and your SMS codes are yours alone. A real contest never asks for them.'
           }
         ]
       }

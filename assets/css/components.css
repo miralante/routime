@@ -837,10 +837,8 @@ button.money:disabled { cursor: default; }
 .chat-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 140px; padding: var(--espacio); background: var(--color-surface); border: 3px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow); font-family: inherit; color: var(--color-text); }
 .bubble-row { display: flex; align-items: flex-end; width: 100%; animation: aparecer 0.3s ease; }
 .bubble { max-width: 82%; padding: 12px 18px; border-radius: 18px; font-size: var(--texto-base); line-height: 1.4; }
-/* Context separator between messages: a dashed rule with a label, never a bubble. */
-.separator-context { display: flex; align-items: center; gap: 12px; width: 100%; font-size: var(--text-small); }
-.separator-context::before, .separator-context::after { content: ''; flex: 1; border-top: 2px dashed var(--color-border); }
-.separator-text { padding: 4px 14px; border: 2px solid var(--color-border); border-radius: 999px; background: var(--color-bg); color: var(--color-text); font-weight: 700; text-align: center; }
+/* Chat system line (a block, a closed chat): centred and boxed like a chat's own notice, never a bubble. */
+.chat-system { display: block; width: fit-content; max-width: 90%; margin: 8px auto; padding: 6px 16px; border: 2px solid var(--color-border); border-radius: 999px; background: var(--color-bg); color: var(--color-text); font-size: var(--text-small); font-weight: 700; text-align: center; }
 /* Context note: a labelled box that is not a message (no avatar, no tail, full width). */
 .note-context { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; width: 100%; box-sizing: border-box; padding: 10px 14px; border: 2px dashed var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-size: var(--text-small); line-height: 1.4; }
 .note-tag { font-weight: 800; white-space: nowrap; }

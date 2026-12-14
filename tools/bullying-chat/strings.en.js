@@ -21,8 +21,6 @@
     "backAchats": "Back to the chats",
     "chatSuperado": "Chat completed!",
     "paraRecordarHablado": "Remember this.",
-    "separadorElegiste": "You chose this answer",
-    "separadorDespues": "After your answer",
     "labelContext": "ℹ️ Context",
     "escribiendo": "Typing…",
   "context": "You are in a chat with someone from your class. They insult you, leave you out or make you feel bad.",
