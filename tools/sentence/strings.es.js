@@ -1,7 +1,7 @@
 /* Routime - Sentence strings ES */
 App.i18n.register({
   "title": "💬 La Frase",
-  "instruction": "Pulsa Jugar para empezar.",
+  "instruction": "Lee la frase y elige qué pregunta responde.",
   "btnPlay": "Jugar!",
   "explanationCorrect": "✅ ¡Correcto! La frase dice: ",
   "explanationIncorrectaA": "❌ Esa no es la respuesta. La correcta es: ",

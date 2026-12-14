@@ -31,8 +31,8 @@
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
     "ariaObject": "Touch {objeto}",
-  "context": "You are looking at a scene with several objects or people. You have to say where each one is: to the left, to the right, above or below another.",
-  "explanation": "✅ You can place things in space. That helps you describe where a lost object is or follow directions like 'on your left'.",
-  "transfer": "This will help you find things at home, follow directions in the street and understand simple maps."
+  "context": "Look at the scene with several objects or people. Say where each one is. Use left, right, above or below.",
+  "explanation": "✅ You can place things in space. That way you can describe where a lost item is.",
+  "transfer": "It helps you find things at home. It helps you follow directions and understand simple maps."
   }, 'en');
 })();

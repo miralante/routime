@@ -3,9 +3,9 @@
   App.i18n.register({
     title: 'Education and Good Manners',
     instruction: 'Listen to the situation. Choose the response that shows good manners.',
-    context: 'You are somewhere with other people. There is a rule of good manners that helps everyone feel good. Choose what you would do.',
+    context: 'You are somewhere with other people. A good manners rule helps everyone. Choose what you would do.',
     hint: {
-      respect_turn: 'Do you think everyone talking at once helps anyone explain something well?',
+      respect_turn: 'Does everyone talking at once help someone explain well?',
       turn_class: 'How do you ask for a turn so everyone can hear?',
       fair_queue: 'If everyone pushes in, how would the person who arrived first feel?',
       clean_place: 'Who would want to step on papers when they arrive somewhere? What would you do if you saw one?',
@@ -16,22 +16,22 @@
       turn_park: 'At the park, how do you enjoy play more: taking turns or fighting?',
       recycling_colour: 'Do you know what goes in each bin? Look at the colour and the picture.',
       light_safety: 'What happens if you cross on red? Who is keeping you safe?',
-      let_pass: 'On a sidewalk, how can people with prams, wheelchairs or canes move best?',
-      respect_others: 'At the cinema, what do people who paid for the movie want?',
+      let_pass: 'On the pavement, how can people with prams or canes pass easily?',
+      respect_others: 'At the cinema, what do people who paid for their ticket want?',
       inclusion_friendship: 'If nobody let you play, how would you feel? What would you like someone to do?',
       honesty_trust: 'If you found something that is not yours, what is the right thing to do?',
-      responsibility: 'When you make a mistake, what makes you and others feel better?',
+      responsibility: 'When you make a mistake, what helps you and others?',
       dialogue_peace: 'When two people argue, what helps more: shouting or listening?',
       common_care: 'If someone damages a public place, what should be done?',
-      animal_wellbeing: 'If an animal is scared, what helps it most: shouting or being calm?',
+      animal_wellbeing: 'If an animal is scared, what helps: shouting or staying calm?',
       verify_information: 'On the internet, how do you know if a news story is true before sharing it?',
       thank_drivers: 'When someone lets you cross, what would they like you to do?',
       save_water: 'If the tap is left running, what is being wasted?',
-      save_energy: 'When leaving a room, what stays on if nobody turns off the light?',
+      save_energy: 'When leaving a room, what might stay switched on?',
       class_attention: 'What helps you learn more: the phone or paying attention?'
     },
-    explanation: '✅ That is how we care for people and the place. Good manners exist so everyone can feel at ease.',
-    transfer: 'These manners help you at school, on the street, on the bus, at the cinema and in any busy place: good manners help us all get along better.',
+    explanation: '✅ That is how we look after people and places. Rules help everyone feel comfortable.',
+    transfer: 'These rules work everywhere. For example, at school or on the bus.',
     level: {
       level1: 'Easy: everyday situations',
       level2: 'Medium: in places with other people',
@@ -201,7 +201,7 @@
     },
     feedback: {
       correct: 'Very good! You picked what cares for people and the place.',
-      explanation: 'That is good manners: it cares for others and the place so everyone can be well.'
+      explanation: 'That is good manners. Look after others and the place.'
     },
     roundEnd: 'Round finished. Very good.',
     nextLevel: 'You are ready for the next level.'

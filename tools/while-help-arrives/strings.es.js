@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "⏱️ Mientras Llega la Ayuda",
-    "instruction": "Acabas de llamar al 112. Ahora toca esperar unos minutos: ¿qué haces mientras tanto? Esto es lo que se aprende aquí.",
+    "instruction": "Acabas de llamar al 112. ¿Qué haces mientras llega la ayuda?",
     "menuQueHago": "🤔 ¿Qué hago ahora?",
     "menuQueHagoDetalle": "Elige qué hacer mientras llega la ayuda.",
     "menuArrange": "📋 Ordena los pasos",
@@ -20,8 +20,8 @@
     "explanationCorrect": "✅ ¡Correcto!",
     "explanationIncorrectaA": "❌ Eso no es lo más seguro. Lo más seguro es: ",
     "hint": "🤔 Prueba otra vez. Piensa en la situación: ",
-    "transfer": "Lo que has aprendido hoy también vale para el día a día: avisar antes de actuar, no mover a alguien herido, pedir ayuda a una persona de confianza y mantener la calma son cosas que se usan en casa, en el cole y en la calle.",
-    "instructionArrange": "Toca los pasos en el orden correcto para actuar mientras esperas a la ayuda.",
+    "transfer": "Esto también sirve cada día. Avisar y pedir ayuda sirven en casa y en la calle. Y no mover a alguien herido.",
+    "instructionArrange": "Toca los pasos en orden. Así actúas mientras llega la ayuda.",
     "labelOrder": "Tus pasos",
     "labelSteps": "Pasos",
     "ariaStep": "Paso de la espera"

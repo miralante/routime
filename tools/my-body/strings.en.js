@@ -1,7 +1,7 @@
 /* Routime - My Body strings EN */
 App.i18n.register({
   "title": "💗 My Body Tells Me",
-  "instruction": "Press Play to start.",
+  "instruction": "Look at the sign and choose what your body needs.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
   "explanationCorrect": "✅ Well done. That is the most suitable answer.",

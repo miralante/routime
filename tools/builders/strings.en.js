@@ -28,7 +28,7 @@
     "btnCambiarPlantilla": "Change model",
     "construccionFree": "Free building",
     "plantillaActive": "Model: {name}",
-    "hintPlantilla1": "Some blocks are still missing. Look at the squares with a dotted border: they show which block goes in each one.",
+    "hintPlantilla1": "Some blocks are still missing. The dotted boxes show which block goes in each one.",
     "hintPlantilla2": "The missing squares are marked in yellow. Put the matching block in each one.",
     "blockTierra": "Brown dirt block",
     "blockPiedra": "Gray stone block",

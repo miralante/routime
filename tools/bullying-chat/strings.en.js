@@ -11,7 +11,7 @@
     "instruction": "These chats are simulations. They are for practice. Choose a chat and answer with care.",
     "backChats": "← Chats",
     "rulesTitle": "My rules",
-    "instructionRules": "These rules help you recognize bullying and know what to do.",
+    "instructionRules": "These rules help you recognise bullying. That way you will know what to do.",
     "ariaListenRule": "Listen to the rule",
     "ariaListenMessage": "Listen to the message",
     "ariaListenConsejo": "Listen to the advice",
@@ -25,10 +25,10 @@
     "separadorDespues": "After your answer",
     "labelContext": "ℹ️ Context",
     "escribiendo": "Typing…",
-  "context": "You are in a chat with someone from school. That person insults you, leaves you out or makes you feel bad.",
-  "hint": "🤔 Read the message again and think how you would feel if someone said that to you.",
-  "explanation": "✅ That is not your fault: telling a trusted person is always the best choice.",
-  "transfer": "This will help you know what to do if someone makes you feel bad over chat, at school or anywhere.",
+  "context": "You are in a chat with someone from your class. They insult you, leave you out or make you feel bad.",
+  "hint": "🤔 Think how you would feel if they said it to you.",
+  "explanation": "✅ It is not your fault. Tell a trusted person.",
+  "transfer": "It shows what to do if someone makes you feel bad. It can happen in a chat, at school or elsewhere.",
   }, 'en');
 
 })();

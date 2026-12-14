@@ -1,7 +1,7 @@
 /* Routime - Self Esteem strings EN */
 App.i18n.register({
   "title": "🙋 This Is Me",
-  "instruction": "Press Play to start.",
+  "instruction": "Read the situation and choose the answer that helps you.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
   "explanationCorrect": "✅ Well done. That is the most suitable answer.",

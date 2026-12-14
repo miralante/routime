@@ -33,6 +33,6 @@
     "ariaCellEmpty": "Unpainted square, row {f}, column {c}",
     "ariaCellPainted": "{color} square, row {f}, column {c}"
   ,
-  "transfer": "This helps you notice how pieces fit when you tidy or build things at home."
+  "transfer": "It helps you see how pieces fit together. It is useful when you tidy up or build things."
 }, 'en');
 })();

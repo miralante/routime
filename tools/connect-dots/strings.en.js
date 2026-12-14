@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🔢 Connect the Dots",
-    "instruction": "Touch the numbers in order, from 1 to the end, to draw the shape.",
+    "instruction": "Tap the numbers in order, from 1 to the end. That draws the picture.",
     "playAreaAria": "Play area. Touch the numbers in order.",
     "dotAria": "Number {n}",
     "hint": "🤔 Look for number {n}.",
@@ -26,6 +26,6 @@
     "shape_star10": "a bright star",
     "transfer": "Now your hand follows a sequence of numbers with precision. It will help you write, draw and follow step-by-step instructions."
   ,
-  "transfer": "This helps you follow number and stroke sequences on paper."
+  "transfer": "It helps you follow numbers and lines on paper."
 }, 'en');
 })();

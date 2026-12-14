@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🏪 The Shop",
-    "instruction": "Here you use money like in real life: you do a whole purchase, keep track of what is left and think about whether a price is fair.",
+    "instruction": "Use money like in real life. Keep track of what is left and think about whether a price is fair.",
     "backMenu": "← Menu",
     "chooseLevel": "Choose the level",
     "timesText": "{n} times",
@@ -26,12 +26,12 @@
     "menuPayDetalle": "Share out your weekly allowance.",
     "enunciadoPayDay": "{dia}: you have {saldo} left from your allowance. Today you are tempted by {name}, which costs {precio}. Do you buy it?",
     "enunciadoPaySabado": "{dia}: you have {saldo} left. It is the reward: {name}, which costs {precio}. Can you buy it?",
-    "explanationPayIf": "✅ Yes. With {name} you would have {queda} left, and it is still enough for {objetivo}, which costs {precioObjetivo}.",
-    "explanationPayNo": "❌ No. With {name} you would have {queda} left, and it would not be enough for {objetivo}, which costs {precioObjetivo}.",
+    "explanationPayIf": "✅ Yes. With {name}, {queda} is left. That is enough for {objetivo}, which costs {precioObjetivo}.",
+    "explanationPayNo": "❌ No. With {name}, {queda} is left. That is not enough for {objetivo}, which costs {precioObjetivo}.",
     "roundSummary": "You got {hits} of {total} right.",
     "menuCredit": "Can you trust it?",
     "menuCreditDetalle": "A price that is too low can be a trap.",
-    "instructionShop": "You will do a whole purchase: check if you have enough, pay and check the change.",
+    "instructionShop": "You will do a full shop. Check if you can afford it, pay and check the change.",
     "instructionKeep": "You start with some money. You buy things. Type how much is left with the keys.",
     "instructionMucho": "Look at the product and its price. Think if it is fair or too much money.",
     "instructionCredit": "Look at the price of a bargain. Think if you can trust it or if it is suspicious: it could be a scam.",
@@ -89,9 +89,9 @@
     "explanationCreditOk": "{name} normally costs about {ref}. For {mostrado} that is a normal price: it looks trustworthy.",
     "explanationCreditWrong": "{name} normally costs about {ref}. For {mostrado} that is far too cheap: it is suspicious, it could be a scam.",
     "summaryCredit": "You correctly spotted {n} of {t} deals.",
-  "context": "You are in a shop with money in your hand. You will decide if you can afford it, pay and check the change.",
+  "context": "You are in a shop with money in your hand. Decide if you can afford something. Then pay and check the change.",
   "hint": "🤔 Count the money slowly and check whether it is enough.",
   "explanation": "✅ That is how to use real money. Next time you pay, do it calmly and check the change.",
-  "transfer": "This will help you with real shopping: knowing if you can afford it, paying the right amount and checking the change.",
+  "transfer": "It helps you do real shopping. You will know if it fits, pay exactly and check your change.",
   }, 'en');
 })();

@@ -22,6 +22,6 @@
     "explanationCorrect": "✅ ¡Correcto! Va en ese sitio.",
     "explanationIncorrectaA": "❌ Ese no es el sitio. Va en: ",
     "hint": "🤔 Prueba otra vez. Piensa para qué sirve ese objeto.",
-  "transfer": "Esto te servirá para encontrar las cosas en home: saber dónde va cada objeto te ayuda a ser más autónomo/a y a no preguntar a cada momento.",
+  "transfer": "Te servirá para encontrar las cosas en casa. Saber dónde va cada objeto te hace más autónomo/a.",
   }, 'es');
 })();

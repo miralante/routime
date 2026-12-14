@@ -32,7 +32,7 @@
     putConfirm: 'Comprobar',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
-    transfer: 'Esto te servirá para leer la hora en el reloj de la cocina, en el del cole o en tu propia muñeca, sin tener que preguntar a cada momento.',
+    transfer: 'Te servirá para leer la hora sin preguntar. Sirve en la cocina, en el cole o con tu reloj.',
     onTheHour: '{h} en punto',
     quarterPast: '{h} y cuarto',
     halfPast: '{h} y media',

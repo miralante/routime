@@ -8,15 +8,15 @@
 
   App.i18n.register({
     "title": "📞 Teléfonos Importantes",
-    "instruction": "Aprende qué número marcar. Primero mira las fichas, luego el resumen y después haz el test.",
+    "instruction": "Aprende qué número marcar en cada situación.",
     "card": {
-      "police": { "name": "Policía", "situation": "Si ves algo peligroso, como un robo o alguien que quiere hacerte daño." },
+      "police": { "name": "Policía", "situation": "Si ves un robo o alguien que quiere hacer daño." },
       "fire": { "name": "Bomberos", "situation": "Si hay fuego de verdad o huele muy fuerte a gas." },
       "medical": { "name": "Emergencia médica", "situation": "Si alguien está muy grave, no respira o no responde." }
     },
     "numberLabel": "El número es:",
     "summaryTitle": "Un solo número para todo",
-    "summaryText": "Para la policía, los bomberos o una emergencia médica, el número siempre es el same: el 112.",
+    "summaryText": "Para la policía, los bomberos o una emergencia médica, llama al 112.",
     "startQuiz": "Hacer el test",
     "quizQuestion": "¿A qué número llamas?",
     "correctExplanation": "✅ ¡Correcto! El número es el 112.",
@@ -27,8 +27,8 @@
     "checkNumber": "Comprobar el número",
     "finalSummary": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
   "context": "Estás en una situación en la que necesitas ayuda. Tienes que saber a qué número llamar y qué decir.",
-  "hint": "🤔 Piensa si es un policía, un bombero o una emergencia médica, y llama al número que corresponde.",
+  "hint": "🤔 Piensa qué ayuda necesitas. Llama al número que corresponde.",
   "explanation": "✅ El 112 sirve para cualquier emergencia real. Saberlo de memoria puede ayudarte mucho.",
-  "transfer": "Esto te servirá para pedir ayuda rápido si pasa algo en casa, en la calle o con alguien que está mal.",
+  "transfer": "Te servirá para pedir ayuda rápido. Sirve en casa, en la calle o si alguien está mal.",
   }, 'es');
 })();

@@ -26,6 +26,6 @@
     "ariaRight": "Move right",
     "ariaBoard": "Path board"
   ,
-  "transfer": "This helps you follow directions and get somewhere on your own."
+  "transfer": "It helps you follow directions. That way you reach a place by yourself."
 }, 'en');
 })();

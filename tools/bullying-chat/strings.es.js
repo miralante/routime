@@ -11,7 +11,7 @@
     "instruction": "Estos chats son simulaciones. Sirven para practicar. Elige un chat y responde con cuidado.",
     "backChats": "← Chats",
     "rulesTitle": "Mis normas",
-    "instructionRules": "Estas normas te ayudan a reconocer el acoso y a saber qué hacer.",
+    "instructionRules": "Estas normas te ayudan a reconocer el acoso. Así sabrás qué hacer.",
     "ariaListenRule": "Escuchar la norma",
     "ariaListenMessage": "Escuchar el mensaje",
     "ariaListenConsejo": "Escuchar el consejo",
@@ -25,10 +25,10 @@
     "separadorDespues": "Después de tu respuesta",
     "labelContext": "ℹ️ Contexto",
     "escribiendo": "Escribiendo…",
-  "context": "Estás en un chat con alguien del colegio o de tu clase. Esta persona te insulta, te deja de lado o te hace sentir mal.",
-  "hint": "🤔 Vuelve a leer el mensaje y piensa cómo te sentirías si te lo dijeran a ti.",
-  "explanation": "✅ Eso no es cosa tuya: contárselo a una persona de confianza es siempre la mejor opción.",
-  "transfer": "Esto te servirá para saber qué hacer si alguien te hace sentir mal por chat, en el cole o en cualquier sitio.",
+  "context": "Estás en un chat con alguien de tu clase. Te insulta, te deja de lado o te hace sentir mal.",
+  "hint": "🤔 Piensa cómo te sentirías si te lo dijeran a ti.",
+  "explanation": "✅ No es culpa tuya. Cuéntaselo a una persona de confianza.",
+  "transfer": "Te servirá para saber qué hacer si alguien te hace sentir mal. Puede pasar por chat, en el cole o en otro sitio.",
   }, 'es');
 
 })();

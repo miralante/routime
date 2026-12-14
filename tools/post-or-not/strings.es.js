@@ -1,7 +1,7 @@
 /* Routime - Post Or Not strings ES */
 App.i18n.register({
   "title": "¿Lo publico?",
-  "instruction": "Pulsa Jugar para empezar.",
+  "instruction": "Lee la situación y elige si lo publicas o no.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
   "explanationCorrect": "✅ Muy bien. Esa es la opción más segura.",

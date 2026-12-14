@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🛟 Antes de la Emergencia",
-    "instruction": "La mejor emergencia es la que no pasa. Aquí se trabaja lo que se puede preparar en casa con la familia, antes de que algo ocurra.",
+    "instruction": "La mejor emergencia es la que no pasa. Prepara tu casa con tu familia.",
     "menuKnowledge": "📍 ¿Lo tengo ya?",
     "menuKnowledgeDetail": "Mira qué cosas importantes están en su sitio.",
     "menuChecklist": "✅ Mi lista en casa",
@@ -21,7 +21,7 @@
     "explanationCorrect": "✅ ¡Correcto!",
     "explanationIncorrectA": "❌ Eso no es lo más seguro. Lo más seguro es: ",
     "hint": "🤔 Prueba otra vez. Piensa en la pregunta: ",
-    "transfer": "Esta actividad se trabaja CON la familia o con la persona que te ayuda. Lo que se prepara en casa se nota cuando hace falta: tener el 112 a mano, la dirección visible o las pastillas lejos de un niño pequeño son cosas que evitan emergencias.",
+    "transfer": "Se trabaja con la familia. Tener el 112 a mano evita emergencias.",
     "instructionChecklist": "Marca lo que ya está en tu casa. Lo que no, lo apuntas para hacerlo con tu familia esta semana.",
     "checklistTitle": "Cosas que se pueden tener ya en casa"
   }, 'es');

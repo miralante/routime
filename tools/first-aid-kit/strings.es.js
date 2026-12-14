@@ -1,7 +1,7 @@
 /* Routime - First Aid Kit strings ES */
 App.i18n.register({
   "title": "🧰 Mi Botiquín",
-  "instruction": "Pulsa Jugar para empezar.",
+  "instruction": "Mira la situación y elige qué necesitas del botiquín.",
   "btnPlay": "Jugar!",
   "explanationCorrect": "✅ ¡Correcto! Eso es lo que hay que hacer.",
   "explanationIncorrectaA": "❌ Eso no es lo más seguro. Lo más seguro es: ",

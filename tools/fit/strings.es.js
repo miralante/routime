@@ -29,6 +29,6 @@
     "ariaDown": "Bajar la pieza",
     "ariaBoard": "Tablero de las piezas"
   ,
-  "transfer": "Esto te ayuda a encajar piezas y a organizar cosas por su forma."
+  "transfer": "Te ayuda a encajar piezas. También a ordenar cosas por su forma."
 }, 'es');
 })();

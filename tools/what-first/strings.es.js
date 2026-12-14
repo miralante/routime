@@ -26,6 +26,6 @@
     "faseDespues": "Ahora toca lo que harías después.",
     "faseUltimo": "Por último, toca lo que queda.",
     "colaItem": "{n}. {texto}",
-  "transfer": "Esto te servirá para decidir qué hacer primero cuando hay varias cosas a la time: en casa, en el cole o cuando llega la hora de salir.",
+  "transfer": "Te servirá para decidir qué hacer primero. Hay cosas que se hacen antes que otras.",
   }, 'es');
 })();

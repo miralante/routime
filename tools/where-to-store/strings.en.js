@@ -22,6 +22,6 @@
     "explanationCorrect": "✅ Correct! That is the right place.",
     "explanationIncorrectaA": "❌ That is not the place. It goes in: ",
     "hint": "🤔 Try again. Think about what that object is used for.",
-  "transfer": "This will help you find things at home: knowing where each object goes makes you more independent and stops you from asking all the time.",
+  "transfer": "It helps you find things at home. Knowing where each item goes helps you be more independent.",
   }, 'en');
 })();

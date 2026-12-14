@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "⏱️ While Help Is on Its Way",
-    "instruction": "You have just called 112. Now you have to wait a few minutes: what do you do while you wait? That is what you learn here.",
+    "instruction": "You have just called 112. What do you do while help arrives?",
     "menuQueHago": "🤔 What do I do now?",
     "menuQueHagoDetalle": "Choose what to do while help is on its way.",
     "menuArrange": "📋 Put the steps in order",
@@ -20,8 +20,8 @@
     "explanationCorrect": "✅ Correct!",
     "explanationIncorrectaA": "❌ That is not the safest choice. The safest is: ",
     "hint": "🤔 Try again. Think about the situation: ",
-    "transfer": "What you learned today is also useful every day: speaking up before acting, not moving an injured person, asking a trusted person for help, and staying calm are things you use at home, at school, and on the street.",
-    "instructionArrange": "Tap the steps in the right order to act while you wait for help.",
+    "transfer": "This also helps every day. Warning others and asking for help work at home and outside. Do not move someone who is hurt.",
+    "instructionArrange": "Tap the steps in order. That way you act while help arrives.",
     "labelOrder": "Your steps",
     "labelSteps": "Steps",
     "ariaStep": "Waiting step"

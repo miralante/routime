@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🚨 Emergencias",
-    "instruction": "Aquí practicas tres cosas: saber si algo es una emergencia de verdad, practicar cómo pedir ayuda y qué hacer si te quedas encerrado en el ascensor. El 112 solo es para emergencias de verdad.",
+    "instruction": "Aprende a pedir ayuda en una emergencia. El 112 es solo para emergencias de verdad.",
     "menuReconocer": "🚨 ¿Es una emergencia?",
     "menuReconocerDetalle": "Distingue lo que sí lo es de lo que no.",
     "menuLlamada": "📞 Practica la llamada",
@@ -32,7 +32,7 @@
     "typeEmergency": "una emergencia: pide ayuda ya",
     "typeUrgent": "urgente: avisa ya a una persona de confianza",
     "typeNone": "no es una emergencia",
-    "instructionLlamada": "Toca los pasos en el orden correcto para pedir help: primero quién eres, luego qué pasa, luego dónde estás.",
+    "instructionLlamada": "Toca los pasos en orden: quién eres, qué pasa y dónde estás.",
     "labelOrder": "Tu llamada",
     "labelSteps": "Pasos",
     "ariaStep": "Paso de la llamada",
@@ -40,6 +40,6 @@
     "ascensorHint": "🤔 Prueba otra vez. Piensa en lo más seguro.",
     "ascensorSuperado": "¡Muy bien!",
     "ascensorParaRecordar": "⭐ Para recordar",
-    "transfer": "Lo que practicas aquí también vale para el día a día: reconocer una emergencia real, llamar al 112 con los datos claros y mantener la calma son cosas que pueden hacer falta en casa, en el cole o en la calle."
+    "transfer": "Esto también vale cada día. Puedes reconocer una emergencia real y llamar al 112 con datos claros. Mantener la calma también ayuda."
   }, 'es');
 })();

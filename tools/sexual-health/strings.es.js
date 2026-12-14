@@ -2,9 +2,9 @@
   'use strict';
   App.i18n.register({
     title: '💗 Mi Cuerpo, Mis Decisiones',
-    context: 'Estás en una situación personal: con tu pareja, con un amigo, en una cita, con tu familia o con alguien que acaba de conocerte. Aparecen decisiones sobre tu cuerpo, tu intimidad y tu salud.',
+    context: 'Puede pasar con tu pareja o con un amigo. Aparecen decisiones sobre tu cuerpo y tu intimidad.',
     instruction: 'Practica decisiones sobre tu cuerpo, tus relaciones y tu salud.',
-    safetyNote: 'Si algo de esto te preocupa, no es tu culpa. Puedes hablarlo con una persona de confianza o un profesional de la salud. También si alguien te presiona, te chantajea o te preocupa una infección.',
+    safetyNote: 'Si algo te preocupa, no es tu culpa. Háblalo con alguien de confianza o con tu médico. Si alguien te presiona o te chantajea, pide ayuda enseguida.',
     btnPlay: '¡Jugar!',
     caso: 'caso',
     casos: 'casos',
@@ -14,7 +14,7 @@
     listenExplanation: 'Escuchar la explicación',
     roundComplete: 'Tema completado',
     endText: 'Has practicado decisiones sobre tu cuerpo, tus relaciones y tu salud. No tienes que resolver estas situaciones a solas.',
-    transfer: 'Esto te sirve para cuidarte y para saber a quién pedir ayuda en la vida real.',
+    transfer: 'Te sirve para cuidarte. También para saber a quién pedir ayuda.',
     repeat: 'Practicar otra vez',
     anotherTopic: 'Elegir otro tema'
   }, 'es');

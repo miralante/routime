@@ -7,7 +7,7 @@
 
   App.i18n.register({
     "title": "🛒 La Compra",
-    "context": "Estás en el supermercado con una lista. Tienes que encontrar cada producto en su sección y pensar para qué comida del día lo vas a usar.",
+    "context": "Estás en el supermercado con una lista. Encuentra cada producto en su sección. Piensa en qué comida lo vas a usar.",
     "instruction": "Practica dos cosas del supermercado.",
     "menuSections": "¿En qué sección?",
     "menuSectionsDetail": "Cada producto a su sección del súper.",
@@ -24,6 +24,6 @@
     "explanationIncorrectA": "❌ Ese no es el sitio. Va en: ",
     "hint": "🤔 Prueba otra vez. Piensa para qué sirve ese producto.",
     "nextLevel": "Siguiente nivel {n}.",
-    "transfer": "Esto te servirá para hacer la compra de verdad: encontrar cada producto en su sitio y pensar en la comida del día para la que lo necesitas."
+    "transfer": "Te servirá para hacer la compra de verdad. Sabrás dónde está cada producto y para qué lo necesitas."
   }, 'es');
 })();

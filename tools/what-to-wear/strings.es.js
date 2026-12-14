@@ -23,6 +23,6 @@
     "hint": "🤔 Prueba otra vez. Piensa en el tiempo que hace: ",
     "backpackTitle": "👕 Lo que te pones:",
     "backpackEmpty": "Toca la ropa que te pondrías y se guarda aquí.",
-  "transfer": "Esto te servirá para vestirte solo/a cada día: mirar por la ventana, ver qué tiempo hace y elegir la ropa que mejor te viene.",
+  "transfer": "Te servirá para vestirte solo/a cada día. Mira por la ventana y elige la ropa según el tiempo.",
   }, 'es');
 })();

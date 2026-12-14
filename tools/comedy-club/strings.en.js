@@ -15,6 +15,6 @@
     "explanationIncorrectaA": "❌ That is not the reason. The reason is: ",
     "explanationIncorrectaB": "",
     "hint": "🤔 Try again. Read the joke again: ",
-  "transfer": "This will help you understand jokes better with family, friends or on TV, and enjoy the laugh more.",
+  "transfer": "It helps you understand jokes better. That way you laugh more, with family, friends or on TV.",
   }, 'en');
 })();

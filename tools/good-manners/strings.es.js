@@ -99,9 +99,9 @@
     star: 'estrella',
     stars: 'estrellas',
     excelente: '¡Muy bien!',
-    context: 'Estás en una situación con otra persona. Tienes que elegir qué decir o hacer para que la otra se sienta bien.',
-    hint: '🤔 Piensa cómo te gustaría que te hablaran a ti, y qué le dirías.',
+    context: 'Estás con otra persona. Elige qué decir o hacer para que se sienta bien.',
+    hint: '🤔 Piensa cómo te gustaría que te hablaran.',
     explanation: '✅ Así se dice con educación. Las personas se sienten a gusto cuando se las trata así.',
-    transfer: 'Esto te servirá para llevarte bien con la familia, los amigos y en el cole: las palabras amables siempre ayudan.'
+    transfer: 'Te sirve para llevarte bien en casa y en el cole. Las palabras amables siempre ayudan.'
   }, 'es');
 })();

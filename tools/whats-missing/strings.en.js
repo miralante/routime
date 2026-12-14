@@ -37,6 +37,6 @@
     "explanationCorrect": "✅ Correct! That is what was missing.",
     "explanationIncorrectaA": "❌ That was not missing. What was missing was: ",
     "hint": "🤔 Try again. Think about the objects you saw.",
-  "transfer": "This will help you notice small details in everyday life: setting the table, packing the school bag or putting the shopping away.",
+  "transfer": "It helps you notice details of everyday life. For example, when setting the table.",
   }, 'en');
 })();

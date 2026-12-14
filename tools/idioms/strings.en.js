@@ -16,6 +16,6 @@
     "explanationIncorrectaA": "❌ That is not what it means. It means: ",
     "explanationIncorrectaB": "",
     "hint": "🤔 Try again. Read the idiom again: ",
-  "transfer": "This will help you understand older people, songs and films better, because many idioms come up in everyday talk.",
+  "transfer": "It helps you understand sayings from older people. They appear in songs and films.",
   }, 'en');
 })();

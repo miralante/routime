@@ -20,9 +20,9 @@
     "singleExplanation": "✅ Correct! It only means: {m1}.",
     "hint": "🤔 Try again. Listen to the phrase carefully.",
     "finalSummary": "You earned stars. Now you have {total} stars.",
-    "context": "You are listening to a sentence. Some words have two meanings: pay attention to the rest of the sentence to know which one it is.",
-    "hint": "🤔 Read the whole sentence and think which meaning the word has here.",
-    "explanation": "✅ That word has two meanings: now you know both and when to use each one.",
-    "transfer": "This will help you understand jokes and conversations better and avoid confusion with words that sound the same.",
+    "context": "You are listening to a sentence. Some words have two meanings. Check the rest of the sentence to know which one.",
+    "hint": "🤔 Read the whole sentence. What meaning does the word have here?",
+    "explanation": "✅ That word has two meanings. Now you know when to use each one.",
+    "transfer": "It helps you understand jokes and talks better. It stops you mixing up words that sound the same.",
   }, 'en');
 })();

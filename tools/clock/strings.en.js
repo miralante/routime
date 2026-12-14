@@ -32,7 +32,7 @@
     putConfirm: 'Check',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    transfer: 'This will help you read the time on the kitchen clock, at school or on your own watch, without having to keep asking.',
+    transfer: 'It helps you read the time without asking. It works in the kitchen, at school or with your watch.',
     onTheHour: "{h} o'clock",
     quarterPast: 'quarter past {h}',
     halfPast: 'half past {h}',

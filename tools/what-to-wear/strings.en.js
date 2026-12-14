@@ -23,6 +23,6 @@
     "hint": "🤔 Try again. Think about the weather: ",
     "backpackTitle": "👕 What you are wearing:",
     "backpackEmpty": "Tap the clothes you would wear and they go in here.",
-  "transfer": "This will help you get dressed on your own each day: look out the window, see what the weather is like and pick the clothes that suit it best.",
+  "transfer": "It helps you dress yourself every day. Look out of the window and choose clothes for the weather.",
   }, 'en');
 })();

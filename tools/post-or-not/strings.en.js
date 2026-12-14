@@ -1,7 +1,7 @@
 /* Routime - Post Or Not strings EN */
 App.i18n.register({
   "title": "Should I post it?",
-  "instruction": "Press Play to start.",
+  "instruction": "Read the situation and choose whether to post it or not.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
   "explanationCorrect": "✅ Well done. That is the safest option.",

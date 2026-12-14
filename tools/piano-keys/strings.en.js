@@ -34,7 +34,7 @@
     "modeCompositorDetalle": "Create your own song.",
     "explanationAria": "Explanation",
     "instructionFree": "Press the keys on your keyboard like a piano! 🎹",
-    "explicarFreeTts": "Press the keys on your keyboard. Use A S D F G H J for the white notes, and W E T Y U for the black notes. Make your own music!",
+    "explicarFreeTts": "Press A S D F G H J for the white notes. W E T Y U are the black ones. Make your own music!",
     "octavaLessBtn": "◀️ Octave",
     "octavaMoreBtn": "Octave ▶️",
     "octavaMoreTts": "Higher octave",
@@ -106,6 +106,6 @@
     "melodiaOndina": "Water song",
     "nota": {"C":"C","C#":"C sharp","D":"D","D#":"D sharp","E":"E","F":"F","F#":"F sharp","G":"G","G#":"G sharp","A":"A","A#":"A sharp","B":"B"}
   ,
-  "transfer": "This helps you enjoy music and play with more confidence."
+  "transfer": "It helps you enjoy music. It also helps you play with more confidence."
 }, 'en');
 })();

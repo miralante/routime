@@ -16,6 +16,6 @@
     "explanationIncorrectaA": "❌ Eso no es lo que significa. El significado es: ",
     "explanationIncorrectaB": "",
     "hint": "🤔 Prueba otra vez. Vuelve a leer el dicho: ",
-  "transfer": "Esto te servirá para entender mejor a tus mayores, las canciones y las películas, porque muchos dichos salen en conversaciones de cada día.",
+  "transfer": "Te servirá para entender los dichos de tus mayores. Salen en canciones y películas.",
   }, 'es');
 })();

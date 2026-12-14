@@ -1,7 +1,7 @@
 /* Routime - Times Of Day strings ES */
 App.i18n.register({
   "title": "🌗 Partes del Día",
-  "instruction": "Pulsa Jugar para empezar.",
+  "instruction": "Mira la tarea y elige en qué momento del día se hace.",
   "btnPlay": "Jugar!",
   "explanationCorrect": "✅ ¡Correcto! Esa tarea va en ese momento del día.",
   "explanationIncorrectaA": "❌ Esa tarea no va ahí. Va en: ",

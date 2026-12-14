@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🔢 Une los Puntos",
-    "instruction": "Toca los números en orden, del 1 hasta el final, para dibujar la figura.",
+    "instruction": "Toca los números en orden, del 1 al final. Así sale la figura.",
     "playAreaAria": "Zona de juego. Toca los números en orden.",
     "dotAria": "Número {n}",
     "hint": "🤔 Busca el número {n}.",
@@ -26,6 +26,6 @@
     "shape_star10": "una estrella brillante",
     "transfer": "Ahora tu mano sigue una secuencia de números con precisión. Te servirá para escribir, dibujar y seguir instrucciones paso a paso."
   ,
-  "transfer": "Esto te ayuda a seguir una secuencia de números y trazos en papel."
+  "transfer": "Te ayuda a seguir números y trazos en papel."
 }, 'es');
 })();

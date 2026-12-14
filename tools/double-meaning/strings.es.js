@@ -20,9 +20,9 @@
     "singleExplanation": "✅ ¡Correcto! Solo significa: {m1}.",
     "hint": "🤔 Prueba otra vez. Escucha bien la frase.",
     "finalSummary": "Has ganado estrellas. Ahora tienes {total} estrellas.",
-    "context": "Estás escuchando una frase. Algunas palabras tienen dos significados: tienes que fijarte en el resto de la frase para saber cuál es.",
-    "hint": "🤔 Lee la frase entera y piensa qué sentido tiene la palabra aquí.",
-    "explanation": "✅ Esa palabra tiene dos significados: ahora ya sabes los dos y cuándo usar cada uno.",
-    "transfer": "Esto te servirá para entender mejor los chistes, las conversaciones y para no liarte con palabras que suenan igual.",
+    "context": "Estás escuchando una frase. Algunas palabras tienen dos significados. Mira el resto de la frase para saber cuál es.",
+    "hint": "🤔 Lee la frase entera. ¿Qué sentido tiene la palabra aquí?",
+    "explanation": "✅ Esa palabra tiene dos significados. Ahora sabes cuándo usar cada uno.",
+    "transfer": "Te servirá para entender mejor los chistes y las conversaciones. Así no te lías con palabras que suenan igual.",
   }, 'es');
 })();

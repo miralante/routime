@@ -29,6 +29,6 @@
     "ariaDown": "Drop the piece",
     "ariaBoard": "Pieces board"
   ,
-  "transfer": "This helps you fit pieces and sort things by shape."
+  "transfer": "It helps you fit pieces together. It also helps you sort things by shape."
 }, 'en');
 })();

@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🚨 Emergencies",
-    "instruction": "Here you practice three things: knowing if something is a real emergency, practicing how to ask for help, and what to do if you get stuck in the lift. 112 is only for real emergencies.",
+    "instruction": "Learn how to ask for help in an emergency. 112 is only for real emergencies.",
     "menuReconocer": "🚨 Is it an emergency?",
     "menuReconocerDetalle": "Tell what is one from what is not.",
     "menuLlamada": "📞 Practice the call",
@@ -32,7 +32,7 @@
     "typeEmergency": "an emergency: get help now",
     "typeUrgent": "urgent: tell a trusted person right away",
     "typeNone": "not an emergency",
-    "instructionLlamada": "Touch the steps in the right order to ask for help: first who you are, then what is happening, then where you are.",
+    "instructionLlamada": "Tap the steps in order: who you are, what is happening and where you are.",
     "labelOrder": "Your call",
     "labelSteps": "Steps",
     "ariaStep": "Call step",
@@ -40,6 +40,6 @@
     "ascensorHint": "🤔 Try again. Think of the safest thing.",
     "ascensorSuperado": "Well done!",
     "ascensorParaRecordar": "⭐ To remember",
-    "transfer": "What you practice here also works in everyday life: spotting a real emergency, calling 112 with clear information and staying calm are things that may be needed at home, at school or on the street."
+    "transfer": "This also helps every day. You can recognise a real emergency and call 112 with clear details. Staying calm helps too."
   }, 'en');
 })();

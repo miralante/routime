@@ -7,7 +7,7 @@ App.i18n.register({
     "summaryFinal": "You now have {n} {palabra}.",
     "celebrarMsg": "Well done! You breathed calmly.",
   "title": "🧘 Calm",
-  "instruction": "Follow the rhythm of the circle: breathe in as it grows and out as it shrinks.",
+  "instruction": "Follow the circle's rhythm. Breathe in as it grows and out as it shrinks.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
 }, 'en');

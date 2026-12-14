@@ -1,7 +1,7 @@
 /* Routime - My Body strings ES */
 App.i18n.register({
   "title": "💗 Mi Cuerpo Me Avisa",
-  "instruction": "Pulsa Jugar para empezar.",
+  "instruction": "Mira la señal y elige qué necesita tu cuerpo.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
   "explanationCorrect": "✅ Muy bien. Esa es la respuesta más adecuada.",

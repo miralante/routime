@@ -11,6 +11,6 @@
     "instruction": "Read the riddle. Then choose what it is.",
     "question": "What is it?",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
-    "transfer": "Riddles train attention: noticing each clue and thinking before you answer helps you read signs, instructions and conversations."
+    "transfer": "Riddles train attention. Noticing each clue helps you read signs and conversations."
   }, 'en');
 })();

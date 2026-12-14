@@ -31,8 +31,8 @@
     "proximoLevel": "Siguiente step: {n}",
     "btnMenu": "Volver al inicio",
     "ariaObject": "Tocar {objeto}",
-  "context": "Estás mirando una escena con varios objetos o personas. Tienes que decir dónde está cada uno: a la izquierda, a la derecha, encima o debajo de otro.",
-  "explanation": "✅ Sabes situar las cosas en el espacio. Eso te ayuda a describir dónde está un objeto que se ha perdido o a entender indicaciones como 'a tu izquierda'.",
-  "transfer": "Esto te servirá para encontrar objetos en casa, seguir indicaciones en la calle y entender planos sencillos."
+  "context": "Mira la escena con varios objetos o personas. Di dónde está cada uno. Usa izquierda, derecha, encima o debajo.",
+  "explanation": "✅ Sabes situar las cosas en el espacio. Así describes dónde está algo perdido.",
+  "transfer": "Te servirá para encontrar objetos en casa. Sirve para seguir indicaciones y entender planos sencillos."
   }, 'es');
 })();

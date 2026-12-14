@@ -28,7 +28,7 @@
     "btnCambiarPlantilla": "Cambiar modelo",
     "construccionFree": "Construcción libre",
     "plantillaActive": "Modelo: {name}",
-    "hintPlantilla1": "Todavía faltan bloques. Fíjate en las casillas con borde de puntos: enseñan el bloque que va en cada una.",
+    "hintPlantilla1": "Todavía faltan bloques. Las casillas de puntos muestran el bloque que va en cada una.",
     "hintPlantilla2": "Las casillas que faltan están marcadas en amarillo. Pon en cada una el bloque de su color.",
     "blockTierra": "Bloque de tierra marrón",
     "blockPiedra": "Bloque de piedra gris",

@@ -3,9 +3,9 @@
   App.i18n.register({
     title: 'Normas de Educación',
     instruction: 'Escucha la situación. Elige la respuesta que demuestra buena educación.',
-    context: 'Estás en un sitio donde hay otras personas. Hay una norma de buena educación que ayuda a que todos estemos bien. Elige qué harías tú.',
+    context: 'Estás en un sitio con más gente. Hay una norma de buena educación que ayuda a todos. Elige qué harías tú.',
     hint: {
-      respect_turn: '¿Crees que hablar todos a la vez ayuda a que alguien pueda explicar algo bien?',
+      respect_turn: '¿Ayuda hablar todos a la vez para que alguien explique bien?',
       turn_class: '¿Cómo se pide la palabra para que todos puedan escuchar?',
       fair_queue: 'Si todos nos colamos, ¿cómo se sentirá la persona que llegó antes?',
       clean_place: '¿Quién querría pisar papeles al llegar a un sitio? ¿Qué harías tú si vieras uno?',
@@ -16,22 +16,22 @@
       turn_park: 'En el parque, ¿cómo se disfruta más del game: turnándose o peleándose?',
       recycling_colour: '¿Sabes qué va en cada contenedor? Fíjate en el color y el dibujo.',
       light_safety: '¿Qué pasa si cruzas cuando está en rojo? ¿Quién te está cuidando?',
-      let_pass: 'En la acera, ¿cómo puede moverse mejor la gente con carritos, sillas o bastón?',
-      respect_others: 'En el cine, ¿qué quiere la gente que ha pagado por la película?',
+      let_pass: 'En la acera, ¿cómo pasa mejor la gente con carritos o bastón?',
+      respect_others: 'En el cine, ¿qué quiere la gente que ha pagado la entrada?',
       inclusion_friendship: 'Si nadie te dejara jugar, ¿cómo te sentirías? ¿Qué te gustaría que alguien hiciera?',
       honesty_trust: 'Si has encontrado algo que no es tuyo, ¿qué es lo correcto?',
-      responsibility: 'Cuando te equivocas, ¿qué te hace sentir mejor a ti y a los demás?',
+      responsibility: 'Cuando te equivocas, ¿qué ayuda a ti y a los demás?',
       dialogue_peace: 'Cuando dos personas discuten, ¿qué puede ayudar más: gritar o escuchar?',
       common_care: 'Si alguien rompe algo en un sitio público, ¿qué se debe hacer?',
-      animal_wellbeing: 'Si un animal está asustado, ¿qué le ayuda más: gritar o estar tranquilo?',
+      animal_wellbeing: 'Si un animal tiene miedo, ¿qué le ayuda: gritar o estar tranquilo?',
       verify_information: 'En internet, ¿cómo sabes si una noticia es verdad antes de compartirla?',
       thank_drivers: 'Cuando alguien te deja pasar, ¿qué le gustaría que hicieras?',
       save_water: 'Si el grifo se queda abierto, ¿qué se está perdiendo?',
-      save_energy: 'Al salir de una habitación, ¿qué se queda encendido si nadie apaga la luz?',
+      save_energy: 'Al salir de una habitación, ¿qué puede quedarse encendido?',
       class_attention: '¿Qué ayuda más a aprender: el móvil o prestar atención?'
     },
-    explanation: '✅ Así se cuida a las personas y el sitio. Las normas de buena educación existen para que todos estemos tranquilos y a gusto.',
-    transfer: 'Estas normas te sirven en el cole, en la calle, en el autobús, en el cine y en cualquier sitio con más gente: la buena educación hace que todos convivamos mejor.',
+    explanation: '✅ Así se cuida a las personas y al sitio. Las normas ayudan a que todos estemos a gusto.',
+    transfer: 'Estas normas sirven en todas partes. Por ejemplo, en el cole o en el autobús.',
     level: {
       level1: 'Fácil: situaciones cotidianas',
       level2: 'Medio: en sitios con otras personas',
@@ -201,7 +201,7 @@
     },
     feedback: {
       correct: '¡Muy bien! Has elegido lo que cuida a las personas y al sitio.',
-      explanation: 'Esa es la buena educación: cuida de los demás y del lugar para que todos estemos bien.'
+      explanation: 'Esa es la buena educación. Cuida a los demás y el lugar.'
     },
     roundEnd: 'Ronda terminada. Muy bien.',
     nextLevel: 'Ya estás listo para el siguiente nivel.'

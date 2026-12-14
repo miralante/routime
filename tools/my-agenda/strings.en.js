@@ -23,9 +23,9 @@
     listenSummary: 'Listen to the summary',
     newCompletion: 'You completed this level and earned one star.',
     repeatCompletion: 'You completed the level again. Your progress is kept.',
-    context: "You have an appointment or task and need to get ready: what to take, when to leave and what to do first.",
-    hint: "🤔 Read the whole plan and notice what you need before you leave.",
+    context: "You have an appointment or a task. Plan what to take, when to leave and what comes first.",
+    hint: "🤔 Read the whole plan. What do you need before leaving?",
     explanation: "✅ That is the right order. Getting ready in time always helps you not be late.",
-    transfer: "This will help you plan real things: a doctor's appointment, going out or a task at home.",
+    transfer: "It helps you plan things. For example, a doctor's appointment or a task at home.",
   }, 'en');
 })();

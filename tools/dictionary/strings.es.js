@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "📚 Diccionario",
-    "instruction": "Aprende palabras difíciles con su significado sencillo y un ejemplo. Después, haz un test para comprobar qué recuerdas.",
+    "instruction": "Aprende palabras difíciles con un significado sencillo y un ejemplo. Luego haz el test.",
     "btnPlay": "¡Jugar!",
     "word": "palabra",
     "words": "palabras",
@@ -20,14 +20,14 @@
     "correctExplanation": "✅ ¡Correcto!",
     "wrongExplanationPrefix": "❌ Eso no es. El significado es: ",
     "hint": "🤔 Prueba otra vez. Piensa en el ejemplo: ",
-    "matchInstruction": "Une cada palabra con su significado: toca una palabra y luego su significado.",
+    "matchInstruction": "Une cada palabra con su significado. Toca una palabra y luego su significado.",
     "matchPickMeaning": "Ahora toca el significado de esa palabra.",
     "matchPickWordFirst": "Primero toca una palabra.",
     "matchRight": "✅ ¡Muy bien! Esa pareja es correcta.",
     "finalSummary": "Has ganado estrellas. Ahora tienes {total} estrellas.",
-    "context": "Estás aprendiendo palabras nuevas. Primero las ves con su significado y un ejemplo, después las pones a prueba.",
-    "hint": "🤔 Mira otra vez el ejemplo del significado y fíjate en cuál encaja con la palabra.",
+    "context": "Estás aprendiendo palabras nuevas. Primero las ves con un ejemplo. Después las pones a prueba.",
+    "hint": "🤔 Mira otra vez los ejemplos. ¿Cuál encaja con la palabra?",
     "explanation": "✅ Ahora ya sabes esa palabra para usarla en una conversación real.",
-    "transfer": "Esto te servirá para entender mejor las palabras nuevas que salen en conversaciones, en libros o en el cole.",
+    "transfer": "Te servirá para entender palabras nuevas. Salen en conversaciones, en libros o en el cole.",
   }, 'es');
 })();

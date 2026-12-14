@@ -22,7 +22,7 @@ App.i18n.register({
     "ariaAbrirList": "Abrir la lista {name}",
     "ariaDeleteList": "Borrar la lista {name}",
   "title": "🗒️ Lista de Tareas",
-  "instruction": "Pon las tareas del día en su orden lógico: primero lo que va antes.",
+  "instruction": "Pon las tareas del día en orden. Empieza por lo que va antes.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
 }, 'es');

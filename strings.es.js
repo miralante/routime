@@ -74,7 +74,7 @@
     "whilehelp_nombre": "Mientras Llega la Ayuda",
     "whilehelp_detalle": "Qué hacer mientras esperas a la ambulancia o a los bomberos.",
     "beprepared_nombre": "Antes de la Emergencia",
-    "beprepared_detalle": "Prepara en casa, con la familia, lo que se necesita antes de que pase algo.",
+    "beprepared_detalle": "Prepara en casa lo que hace falta antes de que pase algo.",
     "phonenumbers_nombre": "Teléfonos Importantes",
     "phonenumbers_detalle": "Aprende el número de policía, bomberos y emergencias.",
     "doctorvisit_nombre": "Se lo Cuento al Médico",

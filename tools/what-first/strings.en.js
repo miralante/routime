@@ -26,6 +26,6 @@
     "faseDespues": "Now tap what you would do next.",
     "faseUltimo": "Last, tap what is left.",
     "colaItem": "{n}. {texto}",
-  "transfer": "This will help you decide what to do first when several things pile up: at home, at school or when it is time to go out.",
+  "transfer": "It helps you decide what to do first. Some things must come before others.",
   }, 'en');
 })();

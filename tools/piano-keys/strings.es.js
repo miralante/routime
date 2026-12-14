@@ -34,7 +34,7 @@
     "modeCompositorDetalle": "Crea tu propia canción.",
     "explanationAria": "Explicación",
     "instructionFree": "¡Toca las teclas de tu teclado como si fuera un piano! 🎹",
-    "explicarFreeTts": "Toca las teclas de tu teclado: A S D F G H J para las notas blancas, y W E T Y U para las negras. ¡Crea tu propia música!",
+    "explicarFreeTts": "Toca A S D F G H J para las notas blancas. W E T Y U son las negras. ¡Crea tu propia música!",
     "octavaLessBtn": "◀️ Octava",
     "octavaMoreBtn": "Octava ▶️",
     "octavaMoreTts": "Octava más alta",
@@ -106,6 +106,6 @@
     "melodiaOndina": "Ondina",
     "nota": {"C":"Do","C#":"Do sostenido","D":"Re","D#":"Re sostenido","E":"Mi","F":"Fa","F#":"Fa sostenido","G":"Sol","G#":"Sol sostenido","A":"La","A#":"La sostenido","B":"Si"}
   ,
-  "transfer": "Esto te ayuda a disfrutar de la música y a tocar con más confianza."
+  "transfer": "Te ayuda a disfrutar de la música. También a tocar con más confianza."
 }, 'es');
 })();

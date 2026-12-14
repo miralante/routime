@@ -26,6 +26,6 @@
     "ariaRight": "Mover a la derecha",
     "ariaBoard": "Tablero del camino"
   ,
-  "transfer": "Esto te ayuda a seguir indicaciones y llegar a un sitio por ti mismo/a."
+  "transfer": "Te ayuda a seguir indicaciones. Así llegas a un sitio por ti mismo/a."
 }, 'es');
 })();

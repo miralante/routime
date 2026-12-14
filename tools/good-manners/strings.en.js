@@ -99,9 +99,9 @@
     star: 'star',
     stars: 'stars',
     excelente: 'Well done!',
-    context: 'You are in a situation with another person. You have to choose what to say or do so they feel good.',
-    hint: '🤔 Think how you would like people to talk to you, and what you would say.',
+    context: 'You are with another person. Choose what to say or do so they feel good.',
+    hint: '🤔 Think how you would like to be spoken to.',
     explanation: '✅ That is polite. People feel comfortable when you treat them this way.',
-    transfer: 'This will help you get along with family, friends and at school: kind words always help.'
+    transfer: 'It helps you get on well at home and at school. Kind words always help.'
   }, 'en');
 })();

@@ -14,8 +14,8 @@
     repeat: 'Practicar otra vez',
     anotherTopic: 'Elegir otro tema',
     context: "Estás en una situación delicada con alguien. Tienes que reconocer cuándo algo no está bien y qué hacer.",
-    hint: "🤔 Piensa cómo te sentirías si eso te pasara a ti, y díselo a alguien de confianza.",
+    hint: "🤔 Piensa cómo te sentirías si te pasara a ti. Díselo a alguien de confianza.",
     explanation: "✅ Tu cuerpo y tu opinión importan. Si algo no está bien, pedir ayuda siempre es lo correcto.",
-    transfer: "Esto te servirá para reconocer situaciones difíciles y saber a quién pedir ayuda: una persona de confianza siempre.",
+    transfer: "Te servirá para reconocer situaciones difíciles. Pide ayuda siempre a una persona de confianza.",
   }, 'es');
 })();

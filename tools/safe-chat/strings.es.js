@@ -29,8 +29,8 @@
     "labelContext": "ℹ️ Contexto",
     "escribiendo": "Escribiendo…",
   "context": "Estás hablando por chat con alguien que no conoces. Esa persona te pide algo: una foto, un secreto o quedar.",
-  "hint": "🤔 Piensa si lo que pide es normal, y si lo harías con alguien que no conoces.",
+  "hint": "🤔 Piensa si lo que pide es normal. ¿Lo harías con alguien que no conoces?",
   "explanation": "✅ En internet nunca se comparte algo así con desconocidos. Contar a una persona de confianza es lo correcto.",
-  "transfer": "Esto te servirá para protegerte en chats y redes: si alguien te pide algo raro, sabrás qué hacer.",
+  "transfer": "Te servirá para protegerte en chats y redes. Si alguien pide algo raro, sabrás qué hacer.",
   }, 'es');
 })();

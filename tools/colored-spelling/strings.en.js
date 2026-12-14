@@ -23,7 +23,7 @@
     "colorOk": "green",
     "colorBad": "pink",
     "colorMissing": "underlined",
-    "wrongLegendPrefix": "🔎 Green = correct letter · Pink = letter to fix · Underlined = missing letter.",
+    "wrongLegendPrefix": "🔎 Green: correct letter. Pink: letter to fix. Underlined: missing letter.",
     "finalSummary": "You finished. You now have {total} stars.",
     "inputAriaLabel": "Type the sentence here"
   }, 'en');

@@ -32,8 +32,8 @@
     "notAligned": "Las dos letras deben estar en la misma línea.",
     "repeatedSummary": "Ya tenías las estrellas de este nivel. ¡Muy bien otra vez!",
     "context": "Estás buscando una palabra escondida en un tablero de letras. Tienes que leer con calma y pasar el dedo sobre ella.",
-    "hint": "🤔 Mira la primera letra de la palabra y búscala en el tablero.",
+    "hint": "🤔 Mira la primera letra. Búscala en el tablero.",
     "explanation": "✅ Las palabras se leen letra a letra. Eso también te ayuda a leer mejor mensajes y carteles.",
-    "transfer": "Esto te servirá para fijarte mejor en las words: en un cartel, en una receta o en el menú del cole.",
+    "transfer": "Te servirá para fijarte mejor en las palabras. Por ejemplo, en un cartel, una receta o el menú del cole.",
   }, 'es');
 })();

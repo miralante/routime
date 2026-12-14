@@ -23,6 +23,6 @@
     "hint": "🤔 Try again. Read the task again: ",
     "backpackTitle": "🎒 What you are taking:",
     "backpackEmpty": "Tap what you need and it goes in here.",
-  "transfer": "This will help you get ready before starting a task at home: the school bag, the day's clothes or the ingredients for a recipe.",
+  "transfer": "It helps you get ready before a task. For example, your school bag or recipe ingredients.",
   }, 'en');
 })();

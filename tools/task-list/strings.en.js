@@ -22,7 +22,7 @@ App.i18n.register({
     "ariaAbrirList": "Open the list {name}",
     "ariaDeleteList": "Delete the list {name}",
   "title": "🗒️ Task List",
-  "instruction": "Put the day's tasks in their logical order: first what comes first.",
+  "instruction": "Put the day's tasks in order. Start with what comes first.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
 }, 'en');

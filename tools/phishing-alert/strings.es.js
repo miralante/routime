@@ -2,9 +2,9 @@
   'use strict';
   App.i18n.register({
     "desconocado": "Remitente desconocido",
-    "hint": "🤔 Piensa: mira qué te pide el mensaje y quién te lo pide, y compruébalo antes de actuar.",
+    "hint": "🤔 Mira qué te pide el mensaje. Comprueba quién te lo pide antes de actuar.",
     title: '🚨 Alerta Phishing',
-    instruction: 'Estos correos y mensajes son simulaciones. Sirven para practicar cómo detectar trampas: phishing, enlaces sospechosos y archivos adjuntos peligrosos.',
+    instruction: 'Son simulaciones para practicar. Aprende a detectar trampas en correos y mensajes.',
     safetyNote: 'Si algo así te ocurre, no tienes la culpa. Pide ayuda a una persona de confianza.',
     backChats: '← Chats',
     rulesTitle: 'Mis normas',

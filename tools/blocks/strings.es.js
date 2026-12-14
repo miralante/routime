@@ -21,7 +21,7 @@
     "labelTuyo": "Tu construcción",
     "chooseColor": "Color elegido: {color}.",
     "okBlock": "✅ ¡Correcto! Esa casilla es de ese color.",
-    "hintColor": "🤔 Mira bien el modelo. ¿De qu© color es esa casilla?",
+    "hintColor": "🤔 Mira bien el modelo. ¿De qué color es esa casilla?",
     "hintEmpty": "🤔 Mira bien el modelo. ¿Esa casilla tiene color?",
     "wrongColor": "❌ Esa casilla es de color {color}. Ya está pintada.",
     "wrongEmpty": "❌ En el modelo esa casilla está vacía. No hay que pintarla.",
@@ -33,6 +33,6 @@
     "ariaCellEmpty": "Casilla sin pintar, fila {f}, columna {c}",
     "ariaCellPainted": "Casilla {color}, fila {f}, columna {c}"
   ,
-  "transfer": "Esto te ayuda a fijarte en cómo encajan las piezas cuando ordenas o montas cosas."
+  "transfer": "Te ayuda a fijarte en cómo encajan las piezas. Sirve al ordenar o montar cosas."
 }, 'es');
 })();

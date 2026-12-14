@@ -1,7 +1,7 @@
 /* Routime - Resilience strings ES */
 App.i18n.register({
   "title": "💪 Cuando Algo Me Cuesta",
-  "instruction": "Pulsa Jugar para empezar.",
+  "instruction": "Lee la situación y elige qué puedes hacer.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
   "explanationCorrect": "✅ Muy bien. Esa es la respuesta más adecuada.",

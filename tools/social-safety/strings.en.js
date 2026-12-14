@@ -14,8 +14,8 @@
     repeat: 'Practise again',
     anotherTopic: 'Choose another topic',
     context: "You are in a delicate situation with someone. You have to recognise when something is wrong and what to do.",
-    hint: "🤔 Think how you would feel if that happened to you, and tell someone you trust.",
+    hint: "🤔 Think how you would feel if it happened to you. Tell someone you trust.",
     explanation: "✅ Your body and your opinion matter. If something is not right, asking for help is always the right thing to do.",
-    transfer: "This will help you recognise difficult situations and know who to ask for help: always a trusted person.",
+    transfer: "It helps you recognise hard situations. Always ask a trusted person for help.",
   }, 'en');
 })();

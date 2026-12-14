@@ -23,7 +23,7 @@
     "colorOk": "verde",
     "colorBad": "rosa",
     "colorMissing": "subrayado",
-    "wrongLegendPrefix": "🔎 Verde = letra correcta · Rosa = letra a corregir · Subrayado = letra que falta.",
+    "wrongLegendPrefix": "🔎 Verde: letra correcta. Rosa: letra a corregir. Subrayada: letra que falta.",
     "finalSummary": "Has terminado. Ahora tienes {total} estrellas.",
     "inputAriaLabel": "Escribe aquí la oración"
   }, 'es');

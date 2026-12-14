@@ -7,7 +7,7 @@ App.i18n.register({
     "summaryFinal": "Ya tienes {n} {palabra}.",
     "celebrarMsg": "¡Muy bien! Has respirado con calma.",
   "title": "🧘 Calma",
-  "instruction": "Sigue el ritmo del círculo: inhala cuando crezca y exhala cuando se encoja.",
+  "instruction": "Sigue el ritmo del círculo. Inhala cuando crezca y exhala cuando se encoja.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
 }, 'es');

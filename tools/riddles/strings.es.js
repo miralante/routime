@@ -11,6 +11,6 @@
     "instruction": "Lee la adivinanza. Después elige qué es.",
     "question": "¿Qué es?",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "transfer": "Las adivinanzas entrenan la atención: fijarte en cada pista y pensar antes de responder te sirve para leer avisos, instrucciones y conversaciones."
+    "transfer": "Las adivinanzas entrenan la atención. Fijarte en cada pista te sirve para leer avisos y conversaciones."
   }, 'es');
 })();

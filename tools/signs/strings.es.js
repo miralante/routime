@@ -1,7 +1,7 @@
 /* Routime - Signs strings ES */
 App.i18n.register({
   "title": "🚦 Señales",
-  "instruction": "Pulsa Jugar para empezar.",
+  "instruction": "Aprende qué significa cada señal.",
   "btnPlay": "Jugar!",
   "explanationCorrect": "✅ ¡Correcto! Así se entiende esa señal.",
   "explanationIncorrectaA": "❌ Ese no es su significado. Significa: ",

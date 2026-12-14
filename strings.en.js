@@ -74,7 +74,7 @@
     "whilehelp_nombre": "While Help Is on Its Way",
     "whilehelp_detalle": "What to do while you wait for the ambulance or the firefighters.",
     "beprepared_nombre": "Before the Emergency",
-    "beprepared_detalle": "Get ready at home, with your family, what you need before something happens.",
+    "beprepared_detalle": "Prepare at home what you need before something happens.",
     "phonenumbers_nombre": "Important Phone Numbers",
     "phonenumbers_detalle": "Learn the number for police, firefighters and emergencies.",
     "doctorvisit_nombre": "Telling the Doctor",

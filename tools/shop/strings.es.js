@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🏪 La Tienda",
-    "instruction": "Aquí usas el dinero como en la vida real: haces una compra entera, controlas lo que te queda y piensas si un precio está bien.",
+    "instruction": "Usa el dinero como en la vida real. Controla lo que te queda y piensa si un precio está bien.",
     "backMenu": "← Menú",
     "chooseLevel": "Elige el nivel",
     "timesText": "{n} veces",
@@ -26,12 +26,12 @@
     "menuPayDetalle": "Reparte tu paga de la semana.",
     "enunciadoPayDay": "{dia}: te quedan {saldo} de la paga. Hoy te tienta {name}, que cuesta {precio}. ¿Lo compras?",
     "enunciadoPaySabado": "{dia}: te quedan {saldo}. Es el premio: {name}, que cuesta {precio}. ¿Te lo puedes comprar?",
-    "explanationPayIf": "✅ Sí. Con {name} te quedarían {queda}, y aún te llega para {objetivo}, que cuesta {precioObjetivo}.",
-    "explanationPayNo": "❌ No. Con {name} te quedarían {queda}, y no te llegaría para {objetivo}, que cuesta {precioObjetivo}.",
+    "explanationPayIf": "✅ Sí. Con {name} te quedan {queda}. Te llega para {objetivo}, que cuesta {precioObjetivo}.",
+    "explanationPayNo": "❌ No. Con {name} te quedan {queda}. No te llega para {objetivo}, que cuesta {precioObjetivo}.",
     "roundSummary": "Has acertado {hits} de {total}.",
     "menuCredit": "¿Es de fiar?",
     "menuCreditDetalle": "Un precio muy bajo puede ser una trampa.",
-    "instructionShop": "Vas a hacer una compra entera: mira si te llega, paga y revisa el cambio.",
+    "instructionShop": "Vas a hacer una compra entera. Mira si te llega, paga y revisa el cambio.",
     "instructionKeep": "Empiezas con un dinero. Vas comprando cosas. Escribe cuánto te queda con los botones.",
     "instructionMucho": "Mira el producto y su precio. Piensa si está bien o es demasiado dinero.",
     "instructionCredit": "Mira el precio de una ganga. Piensa si te puedes fiar o es sospechoso: puede ser una estafa.",
@@ -89,9 +89,9 @@
     "explanationCreditOk": "{name} cuesta normalmente unos {ref}. Por {mostrado} es un precio normal: parece de fiar.",
     "explanationCreditWrong": "{name} cuesta normalmente unos {ref}. Por {mostrado} es demasiado barato: es sospechoso, puede ser una estafa.",
     "summaryCredit": "Has detectado bien {n} de {t} gangas.",
-  "context": "Estás en una tienda con dinero en la mano. Vas a decidir si algo te llega, a pagar y a comprobar el cambio.",
+  "context": "Estás en una tienda con dinero en la mano. Decide si algo te llega. Luego paga y comprueba el cambio.",
   "hint": "🤔 Cuenta el dinero despacio y comprueba si te llega.",
   "explanation": "✅ Así se usa el dinero de verdad. La próxima vez que pagues, hazlo con calma y comprueba el cambio.",
-  "transfer": "Esto te servirá para hacer compras reales: saber si te llega, pagar justo y comprobar que el cambio está bien.",
+  "transfer": "Te servirá para hacer compras reales. Sabrás si te llega, pagarás justo y revisarás el cambio.",
   }, 'es');
 })();

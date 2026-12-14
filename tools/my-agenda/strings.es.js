@@ -23,9 +23,9 @@
     listenSummary: 'Escuchar el resumen',
     newCompletion: 'Has completado este nivel y has ganado una estrella.',
     repeatCompletion: 'Has vuelto a completar el nivel. Tu progreso se conserva.',
-    context: "Tienes una cita o tarea y necesitas prepararte: qué llevar, a qué hora salir y qué hacer primero.",
-    hint: "🤔 Lee el plan entero y fíjate en lo que necesitas antes de salir.",
+    context: "Tienes una cita o una tarea. Prepara qué llevar, a qué hora salir y qué hacer primero.",
+    hint: "🤔 Lee el plan entero. ¿Qué necesitas antes de salir?",
     explanation: "✅ Ese es el orden correcto. Prepararse con tiempo siempre ayuda a no llegar tarde.",
-    transfer: "Esto te servirá para preparar planes de truth: una cita con el médico, una salida o una tarea de casa.",
+    transfer: "Te servirá para preparar planes. Por ejemplo, una cita con el médico o una tarea de casa.",
   }, 'es');
 })();

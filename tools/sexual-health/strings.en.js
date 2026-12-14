@@ -2,9 +2,9 @@
   'use strict';
   App.i18n.register({
     title: '💗 My Body, My Choices',
-    context: 'You are in a personal situation: with your partner, with a friend, on a date, with your family or with someone you have just met. Decisions appear about your body, intimacy and health.',
+    context: 'This can happen with your partner or a friend. Decisions about your body and privacy come up.',
     instruction: 'Practise decisions about your body, your relationships and your health.',
-    safetyNote: 'If any of this worries you, it is not your fault. You can talk to a trusted person or a health professional. Also if someone pressures you, blackmails you, or you are worried about an infection.',
+    safetyNote: 'If something worries you, it is not your fault. Talk to someone you trust or your doctor. If someone pressures or blackmails you, ask for help straight away.',
     btnPlay: 'Play!',
     caso: 'case',
     casos: 'cases',
@@ -14,7 +14,7 @@
     listenExplanation: 'Listen to the explanation',
     roundComplete: 'Topic complete',
     endText: 'You practised decisions about your body, your relationships and your health. You do not have to deal with these situations alone.',
-    transfer: 'This helps you take care of yourself and know who to ask for help in real life.',
+    transfer: 'It helps you look after yourself. It also helps you know who to ask for help.',
     repeat: 'Practise again',
     anotherTopic: 'Choose another topic'
   }, 'en');

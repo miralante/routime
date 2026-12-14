@@ -22,8 +22,8 @@
     "hint": "🤔 Try again. Think about how it sounds: ",
     "finalSummary": "You earned stars. Now you have {total} stars.",
     "context": "You are writing a word with a letter hidden. Pay attention to how it sounds and which letter goes there.",
-    "hint": "🤔 Say the word out loud and notice the sound you hear at the end.",
+    "hint": "🤔 Say the word aloud. What sound do you hear at the end?",
     "explanation": "✅ That is how to spell it right. Always listen to how the word sounds to pick the right letter.",
-    "transfer": "This will help you write better messages, notes or lists so people understand you the first time.",
+    "transfer": "It helps you write better messages, notes or lists. That way people understand you first time.",
   }, 'en');
 })();

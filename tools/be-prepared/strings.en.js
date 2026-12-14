@@ -8,7 +8,7 @@
 
   App.i18n.register({
     "title": "🛟 Before the Emergency",
-    "instruction": "The best emergency is the one that never happens. Here you work on what you can prepare at home with your family, before something happens.",
+    "instruction": "The best emergency is the one that never happens. Prepare your home with your family.",
     "menuKnowledge": "📍 Do I have it already?",
     "menuKnowledgeDetail": "Look at which important things are in the right place.",
     "menuChecklist": "✅ My home checklist",
@@ -21,7 +21,7 @@
     "explanationCorrect": "✅ Correct!",
     "explanationIncorrectA": "❌ That is not the safest choice. The safest is: ",
     "hint": "🤔 Try again. Think about the question: ",
-    "transfer": "This activity is done WITH the family or the person who supports you. What you prepare at home makes a difference when it is needed: having 112 within reach, the address visible, or pills out of a small child's reach are things that prevent emergencies.",
+    "transfer": "Work on this with family. Having 112 at hand helps prevent emergencies.",
     "instructionChecklist": "Tick what you already have at home. What you do not, write it down to do with your family this week.",
     "checklistTitle": "Things you can already have at home"
   }, 'en');
