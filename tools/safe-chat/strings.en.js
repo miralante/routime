@@ -24,7 +24,7 @@
     "backAchats": "Back to the chats",
     "chatSuperado": "Chat completed!",
     "paraRecordarHablado": "Remember this.",
-    "labelContext": "ℹ️ Context",
+    "labelContext": "Context",
     "escribiendo": "Typing…",
   "context": "You are chatting online with someone you do not know. That person is asking for something: a photo, a secret or to meet up.",
   "hint": "🤔 Think whether the request is normal. Would you do it with a stranger?",

@@ -17,7 +17,7 @@
     chatQuestion: '¿Qué respondes?',
     reglaFinalTitle: '⭐ Para recordar',
     backAchats: 'Volver a los chats',
-    labelContext: 'ℹ️ Contexto',
+    labelContext: 'Contexto',
     escribiendo: 'Escribiendo…'
   }, 'es');
 })();

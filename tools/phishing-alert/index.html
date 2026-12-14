@@ -41,7 +41,7 @@
     <section id="screenRules" class="screen-body hidden stack-list">
       <p data-suite-instruction class="instruction" data-i18n="instructionRules">Estas normas te protegen de correos y mensajes peligrosos.</p>
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnBackDeRules" data-i18n="backChats">← Chats</button>
+        <button type="button" class="btn btn-secondary" id="btnBackDeRules" data-i18n="backChats" data-suite-flow-button>← Chats</button>
         <h2 class="title-section" data-i18n="rulesTitle">Mis normas</h2>
       </div>
       <div class="stack-list" id="listRules"></div>
@@ -50,7 +50,7 @@
     <!-- Pantalla: chat -->
     <section id="screenChat" class="screen-body hidden stack-list">
       <div class="row">
-        <button type="button" class="btn btn-secondary" id="btnExitChat" data-i18n="backChats">← Chats</button>
+        <button type="button" class="btn btn-secondary" id="btnExitChat" data-i18n="backChats" data-suite-flow-button>← Chats</button>
         <div class="chat-contact">
           <span class="chat-avatar" id="chatAvatar" aria-hidden="true">📧</span>
           <span class="stack-mini">
@@ -64,8 +64,6 @@
         <div class="chat-messages stack-list" id="chatMessages"></div>
       </div>
 
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-
       <div class="tip hidden" id="consejo">
         <p id="consejoText"></p>
       </div>
@@ -76,6 +74,7 @@
 
       <p class="question-prompt centered hidden" id="chatQuestion" data-i18n="chatQuestion">¿Qué respondes?</p>
       <div class="stack-list" id="chatOptions"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
 
       <div class="rule-final hidden" id="reglaFinal">
         <h3 data-i18n="reglaFinalTitle">⭐ Para recordar</h3>

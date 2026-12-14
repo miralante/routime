@@ -17,7 +17,7 @@
     chatQuestion: 'What do you reply?',
     reglaFinalTitle: '⭐ To remember',
     backAchats: 'Back to chats',
-    labelContext: 'ℹ️ Context',
+    labelContext: 'Context',
     escribiendo: 'Typing…'
   }, 'en');
 })();

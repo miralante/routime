@@ -21,7 +21,7 @@
     "backAchats": "Volver a los chats",
     "chatSuperado": "¡Chat superado!",
     "paraRecordarHablado": "Para recordar.",
-    "labelContext": "ℹ️ Contexto",
+    "labelContext": "Contexto",
     "escribiendo": "Escribiendo…",
   "context": "Estás en un chat con alguien de tu clase. Te insulta, te deja de lado o te hace sentir mal.",
   "hint": "🤔 Piensa cómo te sentirías si te lo dijeran a ti.",

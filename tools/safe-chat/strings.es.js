@@ -24,7 +24,7 @@
     "backAchats": "Volver a los chats",
     "chatSuperado": "¡Chat superado!",
     "paraRecordarHablado": "Para recordar.",
-    "labelContext": "ℹ️ Contexto",
+    "labelContext": "Contexto",
     "escribiendo": "Escribiendo…",
   "context": "Estás hablando por chat con alguien que no conoces. Esa persona te pide algo: una foto, un secreto o quedar.",
   "hint": "🤔 Piensa si lo que pide es normal. ¿Lo harías con alguien que no conoces?",
