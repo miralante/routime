@@ -3,7 +3,7 @@ App.i18n.register({
   "title": "🚦 Signs",
   "instruction": "Learn what each sign means.",
   "btnPlay": "Play!",
-  "explanationCorrect": "✅ Correct! That is how that sign is understood.",
+  "explanationCorrect": "That is how that sign is understood.",
   "explanationIncorrectaA": "❌ That is not what it means. It means: ",
   "hint": "🤔 Look at the sign again: ",
   "boardInstruction": "Tap a sign, then what it means.",

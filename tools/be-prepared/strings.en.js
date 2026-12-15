@@ -18,7 +18,7 @@
     "times": "times",
     "finalSummary": "You won {n} stars. You now have {total} stars.",
     "finalSummaryChecklist": "You ticked {n} of {total} things. Do the missing ones with your family this week.",
-    "explanationCorrect": "✅ Correct!",
+    "explanationCorrect": "",
     "explanationIncorrectA": "❌ That is not the safest choice. The safest is: ",
     "hint": "🤔 Try again. Think about the question: ",
     "transfer": "Work on this with family. Having 112 at hand helps prevent emergencies.",

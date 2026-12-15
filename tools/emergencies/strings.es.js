@@ -19,7 +19,7 @@
     "question": "¿Qué haces?",
     "times": "veces",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "explanationCorrect": "✅ ¡Correcto!",
+    "explanationCorrect": "",
     "explanationIncorrectaA": "❌ Eso no es lo correcto. Lo correcto es: ",
     "hint": "🤔 Prueba otra vez. Piensa en la situación: ",
     "faseType": "Primero: ¿qué tipo de situación es?",

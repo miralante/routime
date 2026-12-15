@@ -18,7 +18,7 @@
     "proximoLevel": "Siguiente step: {n}",
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
-    "explanationCorrect": "✅ ¡Correcto! Esa ropa es la adecuada para ese tiempo.",
+    "explanationCorrect": "Esa ropa es la adecuada para ese tiempo.",
     "explanationIncorrectaA": "❌ Esa ropa no es la adecuada. Lo correcto es: ",
     "hint": "🤔 Prueba otra vez. Piensa en el tiempo que hace: ",
     "backpackTitle": "👕 Lo que te pones:",

@@ -12,7 +12,7 @@
     "question": "What does it mean?",
     "roundCompletadaTitle": "Round complete!",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
-    "explanationCorrect": "✅ Correct! That is what it means.",
+    "explanationCorrect": "That is what it means.",
     "explanationIncorrectaA": "❌ That is not what it means. It means: ",
     "explanationIncorrectaB": "",
     "hint": "🤔 Try again. Read the idiom again: ",

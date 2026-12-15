@@ -4,7 +4,7 @@ App.i18n.register({
   "instruction": "Pick a sub-activity to practise.",
   "numSituations": "{n} situations",
   "btnMenu": "Back to menu",
-  "explanationCorrect": "✅ Well done. That is the most suitable answer.",
+  "explanationCorrect": "That is the most suitable answer.",
   "explanationIncorrectaA": "The most suitable answer is: ",
   "hint": "🤔 Read the situation again and think about what you can do.",
   "roundComplete": "Round complete!",

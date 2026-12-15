@@ -52,8 +52,6 @@
     "instructionSeguirWithName": "Listen to \"{name}\" and repeat it.",
     "reproducirMelodiaBtn": "▶️ Play the tune",
     "nowRepitela": "Now repeat it!",
-    "perfecto": "Well done! 🎉",
-    "almostIntentalo": "Almost! Try again.",
     "simonHeaderTitle": "🔮 Simon Says",
     "instructionSimon": "Watch the pattern and repeat it.",
     "notaDo": "Note C",

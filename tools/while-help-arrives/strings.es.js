@@ -17,7 +17,7 @@
     "question": "¿Qué haces mientras esperas?",
     "times": "veces",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "explanationCorrect": "✅ ¡Correcto!",
+    "explanationCorrect": "",
     "explanationIncorrectaA": "❌ Eso no es lo más seguro. Lo más seguro es: ",
     "hint": "🤔 Prueba otra vez. Piensa en la situación: ",
     "transfer": "Esto también sirve cada día. Avisar y pedir ayuda sirven en casa y en la calle. Y no mover a alguien herido.",

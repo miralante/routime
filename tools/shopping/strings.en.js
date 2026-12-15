@@ -20,7 +20,7 @@
     "listenMoment": "Listen: {timeOfDay}",
     "finalSummary": "You won stars. You now have {total} stars.",
     "btnOtherLevel": "Choose another level",
-    "explanationCorrect": "✅ Correct! It goes there.",
+    "explanationCorrect": "It goes there.",
     "explanationIncorrectA": "❌ That is not the place. It goes in: ",
     "hint": "🤔 Try again. Think about what that product is for.",
     "nextLevel": "Next level {n}.",

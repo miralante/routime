@@ -19,7 +19,7 @@
     "question": "What do you do?",
     "times": "times",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
-    "explanationCorrect": "✅ Correct!",
+    "explanationCorrect": "",
     "explanationIncorrectaA": "❌ That is not right. The right answer is: ",
     "hint": "🤔 Try again. Think about the situation: ",
     "faseType": "First: what kind of situation is it?",

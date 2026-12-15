@@ -11,7 +11,7 @@
     "instruction": "Lee el chiste. Después elige por qué es gracioso.",
     "question": "¿Por qué es gracioso?",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "explanationCorrect": "✅ ¡Correcto! Por eso es gracioso.",
+    "explanationCorrect": "Por eso es gracioso.",
     "explanationIncorrectaA": "❌ Esa no es la razón. La razón es: ",
     "explanationIncorrectaB": "",
     "hint": "🤔 Prueba otra vez. Vuelve a leer el chiste:",

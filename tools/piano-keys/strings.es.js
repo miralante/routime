@@ -52,8 +52,6 @@
     "instructionSeguirWithName": "Escucha la melodía \"{name}\" y repítela.",
     "reproducirMelodiaBtn": "▶️ Reproducir melodía",
     "nowRepitela": "¡Ahora repítela!",
-    "perfecto": "¡Muy bien! 🎉",
-    "almostIntentalo": "¡Casi! Inténtalo de nuevo.",
     "simonHeaderTitle": "🔮 Simón dice",
     "instructionSimon": "Observa la secuencia y repítela.",
     "notaDo": "Nota Do",

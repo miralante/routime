@@ -34,7 +34,7 @@
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
-    "explanationCorrect": "✅ Correct! That is what was missing.",
+    "explanationCorrect": "That is what was missing.",
     "explanationIncorrectaA": "❌ That was not missing. What was missing was: ",
     "hint": "🤔 Try again. Think about the objects you saw.",
   "transfer": "It helps you notice details of everyday life. For example, when setting the table.",

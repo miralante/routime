@@ -16,7 +16,7 @@
     whatTime: '¿Qué hora es?',
     ariaClock: 'Reloj: {text}',
     finalSummary: 'Has ganado {n} estrellas. Ahora tienes {total} estrellas.',
-    explanationCorrect: '✅ ¡Correcto! Son las ',
+    explanationCorrect: 'Son las ',
     explanationIncorrectA: '❌ No es esa hora. Son las ',
     hintRead: '🤔 Prueba otra vez. Mira el reloj con calma.',
     hintMatch: '🤔 Prueba otra vez. Piensa en ese momento del día.',

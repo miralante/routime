@@ -18,7 +18,7 @@
     "proximoLevel": "Siguiente step: {n}",
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
-    "explanationCorrect": "✅ ¡Correcto! Eso es lo que necesitas.",
+    "explanationCorrect": "Eso es lo que necesitas.",
     "explanationIncorrectaA": "❌ Eso no es lo que necesitas. Necesitas: ",
     "hint": "🤔 Prueba otra vez. Vuelve a leer la tarea:",
     "backpackTitle": "🎒 Lo que llevas:",

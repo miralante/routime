@@ -18,7 +18,7 @@
     "times": "times",
     "finalSummary": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
     "finalSummaryChecklist": "Has marcado {n} de {total} cosas. Las que faltan, hazlas con tu familia esta semana.",
-    "explanationCorrect": "✅ ¡Correcto!",
+    "explanationCorrect": "",
     "explanationIncorrectA": "❌ Eso no es lo más seguro. Lo más seguro es: ",
     "hint": "🤔 Prueba otra vez. Piensa en la pregunta: ",
     "transfer": "Se trabaja con la familia. Tener el 112 a mano evita emergencias.",

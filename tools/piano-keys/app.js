@@ -660,12 +660,12 @@
           renderProgressFollow();
           if (seguir.idx >= seguir.melody.sequence.length) {
             seguir.esperando = true;
-            showFeedback('feedbackSeguir', App.i18n.t('perfecto'), 'success');
+            App.feedback.success($('#feedbackSeguir'));
             reward('seguir');
             createParticles();
           }
         } else {
-          showFeedback('feedbackSeguir', App.i18n.t('almostIntentalo'), 'encourage');
+          App.feedback.encourage($('#feedbackSeguir'));
           seguir.idx = 0;
           renderProgressFollow();
         }

@@ -18,7 +18,7 @@
     "proximoLevel": "Siguiente step: {n}",
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
-    "explanationOrder": "✅ ¡Muy bien! Este es el order: {orden}.",
+    "explanationOrder": "✅ ¡Muy bien! Este es el orden: {orden}.",
     "explanationIncorrectaStep": "❌ Todavía no. Lo que va ahora es: ",
     "explanationIncorrectaA": "❌ Eso no es lo primero. Lo primero es: ",
     "hint": "🤔 Prueba otra vez. Vuelve a pensar en la situación: ",

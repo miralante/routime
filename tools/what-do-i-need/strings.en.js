@@ -18,7 +18,7 @@
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
     "btnOtherLevel": "Choose another level",
-    "explanationCorrect": "✅ Correct! That is what you need.",
+    "explanationCorrect": "That is what you need.",
     "explanationIncorrectaA": "❌ That is not what you need. You need: ",
     "hint": "🤔 Try again. Read the task again: ",
     "backpackTitle": "🎒 What you are taking:",

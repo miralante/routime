@@ -19,7 +19,7 @@
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
     "proximoLevel": "Siguiente step: {n}",
     "btnMenu": "Volver al inicio",
-    "explanationCorrect": "✅ ¡Correcto! Va en ese sitio.",
+    "explanationCorrect": "Va en ese sitio.",
     "explanationIncorrectaA": "❌ Ese no es el sitio. Va en: ",
     "hint": "🤔 Prueba otra vez. Piensa para qué sirve ese objeto.",
   "transfer": "Te servirá para encontrar las cosas en casa. Saber dónde va cada objeto te hace más autónomo/a.",

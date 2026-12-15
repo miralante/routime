@@ -4,7 +4,7 @@ App.i18n.register({
   "instruction": "Lee la situación y elige si lo publicas o no.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
-  "explanationCorrect": "✅ Muy bien. Esa es la opción más segura.",
+  "explanationCorrect": "Esa es la opción más segura.",
   "explanationIncorrectaA": "La opción más segura es: ",
   "hint": "🤔 Vuelve a leer la situación y piensa qué puede pasar.",
   "postAccount": "Tu cuenta",

@@ -17,7 +17,7 @@
     "question": "What do you do while you wait?",
     "times": "times",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
-    "explanationCorrect": "✅ Correct!",
+    "explanationCorrect": "",
     "explanationIncorrectaA": "❌ That is not the safest choice. The safest is: ",
     "hint": "🤔 Try again. Think about the situation: ",
     "transfer": "This also helps every day. Warning others and asking for help work at home and outside. Do not move someone who is hurt.",

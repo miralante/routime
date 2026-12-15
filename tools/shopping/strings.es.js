@@ -20,7 +20,7 @@
     "listenMoment": "Escuchar: {timeOfDay}",
     "finalSummary": "Has ganado estrellas. Ahora tienes {total} estrellas.",
     "btnOtherLevel": "Elegir otro nivel",
-    "explanationCorrect": "✅ ¡Correcto! Va ahí.",
+    "explanationCorrect": "Va ahí.",
     "explanationIncorrectA": "❌ Ese no es el sitio. Va en: ",
     "hint": "🤔 Prueba otra vez. Piensa para qué sirve ese producto.",
     "nextLevel": "Siguiente nivel {n}.",

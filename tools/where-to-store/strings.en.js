@@ -19,7 +19,7 @@
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
-    "explanationCorrect": "✅ Correct! That is the right place.",
+    "explanationCorrect": "That is the right place.",
     "explanationIncorrectaA": "❌ That is not the place. It goes in: ",
     "hint": "🤔 Try again. Think about what that object is used for.",
   "transfer": "It helps you find things at home. Knowing where each item goes helps you be more independent.",

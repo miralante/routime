@@ -12,7 +12,7 @@
     "question": "¿Qué significa?",
     "roundCompletadaTitle": "¡Ronda completada!",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "explanationCorrect": "✅ ¡Correcto! Eso es lo que significa.",
+    "explanationCorrect": "Eso es lo que significa.",
     "explanationIncorrectaA": "❌ Eso no es lo que significa. El significado es: ",
     "explanationIncorrectaB": "",
     "hint": "🤔 Prueba otra vez. Vuelve a leer el dicho: ",

@@ -11,7 +11,7 @@
     "instruction": "Read the joke. Then choose why it is funny.",
     "question": "Why is it funny?",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
-    "explanationCorrect": "✅ Correct! That is why it is funny.",
+    "explanationCorrect": "That is why it is funny.",
     "explanationIncorrectaA": "❌ That is not the reason. The reason is: ",
     "explanationIncorrectaB": "",
     "hint": "🤔 Try again. Read the joke again: ",

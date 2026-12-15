@@ -18,7 +18,7 @@
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
     "btnOtherLevel": "Choose another level",
-    "explanationCorrect": "✅ Correct! Those clothes are right for that weather.",
+    "explanationCorrect": "Those clothes are right for that weather.",
     "explanationIncorrectaA": "❌ Those clothes are not right. The correct answer is: ",
     "hint": "🤔 Try again. Think about the weather: ",
     "backpackTitle": "👕 What you are wearing:",
