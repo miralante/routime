@@ -19,13 +19,11 @@
   window.App = window.App || {};
 
   var STORAGE_KEY = "routime:locale";
-  var SUPPORTED = ["es", "en"];
   var DEFAULT_LOCALE = "en";
-  var BCP47 = { es: "es-ES", en: "en-US" };
   var TITLE_SUFFIX = " | Routime";
   var TEXT_FIELDS = {
-    titulo: 1, texto: 1, aviso: 1, avisoSeguro: 1,
-    confirmacion: 1, regla: 1, contacto: 1, relacion: 1
+    title: 1, text: 1, notice: 1, safeNotice: 1,
+    confirmation: 1, rule: 1, contact: 1, relation: 1
   };
 
   /* Built-in shell strings. strings.<locale>.js may override any of them:
@@ -91,6 +89,12 @@
     }
   };
 
+  /* suite:i18n-core:begin */
+  /* Shared i18n engine: one definition for every suite app (suite:i18n-core).
+     Canonical source: apptonomia/scripts/suite/i18n-core.js. The constants above the block
+     (STORAGE_KEY, DEFAULT_LOCALE, TITLE_SUFFIX, TEXT_FIELDS, DICT) belong to each app. */
+  var SUPPORTED = ["es", "en"];
+  var BCP47 = { es: "es-ES", en: "en-US" };
   function detect() {
     try {
       var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
@@ -132,6 +136,13 @@
   function setLocale(loc) {
     if (SUPPORTED.indexOf(loc) === -1) return;
     try { localStorage.setItem(STORAGE_KEY, loc); } catch (e) { /* ignore */ }
+    /* A page that repaints in place registers window.LocalePicker.onChange
+       (the app's hash router rewrites the URL and repaints). Reloading there
+       would undo the change: the reload reads the URL — the hash — and not
+       the preference that was just saved, so the reader would come back to
+       the previous language. Static pages without a repaint hook fall back
+       to a reload. */
+    if (window.LocalePicker && typeof window.LocalePicker.onChange === 'function') return;
     window.location.reload();
   }
 
@@ -325,4 +336,6 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+  /* suite:i18n-core:end */
+
 })();
