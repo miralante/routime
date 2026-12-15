@@ -175,7 +175,7 @@
   function goName() {
     $('#inputName').value = state.name;
     $('#noticeName').textContent = '';
-    showScreen('pantallaNombre');
+    showScreen('screenName');
     $('#inputName').focus();
   }
 
