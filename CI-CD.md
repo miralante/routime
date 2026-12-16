@@ -54,3 +54,8 @@ The old `firebase.json` headers were replaced by `_headers`. No environment vari
 - [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — validation; it does not deploy unless stated above.
 - [`CLAUDE.md`](CLAUDE.md) — agent workflow and, where applicable, the canonical service-worker cache contract (§B.1).
 - [Miralante's shared Cloudflare runbook](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) — common setup and recovery steps.
+
+## Housekeeping notes
+
+The `content/`
+folder holds authoring artefacts that are never shipped to the app.

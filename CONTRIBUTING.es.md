@@ -59,7 +59,7 @@ hermano coherente.
 
 | # | Rol | Lee primero |
 |---|---|---|
-| 1 | 👤 **Persona usuaria** (persona tipo) | La app — nunca este fichero. |
+| 1 | 👤 **Persona usuaria** (usuario/persona tipo) | La app — nunca este fichero. |
 | 2 | 🤝 **Apoyo** (familia, terapeuta, cuidador/a, docente) | El `doc/es/roles.md` y la `doc/es/guia-rapida.md`. |
 | 3 | 💻 **Persona constructora** (contenido o código) | Este fichero, más el `doc/es/SPEC.md`, el `doc/es/tecnico.md` y el `CLAUDE.md`. |
 
