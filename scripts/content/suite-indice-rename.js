@@ -138,7 +138,7 @@ function renderIndex(profile, locale) {
       '| **Ver el catálogo completo de actividades** | [`actividades.md`](actividades.md) |',
       '| **Entender la arquitectura y recetas técnicas** | [`tecnico.md`](tecnico.md) |',
       '| **Crear una actividad nueva** (diseño + técnicas didácticas, gamificación, neuromarketing) | [`guia-crear-elementos.md`](guia-crear-elementos.md) |',
-      '| **Añadir un idioma o una traducción** | [`i18n.md`](i18n.md) |',
+      '| **Añadir un idioma o una traducción** | [`I18N.md`](I18N.md) |',
       '| **Saber cómo se organiza el proyecto y los roles** | [`roles.md`](roles.md) |',
       '| **Contribuir al código o al contenido** | [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md) (raíz) |',
       '| **Entender el flujo de trabajo de los agentes IA en el repo** | [`CLAUDE.md`](../../CLAUDE.md) (raíz) |',
@@ -191,7 +191,7 @@ function renderIndex(profile, locale) {
       '| **Browse the full activity catalog** | [`activities.md`](activities.md) |',
       '| **Understand the architecture and technical recipes** | [`technical.md`](technical.md) |',
       '| **Create a new activity** (design + didactic, gamification and neuromarketing techniques) | [`creating-elements-guide.md`](creating-elements-guide.md) |',
-      '| **Add a language or a translation** | [`i18n.md`](i18n.md) |',
+      '| **Add a language or a translation** | [`I18N.md`](I18N.md) |',
       '| **Learn how the project is organized and its roles** | [`roles.md`](roles.md) |',
       '| **Contribute code or content** | root [`CONTRIBUTING.md`](../../CONTRIBUTING.md) |',
       '| **Understand the AI agent workflow in the repo** | root [`CLAUDE.md`](../../CLAUDE.md) |',
@@ -274,8 +274,8 @@ function runForRepo(repoName) {
   console.log('  hasTeam: ' + profile.hasTeam);
 
   // Sanity checks
-  var requiredEs = ['indice.md', 'spec.md', 'roles.md', 'guia-rapida.md', 'actividades.md', 'equipo.md', 'tecnico.md', 'i18n.md'];
-  var requiredEn = ['index.md', 'spec.md', 'roles.md', 'quick-guide.md', 'activities.md', 'team.md', 'technical.md', 'i18n.md'];
+  var requiredEs = ['indice.md', 'spec.md', 'roles.md', 'guia-rapida.md', 'actividades.md', 'equipo.md', 'tecnico.md', 'I18N.md'];
+  var requiredEn = ['index.md', 'spec.md', 'roles.md', 'quick-guide.md', 'activities.md', 'team.md', 'technical.md', 'I18N.md'];
   var missing = [];
   requiredEs.forEach(function (f) { if (profile.es.indexOf(f) === -1) missing.push('doc/es/' + f); });
   requiredEn.forEach(function (f) { if (profile.en.indexOf(f) === -1) missing.push('doc/en/' + f); });

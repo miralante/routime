@@ -25,7 +25,7 @@ doc/
 │   ├── equipo.md           ← Guide for families and support professionals
 │   ├── tecnico.md          ← Architecture, APIs and development recipes
 │   ├── contenidos.md       ← Table of contents
-│   └── i18n.md             ← Multilingual system
+│   └── I18N.md             ← Multilingual system
 └── en/                     ← English documentation
     ├── index.md            ← This file (documentation map)
     ├── roles.md            ← Project roles and where to start
@@ -36,7 +36,7 @@ doc/
     ├── team.md             ← Guide for families and support professionals
     ├── technical.md        ← Architecture, APIs and development recipes
     ├── contents.md         ← Table of contents
-    └── i18n.md             ← Multilingual system
+    └── I18N.md             ← Multilingual system
 ```
 
 Other repository documents (`CLAUDE.md`, `LICENSE`, `README.md`,
@@ -54,7 +54,7 @@ Other repository documents (`CLAUDE.md`, `LICENSE`, `README.md`,
 | **Browse the full activity catalog** | [`activities.md`](activities.md) |
 | **Understand the architecture and technical recipes** | [`technical.md`](technical.md) |
 | **Create a new activity** (design + didactic, gamification and neuromarketing techniques) | [`creating-elements-guide.md`](creating-elements-guide.md) |
-| **Add a language or a translation** | [`i18n.md`](i18n.md) |
+| **Add a language or a translation** | [`I18N.md`](I18N.md) |
 | **Learn how the project is organized and its roles** | [`roles.md`](roles.md) |
 | **Contribute code or content** | root [`CONTRIBUTING.md`](../../CONTRIBUTING.md) |
 | **Understand the AI agent workflow in the repo** | root [`CLAUDE.md`](../../CLAUDE.md) |
@@ -74,4 +74,4 @@ All `doc/en/` documents, in order:
 - [`team.md`](team.md)
 - [`technical.md`](technical.md)
 - [`contents.md`](contents.md)
-- [`i18n.md`](i18n.md)
+- [`I18N.md`](I18N.md)
