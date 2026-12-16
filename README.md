@@ -51,10 +51,7 @@ Each goal is backed by a section of [`doc/en/spec.md`](doc/en/spec.md).
 
 ## 👥 Audience & roles
 
-Routime is designed for the **typical user profile** (usuario/persona tipo): anyone who
-wants to practise daily-life skills on their own device, between sessions or classes,
-with no account and no pressure. The three roles are defined once, in
-[`doc/en/roles.md`](doc/en/roles.md). For this repository:
+Routime is designed for the **typical user profile** (usuario/persona tipo): anyone who wants to practise daily-life skills on their own device, between sessions or classes, with no account and no pressure. The three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
 | Role | What they do here |
 |---|---|
