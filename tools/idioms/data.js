@@ -10,7 +10,7 @@
      that option is not the meaning and points towards the correct one, without
      saying it.
    Each language has its own expressions: they are not translations
-   of each other (I18N.md §3). app.js uses DATA[App.i18n.locale()] || DATA.es.
+   of each other (i18n.md §3). app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: [

@@ -18,7 +18,7 @@
    teaches the distinction, not a list of only "yeses". The 'id' of each
    group stays the same in es/en to keep the progress when changing
    language. The sentences are not translations of each other: each language has
-   its own words with a real double meaning (I18N.md §3).
+   its own words with a real double meaning (i18n.md §3).
    app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 var DATA = {

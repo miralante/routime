@@ -8,7 +8,7 @@
      the correct option is empty. The hint for the first mistake explains why
      that option is not funny and points towards the correct one, without saying it.
    Each language has its own jokes: they are not translations of
-   each other (I18N.md §3). app.js uses DATA[App.i18n.locale()] || DATA.es.
+   each other (i18n.md §3). app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 const DATA = {
   es: [

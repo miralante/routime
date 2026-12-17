@@ -16,7 +16,7 @@
    The 'id' of each group stays the same in es/en to keep the
    progress when changing language. The groups are not a translation
    of each other: each language has its own real spelling difficulties
-   (I18N.md §3) — in Spanish, letters that get confused because they
+   (i18n.md §3) — in Spanish, letters that get confused because they
    sound the same (b/v, c/z, g/j, ll/y) and the silent h; in English,
    pairs of letters that sound the same (c/k, soft c/s, soft g/j, the
    "ph" spelling) and silent or double letters.

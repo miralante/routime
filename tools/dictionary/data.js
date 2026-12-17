@@ -11,7 +11,7 @@
    The 'id' of each group stays the same in es/en to keep the
    progress when changing language. Words and meanings are each
    language's own content (not a literal translation, so that the
-   register and the difficulty are equivalent — I18N.md §3).
+   register and the difficulty are equivalent — i18n.md §3).
    DATA.porRonda = size of the test of each group (matches the
    8 words of the group: all of them are asked).
    app.js uses DATA[App.i18n.locale()] || DATA.es. The wrong options
