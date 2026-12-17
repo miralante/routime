@@ -1,4 +1,4 @@
-# Routime 🌱
+# <img src="assets/img/logo.svg" alt="" height="40"> Routime
 
 > 🌐 **Other languages:** [Español](README.es.md)
 >
