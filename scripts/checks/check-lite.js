@@ -45,7 +45,7 @@
       to the total number of lines in `_headers`, per the wording
       at the URL above. The 7 currently shipped suites all stay
       well under 100 either way.
-  12. No shipped file exceeds Cloudflare Pages' 25 MB per-file
+  12. No shipped file exceeds Cloudflare's 25 MB per-file
       limit (https://developers.cloudflare.com/pages/limits/). Walks
       the repo recursively, excluding .git/, node_modules/,
       .claude/ (graphify skill + agent settings, never uploaded),
@@ -428,11 +428,11 @@ if (fs.existsSync(REDIRECTS_FILE)) {
   var REDIR_DYNAMIC_LIMIT = 100;
   if (staticCount > REDIR_STATIC_LIMIT) {
     fallos.push('_redirects: ' + staticCount + ' redirecciones estáticas, máximo es ' + REDIR_STATIC_LIMIT +
-      ' (Cloudflare Pages rechaza el archivo)');
+      ' (Cloudflare rechaza el archivo)');
   }
   if (dynamicCount > REDIR_DYNAMIC_LIMIT) {
     fallos.push('_redirects: ' + dynamicCount + ' redirecciones dinámicas, máximo es ' + REDIR_DYNAMIC_LIMIT +
-      ' (Cloudflare Pages rechaza el archivo)');
+      ' (Cloudflare rechaza el archivo)');
   }
 }
 
@@ -467,12 +467,12 @@ if (fs.existsSync(HEADERS_FILE)) {
   var HEADERS_RULE_LIMIT = 100;
   if (ruleCount > HEADERS_RULE_LIMIT) {
     fallos.push('_headers: ' + ruleCount + ' líneas de regla (path-globs + cabeceras), máximo es ' +
-      HEADERS_RULE_LIMIT + ' (Cloudflare Pages rechaza el archivo)');
+      HEADERS_RULE_LIMIT + ' (Cloudflare rechaza el archivo)');
   }
 }
 
 /* --- 12. Ningún archivo enviado supera el límite de 25 MB por
-   archivo de Cloudflare Pages
+   archivo de Cloudflare
    (https://developers.cloudflare.com/pages/limits/). Recorre el
    repositorio excluyendo `.git/`, `node_modules/`, `.claude/`
    (graphify skill + agent settings, nunca subidos) y
@@ -512,7 +512,7 @@ var fileSizeExcludedFiles = [
       var sizeMb = size / (1024 * 1024);
       if (sizeMb >= FILE_SIZE_FAIL_MB) {
         fallos.push(rel(full) + ': pesa ' + sizeMb.toFixed(2) + ' MB, máximo por archivo es ' +
-          FILE_SIZE_FAIL_MB + ' MB (Cloudflare Pages rechaza el deploy)');
+          FILE_SIZE_FAIL_MB + ' MB (Cloudflare rechaza el deploy)');
       } else if (sizeMb >= FILE_SIZE_WARN_MB) {
         noticesSize.push(rel(full) + ': pesa ' + sizeMb.toFixed(2) + ' MB, máximo por archivo es ' +
           FILE_SIZE_FAIL_MB + ' MB (aviso: todavía legal, acercándose al límite)');

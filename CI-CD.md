@@ -23,7 +23,7 @@ Run the checks required by `.github/workflows/validate.yml` from this repository
 
 `wrangler.toml` is the deploy configuration: it pins the Worker name, serves `[assets] directory = "."` without a `main` script, and sets `not_found_handling = "404-page"`. Keep it; do not convert this project to classic Pages (`pages_build_output_dir` or `wrangler pages deploy`). Workers Builds reads it directly. `wrangler.toml` was re-added on 2026-08-21 to enable the 404 fallback; keep it.
 
-`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. The app needs no runtime environment variables. The root `package.json` contains development and CI test tooling only. `.github/workflows/deploy.yml` is the optional self-hosted deployment variant: it waits for `Validate` to succeed and then deploys the Worker with the official Wrangler Action when `CLOUDFLARE_API_TOKEN` is set (it also accepts `CLOUDFLARE_ACCOUNT_ID`); without the secret the job is skipped and the workflow ends in green. The documented production app remains on Workers static assets through the Git connector. Do not enable the deploy secrets unless that variant is the one in use. No `_redirects` or `functions/`.
+`_headers` applies security and cache headers at deploy time; no dashboard rules are needed. The app needs no runtime environment variables. The root `package.json` contains development and CI test tooling only. No `_redirects` or `functions/`.
 
 ## Routing and Workers.dev
 
@@ -37,7 +37,7 @@ The root and each `tools/<slug>/`, `about/`, `config/`, and `legal/` directory h
 
 ## Deploy, rollback, and domains
 
-Push to `main` to deploy automatically. Workers Builds handles production deploys, so no local `wrangler login` or GitHub deploy secret is needed. For a manual deployment or preview, run `npx wrangler deploy` (Wrangler reads `wrangler.toml`). To rebuild in the dashboard, open **Workers & Pages → routime → Create deployment**. Roll back in **Deployments** by retrying or rolling back to a prior successful version.
+Push to `main` to deploy automatically. Workers Builds handles production deploys, so no local `wrangler login` or GitHub deploy secret is needed. To rebuild in the dashboard, open **Workers & Pages → routime → Create deployment**. Roll back in **Deployments** by retrying or rolling back to a prior successful version.
 
 To add a custom domain, use **Workers & Pages → `routime` → Custom domains → Set up a custom domain**. Cloudflare configures DNS for a zone in the account; otherwise follow the wizard's DNS instructions. Current setup: `routime.apptonomia.uk` is canonical; its CNAME was set through Workers Custom Domains. The historical `routime.pages.dev` no longer resolves (Firebase Hosting was decommissioned).
 

@@ -1126,11 +1126,9 @@ flujo de publicación están en [`CI-CD.md`](https://github.com/miralante/appton
 
 Routime se publica como **Cloudflare Workers static assets** mediante el
 Cloudflare Git connector. Workers Builds publica los pushes a `main`; GitHub
-Actions ejecuta la validación por separado. La raíz del repo es el directorio
-de assets y no hay paso de build de la app. Sigue existiendo un workflow aparte,
-`pages-deploy.yml`, como vía opcional de Cloudflare Pages, con secretos de
-despliegue; confirma el producto de Cloudflare previsto antes de activarlo.
-Consulta [`CI-CD.md`](../../CI-CD.md) para la configuración activa y
+Actions ejecuta la validación por separado y no despliega. La raíz del repo es el
+directorio de assets y no hay paso de build de la app. No existe ruta de despliegue
+manual ni autoalojada. Consulta [`CI-CD.md`](../../CI-CD.md) para la configuración activa y
 [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) para los pasos de publicación.
 
 ---

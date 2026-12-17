@@ -1095,11 +1095,9 @@ suite matrix and release flow are in [`CI-CD.md`](https://github.com/miralante/a
 
 Routime is served as **Cloudflare Workers static assets** through the Cloudflare
 Git connector. Workers Builds publishes pushes to `main`; GitHub Actions runs
-validation separately. The repo root is the asset directory, with no app build
-step. A separate `pages-deploy.yml` workflow remains as an optional Cloudflare
-Pages path and requires deployment secrets; confirm the intended Cloudflare
-product before enabling it. See [`CI-CD.md`](../../CI-CD.md) for the
-active setup and [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) for the release sequence.
+validation separately and does not deploy. The repo root is the asset directory,
+with no app build step. There is no manual or self-hosted deploy path. See
+[`CI-CD.md`](../../CI-CD.md) for the active setup and [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) for the release sequence.
 
 ---
 

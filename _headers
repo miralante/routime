@@ -1,4 +1,4 @@
-# Cloudflare Pages headers — applied to every matching path.
+# Cloudflare headers — applied to every matching path.
 # Mirror of the cache policy that used to live in `firebase.json`.
 #
 # The HTML entry points, the 404 page and the service worker must NOT

@@ -303,7 +303,7 @@ report.checks++;
     }
   });
 
-/* 11. Cloudflare Pages limits */
+/* 11. Cloudflare limits */
 common.checkRedirects(report, ROOT);
 common.checkHeaders(report, ROOT);
 common.checkCspQuoting(report, ROOT);
