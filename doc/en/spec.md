@@ -1,4 +1,4 @@
-# SPEC.md — Product definition
+# spec.md — Product definition
 
 > **This document defines WHAT Routime is, WHO it's for, and why.**
 >
@@ -400,7 +400,7 @@ in the future:
 
 ## 7. How this document is organized
 
-This SPEC.md is the **product definition**: WHAT, FOR WHOM and WHY.
+This spec.md is the **product definition**: WHAT, FOR WHOM and WHY.
 The rest of the documentation covers the HOW:
 
 Further information, see map of all documentation | [`index.md`](index.md) |

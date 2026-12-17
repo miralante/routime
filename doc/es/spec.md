@@ -1,4 +1,4 @@
-# SPEC.md — Definición del producto
+# spec.md — Definición del producto
 
 > **Este documento define QUÉ es Routime, PARA QUIÉN es y por qué.**
 >
@@ -405,7 +405,7 @@ Decisiones explícitas que pueden sorprender — están aquí para que no se
 
 ## 7. Cómo está organizado este documento
 
-Este SPEC.md es la **definición del producto**: QUÉ, PARA QUIÉN y POR QUÉ.
+Este spec.md es la **definición del producto**: QUÉ, PARA QUIÉN y POR QUÉ.
 El resto de la documentación cubre el CÓMO:
 
 Para más informacion, consultar el mapa de toda la documentación | [`indice.md`](indice.md) |

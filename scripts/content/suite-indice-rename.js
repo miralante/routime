@@ -108,7 +108,7 @@ function renderIndex(profile, locale) {
       '',
       '> Mapa de navegación de `doc/`. Para saber por dónde empezar según tu',
       '> perfil, ver [`roles.md`](roles.md). Para qué es ' + profile.displayName + ' y sus reglas',
-      '> de producto, ver [`SPEC.md`](SPEC.md). Para contribuir al proyecto,',
+      '> de producto, ver [`spec.md`](spec.md). Para contribuir al proyecto,',
       '> ver [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md) de la raíz.',
       '>',
       '> **Aplicación**: [apptonomia.uk](https://apptonomia.uk) ·',
@@ -132,13 +132,13 @@ function renderIndex(profile, locale) {
       '',
       '| Si quieres… | Empieza por |',
       '|---|---|',
-      '| **Entender qué es ' + profile.displayName + ' y para quién** | [`SPEC.md`](SPEC.md) |',
+      '| **Entender qué es ' + profile.displayName + ' y para quién** | [`spec.md`](spec.md) |',
       '| **Abrir la app y usarla** (4 métodos: internet, ZIP, Python, Node) | [`guia-rapida.md`](guia-rapida.md) |',
       '| **Acompañar a una persona usuaria** (familia/terapeuta/profesorado) | [`equipo.md`](equipo.md) |',
       '| **Ver el catálogo completo de actividades** | [`actividades.md`](actividades.md) |',
       '| **Entender la arquitectura y recetas técnicas** | [`tecnico.md`](tecnico.md) |',
       '| **Crear una actividad nueva** (diseño + técnicas didácticas, gamificación, neuromarketing) | [`guia-crear-elementos.md`](guia-crear-elementos.md) |',
-      '| **Añadir un idioma o una traducción** | [`I18N.md`](I18N.md) |',
+      '| **Añadir un idioma o una traducción** | [`i18n.md`](i18n.md) |',
       '| **Saber cómo se organiza el proyecto y los roles** | [`roles.md`](roles.md) |',
       '| **Contribuir al código o al contenido** | [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md) (raíz) |',
       '| **Entender el flujo de trabajo de los agentes IA en el repo** | [`CLAUDE.md`](../../CLAUDE.md) (raíz) |',
@@ -161,7 +161,7 @@ function renderIndex(profile, locale) {
       '',
       '> Navigation map for `doc/`. For where to start by profile, see',
       '> [`roles.md`](roles.md). For what ' + profile.displayName + ' is and its product rules,',
-      '> see [`SPEC.md`](SPEC.md). For contributing to the project, see the',
+      '> see [`spec.md`](spec.md). For contributing to the project, see the',
       '> root [`CONTRIBUTING.md`](../../CONTRIBUTING.md).',
       '>',
       '> **App**: [apptonomia.uk](https://apptonomia.uk) ·',
@@ -185,13 +185,13 @@ function renderIndex(profile, locale) {
       '',
       '| If you want to… | Start with |',
       '|---|---|',
-      '| **Understand what ' + profile.displayName + ' is and who it is for** | [`SPEC.md`](SPEC.md) |',
+      '| **Understand what ' + profile.displayName + ' is and who it is for** | [`spec.md`](spec.md) |',
       '| **Open the app and use it** (4 methods: internet, ZIP, Python, Node) | [`quick-guide.md`](quick-guide.md) |',
       '| **Support an end user** (family/therapist/teacher) | [`team.md`](team.md) |',
       '| **Browse the full activity catalog** | [`activities.md`](activities.md) |',
       '| **Understand the architecture and technical recipes** | [`technical.md`](technical.md) |',
       '| **Create a new activity** (design + didactic, gamification and neuromarketing techniques) | [`creating-elements-guide.md`](creating-elements-guide.md) |',
-      '| **Add a language or a translation** | [`I18N.md`](I18N.md) |',
+      '| **Add a language or a translation** | [`i18n.md`](i18n.md) |',
       '| **Learn how the project is organized and its roles** | [`roles.md`](roles.md) |',
       '| **Contribute code or content** | root [`CONTRIBUTING.md`](../../CONTRIBUTING.md) |',
       '| **Understand the AI agent workflow in the repo** | root [`CLAUDE.md`](../../CLAUDE.md) |',
@@ -274,8 +274,8 @@ function runForRepo(repoName) {
   console.log('  hasTeam: ' + profile.hasTeam);
 
   // Sanity checks
-  var requiredEs = ['indice.md', 'spec.md', 'roles.md', 'guia-rapida.md', 'actividades.md', 'equipo.md', 'tecnico.md', 'I18N.md'];
-  var requiredEn = ['index.md', 'spec.md', 'roles.md', 'quick-guide.md', 'activities.md', 'team.md', 'technical.md', 'I18N.md'];
+  var requiredEs = ['indice.md', 'spec.md', 'roles.md', 'guia-rapida.md', 'actividades.md', 'equipo.md', 'tecnico.md', 'i18n.md'];
+  var requiredEn = ['index.md', 'spec.md', 'roles.md', 'quick-guide.md', 'activities.md', 'team.md', 'technical.md', 'i18n.md'];
   var missing = [];
   requiredEs.forEach(function (f) { if (profile.es.indexOf(f) === -1) missing.push('doc/es/' + f); });
   requiredEn.forEach(function (f) { if (profile.en.indexOf(f) === -1) missing.push('doc/en/' + f); });

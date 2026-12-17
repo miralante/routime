@@ -5,7 +5,7 @@
 > Mapa de la documentación del repo:
 
 El alcance, la audiencia y las reglas de producto están en
-[`SPEC.md`](SPEC.md). Este documento es la fuente canónica de las decisiones
+[`spec.md`](spec.md). Este documento es la fuente canónica de las decisiones
 técnicas y de implementación.
 
 | Documento | Qué contiene | Cuándo leerlo |
@@ -16,8 +16,8 @@ técnicas y de implementación.
 | `README.md` | Presentación breve, cómo ejecutar y desplegar | Primer contacto con el repo |
 | `agent.md` | Puntero de compatibilidad hacia `CLAUDE.md` | No usar como fuente |
 
-Cada materia tiene una única fuente canónica: producto en `SPEC.md`, técnica
-en este documento, i18n en `I18N.md` (y `../en/I18N.md`). El roadmap
+Cada materia tiene una única fuente canónica: producto en `spec.md`, técnica
+en este documento, i18n en `i18n.md` (y `../en/i18n.md`). El roadmap
 cerrado del proyecto vive en
 `git log`. `CLAUDE.md` solo regula el flujo de trabajo de los agentes IA y no
 redefine estas reglas.
@@ -287,7 +287,7 @@ y se aplica a cualquier archivo cacheado.
 
 Sistema ES/EN. Idioma activo: `localStorage['routime:locale']`, o se detecta de
 `navigator.language` si no hay nada guardado. Cambiar de idioma recarga la página.
-**Referencia completa de la arquitectura y receta para añadir un idioma nuevo: `I18N.md`.**
+**Referencia completa de la arquitectura y receta para añadir un idioma nuevo: `i18n.md`.**
 
 | Función | Firma | Descripción |
 |---|---|---|
@@ -308,7 +308,7 @@ Cada `strings.<locale>.js` registra `{ title, instruccion, … }` con su locale,
 `scripts/checks/check.js` comprueba esa paridad. Los placeholders con llaves
 (`'{n} veces'`) se sustituyen en `app.js` con `.replace('{n}', valor)`. La
 arquitectura, los patrones de datos traducibles y las reglas para números y fechas
-están desarrollados en [`I18N.md`](I18N.md).
+están desarrollados en [`i18n.md`](i18n.md).
 
 ### 3.4 `window.App.storage` (`storage.js`)
 
@@ -787,7 +787,7 @@ Ya están definidas en `assets/js/i18n.js` (no redefinir en `strings.<locale>.js
 9. Ejecutar `node scripts/browser/smoke.js --lang <locale>` (valida carga en navegadores)
 
 Receta detallada y consideraciones (números, horas, contenido cultural) en
-`I18N.md` §5.
+`i18n.md` §5.
 
 ---
 
@@ -819,14 +819,14 @@ Receta detallada y consideraciones (números, horas, contenido cultural) en
   El objetivo terapéutico se entrena con situaciones de la vida cotidiana sin
   ponerle esa etiqueta. Lo mismo se aplica a compañeros o terceros
   mencionados en una situación. Las actividades pueden hablar de diferencias y
-  de apoyos sin usar el término clínico (ver [`SPEC.md` §3.3](SPEC.md)).
+  de apoyos sin usar el término clínico (ver [`spec.md` §3.3](spec.md)).
 - **Banco de casos en simulaciones**: una actividad de simulación o entrenamiento
   debe ofrecer al menos **25 casos** para evitar que las rondas se memoricen. En
   chats pueden ser variantes de tarjetas temáticas, siempre sin superar el máximo
   de opciones visibles de §5.
 - **Contrato de simulación de la vida diaria**: toda actividad cuyo objetivo
   terapéutico pueda contextualizarse debe construirse como una simulación
-  de la vida diaria (según [`SPEC.md` §3.6](SPEC.md) y el principio 11): una
+  de la vida diaria (según [`spec.md` §3.6](spec.md) y el principio 11): una
   escena reconocible, una decisión, consecuencia inmediata con feedback,
   ayuda socrática y una línea `transferencia` al cierre. Mecánicamente la
   actividad **debe** exponer las claves i18n `contexto`, `instruccion`
@@ -835,7 +835,7 @@ Receta detallada y consideraciones (números, horas, contenido cultural) en
   primer fallo, `mostrarExplicacion()` en el segundo). Cuando el objetivo
   terapéutico es entrenar una habilidad pura (memoria, motricidad fina,
   lógica, puzzles, percepción), la actividad sigue el **vehículo de
-  habilidad pura** (según [`SPEC.md` §3.6.b](SPEC.md)): `contexto` y
+  habilidad pura** (según [`spec.md` §3.6.b](spec.md)): `contexto` y
   `transferencia` se exigen cuando aporten, `pistas` (una por opción incorrecta) / `explicacion` se
   exigen cuando aporten, `App.feedback.success` y `App.feedback.encourage`
   se exigen **siempre**, y la decisión se documenta en este archivo
@@ -848,7 +848,7 @@ Receta detallada y consideraciones (números, horas, contenido cultural) en
   el vehículo preferente; el aprendizaje significativo (Ausubel–Novak) es
   lo que hace que una ronda — simulada o de habilidad pura — se quede.
   Además del contrato de simulación o del vehículo de habilidad pura
-  ([`SPEC.md` §3.6 y §3.6.b](SPEC.md)), el contenido de cada actividad
+  ([`spec.md` §3.6 y §3.6.b](spec.md)), el contenido de cada actividad
   **debe** respetar los cuatro anclajes definidos en
   [`guia-crear-actividades.md` §5.8](guia-crear-actividades.md):
   **(a)** vocabulario cotidiano que la persona ya usa en casa, nunca
@@ -864,7 +864,7 @@ Receta detallada y consideraciones (números, horas, contenido cultural) en
   priorizada, no como excepción.
 - **Contrato de comunicación persuasiva**: cada actividad debe comunicar
   bien, al servicio del aprendizaje, elevado a principio de producto en
-  [`SPEC.md` §3.7 y principio 12](SPEC.md). En concreto, cada actividad
+  [`spec.md` §3.7 y principio 12](spec.md). En concreto, cada actividad
   **debe** ser didáctica (objetivo visible + ejemplo modelado + pista
   permanente), aplicar art effects con cuidado (lentos ≥ 300 ms, de un
   solo elemento, sin destellos, respetando `prefers-reduced-motion`),
@@ -873,7 +873,7 @@ Receta detallada y consideraciones (números, horas, contenido cultural) en
   se suman, nunca se restan, sin leaderboards). El detalle operativo vive
   en [`guia-crear-actividades.md` §5 y §6](guia-crear-actividades.md).
   Igual de importante, la actividad **no debe** incluir ninguno de los
-  patrones de mercado prohibidos listados en `SPEC.md §3.7`: escasez
+  patrones de mercado prohibidos listados en `spec.md §3.7`: escasez
   ("solo te queda 1"), falsa urgencia ("date prisa", cuentas atrás),
   prueba social como presión (rankings, "otros ya lo han hecho"),
   coste irrecuperable / FOMO ("no pierdas tu racha"), reciprocidad
@@ -936,7 +936,7 @@ usuaria: esa página no es para ella.
 ### 8.4 `/legal/`
 
 Página de protección de datos: qué guarda Routime (solo `localStorage`
-— ver §3.4/SPEC.md), dónde, para qué, cómo verlo o borrarlo (enlaza a
+— ver §3.4/spec.md), dónde, para qué, cómo verlo o borrarlo (enlaza a
 `/settings/`) y cómo plantear una pregunta (el repositorio público de
 GitHub). Es la única excepción a las reglas de "ruta oculta" de arriba:
 **sí** está enlazada desde el pie de todas las demás páginas (la landing,

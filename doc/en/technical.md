@@ -4,7 +4,7 @@
 >
 > Repository documentation map:
 
-Product scope, audience and product rules live in [`SPEC.md`](SPEC.md). This
+Product scope, audience and product rules live in [`spec.md`](spec.md). This
 document is the canonical source for technical and implementation decisions.
 
 | Document | What it contains | When to read it |
@@ -15,8 +15,8 @@ document is the canonical source for technical and implementation decisions.
 | `README.md` | Brief intro, how to run and deploy | First contact with the repo |
 | `agent.md` | Compatibility pointer to `CLAUDE.md` | Don't use as source |
 
-Each subject has one canonical source: product in `SPEC.md`, technical matters
-in this document, i18n in `I18N.md`. The closed project roadmap lives in
+Each subject has one canonical source: product in `spec.md`, technical matters
+in this document, i18n in `i18n.md`. The closed project roadmap lives in
 `git log`. `CLAUDE.md` only defines the workflow for AI agents and does not
 redefine these rules.
 
@@ -279,7 +279,7 @@ to every cached file.
 
 ES/EN system. Active language: `localStorage['routime:locale']`, or detected
 from `navigator.language` if nothing is saved. Changing language reloads the page.
-**Complete architecture reference and recipe for adding a new language: `doc/en/I18N.md`.**
+**Complete architecture reference and recipe for adding a new language: `doc/en/i18n.md`.**
 
 | Function | Signature | Description |
 |---|---|---|
@@ -299,7 +299,7 @@ Each `strings.<locale>.js` registers `{ title, instruccion, … }` with its loca
 and `strings.es.js` / `strings.en.js` must keep exactly the same keys.
 `scripts/checks/check.js` checks that parity. Brace placeholders (`'{n} times'`) are
 substituted in `app.js` with `.replace('{n}', value)`. Translatable data patterns
-and rules for numbers and dates are documented in [`doc/en/I18N.md`](I18N.md).
+and rules for numbers and dates are documented in [`doc/en/i18n.md`](i18n.md).
 
 ### 3.4 `window.App.storage` (`storage.js`)
 
@@ -772,7 +772,7 @@ Already defined in `assets/js/i18n.js` (don't redefine in `strings.<locale>.js`)
 9. Run `node scripts/browser/smoke.js --lang <locale>` (validates loading in browsers)
 
 Detailed recipe and considerations (numbers, hours, cultural content) in
-`doc/en/I18N.md` §5.
+`doc/en/i18n.md` §5.
 
 ---
 
@@ -803,13 +803,13 @@ Detailed recipe and considerations (numbers, hours, cultural content) in
   therapeutic goal is trained through everyday-life situations without putting
   that label on the reader. The same applies to a classmate or third party
   mentioned in a situation. Activities may speak about differences and everyday
-  supports without using the clinical term (see [`SPEC.md` §3.3](SPEC.md)).
+  supports without using the clinical term (see [`spec.md` §3.3](spec.md)).
 - **Case bank for simulations**: a simulation or training activity must provide
   at least **25 cases** so rounds cannot simply be memorized. Chats may use
   variants of thematic cards, while still respecting §5's maximum visible options.
 - **Daily-life simulation contract**: any activity whose therapeutic goal can
   be contextualised must be built as a daily-life simulation (per
-  [`SPEC.md` §3.6](SPEC.md) and principle 11): a recognisable scene, a
+  [`spec.md` §3.6](spec.md) and principle 11): a recognisable scene, a
   decision, immediate consequence with feedback, Socratic help and a
   `transferencia` closing line. Mechanically the activity **must** expose the
   i18n keys `contexto`, `instruccion` (already in the standard anatomy) and
@@ -817,7 +817,7 @@ Detailed recipe and considerations (numbers, hours, cultural content) in
   pattern (`mostrarPista()` on first mistake, `mostrarExplicacion()` on
   second). When the therapeutic goal is to train a pure skill (memory, fine
   motor, logic, puzzles, perception) the activity follows the
-  **pure-skill vehicle** (per [`SPEC.md` §3.6.b](SPEC.md)): `contexto` and
+  **pure-skill vehicle** (per [`spec.md` §3.6.b](spec.md)): `contexto` and
   `transferencia` are required when they add value, `pistas` (one per wrong option) / `explicacion`
   are required when they add value, `App.feedback.success` and
   `App.feedback.encourage` are **always** required, and the decision is
@@ -830,7 +830,7 @@ Detailed recipe and considerations (numbers, hours, cultural content) in
   meaningful learning (Ausubel–Novak) is what makes a round — simulated or
   pure-skill — actually stick. In addition to the simulation contract above
   (or to the pure-skill vehicle, see §3.6.b), each activity's content **must**
-  honour the four meaningful-learning anchors defined in [`SPEC.md` §3.6](SPEC.md)
+  honour the four meaningful-learning anchors defined in [`spec.md` §3.6](spec.md)
   and [`creating-activities-guide.md` §5.8](creating-activities-guide.md):
   **(a)** everyday vocabulary the person already uses at home, never clinical
   or taxonomic terms; **(b)** stimuli drawn from the person's own environment
@@ -844,7 +844,7 @@ Detailed recipe and considerations (numbers, hours, cultural content) in
   decision, not as an exception.
 - **Persuasive-communication contract**: every activity must communicate well,
   in service of learning, as elevated to a product principle in
-  [`SPEC.md` §3.7 and principle 12](SPEC.md). Concretely, each activity **must**
+  [`spec.md` §3.7 and principle 12](spec.md). Concretely, each activity **must**
   be didactic (visible goal + modelled example + permanent hint), apply art
   effects with care (slow ≥ 300 ms, single-element, no flashing, respects
   `prefers-reduced-motion`), use a warm micro-narrative and good copy,
@@ -852,7 +852,7 @@ Detailed recipe and considerations (numbers, hours, cultural content) in
   (progressive stars added, never subtracted, no leaderboards). The full
   operational details live in [`creating-activities-guide.md` §5 and §6](creating-activities-guide.md).
   Equally important, the activity **must not** ship any of the forbidden
-  marketing patterns listed in `SPEC.md §3.7`: scarcity ("only 1 left"),
+  marketing patterns listed in `spec.md §3.7`: scarcity ("only 1 left"),
   false urgency ("hurry", countdowns), social-proof pressure (ranks,
   "others already did it"), sunk-cost / FOMO ("don't lose your streak"),
   manipulative reciprocity / dark patterns (forced signups, pre-checked
@@ -914,7 +914,7 @@ any project in the group changes.
 ### 8.4 `/legal/`
 
 Data protection page: what Routime stores (`localStorage` only — see
-§3.4/SPEC.md), where, why, how to see or delete it (link to `/settings/`),
+§3.4/spec.md), where, why, how to see or delete it (link to `/settings/`),
 and how to raise a question (the public GitHub repository). It is the one
 exception to the "hidden route" rules above: it **is** linked from every
 other page's footer (`settings/`, `about/` and all
