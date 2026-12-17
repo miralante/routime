@@ -11,7 +11,7 @@
    difference observed in someone else. Level 3 is an insensitive
    person who insults, mocks or excludes. Level 4 is subtler
    pressure: comparison and the wish for recognition.
-   Per SPEC.md §3.3 the UI must never label the reader with clinical
+   Per spec.md §3.3 the UI must never label the reader with clinical
    terms such as "disability". Level 2 and Level 3 situations are
    framed in everyday life so the reader can practise the same
    healthy self-esteem without being put in a clinical box.
