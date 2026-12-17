@@ -25,7 +25,7 @@ doc/
 │   ├── equipo.md           ← Guía para familias y profesionales de apoyo
 │   ├── tecnico.md          ← Arquitectura, APIs y recetas de desarrollo
 │   ├── contenidos.md       ← Tabla de contenidos
-│   └── I18N.md             ← Sistema multiidioma
+│   └── i18n.md             ← Sistema multiidioma
 └── en/                     ← English documentation
     ├── index.md            ← Documentation map (this file's mirror)
     ├── roles.md            ← Project roles and where to start
@@ -36,7 +36,7 @@ doc/
     ├── team.md             ← Guide for families and support professionals
     ├── technical.md        ← Architecture, APIs and development recipes
     ├── contents.md         ← Table of contents
-    └── I18N.md             ← Multilingual system
+    └── i18n.md             ← Multilingual system
 ```
 
 El resto de documentos del repositorio (`CLAUDE.md`, `LICENSE`,
@@ -54,7 +54,7 @@ El resto de documentos del repositorio (`CLAUDE.md`, `LICENSE`,
 | **Ver el catálogo completo de actividades** | [`actividades.md`](actividades.md) |
 | **Entender la arquitectura y recetas técnicas** | [`tecnico.md`](tecnico.md) |
 | **Crear una actividad nueva** (diseño + técnicas didácticas, gamificación, neuromarketing) | [`guia-crear-elementos.md`](guia-crear-elementos.md) |
-| **Añadir un idioma o una traducción** | [`I18N.md`](I18N.md) |
+| **Añadir un idioma o una traducción** | [`i18n.md`](i18n.md) |
 | **Saber cómo se organiza el proyecto y los roles** | [`roles.md`](roles.md) |
 | **Contribuir al código o al contenido** | [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md) (raíz) |
 | **Entender el flujo de trabajo de los agentes IA en el repo** | [`CLAUDE.md`](../../CLAUDE.md) (raíz) |
@@ -74,4 +74,4 @@ Todos los documentos de `doc/es/` listados en orden:
 - [`equipo.md`](equipo.md)
 - [`tecnico.md`](tecnico.md)
 - [`contenidos.md`](contenidos.md)
-- [`I18N.md`](I18N.md)
+- [`i18n.md`](i18n.md)

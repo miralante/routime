@@ -731,6 +731,6 @@ guide):
 - 13 accessibility rules: [`technical.md` §5](technical.md)
 - Activity catalogue: [`activities.md`](activities.md)
 - Therapeutic coverage: [`team.md`](team.md)
-- Internationalisation: [`I18N.md`](I18N.md)
+- Internationalisation: [`i18n.md`](i18n.md)
 - Project roles: [`roles.md`](roles.md)
 - Contributing (people): [`CONTRIBUTING.md`](../../CONTRIBUTING.md)

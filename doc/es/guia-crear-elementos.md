@@ -725,6 +725,6 @@ Checklist final (combina [`tecnico.md` §9](tecnico.md) con esta guía):
 - 13 reglas de accesibilidad: [`tecnico.md` §5](tecnico.md)
 - Catálogo de actividades: [`actividades.md`](actividades.md)
 - Cobertura terapéutica: [`equipo.md`](equipo.md)
-- Internacionalización: [`I18N.md`](I18N.md)
+- Internacionalización: [`i18n.md`](i18n.md)
 - Roles del proyecto: [`roles.md`](roles.md)
 - Cómo contribuir (personas): [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md)

@@ -298,5 +298,5 @@ The following rules are applied to **every** activity and are
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue (short): [`activities.md`](activities.md).
 - Pedagogical guide (long): [`creating-elements-guide.md`](creating-elements-guide.md).
-- Languages: [`I18N.md`](I18N.md).
+- Languages: [`i18n.md`](i18n.md).
 - For families and therapists: [`team.md`](team.md).
