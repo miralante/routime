@@ -2,7 +2,7 @@
 
 > Navigation map for `doc/`. For where to start by profile, see
 > [`roles.md`](roles.md). For what Routime is and its product rules,
-> see [`SPEC.md`](SPEC.md). For contributing to the project, see the
+> see [`spec.md`](spec.md). For contributing to the project, see the
 > root [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 >
 > **App**: [routime.apptonomia.uk](https://routime.apptonomia.uk) ·
@@ -18,7 +18,7 @@ doc/
 ├── es/                     ← Spanish documentation
 │   ├── indice.md           ← Documentation map
 │   ├── roles.md            ← Project roles and where to start
-│   ├── SPEC.md             ← QUÉ es Routime, PARA QUIÉN y POR QUÉ
+│   ├── spec.md             ← QUÉ es Routime, PARA QUIÉN y POR QUÉ
 │   ├── guia-rapida.md      ← How to open the app (4 methods) and use it
 │   ├── guia-crear-elementos.md ← How to create new activities
 │   ├── actividades.md      ← Full catalog of 68 activities
@@ -29,7 +29,7 @@ doc/
 └── en/                     ← English documentation
     ├── index.md            ← This file (documentation map)
     ├── roles.md            ← Project roles and where to start
-    ├── SPEC.md             ← WHAT Routime is, WHO it's for, and WHY
+    ├── spec.md             ← WHAT Routime is, WHO it's for, and WHY
     ├── quick-guide.md      ← How to open the app (4 methods) and use it
     ├── creating-elements-guide.md ← How to create new activities
     ├── activities.md       ← Full catalog of 68 activities
@@ -48,7 +48,7 @@ Other repository documents (`CLAUDE.md`, `LICENSE`, `README.md`,
 
 | If you want to… | Start with |
 |---|---|
-| **Understand what Routime is and who it is for** | [`SPEC.md`](SPEC.md) |
+| **Understand what Routime is and who it is for** | [`spec.md`](spec.md) |
 | **Open the app and use it** (4 methods: internet, ZIP, Python, Node) | [`quick-guide.md`](quick-guide.md) |
 | **Support an end user** (family/therapist/teacher) | [`team.md`](team.md) |
 | **Browse the full activity catalog** | [`activities.md`](activities.md) |
@@ -67,7 +67,7 @@ All `doc/en/` documents, in order:
 
 - [`index.md`](index.md) — this file
 - [`roles.md`](roles.md)
-- [`SPEC.md`](SPEC.md)
+- [`spec.md`](spec.md)
 - [`quick-guide.md`](quick-guide.md)
 - [`creating-elements-guide.md`](creating-elements-guide.md)
 - [`activities.md`](activities.md)

@@ -2,7 +2,7 @@
 
 > Mapa de navegación de `doc/`. Para saber por dónde empezar según tu
 > perfil, ver [`roles.md`](roles.md). Para qué es Routime y sus reglas
-> de producto, ver [`SPEC.md`](SPEC.md). Para contribuir al proyecto,
+> de producto, ver [`spec.md`](spec.md). Para contribuir al proyecto,
 > ver [`CONTRIBUTING.es.md`](../../CONTRIBUTING.es.md) de la raíz.
 >
 > **Aplicación**: [routime.apptonomia.uk](https://routime.apptonomia.uk) ·
@@ -18,7 +18,7 @@ doc/
 ├── es/                     ← Documentación en español
 │   ├── indice.md           ← Este archivo (mapa de la documentación)
 │   ├── roles.md            ← Roles del proyecto y por dónde empezar
-│   ├── SPEC.md             ← QUÉ es Routime, PARA QUIÉN y POR QUÉ
+│   ├── spec.md             ← QUÉ es Routime, PARA QUIÉN y POR QUÉ
 │   ├── guia-rapida.md      ← Cómo abrir la app (4 métodos) y cómo usarla
 │   ├── guia-crear-elementos.md ← Cómo crear actividades nuevas
 │   ├── actividades.md      ← Catálogo completo de las 68 actividades
@@ -29,7 +29,7 @@ doc/
 └── en/                     ← English documentation
     ├── index.md            ← Documentation map (this file's mirror)
     ├── roles.md            ← Project roles and where to start
-    ├── SPEC.md             ← WHAT Routime is, WHO it's for, and WHY
+    ├── spec.md             ← WHAT Routime is, WHO it's for, and WHY
     ├── quick-guide.md      ← How to open the app (4 methods) and use it
     ├── creating-elements-guide.md ← How to create new activities
     ├── activities.md       ← Full catalog of all 68 activities
@@ -48,7 +48,7 @@ El resto de documentos del repositorio (`CLAUDE.md`, `LICENSE`,
 
 | Si quieres… | Empieza por |
 |---|---|
-| **Entender qué es Routime y para quién** | [`SPEC.md`](SPEC.md) |
+| **Entender qué es Routime y para quién** | [`spec.md`](spec.md) |
 | **Abrir la app y usarla** (4 métodos: internet, ZIP, Python, Node) | [`guia-rapida.md`](guia-rapida.md) |
 | **Acompañar a una persona usuaria** (familia/terapeuta/profesorado) | [`equipo.md`](equipo.md) |
 | **Ver el catálogo completo de actividades** | [`actividades.md`](actividades.md) |
@@ -67,7 +67,7 @@ Todos los documentos de `doc/es/` listados en orden:
 
 - [`indice.md`](indice.md) — este archivo
 - [`roles.md`](roles.md)
-- [`SPEC.md`](SPEC.md)
+- [`spec.md`](spec.md)
 - [`guia-rapida.md`](guia-rapida.md)
 - [`guia-crear-elementos.md`](guia-crear-elementos.md)
 - [`actividades.md`](actividades.md)

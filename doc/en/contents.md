@@ -19,7 +19,7 @@ Use this document as the **workbook for the suite**: when a new
 activity is proposed, when content is reviewed, or when the catalog
 is rebalanced, this is the document to read first.
 
-> **Source of truth for product rules**: [`SPEC.md`](SPEC.md).
+> **Source of truth for product rules**: [`spec.md`](spec.md).
 > **Source of truth for pedagogy**:
 > [`creating-elements-guide.md`](creating-elements-guide.md).
 > This document does **not** redefine rules; it indexes the content
@@ -272,7 +272,7 @@ language activities:
 ## 5. Restrictions and forbidden content
 
 The following rules are applied to **every** activity and are
-**never** broken (full rationale in [`SPEC.md`](SPEC.md) §3 and
+**never** broken (full rationale in [`spec.md`](spec.md) §3 and
 [`creating-elements-guide.md`](creating-elements-guide.md)
 §2):
 
@@ -294,7 +294,7 @@ The following rules are applied to **every** activity and are
 
 ## 6. See also
 
-- Product: [`SPEC.md`](SPEC.md).
+- Product: [`spec.md`](spec.md).
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue (short): [`activities.md`](activities.md).
 - Pedagogical guide (long): [`creating-elements-guide.md`](creating-elements-guide.md).

@@ -218,7 +218,7 @@ identify gaps and choose an activity for a support goal. See
 | Contraception and hygiene and sexual health (pointing to a health professional) | ✔ | My Body, My Choices |
 
 Capabilities the product does not intend to cover, and the reasons why, are
-defined in [`SPEC.md`](SPEC.md) §6.
+defined in [`spec.md`](spec.md) §6.
 
 ---
 

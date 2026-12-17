@@ -16,7 +16,7 @@
    Requires `playwright` installed (npm install) and the Chromium
    browser downloaded (npx playwright install chromium if needed).
    Test devDependency, the same way firebase-tools is a deployment
-   one — SPEC.md §1 already allows devDependencies that aren't part
+   one — spec.md §1 already allows devDependencies that aren't part
    of the code served to the end user.
    ============================================================ */
 'use strict';

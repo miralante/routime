@@ -59,7 +59,7 @@ set of recipes that keep every sibling consistent.
 |---|---|---|
 | 1 | 👤 **End user** (typical user profile) | The app — never this file. |
 | 2 | 🤝 **Support** (family, therapist, caregiver, teacher) | `doc/en/roles.md` and `doc/en/quick-guide.md`. |
-| 3 | 💻 **Contributor** (content or code) | This file, plus `doc/en/SPEC.md`, `doc/en/technical.md`, and `CLAUDE.md`. |
+| 3 | 💻 **Contributor** (content or code) | This file, plus `doc/en/spec.md`, `doc/en/technical.md`, and `CLAUDE.md`. |
 
 > Technical decisions live with the contributor role, **not because
 > the end user is ignored, but because that is each role's domain.**
@@ -104,7 +104,7 @@ requires **no changes** to the bootstrap or app code.
 
 ### Accessibility fix
 
-Read `doc/en/SPEC.md` §3 first — non-negotiable product constraints
+Read `doc/en/spec.md` §3 first — non-negotiable product constraints
 live there (buttons ≥ 64×64 px, WCAG AA contrast with AAA as the
 design target, easy-read copy, no-pressure feedback). Anything that
 breaks them will be rejected.
