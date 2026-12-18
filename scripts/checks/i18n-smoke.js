@@ -43,21 +43,21 @@ function load(slug, loc) {
   sb.window = sb;
   vm.createContext(sb);
   vm.runInContext(i18nSrc, sb, { filename: 'i18n.js' });
-  /* Pin the locale for this test (ignore storage). */
-  vm.runInContext(';this.App.i18n.locale = function () { return "' + loc + '"; };', sb);
+  /* Pin the locale through the engine's own resolution: a saved choice is read first. */
+  sb.localStorage = { getItem: function () { return loc; }, setItem: function () {} };
   /* Order: data.js first, then strings.<locale>.js — like the HTML does. */
   vm.runInContext(fs.readFileSync(path.join(dir, 'data.js'), 'utf8'), sb, { filename: 'data.js' });
   vm.runInContext(fs.readFileSync(path.join(dir, 'strings.' + loc + '.js'), 'utf8'), sb, { filename: 'strings.' + loc + '.js' });
-  /* Read the global DATA (declared via `var` in the new data.js) and
-     the result of App.i18n.dataByLocale() — the legacy {es, en} shape. */
-  vm.runInContext(';this.__DATA__ = (typeof DATA !== "undefined") ? DATA : undefined; this.__DATOS__ = App.i18n.dataByLocale();', sb);
+  /* Read the global DATA (declared via `var` in the new data.js) and the text tree the app reads for this locale. */
+  vm.runInContext(';this.__DATA__ = (typeof DATA !== "undefined") ? DATA : undefined;', sb);
+  sb.__DATOS__ = {};
+  sb.__DATOS__[loc] = vm.runInContext('App.i18n.data("data") || null', sb);
   return { sb: sb, neutral: sb.__DATA__, datos: sb.__DATOS__ };
 }
 
 function buildData(neutral, data, loc) {
-  /* datos is the legacy {es, en} tree from App.i18n.dataByLocale() — already
-     merged. We pick the active locale and return it as the unified
-     data tree app.js reads. */
+  /* datos is the {es, en} tree of registered text. We pick the active locale and
+     return it as the unified data tree app.js reads. */
   return (data && data[loc]) || {};
 }
 
