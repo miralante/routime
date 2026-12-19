@@ -64,7 +64,7 @@
   function renderLevel() {
     if (levelEl) {
       var count = currentLevel.words.length;
-      levelEl.textContent = count + ' ' + (count === 1 ? t('word') : t('words'));
+      levelEl.textContent = count + ' ' + App.i18n.t('wordCount', { count: count });
     }
   }
 

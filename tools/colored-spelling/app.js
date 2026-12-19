@@ -143,7 +143,7 @@
   function renderLevel() {
     if (levelEl) {
       var count = currentLevel.sentences.length;
-      levelEl.textContent = count + ' ' + (count === 1 ? t('oracion') : t('oraciones'));
+      levelEl.textContent = count + ' ' + App.i18n.t('oracionCount', { count: count });
     }
   }
 

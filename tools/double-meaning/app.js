@@ -55,7 +55,7 @@
     items: function (progress) {
       currentLevel = levelFor(progress);
       var count = currentLevel.items.length;
-      levelEl.textContent = count + ' ' + (count === 1 ? t('sentence') : t('phrases'));
+      levelEl.textContent = count + ' ' + App.i18n.t('sentenceCount', { count: count });
       return App.utils.shuffle(currentLevel.items);
     },
     mount: function (item, play) {

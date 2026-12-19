@@ -24,10 +24,8 @@
         cts: 'cts',
         monedaDe: 'Moneda de {v}',
         billeteDe: 'Billete de {v}',
-        unaMonedaDe: '1 moneda de {v}',
-        variasMonedasDe: '{n} monedas de {v}',
-        unBilleteDe: '1 billete de {v}',
-        variosBilletesDe: '{n} billetes de {v}'
+        monedaCountDe: { one: '1 moneda de {v}', other: '{n} monedas de {v}' },
+        billeteCountDe: { one: '1 billete de {v}', other: '{n} billetes de {v}' }
       }
     },
     en: {
@@ -38,10 +36,8 @@
         cts: 'cts',
         monedaDe: '{v} coin',
         billeteDe: '{v} banknote',
-        unaMonedaDe: '1 coin of {v}',
-        variasMonedasDe: '{n} coins of {v}',
-        unBilleteDe: '1 banknote of {v}',
-        variosBilletesDe: '{n} banknotes of {v}'
+        monedaCountDe: { one: '1 coin of {v}', other: '{n} coins of {v}' },
+        billeteCountDe: { one: '1 banknote of {v}', other: '{n} banknotes of {v}' }
       }
     }
   });
@@ -133,9 +129,8 @@
     });
     var partes = grupos.map(function (g) {
       var billete = info(g.cent).tipo === 'billete';
-      var key = g.n === 1 ? (billete ? 'dinero.unBilleteDe' : 'dinero.unaMonedaDe')
-        : (billete ? 'dinero.variosBilletesDe' : 'dinero.variasMonedasDe');
-      return App.i18n.t(key).replace('{n}', g.n).replace('{v}', spoken(g.cent));
+      var key = billete ? 'dinero.billeteCountDe' : 'dinero.monedaCountDe';
+      return App.i18n.t(key, { count: g.n, n: g.n }).replace('{v}', spoken(g.cent));
     });
     if (partes.length === 1) return partes[0];
     return partes.slice(0, -1).join(', ') + ' ' + App.i18n.t('dinero.y') + ' ' + partes[partes.length - 1];

@@ -68,7 +68,7 @@
   function renderLevel() {
     if (levelEl) {
       var count = bank().perRound;
-      levelEl.textContent = count + ' ' + (count === 1 ? t('word') : t('words'));
+      levelEl.textContent = count + ' ' + App.i18n.t('wordCount', { count: count });
     }
   }
 
