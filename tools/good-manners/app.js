@@ -258,7 +258,7 @@
     app.appendChild(starsEl);
 
     var text = document.createElement('p');
-    var wordStars = App.i18n.t(state.accumulatedStars === 1 ? 'star' : 'stars');
+    var wordStars = App.i18n.t('starCount', { count: state.accumulatedStars });
     text.textContent = App.i18n.t('total') + ' ' + state.accumulatedStars + ' ' + wordStars;
     app.appendChild(text);
 

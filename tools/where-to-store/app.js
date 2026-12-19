@@ -29,7 +29,7 @@
   function renderLevel(level) {
     if (levelEl) {
       var n = level.categories.length;
-      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'place' : 'places');
+      levelEl.textContent = n + ' ' + App.i18n.t('placeCount', { count: n });
     }
   }
 

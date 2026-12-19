@@ -149,7 +149,9 @@ function resolveKey(dict, key) {
     if (node === null || typeof node !== 'object' || !(parts[i] in node)) return false;
     node = node[parts[i]];
   }
-  return typeof node === 'string' || Array.isArray(node);
+  /* A plural entry ({ one, other }) is a key too: t('key', { count }) picks its form. */
+  const plural = node !== null && typeof node === 'object' && ('one' in node || 'other' in node);
+  return typeof node === 'string' || Array.isArray(node) || plural;
 }
 
 function summarize(list) {

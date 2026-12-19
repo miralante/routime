@@ -2,8 +2,7 @@
 App.i18n.register({
     "cogeAire": "Coge aire… despacio",
     "sueltaAire": "Suelta el aire… despacio",
-    "starSingular": "estrella",
-    "starPlural": "estrellas",
+    "starCount": { one: "estrella", other: "estrellas" },
     "summaryFinal": "Ya tienes {n} {palabra}.",
   "title": "🧘 Calma",
   "instruction": "Sigue el ritmo del círculo. Inhala cuando crezca y exhala cuando se encoja.",

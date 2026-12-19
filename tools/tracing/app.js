@@ -102,7 +102,7 @@
       btn.setAttribute('aria-pressed', 'false');
       btn.setAttribute('aria-label',
         labelGroup + ' ' + letter.id +
-        '. ' + (App.i18n.t('ariaNoSeleccionada') || ''));
+        '. ' + (App.i18n.has('ariaNoSeleccionada') ? App.i18n.t('ariaNoSeleccionada') : ''));
       btn.addEventListener('click', function () { toggleLetter(letter, btn); });
       container.appendChild(btn);
     });
@@ -162,7 +162,7 @@
 
   function paintSummarySelection() {
     var n = selectedLetters.length;
-    var template = App.i18n.t('selectionSummary') || '{n} letters';
+    var template = App.i18n.has('selectionSummary') ? App.i18n.t('selectionSummary') : '{n} letters';
     selectionSummary.textContent = template.replace('{n}', n);
   }
 

@@ -148,7 +148,8 @@
     var message = document.createElement('div');
     message.className = 'dialog-message';
 
-    var characterLabel = App.i18n.t('character.' + state.currentSituation.character) || state.currentSituation.character;
+    var characterKey = 'character.' + state.currentSituation.character;
+    var characterLabel = App.i18n.has(characterKey) ? App.i18n.t(characterKey) : state.currentSituation.character;
     var pChar = document.createElement('p');
     pChar.className = 'character';
     pChar.textContent = characterLabel + ':';

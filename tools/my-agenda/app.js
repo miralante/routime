@@ -45,7 +45,7 @@
     var el = $('#difficulty');
     if (el) {
       var count = bank.roundSize;
-      el.textContent = count + ' ' + (count === 1 ? App.i18n.t('caso') : App.i18n.t('casos'));
+      el.textContent = count + ' ' + App.i18n.t('casoCount', { count: count });
     }
   }
 

@@ -18,8 +18,7 @@
   App.i18n.register({
     es: {
       dinero: {
-        euro: 'euro',
-        euros: 'euros',
+        euros: { one: 'euro', other: 'euros' },
         centimos: 'céntimos',
         y: 'y',
         cts: 'cts',
@@ -33,8 +32,7 @@
     },
     en: {
       dinero: {
-        euro: 'euro',
-        euros: 'euros',
+        euros: { one: 'euro', other: 'euros' },
         centimos: 'cents',
         y: 'and',
         cts: 'cts',
@@ -88,7 +86,7 @@
   function spoken(cent) {
     var e = Math.floor(cent / 100);
     var c = cent % 100;
-    var textEuros = e === 1 ? '1 ' + App.i18n.t('dinero.euro') : e + ' ' + App.i18n.t('dinero.euros');
+    var textEuros = e + ' ' + App.i18n.t('dinero.euros', { count: e });
     var textCents = c + ' ' + App.i18n.t('dinero.centimos');
     if (e && c) return textEuros + ' ' + App.i18n.t('dinero.y') + ' ' + textCents;
     if (e) return textEuros;

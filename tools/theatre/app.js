@@ -66,7 +66,7 @@
   function renderLevel() {
     if (levelEl) {
       levelEl.textContent = currentLevel.ordenes + ' ' +
-        (currentLevel.ordenes === 1 ? App.i18n.t('personaje') : App.i18n.t('personajes'));
+        App.i18n.t('personajeCount', { count: currentLevel.ordenes });
     }
   }
 

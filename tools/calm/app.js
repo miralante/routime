@@ -85,7 +85,7 @@
     endScreen.classList.remove('hidden');
     $('#endSummary').textContent = App.i18n.t('summaryFinal', {
       n: progress.stars,
-      word: progress.stars === 1 ? App.i18n.t('starSingular') : App.i18n.t('starPlural')
+      word: App.i18n.t('starCount', { count: progress.stars })
     });
     App.i18n.applyTo('#transfer');
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));

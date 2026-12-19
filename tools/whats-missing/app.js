@@ -61,7 +61,7 @@
   function renderLevel() {
     if (levelEl) {
       var n = currentLevel.cantidad;
-      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'object' : 'objects');
+      levelEl.textContent = n + ' ' + App.i18n.t('objectCount', { count: n });
     }
   }
 

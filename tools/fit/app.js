@@ -84,7 +84,7 @@
   function renderLevel() {
     if (levelEl) {
       var n = currentLevel.pieces.length;
-      levelEl.textContent = n + ' ' + App.i18n.t(n === 1 ? 'piece' : 'pieces');
+      levelEl.textContent = n + ' ' + App.i18n.t('pieceCount', { count: n });
     }
   }
 

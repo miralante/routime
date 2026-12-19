@@ -37,7 +37,7 @@
   function renderLevel() {
     var el = $('#difficulty');
     if (el) {
-      el.textContent = bank.perRound + ' ' + (bank.perRound === 1 ? App.i18n.t('caso') : App.i18n.t('casos'));
+      el.textContent = bank.perRound + ' ' + App.i18n.t('casoCount', { count: bank.perRound });
     }
   }
 

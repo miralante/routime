@@ -68,7 +68,7 @@
       if (!progress.completed) progress.completed = {};
       currentLevel = levelFor(progress);
       levelEl.textContent = currentLevel.relaciones.length + ' ' +
-        App.i18n.t(currentLevel.relaciones.length === 1 ? 'relacion' : 'relaciones');
+        App.i18n.t('relacionCount', { count: currentLevel.relaciones.length });
       var out = [];
       for (var i = 0; i < bank().perRound; i++) out.push(generateItem());
       return out;
