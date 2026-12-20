@@ -2,7 +2,17 @@
 
 Owned by this repository. Not replicated from apptonomia and not checked against the suite canon (`CI-CD.md` is). Holds only what the repository cannot show: dashboard settings and domains.
 
-## Live URLs
+Every repository uses this shape: the same headings, in the same order. Replace each `<...>`. Write "None." under Notes when there is nothing to add.
 
-- Canonical: `https://routime.apptonomia.uk`, set through Workers Custom Domains.
-- Fallback: `https://routime.miralante.workers.dev`, the same Worker on `workers.dev`.
+## Worker
+
+| Item | Value |
+|---|---|
+| Worker name | `routime` (`wrangler.toml`) |
+| Canonical URL | `https://routime.apptonomia.uk` |
+| Fallback URL | `https://routime.miralante.workers.dev`, the same Worker on `workers.dev` |
+| Custom domain set in | Cloudflare dashboard, Workers & Pages, the Worker, Custom domains |
+
+## Notes
+
+None.
