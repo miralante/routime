@@ -138,7 +138,7 @@ function validar(slug) {
     return fallos;
   }
   ['es', 'en'].forEach(function (loc) {
-    var set = new Set(loc === 'es' ? clavesEs : keysEn);
+    var set = new Set(loc === 'es' ? keysEs : keysEn);
     var faltan = usadas.filter(function (k) { return !set.has(k); });
     if (faltan.length) {
       /* Tolerate data-tree keys (which live under `data.*` in strings
@@ -168,7 +168,7 @@ function validar(slug) {
            considered "valid" if at least one registered key in the
            current locale starts with it -- the smoke cannot resolve the
            dynamic suffix, but it can confirm the key family exists. */
-        var setReg = new Set(loc === 'es' ? clavesEs : keysEn);
+        var setReg = new Set(loc === 'es' ? keysEs : keysEn);
         reales = reales.filter(function (k) {
           if (globales.indexOf(k) !== -1) return false;
           if (k.indexOf('core.') === 0 || k.indexOf('feedback.') === 0) return false;

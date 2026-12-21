@@ -37,6 +37,7 @@ var ARCHIVOS = [
   './assets/fonts/nunito-variable.woff2',
   './assets/js/utils.js',
   './assets/js/i18n.js',
+  './assets/js/prepaint.js',
   './assets/js/suite-chrome.js',
   './assets/js/tts.js',
   './assets/js/storage.js',
