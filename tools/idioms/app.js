@@ -21,7 +21,7 @@
     toolId: 'dichos',
     roundsKey: 'rounds',
     ui: {
-      game: '#content',
+      game: '#gameScreen',
       end: '#endScreen',
       feedback: '#feedback',
       explanationWrap: '#explanationWrap',

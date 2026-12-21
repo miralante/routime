@@ -79,7 +79,7 @@
   /* Applies right away the font-size preference saved in /preferencias/
      (rule: only once in the shared core, never per tool — storage.js
      is loaded in the landing and in every activity before anything is
-     painted). --escala-texto defaults to 1 (tokens.css), so anyone
+     painted). --text-scale defaults to 1 (tokens.css), so anyone
      who hasn't touched the preference sees no change. */
   (function applyTextSize() {
     try {
@@ -87,7 +87,7 @@
       var prefs = raw ? JSON.parse(raw) : {};
       var ESCALA = { normal: 1, grande: 1.15, muygrande: 1.3 };
       var escala = ESCALA[prefs.tamanoLetra] || 1;
-      document.documentElement.style.setProperty('--escala-texto', escala);
+      document.documentElement.style.setProperty('--text-scale', escala);
     } catch (e) { /* silent: keeps the default size */ }
   })();
 

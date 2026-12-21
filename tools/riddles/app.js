@@ -22,7 +22,7 @@
     roundsKey: 'rounds',
     reinforce: true,
     ui: {
-      game: '#content',
+      game: '#gameScreen',
       end: '#endScreen',
       feedback: '#feedback',
       explanationWrap: '#explanationWrap',
