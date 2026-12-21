@@ -209,13 +209,7 @@
   <script src="../assets/js/suite-chrome.js"></script>
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
-  <script>
-    /* Register the SW from this entry point so it is active for any later
-       navigation, matching what the tools and site/ pages already do. */
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('../sw.js').catch(function () {});
-    }
-  </script>
+  <script src="../assets/js/sw-register.js" data-sw="../sw.js"></script>
 <!-- Controles compartidos con la pantalla principal: el desplegable de idioma
      y el ⚙️ de la cabecera, con su cajón de accesibilidad. Mismos ficheros que la
      portada, para que las dos páginas compartan la copia en caché. -->

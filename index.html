@@ -618,25 +618,8 @@
   <script src="./assets/js/suite-chrome.js"></script>
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
-  <script>
-    (function () {
-      'use strict';
-
-      /* Locale switcher: the dropdown lives in <div id="locale-picker">
-         and is built by assets/js/locale-picker.js (loaded below with
-         defer). It calls App.i18n.setLocale(loc) on change, so we no
-         longer wire per-button click handlers here — the locale
-         change + reload is handled by the picker. */
-
-      App.chrome.paintStars(
-        App.storage.estrellasTotales(), document.getElementById('estrellasTotales'));
-      document.getElementById('estrellasTotales').title = App.i18n.t('yourStars');
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      }
-    })();
-  </script>
+  <script src="assets/js/home.js"></script>
+  <script src="assets/js/sw-register.js" data-sw="./sw.js"></script>
   <!-- Locale picker config (must run BEFORE assets/js/locale-picker.js).
        Routime stores site strings under /strings.<locale>.js, so
        path is disabled because Routime only ships Spanish and English.

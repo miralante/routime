@@ -113,11 +113,7 @@
   <script src="../../assets/js/stars-strings.js"></script>
   <script src="../../assets/js/activity-glue.js"></script>
   <script src="app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('../../sw.js').catch(function () {});
-    }
-  </script>
+  <script src="../../assets/js/sw-register.js" data-sw="../../sw.js"></script>
 <script src="../../assets/js/sw-update.js" defer></script>
   <script src="../../assets/js/locale-picker-config.js"></script>
   <script src="../../assets/js/locale-picker.js" defer></script>
