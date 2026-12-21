@@ -161,6 +161,11 @@ jobs:
       - name: Run the UI crawler
         run: npm run test:crawl
 
+      - name: Run the activity smoke (each tool in es and en, clicks through)
+        # scripts/browser/smoke.js opens every tool in both languages and
+        # clicks through it. It catches the bugs the static checks cannot see.
+        run: npm run test:activities
+
       - name: Run service-worker smoke
         run: npm run test:sw
 

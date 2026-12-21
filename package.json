@@ -8,6 +8,7 @@
     "test:ui": "playwright test",
     "test:picker": "node scripts/browser/picker-smoke.js",
     "test:crawl": "node scripts/browser/ui-smoke.js",
+    "test:activities": "node scripts/browser/smoke.js",
     "test:sw": "node scripts/checks/smoke-sw.js",
     "test:sw-redirects": "node scripts/browser/check-sw-redirects.js",
     "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
