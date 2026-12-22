@@ -72,10 +72,16 @@
     return String(cent);
   }
 
+  /* The decimal separator of the active language, read from Intl: ',' in Spanish, '.' in English. */
+  function decimalSeparator() {
+    var parts = new Intl.NumberFormat(App.i18n.lang()).formatToParts(1.5);
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === 'decimal') return parts[i].value;
+    return ',';
+  }
+
   /* "1,50 €" — amount with the active language's decimal separator. */
   function format(cent) {
-    var sep = App.i18n.locale() === 'en' ? '.' : ',';
-    return (cent / 100).toFixed(2).replace('.', sep) + ' €';
+    return (cent / 100).toFixed(2).replace('.', decimalSeparator()) + ' €';
   }
 
   /* "2 euros y 50 céntimos" — for speech and for hints. */
