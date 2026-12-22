@@ -147,7 +147,7 @@ Routime/
 │   ├── js/tts.js          #   window.App.tts
 │   ├── js/storage.js      #   window.App.storage
 │   ├── js/feedback.js     #   window.App.feedback
-│   ├── js/dinero.js       #   window.App.dinero (actividades de euros)
+│   ├── js/money.js       #   window.App.dinero (actividades de euros)
 │   └── img/               #   pictogramas SVG e iconos PWA; la interfaz usa primero iconos del sistema y emojis para gráficos simples; si hace falta algo más, usar imágenes libres descargadas localmente desde fuentes CC0 o de uso libre
 ├── tools/<slug>/          # Nivel 2: una carpeta por ACTIVIDAD (65 actuales)
 │   ├── index.html         #   estructura y carga de assets
@@ -349,11 +349,11 @@ actividad. Ejemplo típico: `{ estrellas: 3, completado: { nivel1: true }, opcio
 
 Sonidos: generados con Web Audio (sin archivos), fallan en silencio.
 
-### 3.6 `window.App.dinero` (`dinero.js`)
+### 3.6 `window.App.dinero` (`money.js`)
 
 Módulo compartido para representar y explicar euros en El Monedero y La Tienda.
 Todos los importes se expresan como **céntimos enteros**, nunca como decimales en
-coma flotante. Las actividades que lo usan cargan `dinero.js` después de
+coma flotante. Las actividades que lo usan cargan `money.js` después de
 `feedback.js` y antes de `strings.<locale>.js`. El aspecto visual vive en
 `components.css`.
 
@@ -1116,9 +1116,8 @@ npm run test:sw-redirects
 ```
 
 Son los checks de validación y navegador de `.github/workflows/validate.yml`.
-El workflow también ejecuta `node scripts/checks/i18n-keys-smoke.js` como informe
-informativo y `node scripts/checks/scan-secrets.js` para buscar secretos subidos por
-error. Las pruebas de navegador usan las dependencias de desarrollo del repo;
+El escaneo de secretos (`node scripts/checks/check-secrets.js`) se ejecuta dentro de
+`npm run lint`. Las pruebas de navegador usan las dependencias de desarrollo del repo;
 no son dependencias de ejecución de la app. La matriz completa de la suite y el
 flujo de publicación están en [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).
 

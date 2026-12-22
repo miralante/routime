@@ -6,7 +6,7 @@
    When adding new files: add them to ARCHIVOS and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'routime-v368';
+var VERSION = 'routime-v370';
 
 var ARCHIVOS = [
   './',
@@ -48,7 +48,7 @@ var ARCHIVOS = [
   './assets/js/activity-play.js',
   './assets/js/stars-engine.js',
   './assets/js/stars-strings.js',
-  './assets/js/dinero.js',
+  './assets/js/money.js',
   './assets/js/sw-register.js',
   './assets/js/home.js',
   './assets/js/sw-update.js',

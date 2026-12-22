@@ -249,6 +249,16 @@
       finish();
     }
 
+    /* The closing text and the stars of the round, in the current language. */
+    function paintSummary() {
+      if (!el.summary) return;
+      var summaryText = config.summary
+        ? config.summary(roundHits, progress.stars)
+        : App.i18n.t('ui.roundDone').replace('{n}', roundHits).replace('{stars}', progress.stars);
+      App.feedback.paintReward(el.summary, progress.stars, summaryText);
+      paintStarLine(el.summary);
+    }
+
     /* The end of the round: the misses come back first, then the closing screen. */
     function finish() {
       if (config.reinforce && !replaying) {
@@ -267,19 +277,27 @@
       save();
       paintProgress();
       showEnd();
-      if (el.summary) {
-        var summaryText = config.summary
-          ? config.summary(roundHits, progress.stars)
-          : App.i18n.t('ui.roundDone').replace('{n}', roundHits).replace('{stars}', progress.stars);
-        App.feedback.paintReward(el.summary, progress.stars, summaryText);
-        paintStarLine(el.summary);
-      }
+      paintSummary();
       App.feedback.celebrate(App.i18n.t('core.roundComplete'));
       if (App.achievements) App.achievements.onActivityFinished();
       if (config.onEnd) config.onEnd(api);
     }
 
     var api = { attempt: attempt, showExplanation: showExplanation, save: save, progress: progress };
+
+    /* Language change without a reload: the picker has saved the new language. Repaint the page
+       text, the stars and the progress; the closing screen is rebuilt when it is showing. An item
+       not yet answered is drawn again in the new language. An answered item keeps its drawing, so
+       a star can never be counted twice. */
+    window.LocalePicker = window.LocalePicker || {};
+    window.LocalePicker.onChange = function (locale) {
+      document.documentElement.lang = locale;
+      App.i18n.apply();
+      paintStars();
+      paintProgress();
+      if (el.end && !el.end.classList.contains('hidden')) paintSummary();
+      else if (!solved && attempts === 0 && current && el.game && !el.game.classList.contains('hidden')) render();
+    };
 
     if (el.btnNext) el.btnNext.addEventListener('click', next);
     if (el.btnRepeat) el.btnRepeat.addEventListener('click', start);

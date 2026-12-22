@@ -13,4 +13,12 @@
   App.chrome.paintStars(
     App.storage.estrellasTotales(), document.getElementById('estrellasTotales'));
   document.getElementById('estrellasTotales').title = App.i18n.t('yourStars');
+
+  /* Language change without a reload: repaint the static text and the star total's title. */
+  window.LocalePicker = window.LocalePicker || {};
+  window.LocalePicker.onChange = function (locale) {
+    document.documentElement.lang = locale;
+    App.i18n.apply();
+    document.getElementById('estrellasTotales').title = App.i18n.t('yourStars');
+  };
 })();

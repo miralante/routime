@@ -140,7 +140,7 @@ Routime/
 │   ├── js/tts.js          #   window.App.tts
 │   ├── js/storage.js      #   window.App.storage
 │   ├── js/feedback.js     #   window.App.feedback
-│   ├── js/dinero.js       #   window.App.dinero (euro activities)
+│   ├── js/money.js       #   window.App.dinero (euro activities)
 │   └── img/               #   SVG pictograms and PWA icons; the UI uses system icons and emojis first for simple graphical elements; if more is needed, use free images downloaded locally from CC0/public-domain sources
 ├── tools/<slug>/          # Level 2: one folder per ACTIVITY (65 current)
 │   ├── index.html         #   structure and asset loading
@@ -342,11 +342,11 @@ per activity. Typical example: `{ estrellas: 3, completado: { nivel1: true }, op
 
 Sounds: generated with Web Audio (no files), fail silently.
 
-### 3.6 `window.App.dinero` (`dinero.js`)
+### 3.6 `window.App.dinero` (`money.js`)
 
 Shared module for representing and explaining euros in The Purse and The Store.
 All amounts are expressed as **integer cents**, never floating-point decimals.
-Activities that use it load `dinero.js` after `feedback.js` and before
+Activities that use it load `money.js` after `feedback.js` and before
 `strings.<locale>.js`. Visual styles live in `components.css`.
 
 | Member | Description |
@@ -1086,8 +1086,8 @@ npm run test:sw-redirects
 
 These are the required validation and browser checks in
 `.github/workflows/validate.yml`. `node scripts/checks/i18n-keys-smoke.js` is also run
-there as an informational report, and `node scripts/checks/scan-secrets.js` scans for
-accidentally committed secrets. The browser checks use the repository's
+there, and the secret scan (`node scripts/checks/check-secrets.js`) runs inside `npm run lint`.
+The browser checks use the repository's
 development dependencies; they are not app runtime dependencies. The complete
 suite matrix and release flow are in [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md).
 

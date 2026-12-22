@@ -170,7 +170,7 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 }
 .row { display: flex; align-items: center; gap: var(--espacio); flex-wrap: wrap; }
 
-/* ---- Visual money (euros drawn with CSS; logic in assets/js/dinero.js) ---- */
+/* ---- Visual money (euros drawn with CSS; logic in assets/js/money.js) ---- */
 .money {
   display: inline-flex;
   align-items: center;

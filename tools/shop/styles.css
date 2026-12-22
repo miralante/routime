@@ -1,5 +1,5 @@
 /* The Shop — tool-specific styles. Shared styles live in assets/css/
-   (visual money lives in components.css + assets/js/dinero.js).
+   (visual money lives in components.css + assets/js/money.js).
    Autonomy/home module accent (green --mod-secuencia). */
 
 .suite-chrome-activity h1 { color: var(--mod-secuencia); }
