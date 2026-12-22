@@ -289,15 +289,14 @@
        text, the stars and the progress; the closing screen is rebuilt when it is showing. An item
        not yet answered is drawn again in the new language. An answered item keeps its drawing, so
        a star can never be counted twice. */
-    window.LocalePicker = window.LocalePicker || {};
-    window.LocalePicker.onChange = function (locale) {
-      document.documentElement.lang = locale;
-      App.i18n.apply();
+    document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(function () {
       paintStars();
       paintProgress();
-      if (el.end && !el.end.classList.contains('hidden')) paintSummary();
-      else if (!solved && attempts === 0 && current && el.game && !el.game.classList.contains('hidden')) render();
-    };
+      
+    });
+  });
 
     if (el.btnNext) el.btnNext.addEventListener('click', next);
     if (el.btnRepeat) el.btnRepeat.addEventListener('click', start);
