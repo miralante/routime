@@ -1,34 +1,53 @@
-# Keep development files and repository metadata out of the public Worker.
-/.git/
-/.dev/
-/.claude/
-/.vscode/
-/.wrangler/
-/.github/
-/.agents/
-/.codex/
-/node_modules/
-/graphify-out*/
-/test-results/
-/scripts/
-/doc/
+# Files Cloudflare must NOT publish (wrangler static assets). Without this file
+# wrangler publishes the whole repo root: .git/, CLAUDE.md, doc/, scripts/...
+# Rule of thumb: would a visitor ever need this file to use the app? If not,
+# it goes below. The same file in every app: edit apptonomia/doc/templates/.assetsignore
+# and run scripts/suite/sync-whole-files.js --apply there.
+# Do not list _headers or _redirects: Cloudflare reads them and never serves them.
 
-# Root-level project notes and local debugging artifacts are not site assets.
-/*.md
-/debug*.js
-/fix-*.js
+# Hidden files and folders (.git, .github, .githooks, .claude, .env...)
+.*
+!.well-known/
+.assetsignore
+.git/
+.github/
+.claude/
+.wrangler/
+.dev/
+.graphifyignore
+**/.env*
+
+# Tooling, tests and documents
+node_modules/
+graphify-out*/
+doc/
+scripts/
+tests/
+test-results/
+playwright-report/
+audit-out/
+dev/null/
+*.md
+*.log
+*.bak
+*.toml
+package.json
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+playwright.config.js
+app.config.json
+
+# Local servers and one-off scripts at the root
+/serve.js
 /audit_all.js
 /validate_all.js
-/wrangler.toml
-/package.json
-/package-lock.json
-/serve.js
+/fix-*.js
+/debug*.js
+/shot-*.png
 /_o.txt
-/*.log
-/_ck_*
 
-# Do not publish credentials if one is accidentally copied into the asset tree.
-**/.env*
+# Credentials, in case one is ever left in the folder
 **/*.pem
 **/*.p12
 **/*.pfx
@@ -37,4 +56,3 @@
 **/service-account*.json
 **/firebase-adminsdk*.json
 **/gha-creds-*.json
-app.config.json
