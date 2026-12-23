@@ -41,7 +41,6 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { execFileSync } = require('child_process');
 const common = require('./check-common.js');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -73,16 +72,8 @@ const jsSet = new Set();
 });
 jsSet.forEach((file) => {
   report.checks++;
-  try {
-    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe', timeout: 15000 });
-  } catch (e) {
-    if (e.signal === 'SIGTERM') {
-      report.failures.push(`${common.rel(ROOT, file)}: node --check timed out after 15 s (stuck subprocess: slow disk, antivirus or OneDrive sync?)`);
-    } else {
-      const stderr = e.stderr ? e.stderr.toString().trim().split('\n')[0] : e.message;
-      report.failures.push(`${common.rel(ROOT, file)}: does not parse (node --check): ${stderr}`);
-    }
-  }
+  const problem = common.syntaxError(file);
+  if (problem) report.failures.push(`${common.rel(ROOT, file)}: does not parse (node --check): ${problem.split('\n')[0]}`);
 });
 
 /* 2. Standard anatomy of tools/<slug>/ */
