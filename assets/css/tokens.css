@@ -102,6 +102,9 @@
    dejaba el atributo sin poner y en un equipo en oscuro el sitio salía
    oscuro sin que nadie lo hubiera pedido. */
 [data-theme="dark"] {
+  /* Repeated from brand.css: the light value above would win over it, and the chosen option of the
+     settings drawer would be light text on a light box. */
+  --accent-soft: #16352A;
   --color-bg: #14161E;
   --color-surface: #1E2230;
   --color-text: #F2F0EA;
