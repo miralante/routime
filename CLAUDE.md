@@ -73,13 +73,13 @@ Every app organises `scripts/` the same way, so a script that lives in one app c
 | `scripts/dev/` | local servers, git hooks and housekeeping |
 | `scripts/one-off/` | one-shot scripts, kept for the record |
 
-The npm script names are the contract (`npm run lint`, `npm run test:sw`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
+The npm script names are the contract (`npm run lint`, `npm run test:ui`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
 <!-- /fixed -->
 
 ### 4.3 File structure
 - `index.html`: the landing.
 - `strings.en.js`, `strings.es.js`: all UI text.
-- `sw.js`: the service worker; `FILES` and `VERSION` (`routime-vN`).
+- `sw.js`: the service worker; `ARCHIVOS` (its file list) and `VERSION` (`routime-vN`).
 - `scripts/checks/check.js`: the validate gate.
 - `doc/en/technical.md` (architecture) and `doc/en/spec.md` (product).
 
@@ -122,14 +122,14 @@ The npm script names are the contract (`npm run lint`, `npm run test:sw`, and so
 <!-- fixed: suite-policies -->
 Each policy is summarised here. Its canonical text is in the source named. A rule in §5.6 overrides a policy here for this app only.
 
-- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to `FILES`. A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache contract". Check: `node scripts/checks/check-version-bump.js`.
+- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to its file list (`FILES`; `ARCHIVOS` in Routime). A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache and service worker". Check: `node scripts/checks/check-version-bump.js`.
 - **B.2 Language.** Code, comments and commit messages are in English. Every visible string exists in every supported locale (at least `es` and `en`), and no product change ships in one language only. Policy: `doc/en/i18n.md`.
-- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/spec.md` §3, and `apptonomia/doc/en/guia-de-cumplimiento.md`.
-- **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `doc/en/technical.md`.
+- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/spec.md`, and `apptonomia/doc/en/guia-de-cumplimiento.md` §1, §2 and §3.
+- **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `apptonomia/doc/en/technical.md` §3.
 - **B.5 GEO, AEO and LLMO.** Dublin Core meta tags, FAQPage JSON-LD and `llms.txt`, built from `app.config.json` by the apptonomia build scripts, with the AI-crawler allowlist in `robots.txt`. Canon: `apptonomia/doc/en/guia-de-cumplimiento.md` §7.
-- **B.6 Stars.** If the app shows stars, use the shared stars engine and never copy its logic. Canon: `apptonomia/CLAUDE.md`, §B.6.
+- **B.6 Stars.** If the app shows stars, use the shared stars engine and never copy its logic. Canon: `apptonomia/doc/en/spec.md` §2.6 (policy) and `apptonomia/doc/en/shared-blocks.md` (engine).
 - **B.7 Rewards.** One common policy: stars for completed activities and never subtracted; no timers, streaks, lives or comparison between people; each achievement announced once, neutrally. Canon: `apptonomia/doc/en/spec.md` §2.6.
-- **B.8 Layout.** Fluid containers, no horizontal overflow, controls usable at 320, 375 and 768 px and on desktop. Canon: `apptonomia/CLAUDE.md`, "Responsive design contract".
+- **B.8 Layout.** Fluid containers, no horizontal overflow, controls usable at 320, 375 and 768 px and on desktop. Canon: `apptonomia/CLAUDE.md` §5.7.
 - **B.9 Shared components.** A component used by two pages is defined once, in the app's shared stylesheet, and never copied into a page's own stylesheet.
 - **B.10 Settings and data reset.** Settings and the data reset live in the header gear drawer, not on a separate page. Canon: `apptonomia/doc/en/crear-app.md`.
 <!-- /fixed -->
@@ -139,9 +139,9 @@ Each policy is summarised here. Its canonical text is in the source named. A rul
 - **Before editing UI, content or activities,** check [`doc/en/spec.md`](doc/en/spec.md) §3–§4 and [`doc/en/technical.md`](doc/en/technical.md) §5.
 - **Responsive.** Follow B.8 and check 320, 375, 768 px and desktop.
 - **Public wording.** The canonical source for UNE 153101, the WCAG AA + AAA baseline and the "usuario/persona tipo" euphemism is [`doc/en/spec.md`](doc/en/spec.md) §3.3, §3.4, §3.6 and §5 (mirror [`doc/es/spec.md`](doc/es/spec.md)).
-- **Roadmap and closed decisions.** Git only: every PR leaves a message; reconstruct them with `git log`.
+- **Roadmap and closed decisions.** Git only: every commit leaves a message; reconstruct them with `git log`.
 - **Languages.** The UI is multilingual, `es` and `en`; `en` is the default and the fallback (`assets/js/i18n.js`).
-- **Service worker.** The full contract is in [`CI-CD.md`](CI-CD.md) "Cache contract". Bump `VERSION` in `sw.js` whenever a file in `FILES` changes.
+- **Service worker.** The full contract is in [`CI-CD.md`](CI-CD.md) "Cache and service worker". Bump `VERSION` in `sw.js` whenever a file in `ARCHIVOS` changes.
 - **GEO, AEO and LLMO.** AEO: FAQPage JSON-LD from `app.config.json > faq[]`, with no visible FAQ block on the landing. LLMO: `/llms.txt` at the root, linked from `<head>`, with the AI-crawler allowlist in `robots.txt`. `scripts/checks/check.js` enforces the four gates. Canon: [`apptonomia/doc/en/guia-de-cumplimiento.md`](../apptonomia/doc/en/guia-de-cumplimiento.md) §7.
 - **Deploy.** A push to `main` only, published by Cloudflare Workers Builds, with approval first (§5.2).
 
@@ -163,7 +163,7 @@ Keep uncommitted changes that are not yours. If the validate command (§7) alrea
 | If the change… | Then, before reporting it done |
 |---|---|
 | touches any source file | run the validate command (§7) and the tests that cover that file; read the diff once more |
-| changes a file listed in `sw.js` `FILES`, or adds one | bump `VERSION`, add the new shipped file to `FILES`, run `node scripts/checks/check-version-bump.js` (B.1) |
+| changes a file listed in `sw.js` `ARCHIVOS`, or adds one | bump `VERSION`, add the new shipped file to `ARCHIVOS`, run `node scripts/checks/check-version-bump.js` (B.1) |
 | changes user-visible text | change every supported locale in the same change (B.2), and keep the easy-read and wording rules (B.3) |
 | changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
 | adds, moves or renames a file, folder or script | update the links that point to it, and §4.2.1 if a script moved |
