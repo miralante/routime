@@ -277,17 +277,18 @@ to every cached file.
 
 ### 3.3 `window.App.i18n` (`i18n.js`)
 
-ES/EN system. Active language: `localStorage['routime:locale']`, or detected
-from `navigator.language` if nothing is saved. Changing language reloads the page.
+ES/EN system. Active language: `?lang=`, then `localStorage['routime:locale']` and, if nothing
+is saved, the browser languages (`navigator.languages`). Changing language repaints the page
+without a reload.
 **Complete architecture reference and recipe for adding a new language: `doc/en/i18n.md`.**
 
 | Function | Signature | Description |
 |---|---|---|
 | `locale` | `() → 'es'\|'en'` | Active language |
-| `setLocale` | `(loc)` | Saves the language and reloads the page |
+| `setLocale` | `(loc)` | Saves the language. Reloads the page only if it has not registered `LocalePicker.repaint(fn)` |
 | `lang` | `() → 'es-ES'\|'en-US'` | BCP-47 code for `App.tts.speak` |
 | `register` | `(dict, locale)` | Registers one language dictionary from `strings.<locale>.js`. The old `({es:{…}, en:{…}})` signature remains for compatibility |
-| `t` | `(key) → string` | Looks up `key` (with dots, e.g. `'core.back'` or `'nivel.c1'`) in the active language; falls back to Spanish; returns the key if not found |
+| `t` | `(key) → string` | Looks up `key` (with dots, e.g. `'core.back'` or `'nivel.c1'`) in the active language; falls back to English (`DEFAULT_LOCALE`); returns the key if not found |
 | `pick` | `(key) → string` | Like `t`, but if the value is an array returns a random element (returns `''` if the key is missing or is not an array) |
 | `apply` | `([root])` | Applies `data-i18n` (textContent) and `data-i18n-aria` (aria-label) to all DOM under `root` (default, `document`) |
 
@@ -761,18 +762,8 @@ Already defined in `assets/js/i18n.js` (don't redefine in `strings.<locale>.js`)
 
 ### 6.4 Adding a new language (steps)
 
-1. Add the code to `SOPORTADOS` in `assets/js/i18n.js`
-2. Add core and feedback texts in `i18n.js` §1.2
-3. Add a button to the selector in `index.html`
-4. Create `strings.<locale>.js`
-5. Create `tools/<slug>/strings.<locale>.js` for each activity (same keys)
-6. Bump `VERSION` in `sw.js` and add the new files to `ARCHIVOS`
-7. Add `'<locale>'` to `STRING_LOCALES` in `scripts/checks/check.js`
-8. Run `node scripts/checks/check.js` (validates key parity)
-9. Run `node scripts/browser/smoke.js --lang <locale>` (validates loading in browsers)
-
-Detailed recipe and considerations (numbers, hours, cultural content) in
-`doc/en/i18n.md` §9.
+The steps are in [`i18n.md`](i18n.md): the common recipe of the suite in §9, and Routime's own
+(`ARCHIVOS`, `STRING_LOCALES`, content of each language) in "Project specifics".
 
 ---
 

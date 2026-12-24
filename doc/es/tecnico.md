@@ -285,17 +285,18 @@ y se aplica a cualquier archivo cacheado.
 
 ### 3.3 `window.App.i18n` (`i18n.js`)
 
-Sistema ES/EN. Idioma activo: `localStorage['routime:locale']`, o se detecta de
-`navigator.language` si no hay nada guardado. Cambiar de idioma recarga la página.
+Sistema ES/EN. Idioma activo: `?lang=`, después `localStorage['routime:locale']` y, si no
+hay nada guardado, los idiomas del navegador (`navigator.languages`). Cambiar de idioma repinta
+la página sin recargarla.
 **Referencia completa de la arquitectura y receta para añadir un idioma nuevo: `i18n.md`.**
 
 | Función | Firma | Descripción |
 |---|---|---|
 | `locale` | `() → 'es'\|'en'` | Idioma activo |
-| `setLocale` | `(loc)` | Guarda el idioma y recarga la página |
+| `setLocale` | `(loc)` | Guarda el idioma. Recarga la página solo si no ha registrado `LocalePicker.repaint(fn)` |
 | `lang` | `() → 'es-ES'\|'en-US'` | Código BCP-47 para `App.tts.speak` |
 | `register` | `(dict, locale)` | Registra el diccionario de un solo idioma desde `strings.<locale>.js`. La firma antigua `({es:{…}, en:{…}})` sigue disponible por compatibilidad |
-| `t` | `(clave) → string` | Busca `clave` (con puntos, p. ej. `'core.back'` o `'nivel.c1'`) en el idioma activo; si falta, cae a español; si no existe, devuelve la propia clave |
+| `t` | `(clave) → string` | Busca `clave` (con puntos, p. ej. `'core.back'` o `'nivel.c1'`) en el idioma activo; si falta, cae a inglés (`DEFAULT_LOCALE`); si no existe, devuelve la propia clave |
 | `pick` | `(clave) → string` | Como `t`, pero si el valor es un array devuelve un elemento al azar (devuelve `''` si la clave no existe o no es un array) |
 | `apply` | `([raíz])` | Aplica `data-i18n` (textContent) y `data-i18n-aria` (aria-label) a todo el DOM bajo `raíz` (por defecto, `document`) |
 
@@ -776,18 +777,8 @@ Ya están definidas en `assets/js/i18n.js` (no redefinir en `strings.<locale>.js
 
 ### 6.4 Añadir un idioma nuevo (pasos)
 
-1. Añadir el código a `SOPORTADOS` en `assets/js/i18n.js`
-2. Añadir textos core y feedback en `i18n.js` §1.2
-3. Añadir botón al selector en `index.html`
-4. Crear `strings.<locale>.js`
-5. Crear `tools/<slug>/strings.<locale>.js` para cada actividad (mismas claves)
-6. Subir `VERSION` en `sw.js` y añadir los nuevos archivos a `ARCHIVOS`
-7. Añadir `'fr'` (o el nuevo idioma) a `STRING_LOCALES` en `scripts/checks/check.js`
-8. Ejecutar `node scripts/checks/check.js` (valida paridad de claves)
-9. Ejecutar `node scripts/browser/smoke.js --lang <locale>` (valida carga en navegadores)
-
-Receta detallada y consideraciones (números, horas, contenido cultural) en
-`i18n.md` §9.
+Los pasos están en [`i18n.md`](i18n.md): la receta común de la suite en el §9, y los propios de
+Routime (`ARCHIVOS`, `STRING_LOCALES`, contenido de cada idioma) en «Particularidades del proyecto».
 
 ---
 
