@@ -787,7 +787,7 @@ Ya están definidas en `assets/js/i18n.js` (no redefinir en `strings.<locale>.js
 9. Ejecutar `node scripts/browser/smoke.js --lang <locale>` (valida carga en navegadores)
 
 Receta detallada y consideraciones (números, horas, contenido cultural) en
-`i18n.md` §5.
+`i18n.md` §9.
 
 ---
 

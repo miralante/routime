@@ -772,7 +772,7 @@ Already defined in `assets/js/i18n.js` (don't redefine in `strings.<locale>.js`)
 9. Run `node scripts/browser/smoke.js --lang <locale>` (validates loading in browsers)
 
 Detailed recipe and considerations (numbers, hours, cultural content) in
-`doc/en/i18n.md` §5.
+`doc/en/i18n.md` §9.
 
 ---
 
