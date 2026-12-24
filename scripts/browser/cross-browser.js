@@ -30,6 +30,7 @@
 var fs = require('fs');
 var path = require('path');
 var http = require('http');
+var gotoUntilQuiet = require('./network-quiet').gotoUntilQuiet;
 
 var RAIZ = path.join(__dirname, '..', '..');
 var PUERTO = 5185;
@@ -203,7 +204,7 @@ function probarUnaCombinacion(playwright, slug, combo) {
         }
 
         function load() {
-            return page.goto(urlDestino(), { waitUntil: 'networkidle', timeout: TIMEOUT_NAV })
+            return gotoUntilQuiet(page, urlDestino(), TIMEOUT_NAV)
                 .catch(function (e) { anotar('navegación: ' + e.message); })
                 .then(function () { return page.waitForTimeout(ESPERA_ASENTAR); });
         }

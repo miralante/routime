@@ -24,6 +24,7 @@
 var fs = require('fs');
 var path = require('path');
 var http = require('http');
+var gotoUntilQuiet = require('./network-quiet').gotoUntilQuiet;
 
 var RAIZ = path.join(__dirname, '..', '..');
 var PUERTO = 5183;
@@ -127,7 +128,7 @@ function probarHerramienta(page, slug, locale) {
        a navigation, so testing the .html form here would exercise a URL real
        visitors no longer reach. */
     var url = 'http://localhost:' + PUERTO + '/tools/' + slug + '/';
-    page.goto(url, { waitUntil: 'networkidle', timeout: TIMEOUT_NAV })
+    gotoUntilQuiet(page, url, TIMEOUT_NAV)
       .then(function () { return page.waitForTimeout(ESPERA_ASENTAR); })
       .then(function () { return page.locator('.btn-level').first(); })
       .then(function (primerNivel) {
