@@ -5,12 +5,22 @@ This is the working handbook for AI agents in this repository. It holds what eve
 Blocks marked `fixed` have the same text in every app of the suite and are checked against the template. Everything else (the sections marked `slot`) holds this app's own content.
 
 ## 1. Overview
-Routime is a web application for occupational-therapy activities for people with intellectual disability. It lets the end user practise daily-living skills autonomously between sessions, without a professional present at all times. It is one of the seven siblings of the Apptonomia suite and follows its accessibility-first, no-pressure, easy-read design language. The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+Routime is a web application for occupational-therapy activities for people with intellectual disability. It lets the end user practise daily-living skills autonomously between sessions, without a professional present at all times. It is one of the seven siblings of the Apptonomia suite and follows its accessibility-first, no-pressure, easy-read design language.
+
+<!-- fixed: product-source -->
+The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+<!-- /fixed -->
 
 ## 2. Context
 
 ### 2.1 Stack
-Static HTML, CSS and vanilla JavaScript, with no build step and no runtime dependency. A service worker (`sw.js`) uses network-first caching with cache fallback. Languages: Spanish (`es`) and English (`en`); `en` is the fallback. Tests: the `npm run test:*` scripts in §7. Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- fixed: stack -->
+- Static HTML, CSS and vanilla JavaScript, with no build step and no runtime dependency. The root `package.json` holds development and test tooling only.
+- Languages: Spanish (`es`), the source of the content, and English (`en`), the default and the fallback.
+- Tests: Node checks and Playwright (§7). Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- /fixed -->
+
+The service worker uses network-first caching with cache fallback.
 
 ### 2.2 Sibling apps
 <!-- fixed: sibling-apps -->
@@ -55,10 +65,7 @@ Landing (`index.html`) → activities (`tools/<slug>/`, one page per activity) �
 
 ### 4.2 Folder structure
 - `tools/<slug>/`: one folder per activity.
-- `assets/js/`, `assets/css/`: the shared scripts and styles. `assets/css/components.css` holds the shared components.
-- `about/`, `legal/`: information pages.
-- `doc/`: canonical documents.
-- `scripts/`: checks and build helpers in the standard folders (§4.2.1). The app has no folders outside the standard set.
+- `assets/css/components.css` holds the shared components. The app has no other folders of its own.
 
 #### 4.2.1 Scripts folder
 <!-- fixed: scripts-folder -->
@@ -76,11 +83,30 @@ Every app organises `scripts/` the same way, so a script that lives in one app c
 The npm script names are the contract (`npm run lint`, `npm run test:ui`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
 <!-- /fixed -->
 
+#### 4.2.2 Common folders and files
+<!-- fixed: common-layout -->
+Every app has these, for the same purpose.
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `404.html` | the entry page and the error page |
+| `about/`, `legal/` | the information pages |
+| `celebration/` | the shared celebration page, rendered from the suite's original; never edit it by hand |
+| `assets/js/`, `assets/css/`, `assets/fonts/`, `assets/img/` | scripts, styles, fonts and images: the suite's shared copies and the app's own files |
+| `doc/en/`, `doc/es/` | the canonical documents, in both languages |
+| `tests/` | the Playwright tests |
+| `app.config.json` | the app's identity and SEO data, read by the build scripts |
+| `robots.txt`, `sitemap.xml`, `_headers`, `wrangler.toml` | crawler, server and deploy configuration |
+| `scripts/checks/check.js` | the app's structural gate; read it before changing the file layout |
+| `scripts/checks/suite.lock.json` | the file lock's record; never edit it by hand |
+
+Every app except Apptonomia is also installable and works offline: `manifest.json` describes it, and `sw.js` is its service worker, whose `VERSION` and file list are the cache contract (B.1).
+<!-- /fixed -->
+
 ### 4.3 File structure
 - `index.html`: the landing.
 - `strings.en.js`, `strings.es.js`: all UI text.
-- `sw.js`: the service worker; `ARCHIVOS` (its file list) and `VERSION` (`routime-vN`).
-- `scripts/checks/check.js`: the validate gate.
+- `sw.js`: its file list is called `ARCHIVOS`, not `FILES`.
 - `doc/en/technical.md` (architecture) and `doc/en/spec.md` (product).
 
 ## 5. Rules
