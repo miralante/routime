@@ -1,6 +1,6 @@
 # Detailed contents — Routime
 
-> 🌐 **Other language:** [Español](../es/CONTENIDOS.md)
+> 🌐 **Other language:** [Español](../es/contenidos.md)
 
 This document is a **detailed didactic index** of Routime. It
 expands on [`activities.md`](activities.md) and
@@ -272,7 +272,7 @@ language activities:
 ## 5. Restrictions and forbidden content
 
 The following rules are applied to **every** activity and are
-**never** broken (full rationale in [`spec.md`](spec.md) §3 and
+**never** broken (full rationale in [`spec.md`](spec.md) §2 and
 [`creating-elements-guide.md`](creating-elements-guide.md)
 §2):
 

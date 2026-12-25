@@ -135,7 +135,7 @@
     // Progress bar (rule 13: gradual progression), kept in the page under the header
     paintRoundProgress(true);
 
-    // Scenario card (context -> decision, SPEC §3.6)
+    // Scenario card (context -> decision, product.md §3)
     var scene = document.createElement('div');
     scene.className = 'scenario';
 
@@ -296,7 +296,7 @@
     totalStars.textContent = '\u2B50 ' + state.accumulatedStars;
     app.appendChild(totalStars);
 
-    // Transfer line (SPEC §3.6, mandatory in simulation rounds)
+    // Transfer line (product.md §3, mandatory in simulation rounds)
     var transfer = document.createElement('p');
     transfer.className = 'transfer';
     transfer.setAttribute('data-i18n', 'transfer');

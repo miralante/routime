@@ -103,7 +103,7 @@ Practical rules that follow from that:
   with `'apiName' in navigator` (or the equivalent) and provide a
   graceful fallback.
 - **Register the service worker from every entry point**, not only
-  from `index.html`. The root `index.html`, `about/`, `settings/`,
+  from `index.html`. The root `index.html`, `about/`,
   `legal/` and every `tools/<slug>/index.html` must call
   `navigator.serviceWorker.register(...)` with the correct relative
   path. Rationale: if a user lands on a page directly (bookmark, home
@@ -149,9 +149,6 @@ Routime/
 │   ├── strings.es.js      #   Spanish text
 │   ├── strings.en.js      #   English text
 │   └── styles.css         #   specific styles only (< 150 lines)
-├── equipo/                # Hidden route: guide for the support team (§8)
-├── ajustes/               # Hidden route: view/delete localStorage (§8.2)
-├── presentacion/          # Hidden route: public project presentation (§8.3)
 ├── manifest.json          # PWA
 ├── sw.js                  # Service worker: cache list + VERSION (§11)
 └── _headers               # Cloudflare Workers cache and security headers
@@ -317,7 +314,7 @@ an in-memory flag to avoid re-scanning on every call; it is also
 fault-tolerant (private mode, quota errors): any failure leaves the
 legacy key readable and returns an empty progress object. `remove()`
 cleans both prefixes. `listaToolIds()` sweeps both prefixes so
-`settings/` reports legacy keys as "saved" until the next `get()` on
+the gear drawer counts legacy keys as "saved" until the next `get()` on
 each one migrates it.
 
 | Function | Signature | Description |
@@ -326,7 +323,7 @@ each one migrates it.
 | `set` | `(toolId, data) → boolean` | Saves JSON. `false` if failed |
 | `remove` | `(toolId) → boolean` | Deletes the tool's progress under both prefixes |
 | `totalStars` | `() → number` | Sums `datos.stars` (or legacy `datos.estrellas`) of all `routime:*` keys (used by landing) |
-| `listaToolIds` | `() → string[]` | Ids of tools with something saved under either prefix (without `'locale'`/`'prefs'`/`'achievements'`/`'activity-days'`); used by `settings/` |
+| `listaToolIds` | `() → string[]` | Ids of tools with something saved under either prefix (without `'locale'`/`'prefs'`/`'achievements'`/`'activity-days'`); used by the data reset |
 
 **Progress contract**: the saved object should include `estrellas` (number) if the
 activity gives stars — that's what the landing sums. The rest of the object is free
@@ -663,109 +660,18 @@ split this way yet; it is the convention for the first one that needs it.
 
 ## 5. Accessibility rules
 
-When creating new activities, follow these **13 mandatory rules**:
+The 13 rules are in [`accessibility.md`](accessibility.md) §4. What belongs to Routime:
 
-1. **Easy Reading**: short sentences, one idea per sentence
-2. **Buttons ≥ 64×64 px**, spacing ≥ 16 px
-3. **High contrast** (WCAG AA minimum)
-4. **No audio for reading texts**: no 🔊 buttons and no `App.tts.speak()` calls for text. Text-to-speech is parked suite-wide (`App.tts.enabled = false`).
-5. **No pressure**: no timers, negative scoring or "game over"
-6. **Positive reinforcement** when correct: `App.feedback.success()`
-7. **Respect `prefers-reduced-motion`**
-8. **Complete keyboard navigation**
-9. **ARIA** on icon buttons and feedback zones
-10. **Maximum 4-6 options** per screen
-11. **Quiz-type questions**: maximum 3 options, always with explanation
-12. **Socratic method** when failing: hint before giving the answer
-13. **Gradual progression**: each level changes only one variable
-
-During a reinforcement repeat, keep the positive feedback after a correct answer
-but hide the answer explanation to reduce visual load.
-
----
+- **No voice for texts** (rule 4): no 🔊 buttons and no calls to `App.tts.speak()`. `App.tts.enabled` is `false`.
+- **Reinforcement repeat**: after a right answer the positive message stays and the explanation with the answer is hidden.
 
 ## 6. Internationalization
 
-### 6.1 Multi-file system per language
+It is in [`i18n.md`](i18n.md): how the language is chosen, which files there are and how to add another one. Two warnings for an activity:
 
-Texts for each activity/landing live in **separate files per language** (not in a
-single monolithic file). This way the client only downloads the active language and
-maintenance is independent per language.
-
-```
-strings.es.js    ← Spanish only (registers in locale 'es')
-strings.en.js    ← English only (registers in locale 'en')
-
-tools/pairs/strings.es.js    ← Spanish only
-tools/pairs/strings.en.js    ← English only
-... (same pattern for all 68 activities)
-```
-
-Each file follows this pattern:
-
-```js
-(function () {
-  'use strict';
-  App.i18n.register({
-    title: '🃏 Pairs',
-    instruction: 'Find the two matching cards.',
-    // ... rest of keys in this language
-  }, 'en');  // or 'es', 'fr', ...
-})();
-```
-
-`register(dict, locale)` (with second argument) registers texts only in that
-locale. The complete API is in `assets/js/i18n.js` (also has a legacy
-`register({es:..., en:...})` signature for backward compatibility).
-
-### 6.2 Conditional loading in `index.html`
-
-`assets/js/i18n.js` must load **before** `tts.js`/`feedback.js`, which read the
-active language. The texts file is injected synchronously per locale:
-
-```html
-<script src="../../assets/js/utils.js"></script>
-<script src="../../assets/js/i18n.js"></script>
-<script src="../../assets/js/tts.js"></script>
-<script src="../../assets/js/storage.js"></script>
-<script src="../../assets/js/feedback.js"></script>
-<script src="strings.es.js"></script>
-<script src="strings.en.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
-```
-
-Both locale files load synchronously (no `document.write`), so `App.i18n.register`
-runs before `data.js` and `app.js`. **Do not** use `document.write` to inject the
-texts file: Chrome and Firefox process `document.write`-injected scripts
-asynchronously, so the texts end up loading **after** `data.js`/`app.js`. As a
-result, `App.i18n.t()` returns literal keys during the initial render and the
-DOM keeps them (header `title`, button labels, section titles, etc.). The old
-`document.write` pattern was a regression: the inline script ran, the parser
-continued, and `data.js`/`app.js` reached `App.i18n.t()` before the injected
-`<script>` had executed.
-
-### 6.3 Common keys (`core.*`, `feedback.*`)
-
-Already defined in `assets/js/i18n.js` (don't redefine in `strings.<locale>.js`):
-
-| Key | ES | EN |
-|-----|----|----|
-| `core.back` | ← Volver | ← Back |
-| `core.backToMenu` | Volver al menú | Back to menu |
-| `core.playAgain` | Jugar otra vez | Play again |
-| `core.next` | Siguiente → | Next → |
-| `core.understood` | Entendido | Got it |
-| `core.listen` | 🔊 Escuchar | 🔊 Listen |
-| `feedback.success` | [text] | [text] |
-| `feedback.encourage` | [text] | [text] |
-
-### 6.4 Adding a new language (steps)
-
-The steps are in [`i18n.md`](i18n.md): the common recipe of the suite in §9, and Routime's own
-(`ARCHIVOS`, `STRING_LOCALES`, content of each language) in "Project specifics".
-
----
+- `strings.es.js` and `strings.en.js` are always loaded, before `data.js` and `app.js`. **Never with `document.write`**: the
+  browser would load them late and `App.i18n.t()` would return the key instead of the text.
+- The `core.*` and `feedback.*` keys are already in `assets/js/i18n.js`. They are not redefined.
 
 ## 7. Cross-cutting contracts
 
@@ -794,13 +700,13 @@ The steps are in [`i18n.md`](i18n.md): the common recipe of the suite in §9, an
   therapeutic goal is trained through everyday-life situations without putting
   that label on the reader. The same applies to a classmate or third party
   mentioned in a situation. Activities may speak about differences and everyday
-  supports without using the clinical term (see [`spec.md` §3.3](spec.md)).
+  supports without using the clinical term (see [`accessibility.md`](accessibility.md) §2).
 - **Case bank for simulations**: a simulation or training activity must provide
   at least **25 cases** so rounds cannot simply be memorized. Chats may use
   variants of thematic cards, while still respecting §5's maximum visible options.
 - **Daily-life simulation contract**: any activity whose therapeutic goal can
   be contextualised must be built as a daily-life simulation (per
-  [`spec.md` §3.6](spec.md) and principle 11): a recognisable scene, a
+  [`product.md`](product.md) §3): a recognisable scene, a
   decision, immediate consequence with feedback, Socratic help and a
   `transferencia` closing line. Mechanically the activity **must** expose the
   i18n keys `contexto`, `instruccion` (already in the standard anatomy) and
@@ -808,21 +714,21 @@ The steps are in [`i18n.md`](i18n.md): the common recipe of the suite in §9, an
   pattern (`mostrarPista()` on first mistake, `mostrarExplicacion()` on
   second). When the therapeutic goal is to train a pure skill (memory, fine
   motor, logic, puzzles, perception) the activity follows the
-  **pure-skill vehicle** (per [`spec.md` §3.6.b](spec.md)): `contexto` and
+  **pure-skill vehicle** (per [`product.md`](product.md) §4): `contexto` and
   `transferencia` are required when they add value, `pistas` (one per wrong option) / `explicacion`
   are required when they add value, `App.feedback.success` and
   `App.feedback.encourage` are **always** required, and the decision is
   documented in this file as a **prioritised design decision**, not
   as an exception. The four mechanical patterns the contract recognises
   today are: **scene + decision**, **safe dialogue / chat**, **step-by-step
-  routine** (see [`creating-activities-guide.md` §2.3](creating-activities-guide.md)),
+  routine** (see [`creating-elements-guide.md` §2.3](creating-elements-guide.md)),
   and **pure-skill training** (see §3.6.b).
 - **Meaningful-learning anchors contract**: simulation is the preferred vehicle;
   meaningful learning (Ausubel–Novak) is what makes a round — simulated or
   pure-skill — actually stick. In addition to the simulation contract above
   (or to the pure-skill vehicle, see §3.6.b), each activity's content **must**
-  honour the four meaningful-learning anchors defined in [`spec.md` §3.6](spec.md)
-  and [`creating-activities-guide.md` §5.8](creating-activities-guide.md):
+  honour the four meaningful-learning anchors defined in [`product.md`](product.md) §3
+  and [`creating-elements-guide.md` §5.8](creating-elements-guide.md):
   **(a)** everyday vocabulary the person already uses at home, never clinical
   or taxonomic terms; **(b)** stimuli drawn from the person's own environment
   (nearby shop, real morning routine, not abstract examples); **(c)** light
@@ -835,15 +741,15 @@ The steps are in [`i18n.md`](i18n.md): the common recipe of the suite in §9, an
   decision, not as an exception.
 - **Persuasive-communication contract**: every activity must communicate well,
   in service of learning, as elevated to a product principle in
-  [`spec.md` §3.7 and principle 12](spec.md). Concretely, each activity **must**
+  [`spec.md`](spec.md) §2.8. Concretely, each activity **must**
   be didactic (visible goal + modelled example + permanent hint), apply art
   effects with care (slow ≥ 300 ms, single-element, no flashing, respects
   `prefers-reduced-motion`), use a warm micro-narrative and good copy,
   offer one clear CTA per screen, and use gamification in moderation
   (progressive stars added, never subtracted, no leaderboards). The full
-  operational details live in [`creating-activities-guide.md` §5 and §6](creating-activities-guide.md).
+  operational details live in [`creating-elements-guide.md` §5 and §6](creating-elements-guide.md).
   Equally important, the activity **must not** ship any of the forbidden
-  marketing patterns listed in `spec.md §3.7`: scarcity ("only 1 left"),
+  marketing patterns listed in `spec.md` §2.8: scarcity ("only 1 left"),
   false urgency ("hurry", countdowns), social-proof pressure (ranks,
   "others already did it"), sunk-cost / FOMO ("don't lose your streak"),
   manipulative reciprocity / dark patterns (forced signups, pre-checked
@@ -863,18 +769,10 @@ follow the same multi-language pattern as the rest of the site
 (`strings.es.js` / `strings.en.js`, `data-i18n`, language selector) — checked
 by `scripts/checks/check.js` the same way as `tools/`.
 
-### 8.2 `/settings/`
+### 8.2 Settings
 
-View and delete what's saved in this browser's `localStorage`. Two actions,
-each with two-step confirmation (one click asks for confirmation, the second
-deletes):
-
-- **Reset person data**: `App.storage.remove('locale')` +
-  empty the `nombre` field of tools that ask for it (currently
-  `piano-keys` — keep this list in
-  `config/app.js` if a new tool requires a name).
-- **Reset entire application**: deletes all `routime:*` keys
-  (`App.storage.listaToolIds()` + `remove('locale')`). Equivalent to a first use.
+There is no settings page. Text size, theme, language and deleting the data are in the gear drawer of the header, which is
+shared code (§C.2).
 
 ### 8.3 `/about/`
 
@@ -885,7 +783,7 @@ understand what Routime is without opening the source code.
 Seven sections: the project's origin, the six non-negotiable principles
 (autonomy, no pressure, privacy, Easy Reading, accessibility, sober
 technology), how the application is built (static PWA, no backend, single
-`localStorage`, GNU AGPL v3.0, only external assets are the fontother apps of
+`localStorage`, GNU AGPL v3.0, only external assets are the fonts), the other apps of
 the suite (Calculia, Okeymoney, Sinonimia, Teclatlon — same team and
 philosophy, independent services with an external link to their own
 domain), authorship, and five ways to help (testing, proposing,
@@ -897,7 +795,6 @@ Keep it up to date, in both languages, when modules are added or when the
 total activity count changes. Do not add text aimed at the end user here:
 that page is not for them.
 
-Keep the other-apps-of-the-suite
 Keep the other-apps-of-the-suite list and URLs in sync with `README.md`/
 `README.es.md` and with the equivalent section in `index.html` if
 any project in the group changes.
@@ -905,10 +802,10 @@ any project in the group changes.
 ### 8.4 `/legal/`
 
 Data protection page: what Routime stores (`localStorage` only — see
-§3.4/spec.md), where, why, how to see or delete it (link to `/settings/`),
+`spec.md` §2.4), where, why, how to see or delete it (the gear drawer),
 and how to raise a question (the public GitHub repository). It is the one
 exception to the "hidden route" rules above: it **is** linked from every
-other page's footer (`settings/`, `about/` and all
+other page's footer (`about/` and all
 `tools/<slug>/`, via the shared `core.dataProtection` i18n key in
 `assets/js/i18n.js` and the shared footer in
 `assets/js/suite-chrome.js`), it carries no `noindex` meta, and its
@@ -917,14 +814,14 @@ including the end user — may land on it. Still follows the
 `strings.es.js`/`strings.en.js` pattern checked by `scripts/checks/check.js`.
 
 Keep it up to date, in both languages, whenever what the app stores
-locally changes (new tool asking for a name/personal data, new `settings/`
+locally changes (new tool asking for a name/personal data, a new
 reset action, etc.).
 
 ### 8.5 `/about/`
 
 "About the app" page: what the app is and how it is used, following the
 suite About template (Apptonomia). It shows no achievements: the achievements grid is
-only a design artifact, documented in the spec §8 (catalogue). It is linked from the shared footer (`data-suite-footer`, `core.chrome.about` key),
+only a design artifact, documented in `product.md` §6. It is linked from the shared footer (`data-suite-footer`, `core.chrome.about` key),
 right before "Configuración".
 
 - Catalog, unlock rules and badge renderer: `assets/js/achievements.js`
@@ -937,13 +834,13 @@ right before "Configuración".
   `about/` loads. Unlocked ids are stored as `{ id: timestamp }` under
   `routime:achievements` (idempotent: the first date is kept).
 - `activity-days` is a legacy key: older versions recorded the days with a new
-  star for a streak achievement that was removed (spec §8). Nothing writes or
+  star for a streak achievement that was removed (product.md §6). Nothing writes or
   reads it now; the settings reset still removes it.
 - `MODULES` in `achievements.js` maps each menu module to the activities'
   storage ids (`TOOL_ID`): keep it in sync when an activity is added.
   The "Body and relationships" module is left out on purpose, so the
   "Every group" badge never requires that activity.
-- "Reset entire application" in `settings/` also removes
+- The data reset of the gear drawer also removes
   `achievements` and `activity-days`.
 
 ---
@@ -998,32 +895,8 @@ Only if the area does not fit the 9 existing modules (check coverage in
 
 ## 11. PWA and service worker
 
-- `sw.js` is **network-first with a cache fallback** for the app shell. Contract when touching files:
-  1. New file → add it to the `ARCHIVOS` list.
-  2. Any change to cached files → **bump `VERSION`** (`Routime-vNN`),
-     otherwise users with the installed PWA won't receive the change.
-- **Bump `VERSION` on every committed change to a cached file.** This
-  is not just "add a new activity" — it applies to every CSS tweak,
-  every string fix, every JS refactor in `tools/`, every classroom
-  assignment of a colour value. The cache is silent: the developer
-  sees the new code on a Ctrl+Shift+R reload, but the user sees the
-  old one until the SW is manually unregistered. The cost of bumping
-  is one integer; the cost of not bumping is "the user thinks the fix
-  didn't land". Bump liberally rather than conservatively.
-  The bug pattern in practice: developer edits a CSS class, expects
-  to see the new colour in the running app, doesn't, "fixes" the
-  source again, still doesn't — and the only thing missing was the
-  integer bump. The fix is to bump `VERSION` first, then verify.
-- The fetch handler also caches new same-origin resources on demand and
-  falls back to `index.html` offline.
-- No update notice: the SW does `skipWaiting()` + `clients.claim()` without
-  asking, and new resources are served transparently on the next navigation,
-  without interrupting the person with a dialog.
-- `manifest.json`: `display: standalone`, `start_url` in `index.html`,
-  192/512 icons in `assets/img/`.
-- To check installability objectively: DevTools → Lighthouse → "PWA" category.
-
----
+The contract (`FILES`, `VERSION` and the network-first strategy) is in [`CI-CD.md`](../../CI-CD.md). Here the list is called
+`ARCHIVOS`. An update is applied on the next navigation, with no dialogue.
 
 ## 12. Execution, verification and deployment
 
@@ -1084,24 +957,63 @@ suite matrix and release flow are in [`CI-CD.md`](https://github.com/miralante/a
 
 ### 12.5 Deployment
 
-Routime is served as **Cloudflare Workers static assets** through the Cloudflare
-Git connector. Workers Builds publishes pushes to `main`; GitHub Actions runs
-validation separately and does not deploy. The repo root is the asset directory,
-with no app build step. There is no manual or self-hosted deploy path. See
-[`CI-CD.md`](../../CI-CD.md) for the active setup and [`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) for the release sequence.
+It is in [`CI-CD.md`](../../CI-CD.md): how it is published, the headers and the cache.
 
----
+<!-- suite:technical:begin -->
+## C. Common technique of the suite
+
+This block is the same in every app and is locked: it is changed in
+`apptonomia/doc/templates/doc/en/technical.md` and replicated. What an app does differently is in the rest of
+this document, with the reason.
+
+### C.1 The shape
+
+- Every app is a **static site**: HTML, CSS and JavaScript with no frameworks and no build step. The root of
+  the repository is what gets published.
+- **Every page is a real address.** Navigation uses `<a>` links. The inner screens of a single-page app follow
+  the contract in `apptonomia/doc/en/single-page-app.md`.
+- `about/`, `legal/`, `celebration/` and `404.html` have the same shape in all of them. There is no settings
+  page: the settings and the data deletion are in the gear drawer.
+- The type of the app is `shape`, in `app.config.json`; `check-shape.js` checks what it requires.
+
+### C.2 The shared code
+
+- A component that two apps use is defined **once** in `apptonomia/scripts/suite/` and copied. The copy is never
+  edited by hand: `scripts/checks/suite.lock.json` holds its record and the lint fails if it changes.
+- There are two kinds of copy: the whole file, and the block between the `suite:<name>:begin` and
+  `suite:<name>:end` markers. What is outside the markers belongs to the app.
+- Scripts are classic and hang from `window.App`. The load order is part of the contract: first the core, then
+  the texts, then the data and last the logic.
+
+### C.3 Data on the device
+
+- Only `localStorage`, `sessionStorage` or IndexedDB. No server, no accounts and no cookies.
+- Every key carries the app's own prefix. The deletion is limited to that prefix;
+  `localStorage.clear()` is never used, because it would delete data of others.
+- What is saved and what is not is decided in [`spec.md`](spec.md) §2.4.
+
+### C.4 What is not done
+
+| No | Why |
+|---|---|
+| Run-time dependencies. `package.json` only has test tools | The app has to keep working without maintenance |
+| Resources from other domains: CDN, fonts, analytics or APIs | Privacy and offline use |
+| ES modules (`<script type="module">`) | The app can be opened from `file://` |
+| Merging `about/` or `legal/` into `index.html` | It was tried and withdrawn: it broke the navigation |
+| Interface text inside the HTML or the logic | It goes in `strings.<locale>.js` |
+| Repeating `i18n.md` or `CI-CD.md` here | Two copies end up saying different things |
+
+### C.5 Browsers
+
+The current versions of Chrome, Edge, Firefox and **Safari, on iPhone and iPad too**. A feature Safari does not
+have needs an alternative that does the same.
+
+### C.6 Before calling a change done
+
+`npm run lint` while editing and `npm run validate` before integrating. Then open in the browser what was
+touched.
+<!-- suite:technical:end -->
 
 ## 13. License
 
 This project is open source under GNU AGPL v3.0 license. See the repository for more details.
-
-## Compact application header
-
-The main header follows Memofun: a 44px app icon (32px below 650px),
-a Nunito brand title at 28px (22px on mobile), suite attribution and aligned
-utility controls. It uses an 8px vertical inset and a 6px row gap. Supporting
-copy uses regular weight; any star counter stays compact. Header language buttons, where present,
-show full names on desktop and ES/EN on mobile, with full accessible names.
-Teclatlon keeps its keyboard controls and settings; Enroca keeps its navigation
-and settings. These header styles do not change activity controls.

@@ -29,7 +29,7 @@ Routime is a **catalogue of daily-life activities**: routines, money handling, p
 transport, reading the clock, the calendar and more. Each activity is self-contained, is
 reachable from one landing page, and is designed to be used **autonomously between
 sessions**, without a professional present at all times. The product definition is in
-[`doc/en/spec.md`](doc/en/spec.md).
+[`doc/en/product.md`](doc/en/product.md).
 
 The landing page of the **Apptonomia** suite is bundled at the root, so one install
 covers the whole suite for users who want it. Routime is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
@@ -77,7 +77,10 @@ Start from this index and open the document that answers your question.
 
 | I want to… | Read |
 |---|---|
-| Understand what Routime is and why | [`doc/en/spec.md`](doc/en/spec.md) |
+| Learn the general principles of the suite | [`doc/en/spec.md`](doc/en/spec.md) |
+| Understand what Routime is and who it is for | [`doc/en/product.md`](doc/en/product.md) |
+| See the design and the interface | [`doc/en/design.md`](doc/en/design.md) |
+| Learn the accessibility rules and who the user is | [`doc/en/accessibility.md`](doc/en/accessibility.md) |
 | Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
 | See how the app is built | [`doc/en/technical.md`](doc/en/technical.md) |
 | See every activity | [`doc/en/activities.md`](doc/en/activities.md) |

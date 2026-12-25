@@ -18,7 +18,10 @@ doc/
 ├── es/                     ← Spanish documentation
 │   ├── indice.md           ← Documentation map
 │   ├── roles.md            ← Project roles and where to start
-│   ├── spec.md             ← QUÉ es Routime, PARA QUIÉN y POR QUÉ
+│   ├── spec.md                 ← Principios generales y mapa de los cuatro documentos
+│   ├── producto.md             ← Qué es la app: lo propio de este producto
+│   ├── diseno.md               ← Diseño e interfaz
+│   ├── accesibilidad.md        ← Accesibilidad y persona usuaria (común a la suite)
 │   ├── guia-rapida.md      ← How to open the app (4 methods) and use it
 │   ├── guia-crear-elementos.md ← How to create new activities
 │   ├── actividades.md      ← Full catalog of 68 activities
@@ -29,7 +32,10 @@ doc/
 └── en/                     ← English documentation
     ├── index.md            ← This file (documentation map)
     ├── roles.md            ← Project roles and where to start
-    ├── spec.md             ← WHAT Routime is, WHO it's for, and WHY
+    ├── spec.md                 ← General principles and map of the four documents
+    ├── product.md              ← What the app is: what belongs to this product
+    ├── design.md               ← Design and interface
+    ├── accessibility.md        ← Accessibility and the user (shared by the suite)
     ├── quick-guide.md      ← How to open the app (4 methods) and use it
     ├── creating-elements-guide.md ← How to create new activities
     ├── activities.md       ← Full catalog of 68 activities
@@ -48,7 +54,10 @@ Other repository documents (`CLAUDE.md`, `LICENSE`, `README.md`,
 
 | If you want to… | Start with |
 |---|---|
-| **Understand what Routime is and who it is for** | [`spec.md`](spec.md) |
+| Learn the general principles of the suite | [`spec.md`](spec.md) |
+| Understand what Routime is and who it is for | [`product.md`](product.md) |
+| See the design and the interface | [`design.md`](design.md) |
+| Learn the accessibility rules and who the user is | [`accessibility.md`](accessibility.md) |
 | **Open the app and use it** (4 methods: internet, ZIP, Python, Node) | [`quick-guide.md`](quick-guide.md) |
 | **Support an end user** (family/therapist/teacher) | [`team.md`](team.md) |
 | **Browse the full activity catalog** | [`activities.md`](activities.md) |
@@ -68,6 +77,9 @@ All `doc/en/` documents, in order:
 - [`index.md`](index.md) — this file
 - [`roles.md`](roles.md)
 - [`spec.md`](spec.md)
+- [`product.md`](product.md)
+- [`design.md`](design.md)
+- [`accessibility.md`](accessibility.md)
 - [`quick-guide.md`](quick-guide.md)
 - [`creating-elements-guide.md`](creating-elements-guide.md)
 - [`activities.md`](activities.md)

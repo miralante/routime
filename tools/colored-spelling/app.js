@@ -17,7 +17,7 @@
         shows "Next". If there are mistakes, it encourages the person
         to fix them and shows the legend with the meaning of each
         colour; the input is free to type again. The same sentence can
-        be tried several times without penalty (SPEC §3.1).
+        be tried several times without penalty (spec.md §2.1).
      5. After {sentences of the level} correct in a row (or when
         pressing Next with everything green) it moves on to the
         next sentence.
@@ -222,7 +222,7 @@
       App.feedback.encourage(feedbackEl);
       legendText.textContent = t('wrongLegendPrefix');
       legendWrap.classList.remove('hidden');
-      // allows retrying without pressure (SPEC §3.1)
+      // allows retrying without pressure (spec.md §2.1)
       inputEl.value = '';
       inputEl.focus();
     }

@@ -109,7 +109,7 @@ Reglas prácticas que se derivan de esto:
   y ofrece un fallback elegante.
 - **Registra el service worker desde cada punto de entrada**, no
   solo desde `index.html`. El `index.html` raíz, `about/`,
-  `settings/`, `legal/` y cada `tools/<slug>/index.html`
+  `legal/` y cada `tools/<slug>/index.html`
   deben llamar a `navigator.serviceWorker.register(...)` con la ruta
   relativa correcta. Motivo: si el usuario llega directamente a una
   página (marcador, icono de pantalla de inicio, enlace externo,
@@ -156,9 +156,6 @@ Routime/
 │   ├── strings.es.js      #   textos en español
 │   ├── strings.en.js      #   textos en inglés
 │   └── styles.css         #   solo estilos específicos (< 150 líneas)
-├── equipo/                # Ruta oculta: guía para el equipo de apoyo (§8)
-├── ajustes/               # Ruta oculta: ver/borrar localStorage (§8.2)
-├── presentacion/          # Ruta oculta: presentación pública del proyecto (§8.3)
 ├── manifest.json          # PWA
 ├── sw.js                  # Service worker: lista de caché + VERSION (§7)
 ├── firebase.json          # Hosting (despliegue)
@@ -324,7 +321,7 @@ heredada, así las personas usuarias existentes conservan su progreso sin hacer 
 manual. La migración se registra por id en una bandera en memoria para no re-escanear en
 cada llamada; también es tolerante a fallos (modo privado, errores de cuota): cualquier
 fallo deja la clave heredada legible y devuelve un progreso vacío. `remove()` limpia
-ambos prefijos. `listaToolIds()` recorre ambos prefijos para que `settings/` muestre las
+ambos prefijos. `listaToolIds()` recorre ambos prefijos para que el cajón del engranaje cuente las
 claves heredadas como "guardadas" hasta que el siguiente `get()` de cada una la migre.
 
 | Función | Firma | Descripción |
@@ -333,7 +330,7 @@ claves heredadas como "guardadas" hasta que el siguiente `get()` de cada una la 
 | `set` | `(toolId, data) → boolean` | Guarda JSON. `false` si falló |
 | `remove` | `(toolId) → boolean` | Borra el progreso de la herramienta bajo ambos prefijos |
 | `estrellasTotales` | `() → number` | Suma `datos.estrellas` de todas las claves `routime:*` (la usa la landing) |
-| `listaToolIds` | `() → string[]` | Ids de las herramientas con algo guardado bajo cualquier prefijo (sin `'locale'`/`'prefs'`/`'achievements'`/`'activity-days'`); la usa `settings/` |
+| `listaToolIds` | `() → string[]` | Ids de las herramientas con algo guardado bajo cualquier prefijo (sin `'locale'`/`'prefs'`/`'achievements'`/`'activity-days'`); la usa el borrado de datos |
 
 **Contrato de progreso**: el objeto guardado debe incluir `estrellas` (number) si la
 actividad da estrellas — es lo que suma la landing. El resto del objeto es libre por
@@ -675,112 +672,18 @@ así; es la convención para la primera que la necesite.
 
 ## 5. Reglas de accesibilidad
 
-Al crear actividades nuevas, seguir estas **13 reglas obligatorias**:
+Las 13 reglas están en [`accesibilidad.md`](accesibilidad.md) §4. Lo propio de Routime:
 
-1. **Lectura Fácil**: frases cortas, una idea por frase
-2. **Botones ≥ 64×64 px**, separación ≥ 16 px
-3. **Alto contraste** (WCAG AA mínimo)
-4. **Sin audio para leer textos**: ningún botón 🔊 y ninguna llamada a `App.tts.speak()` para texto; la síntesis de voz está aparcada en toda la suite (`App.tts.enabled = false`).
-5. **Sin presión**: sin cronómetros, puntuación negativa ni "game over"
-6. **Refuerzo positivo** al acertar: `App.feedback.success()`
-7. **Respetar `prefers-reduced-motion`**
-8. **Navegación por teclado** completa
-9. **ARIA** en botones de icono y zonas de feedback
-10. **Máximo 4-6 opciones** por pantalla
-11. **Preguntas tipo quiz**: máximo 3 opciones, siempre con explicación
-12. **Método socrático** al fallar: pista antes de dar la respuesta
-13. **Progresión gradual**: cada nivel cambia una sola variable
-
-Durante la repetición de refuerzo, se mantiene el mensaje positivo al acertar,
-pero se oculta la explicación con la respuesta para reducir la carga visual.
-
----
+- **Sin voz para textos** (regla 4): ni botones 🔊 ni llamadas a `App.tts.speak()`. `App.tts.enabled` es `false`.
+- **Repetición de refuerzo**: al acertar se mantiene el mensaje positivo y se oculta la explicación con la respuesta.
 
 ## 6. Internacionalización
 
-### 6.1 Sistema multi-archivo por idioma
+Está en [`i18n.md`](i18n.md): cómo se elige el idioma, qué archivos hay y cómo se añade otro. Dos avisos para una actividad:
 
-Los textos de cada actividad/landing viven en **archivos separados por idioma** (no
-en un único monolítico). Así, el cliente solo descarga el idioma activo y el
-mantenimiento es independiente por idioma.
-
-```
-strings.es.js    ← solo español (registra en locale 'es')
-strings.en.js    ← solo inglés (registra en locale 'en')
-
-tools/pairs/strings.es.js    ← solo español
-tools/pairs/strings.en.js    ← solo inglés
-... (mismo patrón para todas las 68 actividades)
-```
-
-Cada archivo sigue este patrón:
-
-```js
-(function () {
-  'use strict';
-  App.i18n.register({
-    title: '🃏 Parejas',
-    instruccion: 'Busca las dos cartas iguales.',
-    // ... resto de claves en su idioma
-  }, 'es');  // o 'en', 'fr'...
-})();
-```
-
-`register(dict, locale)` (con segundo argumento) registra los textos solo en ese idioma.
-La API completa está en `assets/js/i18n.js` (también tiene una firma legacy
-`register({es:..., en:...})` retrocompatible).
-
-### 6.2 Carga condicional en `index.html`
-
-`assets/js/i18n.js` debe cargarse **antes** que los `tts.js`/`feedback.js`, que
-leen el idioma activo. El archivo de textos se inyecta de forma síncrona según
-el locale:
-
-```html
-<script src="../../assets/js/utils.js"></script>
-<script src="../../assets/js/i18n.js"></script>
-<script src="../../assets/js/tts.js"></script>
-<script src="../../assets/js/storage.js"></script>
-<script src="../../assets/js/feedback.js"></script>
-<script src="strings.es.js"></script>
-<script src="strings.en.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
-```
-
-Ambos archivos de locale se cargan de forma síncrona (sin `document.write`), así
-que `App.i18n.register` se ejecuta antes de `data.js` y `app.js`. **No** uses
-`document.write` para inyectar el archivo de textos: Chrome y Firefox procesan
-los `<script>` inyectados por `document.write` de forma asíncrona, por lo que
-los textos terminan cargando **después** de `data.js`/`app.js`. Como
-consecuencia, `App.i18n.t()` devuelve la clave literal durante el renderizado
-inicial y el DOM la conserva (el `title` del header, las etiquetas de los
-botones, los títulos de sección, etc.). El patrón antiguo con `document.write`
-era una regresión: el script inline se ejecutaba, el parser continuaba, y
-`data.js`/`app.js` llegaban a `App.i18n.t()` antes de que el `<script>`
-inyectado se hubiera ejecutado.
-
-### 6.3 Claves comunes (`core.*`, `feedback.*`)
-
-Ya están definidas en `assets/js/i18n.js` (no redefinir en `strings.<locale>.js`):
-
-| Clave | ES | EN |
-|-------|----|----|
-| `core.back` | ← Volver | ← Back |
-| `core.backToMenu` | Volver al menú | Back to menu |
-| `core.playAgain` | Jugar otra vez | Play again |
-| `core.next` | Siguiente → | Next → |
-| `core.understood` | Entendido | Got it |
-| `core.listen` | 🔊 Escuchar | 🔊 Listen |
-| `feedback.success` | [texto] | [text] |
-| `feedback.encourage` | [texto] | [text] |
-
-### 6.4 Añadir un idioma nuevo (pasos)
-
-Los pasos están en [`i18n.md`](i18n.md): la receta común de la suite en el §9, y los propios de
-Routime (`ARCHIVOS`, `STRING_LOCALES`, contenido de cada idioma) en «Particularidades del proyecto».
-
----
+- `strings.es.js` y `strings.en.js` se cargan siempre, antes de `data.js` y `app.js`. **Nunca con `document.write`**: el
+  navegador los cargaría tarde y `App.i18n.t()` devolvería la clave en vez del texto.
+- Las claves `core.*` y `feedback.*` ya están en `assets/js/i18n.js`. No se redefinen.
 
 ## 7. Contratos transversales
 
@@ -810,14 +713,14 @@ Routime (`ARCHIVOS`, `STRING_LOCALES`, contenido de cada idioma) en «Particular
   El objetivo terapéutico se entrena con situaciones de la vida cotidiana sin
   ponerle esa etiqueta. Lo mismo se aplica a compañeros o terceros
   mencionados en una situación. Las actividades pueden hablar de diferencias y
-  de apoyos sin usar el término clínico (ver [`spec.md` §3.3](spec.md)).
+  de apoyos sin usar el término clínico (ver [`accesibilidad.md`](accesibilidad.md) §2).
 - **Banco de casos en simulaciones**: una actividad de simulación o entrenamiento
   debe ofrecer al menos **25 casos** para evitar que las rondas se memoricen. En
   chats pueden ser variantes de tarjetas temáticas, siempre sin superar el máximo
   de opciones visibles de §5.
 - **Contrato de simulación de la vida diaria**: toda actividad cuyo objetivo
   terapéutico pueda contextualizarse debe construirse como una simulación
-  de la vida diaria (según [`spec.md` §3.6](spec.md) y el principio 11): una
+  de la vida diaria (según [`producto.md`](producto.md) §3): una
   escena reconocible, una decisión, consecuencia inmediata con feedback,
   ayuda socrática y una línea `transferencia` al cierre. Mecánicamente la
   actividad **debe** exponer las claves i18n `contexto`, `instruccion`
@@ -826,22 +729,22 @@ Routime (`ARCHIVOS`, `STRING_LOCALES`, contenido de cada idioma) en «Particular
   primer fallo, `mostrarExplicacion()` en el segundo). Cuando el objetivo
   terapéutico es entrenar una habilidad pura (memoria, motricidad fina,
   lógica, puzzles, percepción), la actividad sigue el **vehículo de
-  habilidad pura** (según [`spec.md` §3.6.b](spec.md)): `contexto` y
+  habilidad pura** (según [`producto.md`](producto.md) §4): `contexto` y
   `transferencia` se exigen cuando aporten, `pistas` (una por opción incorrecta) / `explicacion` se
   exigen cuando aporten, `App.feedback.success` y `App.feedback.encourage`
   se exigen **siempre**, y la decisión se documenta en este archivo
   como **decisión de diseño priorizada**, no como excepción. Los cuatro
   patrones mecánicos que el contrato reconoce hoy son: **escena +
   decisión**, **diálogo o chat seguro**, **rutina paso a paso** (ver
-  [`guia-crear-actividades.md` §2.3](guia-crear-actividades.md)) y
-  **entrenamiento de habilidad pura** (ver §3.6.b).
+  [`guia-crear-elementos.md` §2.3](guia-crear-elementos.md)) y
+  **entrenamiento de habilidad pura** (ver [`producto.md`](producto.md) §4).
 - **Contrato de anclajes del aprendizaje significativo**: la simulación es
   el vehículo preferente; el aprendizaje significativo (Ausubel–Novak) es
   lo que hace que una ronda — simulada o de habilidad pura — se quede.
   Además del contrato de simulación o del vehículo de habilidad pura
-  ([`spec.md` §3.6 y §3.6.b](spec.md)), el contenido de cada actividad
+  ([`producto.md`](producto.md) §3 y §4), el contenido de cada actividad
   **debe** respetar los cuatro anclajes definidos en
-  [`guia-crear-actividades.md` §5.8](guia-crear-actividades.md):
+  [`guia-crear-elementos.md` §5.8](guia-crear-elementos.md):
   **(a)** vocabulario cotidiano que la persona ya usa en casa, nunca
   términos clínicos o taxonómicos; **(b)** estímulos tomados del entorno
   real de la persona (tienda cercana, su rutina matutina real, no
@@ -855,16 +758,16 @@ Routime (`ARCHIVOS`, `STRING_LOCALES`, contenido de cada idioma) en «Particular
   priorizada, no como excepción.
 - **Contrato de comunicación persuasiva**: cada actividad debe comunicar
   bien, al servicio del aprendizaje, elevado a principio de producto en
-  [`spec.md` §3.7 y principio 12](spec.md). En concreto, cada actividad
+  [`spec.md`](spec.md) §2.8. En concreto, cada actividad
   **debe** ser didáctica (objetivo visible + ejemplo modelado + pista
   permanente), aplicar art effects con cuidado (lentos ≥ 300 ms, de un
   solo elemento, sin destellos, respetando `prefers-reduced-motion`),
   usar un micro-relato cercano y buen copy, ofrecer un único CTA claro
   por pantalla y gamificación con moderación (estrellas progresivas que
   se suman, nunca se restan, sin leaderboards). El detalle operativo vive
-  en [`guia-crear-actividades.md` §5 y §6](guia-crear-actividades.md).
+  en [`guia-crear-elementos.md` §5 y §6](guia-crear-elementos.md).
   Igual de importante, la actividad **no debe** incluir ninguno de los
-  patrones de mercado prohibidos listados en `spec.md §3.7`: escasez
+  patrones de mercado prohibidos listados en `spec.md` §2.8: escasez
   ("solo te queda 1"), falsa urgencia ("date prisa", cuentas atrás),
   prueba social como presión (rankings, "otros ya lo han hecho"),
   coste irrecuperable / FOMO ("no pierdas tu racha"), reciprocidad
@@ -885,18 +788,10 @@ siguen el mismo patrón multiidioma que el resto del sitio (`strings.es.js` /
 `strings.en.js`, `data-i18n`, selector de idioma) — verificado por `scripts/checks/check.js`
 igual que en `tools/`.
 
-### 8.2 `/settings/`
+### 8.2 Ajustes
 
-Ver y borrar lo guardado en `localStorage` de este navegador. Dos acciones,
-cada una con confirmación en dos pasos (un clic pide confirmar, el segundo
-borra):
-
-- **Restablecer datos de la persona**: `App.storage.remove('locale')` +
-  vaciar el campo `nombre` de las herramientas que lo piden (hoy
-  `piano-keys` — mantener esta lista en
-  `config/app.js` si una herramienta nueva pide un nombre).
-- **Restablecer toda la aplicación**: borra todas las claves `routime:*`
-  (`App.storage.listaToolIds()` + `remove('locale')`). Equivale a un primer uso.
+No hay página de ajustes. El tamaño del texto, el tema, el idioma y el borrado de datos están en el cajón del engranaje de
+la cabecera, que es código compartido (§C.2).
 
 ### 8.3 `/about/`
 
@@ -927,11 +822,11 @@ usuaria: esa página no es para ella.
 ### 8.4 `/legal/`
 
 Página de protección de datos: qué guarda Routime (solo `localStorage`
-— ver §3.4/spec.md), dónde, para qué, cómo verlo o borrarlo (enlaza a
-`/settings/`) y cómo plantear una pregunta (el repositorio público de
+— ver `spec.md` §2.4), dónde, para qué, cómo verlo o borrarlo (el cajón
+del engranaje) y cómo plantear una pregunta (el repositorio público de
 GitHub). Es la única excepción a las reglas de "ruta oculta" de arriba:
 **sí** está enlazada desde el pie de todas las demás páginas (la landing,
-`settings/`, `about/` y todas las `tools/<slug>/`, mediante la
+`about/` y todas las `tools/<slug>/`, mediante la
 clave i18n compartida `core.dataProtection` en `assets/js/i18n.js` y el
 pie compartido de `assets/js/suite-chrome.js`), no
 lleva `noindex`, y su lenguaje se mantiene claro y accesible en vez de
@@ -941,13 +836,13 @@ verificado por `scripts/checks/check.js`.
 
 Mantenerla actualizada, en los dos idiomas, cada vez que cambie lo que la
 aplicación guarda localmente (una herramienta nueva que pida un nombre o
-datos personales, una acción nueva de borrado en `settings/`, etc.).
+datos personales, una acción nueva de borrado, etc.).
 
 ### 8.5 `/about/`
 
 Página "Sobre la app": qué es la app y cómo se usa, con el esqueleto
 estándar de la suite (plantilla de Apptonomia). No muestra logros: la
-cuadrícula de logros es solo una pieza de diseño, documentada en la spec §8 (catálogo). Se enlaza desde el pie compartido (`data-suite-footer`, clave
+cuadrícula de logros es solo una pieza de diseño, documentada en `producto.md` §6. Se enlaza desde el pie compartido (`data-suite-footer`, clave
 `core.chrome.about`), justo antes de "Configuración".
 
 - Catálogo, reglas de desbloqueo y dibujo de insignias:
@@ -962,14 +857,14 @@ cuadrícula de logros es solo una pieza de diseño, documentada en la spec §8 (
   desbloqueados se guardan como `{ id: timestamp }` en
   `routime:achievements` (idempotente: se conserva la primera fecha).
 - `activity-days` es una clave heredada: versiones anteriores anotaban los días
-  con estrella para un logro de racha que se retiró (spec §8). Ahora nadie la
+  con estrella para un logro de racha que se retiró (producto.md §6). Ahora nadie la
   escribe ni la lee; el restablecimiento de ajustes sigue borrándola.
 - `MODULES` en `achievements.js` relaciona cada módulo del menú con los
   ids de guardado (`TOOL_ID`) de sus actividades: mantenlo al día al
   añadir una actividad. El módulo "Cuerpo y relaciones" queda fuera a
-  propósito, para que el logro "Todos los grupos" nunca exija esa
+  propósito, para que el logro "Todos los módulos" nunca exija esa
   actividad.
-- "Restablecer toda la aplicación" en `settings/` borra también
+- El borrado de datos del cajón del engranaje borra también
   `achievements` y `activity-days`.
 
 ---
@@ -1025,36 +920,8 @@ Solo si el área no encaja en los 9 módulos existentes (comprobar la cobertura 
 
 ## 11. PWA y service worker
 
-- `sw.js` es **network-first con caché de respaldo** del app shell. Contrato al tocar archivos:
-  1. Archivo nuevo → añadirlo a la lista `ARCHIVOS`.
-  2. Cualquier cambio en archivos cacheados → **subir `VERSION`** (`Routime-vNN`),
-     de lo contrario quienes tengan la PWA instalada no recibirán el cambio.
-- **Sube `VERSION` en cada commit que toque un archivo cacheado.** No
-  es solo "añadir una actividad": aplica a cualquier retoo de CSS,
-  cualquier fix de cadena, cualquier refactor de JS en `tools/`, cada
-  asignación de color de un símbolo. La caché es silenciosa: el
-  desarrollador ve el código nuevo en un Ctrl+Shift+R, pero el usuario
-  ve la versión vieja hasta desregistrar el SW a mano. El coste de
-  subir el entero es trivial; el coste de no subirlo es "el usuario
-  cree que el fix no llegó". Sube liberalmente, no de forma
-  conservadora.
-  El patrón de bug en la práctica: el desarrollador edita una clase
-  CSS, espera ver el nuevo color en la app en ejecución, no lo ve,
-  "arregla" el código otra vez, sigue sin verlo — y lo único que
-  faltaba era el bump de `VERSION`. La solución es bumpear primero y
-  verificar después.
-     si no, los usuarios con la PWA instalada no reciben el cambio.
-- El fetch handler cachea también recursos nuevos del mismo origen bajo demanda y
-  hace fallback a `index.html` sin conexión.
-- Sin aviso de actualización: el SW hace `skipWaiting()` + `clients.claim()`
-  sin preguntar y los recursos nuevos se sirven de forma transparente en la
-  siguiente navegación, sin interrumpir a la persona usuaria con un diálogo.
-- `manifest.json`: `display: standalone`, `start_url` en `index.html`,
-  iconos 192/512 en `assets/img/`.
-- Para comprobar instalabilidad de forma objetiva: DevTools → Lighthouse →
-  categoría "PWA".
-
----
+El contrato (`FILES`, `VERSION` y la estrategia de red primero) está en [`CI-CD.md`](../../CI-CD.md). Aquí la lista se llama
+`ARCHIVOS`. Una actualización se aplica en la siguiente navegación, sin diálogo.
 
 ## 12. Ejecución, verificación y despliegue
 
@@ -1114,26 +981,63 @@ flujo de publicación están en [`CI-CD.md`](https://github.com/miralante/appton
 
 ### 12.5 Despliegue
 
-Routime se publica como **Cloudflare Workers static assets** mediante el
-Cloudflare Git connector. Workers Builds publica los pushes a `main`; GitHub
-Actions ejecuta la validación por separado y no despliega. La raíz del repo es el
-directorio de assets y no hay paso de build de la app. No existe ruta de despliegue
-manual ni autoalojada. Consulta [`CI-CD.md`](../../CI-CD.md) para la configuración activa y
-[`CI-CD.md`](https://github.com/miralante/apptonomia/blob/main/CI-CD.md) para los pasos de publicación.
+Está en [`CI-CD.md`](../../CI-CD.md): cómo se publica, las cabeceras y la caché.
 
----
+<!-- suite:technical:begin -->
+## C. Técnica común de la suite
+
+Este bloque es el mismo en todas las apps y está bloqueado: se cambia en
+`apptonomia/doc/templates/doc/es/tecnico.md` y se replica. Lo que una app hace de otra manera está en el resto
+de este documento, con su motivo.
+
+### C.1 La forma
+
+- Cada app es un **sitio estático**: HTML, CSS y JavaScript sin frameworks y sin paso de build. La raíz del
+  repositorio es lo que se publica.
+- **Cada página es una dirección real.** Se navega con enlaces `<a>`. Las pantallas internas de una app de una
+  sola página siguen el contrato de `apptonomia/doc/es/app-una-pagina.md`.
+- `about/`, `legal/`, `celebration/` y `404.html` tienen la misma forma en todas. No hay página de ajustes: los
+  ajustes y el borrado de datos están en el cajón del engranaje.
+- El tipo de la app está en `shape`, dentro de `app.config.json`; `check-shape.js` comprueba lo que exige.
+
+### C.2 El código compartido
+
+- Un componente que usan dos apps se define **una vez** en `apptonomia/scripts/suite/` y se copia. La copia
+  nunca se edita a mano: `scripts/checks/suite.lock.json` guarda su registro y el lint falla si cambia.
+- Hay dos tipos de copia: el fichero entero y el bloque entre las marcas `suite:<nombre>:begin` y
+  `suite:<nombre>:end`. Lo que queda fuera de las marcas es de la app.
+- Los scripts son clásicos y cuelgan de `window.App`. El orden de carga es parte del contrato: primero el
+  núcleo, luego los textos, luego los datos y al final la lógica.
+
+### C.3 Datos en el dispositivo
+
+- Solo `localStorage`, `sessionStorage` o IndexedDB. Sin servidor, sin cuentas y sin cookies.
+- Todas las claves llevan el prefijo propio de la app. El borrado se limita a ese prefijo; nunca se usa
+  `localStorage.clear()`, porque borraría datos de otras.
+- Qué se guarda y qué no lo decide [`spec.md`](spec.md) §2.4.
+
+### C.4 Qué no se hace
+
+| No | Por qué |
+|---|---|
+| Dependencias de ejecución. `package.json` solo tiene herramientas de prueba | La app tiene que seguir funcionando sin mantenimiento |
+| Recursos de otros dominios: CDN, letras, analítica o API | Privacidad y uso sin conexión |
+| Módulos ES (`<script type="module">`) | La app se puede abrir desde `file://` |
+| Fundir `about/` o `legal/` dentro de `index.html` | Se probó y se retiró: rompía la navegación |
+| Textos de interfaz dentro del HTML o de la lógica | Van en `strings.<idioma>.js` |
+| Repetir aquí `i18n.md` o `CI-CD.md` | Dos copias acaban diciendo cosas distintas |
+
+### C.5 Navegadores
+
+Las versiones actuales de Chrome, Edge, Firefox y **Safari, también en iPhone y iPad**. Una función que
+Safari no tenga necesita una alternativa que haga lo mismo.
+
+### C.6 Antes de dar un cambio por bueno
+
+`npm run lint` mientras se edita y `npm run validate` antes de integrar. Después se abre en el navegador lo que
+se ha tocado.
+<!-- suite:technical:end -->
 
 ## 13. Licencia
 
 Este proyecto es de código abierto bajo licencia GNU AGPL v3.0. Consulta el repositorio para más detalles.
-
-## Cabecera compacta de la aplicación
-
-La cabecera principal sigue el modelo de Memofun: icono de 44px (32px por
-debajo de 650px), título Nunito de 28px (22px en móvil), atribución a la suite
-y controles alineados. Usa un margen interior vertical de 8px y separa las
-filas 6px. El texto secundario tiene peso normal y el contador de estrellas
-es compacto. El desplegable de idioma, dentro del cajón del engranaje, muestra nombres completos en escritorio
-y ES/EN en móvil, con nombres accesibles completos. Teclatlon conserva sus
-controles de teclado y ajustes; Enroca conserva navegación y ajustes. Estos
-estilos de cabecera no cambian los controles de las actividades.

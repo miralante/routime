@@ -1,8 +1,8 @@
 # Guide to creating activities / tools
 
 > **How to design and build a new activity in Routime, applying the
-> product rules in [`spec.md`](spec.md) §3, the 13 accessibility rules
-> in [`technical.md`](technical.md) §5, the technical recipe in §9,
+> product rules in [`spec.md`](spec.md) §2, the 13 accessibility rules
+> in [`accessibility.md`](accessibility.md) §4, the technical recipe in §9,
 > and a set of **didactic**, **gamification**, **persuasion** and
 > **neuromarketing** techniques adapted for people with intellectual
 > disability.
@@ -25,12 +25,12 @@ Before you create anything, read and keep in mind:
 
 | Document | What to remember |
 |---|---|
-| [`spec.md` §3.1](spec.md) | Mistakes never punish; a hint comes before the answer (Socratic method). |
-| [`spec.md` §3.2](spec.md) | No visible timers, no time pressure. |
-| [`spec.md` §3.3](spec.md) | Easy Reading always. |
-| [`spec.md` §3.4](spec.md) | No personal data; progress only in `localStorage`. |
-| [`spec.md` §3.5](spec.md) | Universal accessibility. |
-| [`technical.md` §5](technical.md) | The **13 mandatory rules** (summarised in §3 of this guide). |
+| [`spec.md`](spec.md) §2.1 | Mistakes never punish; a hint comes before the answer (Socratic method). |
+| [`spec.md`](spec.md) §2.2 | No visible timers, no time pressure. |
+| [`accessibility.md`](accessibility.md) §2 | Easy Reading always. |
+| [`spec.md`](spec.md) §2.4 | No personal data; progress only in `localStorage`. |
+| [`accessibility.md`](accessibility.md) §4 | Universal accessibility. |
+| [`accessibility.md` §4](accessibility.md) | The **13 mandatory rules** (summarised in §3 of this guide). |
 | [`technical.md` §9](technical.md) | Technical recipe for building the activity. |
 
 ---
@@ -68,13 +68,13 @@ daily life).
   `App.feedback.encourage()`.
 - Show **timers** on screen, nor visibly measure time.
 - Ask for **personal data** or send anything to the internet.
-- Use **clinical language** in the UI (see [`spec.md` §3.3](spec.md)).
+- Use **clinical language** in the UI (see [`accessibility.md`](accessibility.md) §2).
 - Saturate the screen: maximum 4–6 options (§5 rule 10) and 3 options
   in a quiz (rule 11).
 
 ### 2.3 The activity is a daily-life simulation whenever possible
 
-Per [`spec.md` §3.6 and principle 11](spec.md), an Routime activity is
+Per [`product.md`](product.md) §3, an Routime activity is
 not an abstract drill: it is **training through simulation**. As far as
 the therapeutic goal allows, every activity is built around a
 recognisable scene in which the person makes a decision and sees its
@@ -88,7 +88,7 @@ decision → consequence → socratic help → transfer) becomes meaningful
 learning when the activity also obeys the four **meaningful-learning
 anchors**: everyday vocabulary, stimuli connected to the person's life,
 light personalisation when appropriate, and spaced practice via
-`localStorage`. Those four anchors are spelled out in [`spec.md` §3.6](spec.md).
+`localStorage`. Those four anchors are spelled out in [`product.md`](product.md) §3.
 
 The **four** mechanical patterns the product recognises — and which any new
 activity should pick from — are:
@@ -103,7 +103,7 @@ activity should pick from — are:
 Simulation (the first three patterns) is the **preferred vehicle** when
 the goal allows it. The fourth pattern — **pure-skill training** — is a
 prioritised design decision of the product (see
-[`spec.md` §3.6.b](spec.md)): it is not an exception to justify case by
+[`product.md`](product.md) §4): it is not an exception to justify case by
 case. Forcing a scene where the stimulus is already the context saturates
 the screen and breaks accessibility rule 10 (maximum visible options).
 
@@ -131,16 +131,16 @@ Every round must follow this 5-step anatomy:
 Pure abstract drills (no scene, no `transferencia`, none of the four
 anchors) are allowed only when the goal makes contextualisation
 impossible or confusing. In that case the activity follows the
-**pure-skill vehicle** declared in [`spec.md` §3.6.b](spec.md) and is
+**pure-skill vehicle** declared in [`product.md`](product.md) §4 and is
 documented in [`technical.md`](technical.md) as a **prioritised design decision**, not
 as an exception.
 
 ### 2.4 The activity communicates persuasively in service of learning
 
 Beyond the simulation vehicle (§2.3) and the meaningful-learning anchors
-(in [`spec.md` §3.6](spec.md) and §5.8 of this guide), every activity
+(in [`product.md`](product.md) §3 and §5.8 of this guide), every activity
 must also communicate well. This is the third non-negotiable layer,
-elevated to a product principle in [`spec.md` §3.7 and principle 12](spec.md).
+elevated to a product principle in [`spec.md`](spec.md) §2.8.
 The full operational details live in §5 and §6 of this guide
 (didactic, art effects, storytelling, good copy, CTAs, gamification,
 ethical neuromarketing). The summary that every activity must satisfy:
@@ -155,7 +155,7 @@ ethical neuromarketing). The summary that every activity must satisfy:
 | Gamification in moderation | Progressive stars (1 → 2 → 3), added never subtracted, no leaderboards. | §5.3 |
 | Ethical neuromarketing | The seven keys used to anchor attention and concepts, never to sell. | §6.1, §6.2 |
 
-**Forbidden by [`spec.md` §3.7](spec.md)**: scarcity, false urgency,
+**Forbidden by [`spec.md`](spec.md) §2.8**: scarcity, false urgency,
 social-proof pressure, sunk-cost / FOMO, manipulative reciprocity /
 dark patterns, exploitative loss aversion. Pressure is not a
 persuasion technique in Routime — engagement is.
@@ -164,7 +164,7 @@ persuasion technique in Routime — engagement is.
 
 ## 3. Quick checklist of the 13 accessibility rules
 
-Operational summary (full source: [`technical.md` §5](technical.md)):
+Operational summary (full source: [`accessibility.md` §4](accessibility.md)):
 
 | # | Rule | How to verify it |
 |---|---|---|
@@ -354,7 +354,7 @@ The Socratic method in Routime has three levels:
 - **Optional challenge**: offer a "play again" button on the final
   screen to repeat with no pressure.
 - **No leaderboards**: never compare with other people; it clashes
-  with `spec.md` §1.1 and §3.4.
+  with `product.md` §1.1 and `spec.md` §2.4.
 
 ### 5.4 Art effects (animation and art with care)
 
@@ -386,7 +386,7 @@ rules:
   everywhere.
 - **Positive**: whenever possible, say what the person **should**
   do, not what they should not.
-- **No sarcasm, irony or double meanings**: `spec.md` §3.3
+- **No sarcasm, irony or double meanings**: `accessibility.md` §2
   implicitly forbids it (Easy Reading).
 - **TTS-friendly**: avoid abbreviations, Roman numerals without
   context, lone symbols that the engine reads badly.
@@ -421,12 +421,12 @@ In Routime the CTA **is** the action itself ("Tap", "Find",
   "Choose another level" or "Back to menu", **never** "share
   score" or "unlock the next challenge".
 - **No false urgency**: nothing like "Only 1 left!" or "Hurry".
-  It clashes with `spec.md` §3.2.
+  It clashes with `spec.md` §2.2.
 
 ### 5.8 Meaningful learning
 
 This section is the **"how"** behind the simulation contract in §2.3
-and [`spec.md` §3.6](spec.md). The simulation is the **vehicle**;
+and [`product.md`](product.md) §3. The simulation is the **vehicle**;
 **meaningful learning** (Ausubel–Novak) is what makes a simulated
 round actually stick and transfer to the person's daily life: the new
 content is anchored on what the person already knows, and each round
@@ -439,7 +439,7 @@ honour these four **meaningful-learning anchors**:
 
 - **Use everyday vocabulary** that the person already uses at home
   (dog, t-shirt, bread), not technical taxonomies (canine, garment,
-  cereal). This also satisfies SPEC §3.3.
+  cereal). This also satisfies accessibility.md §2.
 - **Connect with their life**: if the activity is about money, use
   real prices from a nearby supermarket; if it is about morning
   routine, use the steps the person actually follows.
@@ -457,7 +457,7 @@ honour these four **meaningful-learning anchors**:
 > Neuromarketing is applied **in service of learning**, not to
 > sell anything. There is no purchase, no data. The techniques
 > here are to **hold attention, spark positive emotion and better
-> anchor concepts**, always respecting `spec.md` §3 (no pressure,
+> anchor concepts**, always respecting `spec.md` §2 (no pressure,
 > no punishment, no data).
 
 ### 6.1 The 7 neuromarketing keys applied to Routime
@@ -484,7 +484,7 @@ honour these four **meaningful-learning anchors**:
 
 > Persuasion techniques are always used **in service of learning** and
 > never to pressure, compare, exclude or create artificial urgency (see
-> `spec.md` §3.2). Any addition that suggests "you are missing
+> `spec.md` §2.2). Any addition that suggests "you are missing
 > something", "you are behind" or "this is ending soon" is discarded.
 
 ### 6.3 Concept anchoring
@@ -612,7 +612,7 @@ Good examples:
 ### 7.6 Daily-life simulation round template
 
 Use this template whenever the activity is built as a daily-life
-simulation (per [`spec.md` §3.6](spec.md) and §2.3 of this guide):
+simulation (per [`product.md`](product.md) §3 and §2.3 of this guide):
 
 ```js
 // 1) Context (i18n keys: contexto, instruccion), shown on screen
@@ -653,15 +653,15 @@ Good examples in the catalogue: `tools/situations/`, `tools/emergencies/`,
 
 | Mistake | Why it is a problem | Solution |
 |---|---|---|
-| Saying "incorrect" | Clashes with `spec.md` §3.1 | Use `App.feedback.encourage()`. |
+| Saying "incorrect" | Clashes with `spec.md` §2.1 | Use `App.feedback.encourage()`. |
 | Giving the answer on the first mistake | Breaks rule 12 and the Socratic method | Show the `pistas[i]` of the option chosen first. |
 | Leaving the other options active after a mistake | Lets people guess by elimination instead of thinking | Call `App.feedback.lockUntilAck()` on every mistake. |
 | Changing two variables between levels | Breaks rule 13 and frustrates | Change **only one**. |
 | Condescending tone ("Great job, champ!") | Infantalises | Close but dignified tone: "You did very well!". |
 | Saturating the screen | Visual fatigue, worse learning | 3–6 elements, one idea. |
-| Visible timer | Breaks `spec.md` §3.2 | No clock on screen. |
-| Clinical text in UI | Breaks `spec.md` §3.3 | Only in `doc/`. |
-| Compromising `localStorage` with personal data | Breaks `spec.md` §3.4 | Only `estrellas` and `completados`. |
+| Visible timer | Breaks `spec.md` §2.2 | No clock on screen. |
+| Clinical text in UI | Breaks `accessibility.md` §2 | Only in `doc/`. |
+| Compromising `localStorage` with personal data | Breaks `spec.md` §2.4 | Only `estrellas` and `completados`. |
 | Forgetting `data-i18n` and hardcoding in HTML | Breaks language parity | Every string in `strings.<locale>.js`. |
 
 ---
@@ -680,28 +680,28 @@ guide):
 - [ ] The activity is built as a daily-life simulation whenever the
       therapeutic goal allows it: a recognisable scene, a decision,
       immediate consequence with feedback, Socratic help and a
-      `transferencia` closing line ([`spec.md` §3.6](spec.md), §2.3 of
+      `transferencia` closing line ([`product.md`](product.md) §3, §2.3 of
       this guide). If the activity is a pure-skill activity (memory,
       fine motor, logic, puzzles, perception), it is documented in
       [`technical.md`](technical.md) as a **prioritised design decision** of the
-      product, not as an exception ([`spec.md` §3.6.b](spec.md)).
+      product, not as an exception ([`product.md`](product.md) §4).
 - [ ] The activity also trains **meaningfully**: it uses everyday
       vocabulary from the person's environment, stimuli connected to
       their real life, light personalisation when appropriate (name,
       stable avatar) and spaced practice via `localStorage`
-      ([`spec.md` §3.6](spec.md), §5.8 of this guide). The simulation
+      ([`product.md`](product.md) §3, §5.8 of this guide). The simulation
       vehicle without these anchors does not produce learning.
 - [ ] The activity **communicates persuasively at the service of
       learning**: didactic goal, modelled example, permanent "see
       hint"; art effects with care (slow, single-element, no flashing,
       respects `prefers-reduced-motion`); warm micro-narrative; good
       copy; one clear CTA per screen; gamification in moderation
-      ([`spec.md` §3.7](spec.md), §2.4 of this guide).
+      ([`spec.md`](spec.md) §2.8, §2.4 of this guide).
 - [ ] **No forbidden marketing patterns** appear anywhere in the
       activity: no scarcity, no false urgency, no social-proof
       pressure, no FOMO / "don't lose your streak", no dark patterns,
       no exploitative loss aversion (forbidden list in
-      [`spec.md` §3.7](spec.md)). Engagement comes from the design,
+      [`spec.md`](spec.md) §2.8). Engagement comes from the design,
       not from pressure.
 - [ ] Each wrong option has a non-empty `pistas[i]`, and `explicacion`
       exists, in `data.js` for `es` **and** `en`, with the same number of entries.
@@ -728,7 +728,7 @@ guide):
 
 - Product and restrictions: [`spec.md`](spec.md)
 - Technical recipe: [`technical.md` §9](technical.md)
-- 13 accessibility rules: [`technical.md` §5](technical.md)
+- 13 accessibility rules: [`accessibility.md` §4](accessibility.md)
 - Activity catalogue: [`activities.md`](activities.md)
 - Therapeutic coverage: [`team.md`](team.md)
 - Internationalisation: [`i18n.md`](i18n.md)

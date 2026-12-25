@@ -219,7 +219,7 @@ actividad está en [`actividades.md`](actividades.md).
 | Anticoncepción e higiene y salud sexual (derivando a profesional sanitario) | ✔ | Mi Cuerpo, Mis Decisiones |
 
 Las capacidades que el producto no pretende cubrir y sus motivos se definen en
-[`spec.md`](spec.md) §6.
+[`producto.md`](producto.md) §7.
 
 ---
 

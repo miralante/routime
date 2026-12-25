@@ -1,8 +1,8 @@
 # Guía para crear actividades / herramientas
 
 > **Cómo diseñar y construir una actividad nueva en Routime aplicando las
-> reglas de producto de [`spec.md`](spec.md) §3, las 13 reglas de
-> accesibilidad de [`tecnico.md`](tecnico.md) §5, la receta técnica de
+> reglas de producto de [`spec.md`](spec.md) §2, las 13 reglas de
+> accesibilidad de [`accesibilidad.md`](accesibilidad.md) §4, la receta técnica de
 > §9, y un conjunto de técnicas de **didáctica**, **gamificación**,
 > **persuasión** y **neuromarketing** adaptadas a personas con discapacidad
 > intelectual.
@@ -23,12 +23,12 @@ Antes de crear nada, vuelve a leer y tener presente:
 
 | Documento | Qué recordar |
 |---|---|
-| [`spec.md` §3.1](spec.md) | El error nunca castiga; pista antes de respuesta (método socrático). |
-| [`spec.md` §3.2](spec.md) | Sin cronómetros visibles ni presión temporal. |
-| [`spec.md` §3.3](spec.md) | Lectura Fácil siempre. |
-| [`spec.md` §3.4](spec.md) | Sin datos personales; progreso solo en `localStorage`. |
-| [`spec.md` §3.5](spec.md) | Accesibilidad universal. |
-| [`tecnico.md` §5](tecnico.md) | Las **13 reglas obligatorias** (resumidas en §3 de esta guía). |
+| [`spec.md`](spec.md) §2.1 | El error nunca castiga; pista antes de respuesta (método socrático). |
+| [`spec.md`](spec.md) §2.2 | Sin cronómetros visibles ni presión temporal. |
+| [`accesibilidad.md`](accesibilidad.md) §2 | Lectura Fácil siempre. |
+| [`spec.md`](spec.md) §2.4 | Sin datos personales; progreso solo en `localStorage`. |
+| [`accesibilidad.md`](accesibilidad.md) §4 | Accesibilidad universal. |
+| [`accesibilidad.md` §4](accesibilidad.md) | Las **13 reglas obligatorias** (resumidas en §3 de esta guía). |
 | [`tecnico.md` §9](tecnico.md) | Receta técnica para crear la actividad. |
 
 ---
@@ -63,13 +63,13 @@ Una actividad de Routime debe ser **autónoma** (usable sin profesional),
 - Decir **"incorrecto"** o **"te has equivocado"** → usar `App.feedback.encourage()`.
 - Mostrar **cronómetros** en pantalla, ni medir el tiempo visiblemente.
 - Pedir **datos personales** ni enviar nada a internet.
-- Usar **lenguaje clínico** en la interfaz (ver [`spec.md` §3.3](spec.md)).
+- Usar **lenguaje clínico** en la interfaz (ver [`accesibilidad.md`](accesibilidad.md) §2).
 - Saturar la pantalla: máximo 4–6 opciones (§5 regla 10) y 3 opciones en
   un quiz (regla 11).
 
 ### 2.3 La actividad es una simulación de la vida diaria siempre que se pueda
 
-Según [`spec.md` §3.6 y el principio 11](spec.md), una actividad de
+Según [`producto.md`](producto.md) §3, una actividad de
 Routime no es un ejercicio abstracto: es **entrenamiento mediante
 simulación**. En la medida en que el objetivo terapéutico lo permita,
 cada actividad se construye alrededor de una escena reconocible en la
@@ -85,7 +85,7 @@ aprendizaje significativo cuando la actividad cumple además los cuatro
 **anclajes del aprendizaje significativo**: vocabulario cotidiano,
 estímulos conectados con la vida de la persona, personalización ligera
 cuando proceda y práctica espaciada vía `localStorage`. Esos cuatro
-anclajes están desarrollados en [`spec.md` §3.6](spec.md).
+anclajes están desarrollados en [`producto.md`](producto.md) §3.
 
 Los **cuatro** patrones mecánicos que el producto reconoce —y que cualquier
 actividad nueva debería elegir— son:
@@ -100,7 +100,7 @@ actividad nueva debería elegir— son:
 La simulación (los tres primeros patrones) es el **vehículo preferente**
 cuando el objetivo lo permite. El cuarto patrón — **entrenamiento de
 habilidad pura** — es una decisión de diseño priorizada del producto (ver
-[`spec.md` §3.6.b](spec.md)): no es una excepción a justificar caso por
+[`producto.md`](producto.md) §4): no es una excepción a justificar caso por
 caso. Forzar una escena cuando el estímulo ya es contexto satura la
 pantalla y rompe la regla 10 de las 13 de accesibilidad.
 
@@ -130,17 +130,17 @@ Cada ronda debe seguir esta anatomía de 5 pasos:
 Los ejercicios puramente abstractos (sin escena, sin `transferencia` ni
 los cuatro anclajes) solo se permiten cuando el objetivo hace la
 contextualización imposible o confusa. En ese caso la actividad sigue el
-**vehículo de habilidad pura** declarado en [`spec.md` §3.6.b](spec.md) y
+**vehículo de habilidad pura** declarado en [`producto.md`](producto.md) §4 y
 se documenta como **decisión de diseño priorizada** en [`tecnico.md`](tecnico.md)
 (no como excepción).
 
 ### 2.4 La actividad comunica persuasivamente al servicio del aprendizaje
 
 Más allá del vehículo de simulación (§2.3) y de los anclajes del
-aprendizaje significativo (en [`spec.md` §3.6](spec.md) y §5.8 de esta
+aprendizaje significativo (en [`producto.md`](producto.md) §3 y §5.8 de esta
 guía), cada actividad debe además **comunicar bien**. Es la tercera
 capa innegociable, elevada a principio de producto en
-[`spec.md` §3.7 y principio 12](spec.md). El detalle operativo vive en
+[`spec.md`](spec.md) §2.8. El detalle operativo vive en
 §5 y §6 de esta guía (didáctica, art effects, storytelling, buen copy,
 CTAs, gamificación, neuromarketing ético). El resumen que cada
 actividad debe cumplir:
@@ -155,7 +155,7 @@ actividad debe cumplir:
 | Gamificación con moderación | Estrellas progresivas (1 → 2 → 3), sumadas nunca restadas, sin leaderboards. | §5.3 |
 | Neuromarketing ético | Las siete claves usadas para anclar atención y conceptos, nunca para vender. | §6.1, §6.2 |
 
-**Prohibidos por [`spec.md` §3.7](spec.md)**: escasez, falsa urgencia,
+**Prohibidos por [`spec.md`](spec.md) §2.8**: escasez, falsa urgencia,
 prueba social como presión, coste irrecuperable / FOMO, reciprocidad
 manipuladora / dark patterns, aversión explotadora a la pérdida. En
 Routime la presión no es una técnica de persuasión — lo es el
@@ -165,7 +165,7 @@ enganche.
 
 ## 3. Checklist rápido de las 13 reglas de accesibilidad
 
-Resumen operativo (fuente completa: [`tecnico.md` §5](tecnico.md)):
+Resumen operativo (fuente completa: [`accesibilidad.md` §4](accesibilidad.md)):
 
 | # | Regla | Cómo verificarla |
 |---|---|---|
@@ -353,7 +353,7 @@ El método socrático en Routime tiene tres niveles:
 - **Reto opcional**: ofrece un botón "otra vez" en la pantalla final
   para repetir sin presión.
 - **Sin tablas de clasificación**: nunca comparar con otras personas;
-  choca con `spec.md` §1.1 y §3.4.
+  choca con `producto.md` §1.1 y `spec.md` §2.4.
 
 ### 5.4 Art effects (animación y arte con cuidado)
 
@@ -384,7 +384,7 @@ y pueden distraer o activar incomodidad sensorial. Aplica estas reglas:
   en todas.
 - **Positivo**: siempre que se pueda, di lo que la persona **debe**
   hacer, no lo que no debe hacer.
-- **Sin sarcasmo, ironía ni dobles sentidos**: el `spec.md` §3.3 lo
+- **Sin sarcasmo, ironía ni dobles sentidos**: el `accesibilidad.md` §2 lo
   prohíbe implícitamente (Lectura Fácil).
 - **TTS-friendly**: evita abreviaturas, números romanos sin contexto,
   símbolos sueltos que el motor lea mal.
@@ -419,12 +419,12 @@ En Routime el CTA es **la propia acción** ("Toca", "Busca",
   "Elegir otro nivel" o "Volver al menú", **nunca** a "compartir
   puntuación" o "desbloquear el siguiente reto".
 - **Sin urgencia falsa**: nada de "¡Solo te queda 1!" o "Date prisa".
-  Choca con `spec.md` §3.2.
+  Choca con `spec.md` §2.2.
 
 ### 5.8 Aprendizaje significativo
 
 Esta sección es el **"cómo"** que sostiene el contrato de simulación
-de §2.3 y [`spec.md` §3.6](spec.md). La simulación es el
+de §2.3 y [`producto.md`](producto.md) §3. La simulación es el
 **vehículo**; el **aprendizaje significativo** (Ausubel–Novak) es lo
 que hace que una ronda simulada se quede y se transfiera a la vida
 diaria de la persona: lo nuevo se ancla en lo que la persona ya sabe y
@@ -438,7 +438,7 @@ estos cuatro **anclajes del aprendizaje significativo**:
 
 - **Usa vocabulario cotidiano** que la persona ya maneja en casa
   (perro, camiseta, pan), no taxonomías técnicas (canino, prenda,
-  cereal). Esto cumple además SPEC §3.3.
+  cereal). Esto cumple además accesibilidad.md §2.
 - **Conecta con su vida**: si la actividad es sobre dinero, usa
   precios reales de un supermercado cercano al usuario; si es sobre
   la rutina matutina, usa los pasos que la persona sigue en casa.
@@ -456,7 +456,7 @@ estos cuatro **anclajes del aprendizaje significativo**:
 > El neuromarketing se aplica **al servicio del aprendizaje**, no para
 > vender nada. No hay compra, no hay datos. Las técnicas aquí son para
 > **mantener la atención, despertar emoción positiva y anclar mejor los
-> conceptos**, respetando siempre `spec.md` §3 (sin presión, sin
+> conceptos**, respetando siempre `spec.md` §2 (sin presión, sin
 > castigo, sin datos).
 
 ### 6.1 Las 7 claves del neuromarketing aplicadas a Routime
@@ -483,7 +483,7 @@ estos cuatro **anclajes del aprendizaje significativo**:
 
 > Las técnicas persuasivas se usan siempre **al servicio del aprendizaje**
 > y nunca para presionar, comparar, excluir o crear urgencia artificial
-> (ver `spec.md` §3.2). Cualquier añadido que sugiera "te falta algo",
+> (ver `spec.md` §2.2). Cualquier añadido que sugiera "te falta algo",
 > "estás por detrás" o "esto se acaba pronto" se descarta.
 
 ### 6.3 Anclaje de conceptos
@@ -611,7 +611,7 @@ Ejemplos buenos:
 ### 7.6 Plantilla de ronda de simulación de la vida diaria
 
 Usa esta plantilla cuando la actividad se construya como simulación de
-la vida diaria (según [`spec.md` §3.6](spec.md) y §2.3 de esta guía):
+la vida diaria (según [`producto.md`](producto.md) §3 y §2.3 de esta guía):
 
 ```js
 // 1) Contexto (claves i18n: contexto, instruccion), mostrado en pantalla
@@ -652,15 +652,15 @@ Buenos ejemplos en el catálogo: `tools/situations/`, `tools/emergencies/`,
 
 | Error | Por qué es un problema | Solución |
 |---|---|---|
-| Decir "incorrecto" | Choca con `spec.md` §3.1 | Usar `App.feedback.encourage()`. |
+| Decir "incorrecto" | Choca con `spec.md` §2.1 | Usar `App.feedback.encourage()`. |
 | Dar la respuesta en el primer fallo | Rompe la regla 12 y el método socrático | Mostrar primero la `pistas[i]` de la opción elegida. |
 | Dejar activas las demás opciones tras un fallo | Permite adivinar por eliminación en vez de pensar | Llamar a `App.feedback.lockUntilAck()` en cada fallo. |
 | Cambiar dos variables entre niveles | Rompe la regla 13 y frustra | Cambiar **una sola**. |
 | Tono condescendiente ("¡Muy bien, campeón!") | Infantiliza | Tono cercano pero digno: "¡Lo has hecho muy bien!". |
 | Saturar la pantalla | Cansancio visual, peor aprendizaje | 3–6 elementos, una idea. |
-| Cronómetro visible | Rompe `spec.md` §3.2 | Sin reloj en pantalla. |
-| Texto clínico en UI | Rompe `spec.md` §3.3 | Solo en `doc/`. |
-| Comprometer `localStorage` con datos personales | Rompe `spec.md` §3.4 | Solo `estrellas` y `completados`. |
+| Cronómetro visible | Rompe `spec.md` §2.2 | Sin reloj en pantalla. |
+| Texto clínico en UI | Rompe `accesibilidad.md` §2 | Solo en `doc/`. |
+| Comprometer `localStorage` con datos personales | Rompe `spec.md` §2.4 | Solo `estrellas` y `completados`. |
 | Olvidar `data-i18n` y hardcodear en HTML | Rompe la paridad de idiomas | Toda cadena va en `strings.<locale>.js`. |
 
 ---
@@ -677,16 +677,16 @@ Checklist final (combina [`tecnico.md` §9](tecnico.md) con esta guía):
       siempre que el objetivo terapéutico lo permita: una escena
       reconocible, una decisión, consecuencia inmediata con feedback,
       ayuda socrática y una línea `transferencia` al cierre
-      ([`spec.md` §3.6](spec.md), §2.3 de esta guía). Si la actividad
+      ([`producto.md`](producto.md) §3, §2.3 de esta guía). Si la actividad
       es de habilidad pura (memoria, motricidad fina, lógica,
       puzzles, percepción), está declarada en [`tecnico.md`](tecnico.md)
       como **decisión de diseño priorizada** del producto, no como
-      excepción ([`spec.md` §3.6.b](spec.md)).
+      excepción ([`producto.md`](producto.md) §4).
 - [ ] La actividad también entrena **significativamente**: usa
       vocabulario cotidiano del entorno de la persona, estímulos
       conectados con su vida real, personalización ligera cuando
       proceda (nombre, avatar estable) y práctica espaciada vía
-      `localStorage` ([`spec.md` §3.6](spec.md), §5.8 de esta guía).
+      `localStorage` ([`producto.md`](producto.md) §3, §5.8 de esta guía).
       El vehículo de simulación sin estos anclajes no produce
       aprendizaje.
 - [ ] La actividad **comunica persuasivamente al servicio del
@@ -695,11 +695,11 @@ Checklist final (combina [`tecnico.md` §9](tecnico.md) con esta guía):
       solo elemento, sin destellos, respetuosos con
       `prefers-reduced-motion`); micro-relato cercano; buen copy; un
       único CTA claro por pantalla; gamificación con moderación
-      ([`spec.md` §3.7](spec.md), §2.4 de esta guía).
+      ([`spec.md`](spec.md) §2.8, §2.4 de esta guía).
 - [ ] **Ningún patrón de mercado prohibido** aparece en la actividad:
       ni escasez, ni falsa urgencia, ni prueba social como presión,
       ni FOMO / "no pierdas tu racha", ni dark patterns, ni aversión
-      explotadora a la pérdida (lista en [`spec.md` §3.7](spec.md)).
+      explotadora a la pérdida (lista en [`spec.md`](spec.md) §2.8).
       El enganche nace del diseño, no de la presión.
 - [ ] Cada opción incorrecta tiene su `pistas[i]` no vacía, y `explicacion` existe, en `data.js` de `es` **y** de `en`, con el mismo número de entradas.
 - [ ] `App.feedback.success()` y `App.feedback.encourage()` están conectados.
@@ -722,7 +722,7 @@ Checklist final (combina [`tecnico.md` §9](tecnico.md) con esta guía):
 
 - Producto y restricciones: [`spec.md`](spec.md)
 - Receta técnica: [`tecnico.md` §9](tecnico.md)
-- 13 reglas de accesibilidad: [`tecnico.md` §5](tecnico.md)
+- 13 reglas de accesibilidad: [`accesibilidad.md` §4](accesibilidad.md)
 - Catálogo de actividades: [`actividades.md`](actividades.md)
 - Cobertura terapéutica: [`equipo.md`](equipo.md)
 - Internacionalización: [`i18n.md`](i18n.md)

@@ -29,7 +29,7 @@ Routime es un **catálogo de actividades de la vida diaria**: rutinas, manejo de
 transporte público, lectura del reloj, el calendario y más. Cada actividad es autónoma, se
 llega a ella desde una portada única y está pensada para usarse **de forma autónoma entre
 sesiones**, sin que haya un profesional presente en todo momento. La definición del producto
-está en [`doc/es/spec.md`](doc/es/spec.md).
+está en [`doc/es/producto.md`](doc/es/producto.md).
 
 La portada de la suite **Apptonomia** se incluye en la raíz, para que una sola instalación
 cubra toda la suite a quien la quiera. Routime es una de las siete apps de la suite
@@ -78,7 +78,10 @@ Empieza por este índice y abre el documento que responde a tu pregunta.
 
 | Quiero… | Leer |
 |---|---|
-| Entender qué es Routime y por qué | [`doc/es/spec.md`](doc/es/spec.md) |
+| Conocer los principios generales de la suite | [`doc/es/spec.md`](doc/es/spec.md) |
+| Entender qué es Routime y para quién es | [`doc/es/producto.md`](doc/es/producto.md) |
+| Ver el diseño y la interfaz | [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Saber quién hace qué | [`doc/es/roles.md`](doc/es/roles.md) |
 | Ver cómo está construida la app | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Ver todas las actividades | [`doc/es/actividades.md`](doc/es/actividades.md) |

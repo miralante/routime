@@ -55,7 +55,7 @@
     },
     "CLAUDE.md": {
       "type": "reviewed",
-      "id": "dacb6bccdcda425fa6211160e7541e3fb5f8d184"
+      "id": "644c8b632688ea1559537c8a48e1d091d3cf82c1"
     },
     "CODE_OF_CONDUCT.es.md": {
       "type": "copy",
@@ -69,19 +69,19 @@
     },
     "CONTRIBUTING.es.md": {
       "type": "reviewed",
-      "id": "8209bd15326433ba4b384c3b7369b79265d25a47"
+      "id": "feb5aaff76f1d23889ccbb051ed880470e2f2d40"
     },
     "CONTRIBUTING.md": {
       "type": "reviewed",
-      "id": "3dc03c589d8ea831315c96803d2d38da7044fcc4"
+      "id": "1e11bb7136fe7a08c08a464a7d017616877f011d"
     },
     "README.es.md": {
       "type": "reviewed",
-      "id": "bfe256889f521de9957afe61836a41b171ea07b3"
+      "id": "72fd32573d29c51ed68a9ada9a107fb23d07e908"
     },
     "README.md": {
       "type": "reviewed",
-      "id": "245f46e88fba6b125a36329e09b1cf01da0a37ff"
+      "id": "cbf188a553380af01d6dc08468badca601be8b22"
     },
     "SECURITY.es.md": {
       "type": "rendered",
@@ -190,6 +190,16 @@
       "type": "rendered",
       "id": "9577efb13b6e91920a0336caad0408cf69bec29f"
     },
+    "doc/en/accessibility.md": {
+      "type": "copy",
+      "from": "doc/en/accessibility.md",
+      "id": "e27251c65742fee2b34a712916d56cf89d06c2bf"
+    },
+    "doc/en/design.md#design": {
+      "type": "copy",
+      "from": "doc/templates/doc/en/design.md",
+      "id": "6e44988d3668afd688f01b357aebb165b21b924b"
+    },
     "doc/en/i18n.md": {
       "type": "reviewed",
       "id": "2a7f2b624116c67dca8c22e8cc9ebeff4b85b0d1"
@@ -199,6 +209,26 @@
       "from": "doc/en/roles.md",
       "id": "da730f6f86d5b4fa68418e1d43fba3f39be75b87"
     },
+    "doc/en/spec.md#spec": {
+      "type": "copy",
+      "from": "doc/templates/doc/en/spec.md",
+      "id": "b1892704dd7fb7e2c5b6bf339bfcb44e877843ab"
+    },
+    "doc/en/technical.md#technical": {
+      "type": "copy",
+      "from": "doc/templates/doc/en/technical.md",
+      "id": "b87e3172c561de40fc1a2bea242453ea5f3aa9c6"
+    },
+    "doc/es/accesibilidad.md": {
+      "type": "copy",
+      "from": "doc/es/accesibilidad.md",
+      "id": "faccd4e4cba4d0f6104cb2456f2059285473093c"
+    },
+    "doc/es/diseno.md#design": {
+      "type": "copy",
+      "from": "doc/templates/doc/es/diseno.md",
+      "id": "0ce33cb235c7f13538790a59a32d2b3201b62853"
+    },
     "doc/es/i18n.md": {
       "type": "reviewed",
       "id": "07adda07251b78ab14e1a0ed5c45bbf95e67233f"
@@ -207,6 +237,16 @@
       "type": "copy",
       "from": "doc/es/roles.md",
       "id": "d513027aaaab8313a83811329a708e97a2f6a99a"
+    },
+    "doc/es/spec.md#spec": {
+      "type": "copy",
+      "from": "doc/templates/doc/es/spec.md",
+      "id": "2c648ed9be991b6acac480d9cabf31fd3aad75dc"
+    },
+    "doc/es/tecnico.md#technical": {
+      "type": "copy",
+      "from": "doc/templates/doc/es/tecnico.md",
+      "id": "0fb0d5352b02f994422a4a45186ad74e9aa097c7"
     },
     "scripts/browser/contrast/discover-pages.mjs": {
       "type": "copy",
@@ -241,7 +281,7 @@
     "scripts/checks/check-common.js": {
       "type": "copy",
       "from": "scripts/suite/check-common.js",
-      "id": "8b02ce3a2342ac4b3acf1e79354638f6f5cc7b47"
+      "id": "3ade4967137088edd745c1f619d8d090895a4374"
     },
     "scripts/checks/check-config.js": {
       "type": "copy",
@@ -271,7 +311,7 @@
     "scripts/checks/check-suite-docs.js": {
       "type": "copy",
       "from": "scripts/suite/check-suite-docs.js",
-      "id": "3d22ab198e106341dfdbd0b029e288f8ba5d9735"
+      "id": "6c0fe8f725db14d6c400820877aaaf878942f020"
     },
     "scripts/checks/check-suite-i18n-doc.js": {
       "type": "copy",
@@ -305,7 +345,7 @@
     "scripts/checks/suite-lock.js": {
       "type": "copy",
       "from": "scripts/suite/suite-lock.js",
-      "id": "5b15023ef36fa6f13c19d6e48537eb023d516e25"
+      "id": "6226f5104537b46fadf7b1d34a01db15c8a051f0"
     },
     "scripts/checks/suite-markup.js": {
       "type": "copy",

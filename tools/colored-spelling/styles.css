@@ -4,7 +4,7 @@
      - verde  (acierto, ya en tokens como --color-success)
      - rosa suave (error concreto: letra escrita que no coincide)
      - gris con subrayado (letra que falta en la oración)
-   Nunca se usa rojo agresivo: SPEC §3.1 ("el error nunca castiga"). */
+   Nunca se usa rojo agresivo: spec.md §2.1 ("el error nunca castiga"). */
 
 .suite-chrome-activity h1 { color: var(--mod-lenguaje); }
 
