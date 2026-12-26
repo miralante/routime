@@ -232,7 +232,7 @@ Being at the root, its paths are root-relative and carry **no** `../` prefix:
 `assets/css/base.css`, `tools/<slug>/`, `strings.es.js`, `styles.css`.
 
 **When you add a new file at the root** (for example, a new section,
-illustration or copy variation), add it to the `ARCHIVOS` array in `sw.js` and
+illustration or copy variation), add it to the `FILES` array in `sw.js` and
 bump `VERSION`. Without the bump, users with the PWA installed keep seeing
 the old shell. This is the same rule documented in `CLAUDE.md` and applies
 to every cached file.
@@ -868,7 +868,7 @@ right before "Configuración".
 8. **Register the activity in every canonical location**:
    - Card in `index.html` and matching keys in
      `strings.es.js` / `strings.en.js`.
-   - All 6 activity files in `sw.js`'s `ARCHIVOS`, and bump `VERSION` (§11).
+   - All 6 activity files in `sw.js`'s `FILES`, and bump `VERSION` (§11).
    - Bilingual entry in `activities.md`.
 9. **Verify** with §12 commands and criteria: structure, both languages,
    persistence, audio, keyboard, touch targets and responsive view.
@@ -895,8 +895,7 @@ Only if the area does not fit the 9 existing modules (check coverage in
 
 ## 11. PWA and service worker
 
-The contract (`FILES`, `VERSION` and the network-first strategy) is in [`CI-CD.md`](../../CI-CD.md). Here the list is called
-`ARCHIVOS`. An update is applied on the next navigation, with no dialogue.
+The contract (`FILES`, `VERSION` and the network-first strategy) is in [`CI-CD.md`](../../CI-CD.md). An update is applied on the next navigation, with no dialogue.
 
 ## 12. Execution, verification and deployment
 

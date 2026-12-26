@@ -3,12 +3,12 @@
    Network-first strategy with a cache fallback (works offline).
    The server copy wins whenever the device is online, so a deploy
    reaches installed PWAs without anyone bumping VERSION by hand.
-   When adding new files: add them to ARCHIVOS and bump VERSION (the
+   When adding new files: add them to FILES and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'routime-v379';
+var VERSION = 'routime-v380';
 
-var ARCHIVOS = [
+var FILES = [
   './',
   './celebration/',
   './manifest.json',
@@ -486,7 +486,7 @@ function precache(cache, files) {
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(VERSION).then(function (cache) {
-      return precache(cache, ARCHIVOS);
+      return precache(cache, FILES);
     }).then(function () {
       return self.skipWaiting();
     })

@@ -12,7 +12,7 @@
       and legal/ parses (node --check, 15 s timeout per file).
    2. Every tools/<slug>/ has the canonical files: index.html, app.js,
       data.js, styles.css, strings.es.js and strings.en.js, and no others.
-   3. sw.js ARCHIVOS: every entry exists on disk, and every tool file is
+   3. sw.js FILES: every entry exists on disk, and every tool file is
       listed under its canonical URL (directory form for index.html).
    4. es/en key parity: each tools/<slug>/, about/ and legal/.
    5. Catalog parity: every tools/<slug>/ has a card in index.html and
@@ -91,22 +91,22 @@ slugs.forEach((slug) => {
   }
 });
 
-/* 3. sw.js ARCHIVOS: every entry exists, and every tool file is listed */
+/* 3. sw.js FILES: every entry exists, and every tool file is listed */
 report.checks++;
 const swText = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-const archivosMatch = swText.match(/var ARCHIVOS = \[([\s\S]*?)\];/);
+const filesMatch = swText.match(/var FILES = \[([\s\S]*?)\];/);
 const swEntries = [];
-if (!archivosMatch) {
-  report.failures.push('sw.js: ARCHIVOS array not found');
+if (!filesMatch) {
+  report.failures.push('sw.js: FILES array not found');
 } else {
-  const body = archivosMatch[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  const body = filesMatch[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   const re = /'([^']+)'/g;
   let m;
   while ((m = re.exec(body)) !== null) swEntries.push(m[1]);
   swEntries.forEach((entry) => {
     if (entry === './') return;
     if (!fs.existsSync(path.join(ROOT, entry.replace(/^\.\//, '')))) {
-      report.failures.push(`sw.js: ARCHIVOS lists ${entry} but it does not exist on disk`);
+      report.failures.push(`sw.js: FILES lists ${entry} but it does not exist on disk`);
     }
   });
 }
@@ -117,7 +117,7 @@ slugs.forEach((slug) => {
   BASE_FILES.concat(STRING_LOCALES.map((loc) => `strings.${loc}.js`)).forEach((file) => {
     report.checks++;
     const url = `./tools/${slug}/${file === 'index.html' ? '' : file}`;
-    if (!swEntries.includes(url)) report.failures.push(`sw.js: ${url} is missing from ARCHIVOS`);
+    if (!swEntries.includes(url)) report.failures.push(`sw.js: ${url} is missing from FILES`);
   });
 });
 

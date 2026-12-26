@@ -240,7 +240,7 @@ Al estar en la raíz, sus rutas son relativas a la raíz y **no** llevan prefijo
 `../`: `assets/css/base.css`, `tools/<slug>/`, `strings.es.js`, `styles.css`.
 
 **Cuando añadas un archivo nuevo en la raíz** (por ejemplo, una sección nueva,
-una ilustración o una variación de copia), añádelo al array `ARCHIVOS`
+una ilustración o una variación de copia), añádelo al array `FILES`
 de `sw.js` y bumpea `VERSION`. Sin el bump, los usuarios con la PWA instalada
 siguen viendo el shell antiguo. Es la misma regla documentada en `CLAUDE.md`
 y se aplica a cualquier archivo cacheado.
@@ -893,7 +893,7 @@ cuadrícula de logros es solo una pieza de diseño, documentada en `producto.md`
 8. **Registrar la actividad en todos los puntos canónicos**:
    - Tarjeta en `index.html` y claves correspondientes en
      `strings.es.js` / `strings.en.js`.
-   - Los 6 archivos de la actividad en `ARCHIVOS` de `sw.js`, y subir `VERSION` (§11).
+   - Los 6 archivos de la actividad en `FILES` de `sw.js`, y subir `VERSION` (§11).
    - Entrada bilingüe en `actividades.md` / `activities.md`.
 9. **Verificar** con los comandos y criterios de §12: estructura, ambos idiomas,
    persistencia, audio, teclado, objetivos táctiles y vista responsive.
@@ -920,8 +920,7 @@ Solo si el área no encaja en los 9 módulos existentes (comprobar la cobertura 
 
 ## 11. PWA y service worker
 
-El contrato (`FILES`, `VERSION` y la estrategia de red primero) está en [`CI-CD.md`](../../CI-CD.md). Aquí la lista se llama
-`ARCHIVOS`. Una actualización se aplica en la siguiente navegación, sin diálogo.
+El contrato (`FILES`, `VERSION` y la estrategia de red primero) está en [`CI-CD.md`](../../CI-CD.md). Una actualización se aplica en la siguiente navegación, sin diálogo.
 
 ## 12. Ejecución, verificación y despliegue
 

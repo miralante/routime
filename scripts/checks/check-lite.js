@@ -8,8 +8,8 @@
       (equivalent to `node --check`).
    2. That every tools/<slug>/ has the canonical files:
       index.html, app.js, data.js, strings.es.js, strings.en.js, styles.css.
-   3. sw.js <-> disk parity: every ARCHIVOS path exists, and every
-      tool file is listed in ARCHIVOS.
+   3. sw.js <-> disk parity: every FILES path exists, and every
+      tool file is listed in FILES.
    4. es/en key parity between strings.es.js and strings.en.js.
    5. Catalog parity: every tools/<slug>/ has a card in
       index.html (href="tools/<slug>/") and vice versa.
@@ -135,23 +135,23 @@ slugs.forEach(function (slug) {
    sw.js must list both strings.es.js and strings.en.js per activity. */
 checks += 1;
 var swContenido = fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8');
-var matchArchivos = swContenido.match(/var ARCHIVOS = \[([\s\S]*?)\];/);
+var matchFiles = swContenido.match(/var FILES = \[([\s\S]*?)\];/);
 var swPaths = [];
-if (matchArchivos) {
+if (matchFiles) {
   var re = /'([^']+)'/g;
   var m;
-  while ((m = re.exec(matchArchivos[1])) !== null) {
+  while ((m = re.exec(matchFiles[1])) !== null) {
     swPaths.push(m[1]);
   }
 } else {
-  fallos.push('sw.js: no se ha encontrado el array ARCHIVOS');
+  fallos.push('sw.js: no se ha encontrado el array FILES');
 }
 
 swPaths.forEach(function (routePath) {
   if (routePath === './') return;
   var full = path.join(RAIZ, routePath.replace(/^\.\//, ''));
   if (!fs.existsSync(full)) {
-    fallos.push('sw.js: ARCHIVOS incluye ' + routePath + ' pero no existe en disco');
+    fallos.push('sw.js: FILES incluye ' + routePath + ' pero no existe en disco');
   }
 });
 
@@ -162,7 +162,7 @@ slugs.forEach(function (slug) {
          never "./tools/<slug>/index.html". See the note in scripts/checks/check.js. */
       var routePath = './tools/' + slug + (archivo === 'index.html' ? '/' : '/' + archivo);
       if (swPaths.indexOf(routePath) === -1) {
-        fallos.push('sw.js: falta ' + routePath + ' en ARCHIVOS');
+        fallos.push('sw.js: falta ' + routePath + ' en FILES');
       }
     });
 });
@@ -332,7 +332,7 @@ slugs.forEach(function (slug) {
    The set of activity slugs must match between:
      - tools/ folders on disk (source of truth)
      - the landing cards (<a href="tools/...") in index.html
-     - the assets listed for tools in sw.js ARCHIVOS
+     - the assets listed for tools in sw.js FILES
    This guards against the historic drift (Spanish folder names left
    over, missing new activities, missing one in sw.js cache, etc.).
 */

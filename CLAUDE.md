@@ -106,7 +106,6 @@ Every app except Apptonomia is also installable and works offline: `manifest.jso
 ### 4.3 File structure
 - `index.html`: the landing.
 - `strings.en.js`, `strings.es.js`: all UI text.
-- `sw.js`: its file list is called `ARCHIVOS`, not `FILES`.
 - `doc/en/technical.md` (architecture) and `doc/en/product.md` (product).
 
 ## 5. Rules
@@ -148,7 +147,7 @@ Every app except Apptonomia is also installable and works offline: `manifest.jso
 <!-- fixed: suite-policies -->
 Each policy is summarised here. Its canonical text is in the source named. A rule in §5.6 overrides a policy here for this app only.
 
-- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to its file list (`FILES`; `ARCHIVOS` in Routime). A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache and service worker". Check: `node scripts/checks/check-version-bump.js`.
+- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to its file list (`FILES`). A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache and service worker". Check: `node scripts/checks/check-version-bump.js`.
 - **B.2 Language.** Code, comments and commit messages are in English. Every visible string exists in every supported locale (at least `es` and `en`), and no product change ships in one language only. Policy: `doc/en/i18n.md`.
 - **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/accessibility.md`, the same file in every app.
 - **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `apptonomia/doc/en/technical.md` §3.
@@ -167,7 +166,7 @@ Each policy is summarised here. Its canonical text is in the source named. A rul
 - **Public wording.** The canonical source for UNE 153101, the WCAG AA + AAA baseline and the "usuario/persona tipo" euphemism is [`doc/en/accessibility.md`](doc/en/accessibility.md) §2, §3 and §7 (mirror [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md)).
 - **Roadmap and closed decisions.** Git only: every commit leaves a message; reconstruct them with `git log`.
 - **Languages.** The UI is multilingual, `es` and `en`; `en` is the default and the fallback (`assets/js/i18n.js`).
-- **Service worker.** The full contract is in [`CI-CD.md`](CI-CD.md) "Cache and service worker". Bump `VERSION` in `sw.js` whenever a file in `ARCHIVOS` changes.
+- **Service worker.** The full contract is in [`CI-CD.md`](CI-CD.md) "Cache and service worker". Bump `VERSION` in `sw.js` whenever a file in `FILES` changes.
 - **GEO, AEO and LLMO.** AEO: FAQPage JSON-LD from `app.config.json > faq[]`, with no visible FAQ block on the landing. LLMO: `/llms.txt` at the root, linked from `<head>`, with the AI-crawler allowlist in `robots.txt`. `scripts/checks/check.js` enforces the four gates. Canon: [`apptonomia/doc/en/guia-de-cumplimiento.md`](../apptonomia/doc/en/guia-de-cumplimiento.md) §7.
 - **Deploy.** A push to `main` only, published by Cloudflare Workers Builds, with approval first (§5.2).
 
@@ -189,7 +188,7 @@ Keep uncommitted changes that are not yours. If the validate command (§7) alrea
 | If the change… | Then, before reporting it done |
 |---|---|
 | touches any source file | run the validate command (§7) and the tests that cover that file; read the diff once more |
-| changes a file listed in `sw.js` `ARCHIVOS`, or adds one | bump `VERSION`, add the new shipped file to `ARCHIVOS`, run `node scripts/checks/check-version-bump.js` (B.1) |
+| changes a file listed in `sw.js` `FILES`, or adds one | bump `VERSION`, add the new shipped file to `FILES`, run `node scripts/checks/check-version-bump.js` (B.1) |
 | changes user-visible text | change every supported locale in the same change (B.2), and keep the easy-read and wording rules (B.3) |
 | changes behaviour, a rule or the data format | update the canonical doc first (spec or technical, both languages), then the code; never write the rule into this file |
 | adds, moves or renames a file, folder or script | update the links that point to it, and §4.2.1 if a script moved |
