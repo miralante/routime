@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    "gridAria": "Building area",
+    "blocksAria": "Available blocks",
     "title": "🏗️ Builders",
     "instruction": "Choose colored blocks. Tap where you want to place them. Build whatever you want!",
     "chooseMode": "What do you want to do?",
@@ -33,7 +35,7 @@
     "blockTierra": "Brown dirt block",
     "blockPiedra": "Gray stone block",
     "blockMadera": "Wood block",
-    "blockWater": "Blue water block",
+    "blockAgua": "Blue water block",
     "blockCesped": "Green grass block",
     "blockTecho": "Red roof block",
     "blockLadrillo": "Dark red brick block",

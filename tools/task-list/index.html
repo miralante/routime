@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-i18n-title="title">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lista de tareas | Routime</title>
+  <title>Lista de Tareas | Routime</title>
   <meta name="theme-color" content="#FAF7F2">
     <script src="../../assets/js/prepaint.js" data-storage-key="routime:locale" data-locales="es,en" data-default="en"></script>
     <link rel="stylesheet" href="../../assets/css/suite-base.css">
@@ -39,20 +39,20 @@
       <div class="create-screen hidden" id="createScreen">
         <!-- Step 1: the name of the list, and the lists already saved -->
         <div id="panelName">
-          <h3>Crear tu lista</h3>
-          <input type="text" id="inputNameListCrear" placeholder-text="Nombre de la lista" />
-          <button type="button" class="btn" id="btnStartCrear">Empezar</button>
+          <h3 data-i18n="createTitle">Crear tu lista</h3>
+          <input type="text" id="inputNameListCrear" data-i18n-placeholder="promptListNameDefault" placeholder="Nombre de la lista" />
+          <button type="button" class="btn" id="btnStartCrear" data-i18n="btnStart">Empezar</button>
           <div id="savedLists" class="saved-lists"></div>
         </div>
         <!-- Step 2: the items of the list -->
         <div id="panelEditor" class="hidden">
-          <input type="text" id="inputNuevoItemCrear" placeholder-text="Nuevo item" />
-          <button type="button" class="btn btn-secondary" id="btnAddItemCrear">Anadir</button>
+          <input type="text" id="inputNuevoItemCrear" data-i18n-placeholder="placeholderInputItem" placeholder="Escribe una tarea…" />
+          <button type="button" class="btn btn-secondary" id="btnAddItemCrear" data-i18n="btnAdd">Añadir</button>
           <div id="itemsListCrear" class="items-create"></div>
           <p id="progressListCrear"></p>
-          <button type="button" class="btn" id="btnSaveListCrear">Guardar</button>
-          <button type="button" class="btn btn-secondary" id="btnClearListCrear">Vaciar</button>
-          <button type="button" class="btn btn-secondary" id="btnMisLists">Mis listas</button>
+          <button type="button" class="btn" id="btnSaveListCrear" data-i18n="btnSave">Guardar</button>
+          <button type="button" class="btn btn-secondary" id="btnClearListCrear" data-i18n="btnClear">Vaciar</button>
+          <button type="button" class="btn btn-secondary" id="btnMisLists" data-i18n="btnMyLists">Mis listas</button>
         </div>
       </div>
       <div id="progressBar" class="progress-bar" data-suite-progress>
@@ -65,21 +65,21 @@
         <div id="sequence" class="sequence-row"></div>
         <div id="disponibles" class="available-row"></div>
         <div class="create-controls">
-          <button type="button" class="btn btn-secondary" id="btnUpItemCrear">Subir</button>
-          <button type="button" class="btn btn-secondary" id="btnDownItemCrear">Bajar</button>
+          <button type="button" class="btn btn-secondary" id="btnUpItemCrear" data-i18n="btnUp">Subir</button>
+          <button type="button" class="btn btn-secondary" id="btnDownItemCrear" data-i18n="btnDown">Bajar</button>
         </div>
         <p id="feedbackCrear" class="feedback"></p>
       </div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <button type="button" class="btn hidden" id="btnNext" data-suite-flow-button>Siguiente &#8594;</button>
+      <button type="button" class="btn hidden" id="btnNext" data-i18n="ui.next" data-suite-flow-button>Siguiente →</button>
     </section>
 
       <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
         <div class="emoji-large" aria-hidden="true">&#x1F38A;</div>
-        <h2>Ronda completada!</h2>
+        <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
         <p id="endSummary"></p>
-        <p class="transferencia">Sigue praticando para aprender mas.</p>
-        <button type="button" class="btn" id="repeatBtn">Jugar otra vez</button>
+        <p class="transferencia" data-i18n="ui.keepPractising">Sigue practicando para aprender más.</p>
+        <button type="button" class="btn" id="repeatBtn" data-i18n="core.playAgain">Jugar otra vez</button>
       </section>
     </main>
     <div data-suite-flow-block data-suite-up="../../"></div>

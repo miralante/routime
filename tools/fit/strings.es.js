@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "boardAria": "Tablero de las piezas",
     "title": "🕹️ Encaja la Pieza",
     "instruction": "Mueve y gira la pieza hasta que esté encima de su hueco. Después bájala.",
     "instructionLevel": " Primero elige el nivel.",
@@ -20,7 +21,7 @@
     "huecoMarcado": "💡 El hueco está marcado. Lleva la pieza justo encima y bájala.",
     "autoEncaje": "La pieza encaja así. Ya está colocada.",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "proximoLevel": "Siguiente step: {n}",
+    "proximoLevel": "Siguiente paso: {n}",
     "btnMenu": "Volver al inicio",
     "ariaLeft": "Mover la pieza a la izquierda",
     "ariaRight": "Mover la pieza a la derecha",

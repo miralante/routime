@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "boardAria": "Board for the pieces",
     "title": "🕹️ Fit the Piece",
     "instruction": "Move and turn the piece until it is above its gap. Then drop it.",
     "instructionLevel": " First, choose the level.",

@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "boardAria": "Word search",
     "title": "🔍 Word Search",
     "instruction": "Find the words hidden among the letters.",
     "fullInstruction": "Find the words hidden among the letters. First choose a topic and a level.",

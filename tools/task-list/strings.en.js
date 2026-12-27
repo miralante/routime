@@ -25,4 +25,12 @@ App.i18n.register({
   "instruction": "Put the day's tasks in order. Start with what comes first.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
+    createTitle: 'Create your list',
+    btnStart: 'Start',
+    btnAdd: 'Add',
+    btnSave: 'Save',
+    btnClear: 'Empty',
+    btnMyLists: 'My lists',
+    btnUp: 'Move up',
+    btnDown: 'Move down'
 }, 'en');

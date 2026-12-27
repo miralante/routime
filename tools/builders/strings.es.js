@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    "gridAria": "Zona de construcción",
+    "blocksAria": "Bloques disponibles",
     "title": "🏗️ Constructores",
     "instruction": "Elige bloques de colores. Toca la zona donde quieres ponerlos. ¡Construye lo que quieras!",
     "chooseMode": "¿Qué quieres hacer?",
@@ -33,7 +35,7 @@
     "blockTierra": "Bloque de tierra marrón",
     "blockPiedra": "Bloque de piedra gris",
     "blockMadera": "Bloque de madera",
-    "blockWater": "Bloque de agua azul",
+    "blockAgua": "Bloque de agua azul",
     "blockCesped": "Bloque de césped verde",
     "blockTecho": "Bloque de techo rojo",
     "blockLadrillo": "Bloque de ladrillo rojo oscuro",

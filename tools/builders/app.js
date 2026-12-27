@@ -63,7 +63,7 @@
   });
   var save = glue.save, renderStars = glue.paintStars;
   function capitalize(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
-  function nameBlock(id) { return App.i18n.t('bloque' + capitalize(id)); }
+  function nameBlock(id) { return App.i18n.t('block' + capitalize(id)); }
 
   function cols() { return templateCurrent ? templateCurrent.gridSize.cols : sizeCurrent.cols; }
   function rows() { return templateCurrent ? templateCurrent.gridSize.rows : sizeCurrent.rows; }

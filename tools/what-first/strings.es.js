@@ -15,7 +15,7 @@
     "times": "veces",
     "btnPlay": "¡Jugar!",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "proximoLevel": "Siguiente step: {n}",
+    "proximoLevel": "Siguiente paso: {n}",
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
     "explanationOrder": "✅ ¡Muy bien! Este es el orden: {orden}.",

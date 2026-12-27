@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    "ariaSections": "Routine sections",
+    "ariaMoveStep": "Move the selected step",
     "ariaVaciarLista": "Clear the list",
     "ariaNombreLista": "List name",
     "title": "📋 My Routines",

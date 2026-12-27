@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-i18n-title="title">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Traza | Routime</title>
+  <title>Trazos | Routime</title>
   <meta name="theme-color" content="#FAF7F2">
     <script src="../../assets/js/prepaint.js" data-storage-key="routime:locale" data-locales="es,en" data-default="en"></script>
     <link rel="stylesheet" href="../../assets/css/suite-base.css">
@@ -46,14 +46,14 @@
         <div class="selection-screen" id="selectionScreen">
           <p id="formaTitle" class="shape-title"></p>
           <div class="selection-buttons">
-            <button type="button" class="btn btn-secondary" id="btnSelectMayus">Mayusculas</button>
-            <button type="button" class="btn btn-secondary" id="btnSelectMinus">Minusculas</button>
-            <button type="button" class="btn btn-secondary" id="btnSelectAll">Todo</button>
-            <button type="button" class="btn btn-secondary" id="btnSelectNothing">Quitar todo</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectMayus" data-i18n="btnUppercase">Mayúsculas</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectMinus" data-i18n="btnLowercase">Minúsculas</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectAll" data-i18n="btnAll">Todo</button>
+            <button type="button" class="btn btn-secondary" id="btnSelectNothing" data-i18n="btnNone">Quitar todo</button>
           </div>
           <p id="selectionSummary" class="selection-summary"></p>
-          <button type="button" class="btn" id="btnIniciarPractica">Practicar</button>
-          <button type="button" class="btn btn-secondary" id="btnModeFree">Modo libre</button>
+          <button type="button" class="btn" id="btnIniciarPractica" data-i18n="btnPractise">Practicar</button>
+          <button type="button" class="btn btn-secondary" id="btnModeFree" data-i18n="modeFree">Modo libre</button>
         </div>
         <div class="canvas-container">
           <div class="grids-container">
@@ -66,20 +66,20 @@
           </svg>
         </div>
         <div class="stroke-controls">
-          <button type="button" class="btn btn-secondary" id="btnErase">Borrar</button>
-          <button type="button" class="btn" id="btnCheck">Comprobar</button>
+          <button type="button" class="btn btn-secondary" id="btnErase" data-i18n="btnErase">Borrar</button>
+          <button type="button" class="btn" id="btnCheck" data-i18n="btnCheck">Comprobar</button>
         </div>
       </div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
-      <button type="button" class="btn hidden" id="btnNext" data-suite-flow-button>Siguiente &#8594;</button>
+      <button type="button" class="btn hidden" id="btnNext" data-i18n="ui.next" data-suite-flow-button>Siguiente →</button>
     </section>
 
       <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
         <div class="emoji-large" aria-hidden="true">&#x1F38A;</div>
-        <h2>Ronda completada!</h2>
+        <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
         <p id="endSummary"></p>
-        <p class="transferencia">Sigue praticando para aprender mas.</p>
-        <button type="button" class="btn" id="repeatBtn">Jugar otra vez</button>
+        <p class="transferencia" data-i18n="ui.keepPractising">Sigue practicando para aprender más.</p>
+        <button type="button" class="btn" id="repeatBtn" data-i18n="core.playAgain">Jugar otra vez</button>
       </section>
     </main>
     <div data-suite-flow-block data-suite-up="../../"></div>

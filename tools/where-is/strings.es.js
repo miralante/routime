@@ -27,7 +27,7 @@
     "hint": "🤔 Busca primero {ref}. Después mira {mira}.",
     "wrongRelacion": "❌ {Rel} {ref} está {objeto}. Está marcado: tócalo.",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "proximoLevel": "Siguiente step: {n}",
+    "proximoLevel": "Siguiente paso: {n}",
     "btnMenu": "Volver al inicio",
     "ariaObject": "Tocar {objeto}",
   "context": "Mira la escena con varios objetos o personas. Di dónde está cada uno. Usa izquierda, derecha, encima o debajo.",

@@ -472,14 +472,11 @@
         ];
       },
       hint: function (instance) {
-        return App.i18n.t('hintPay').replace('{objetivo}', lowercase(instance.objective.name));
+        return App.i18n.t('hintPay');
       },
       explanation: function (instance) {
         if (instance.isSaturday) {
           return App.i18n.t('explanationPaySabado')
-            .replace('{saldo}', format(instance.balance))
-            .replace('{name}', lowercase(instance.name))
-            .replace('{precio}', format(instance.price))
             .replace('{queda}', format(instance.wouldBeLeft));
         }
         return App.i18n.t(instance.canDo ? 'explanationPayIf' : 'explanationPayNo')

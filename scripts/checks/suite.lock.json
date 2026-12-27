@@ -144,7 +144,7 @@
     "assets/js/feedback.js#celebrate": {
       "type": "copy",
       "from": "scripts/suite/celebrate.js",
-      "id": "ba2bb15a714957db2e30014a528f22f347348cf8"
+      "id": "eaf0783ae65f966f636cfa6043ac6c80890b3e44"
     },
     "assets/js/feedback.js#feedback-messages": {
       "type": "copy",
@@ -184,7 +184,7 @@
     "assets/js/suite-chrome.js": {
       "type": "copy",
       "from": "scripts/suite/suite-chrome.js",
-      "id": "90b564b7d76406d5a853476d5b8387d17ef1de55"
+      "id": "ec154ff9bdc28a006d92cbad9ac52ff21b7070c9"
     },
     "celebration/index.html": {
       "type": "rendered",
@@ -202,7 +202,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "2c4dfdb4bb3d1a5d7adf73b2019f2d767374f7fc"
+      "id": "4a6e020a4064a30e2c826f0840413bb6d49d3665"
     },
     "doc/en/roles.md": {
       "type": "copy",
@@ -231,7 +231,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "edf3fb177d3c64600814abb083c6e7274e499e1b"
+      "id": "5c115c094fff72d65985ae6e5f279b2f9ad76468"
     },
     "doc/es/roles.md": {
       "type": "copy",
@@ -326,7 +326,7 @@
     "scripts/checks/i18n.js": {
       "type": "copy",
       "from": "scripts/suite/check-i18n.js",
-      "id": "1df3b9561785c127d8822a9dd634b7e585b5edbe"
+      "id": "8cf5f5a128cb60e9b459acce7d5357dc9b499366"
     },
     "scripts/checks/run-checks.js": {
       "type": "copy",
@@ -385,7 +385,7 @@
     "tests/smoke.spec.js": {
       "type": "copy",
       "from": "scripts/suite/smoke.spec.js",
-      "id": "c389831dc9ae3cf92da0eb8932b63bc56a86e50d"
+      "id": "7eb66ec243d031108236b0fca2e30821698a7f82"
     }
   }
 }

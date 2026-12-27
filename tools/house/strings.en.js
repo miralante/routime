@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    "iconsAria": "Icon",
     "title": "\ud83c\udfe0 The House",
     "instruction": "Tap the steps in the right order, from first to last.",
     "instructionList": "Pick the tasks you will do and put them in order. Tap a task to see its steps.",

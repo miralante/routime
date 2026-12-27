@@ -52,6 +52,12 @@
       feedback: {
         success: '¡Muy bien!',
         encourage: 'Casi. ¡Inténtalo otra vez!'
+      },
+      /* The closing text of a round (activity-play.js), when the activity gives none. */
+      ui: {
+        next: 'Siguiente →',
+        keepPractising: 'Sigue practicando para aprender más.',
+        roundDone: 'Has terminado la ronda. Has acertado {n} a la primera. Ahora tienes {stars} ⭐.'
       }
     },
     en: {
@@ -81,6 +87,11 @@
       feedback: {
         success: 'Well done!',
         encourage: 'Almost. Try again!'
+      },
+      ui: {
+        next: 'Next →',
+        keepPractising: 'Keep practising to learn more.',
+        roundDone: 'You have finished the round. You got {n} right the first time. You now have {stars} ⭐.'
       }
     }
   };

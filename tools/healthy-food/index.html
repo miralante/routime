@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-i18n-title="title">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alimentacion saludable | Routime</title>
+  <title>Comida Sana | Routime</title>
   <meta name="theme-color" content="#FAF7F2">
     <script src="../../assets/js/prepaint.js" data-storage-key="routime:locale" data-locales="es,en" data-default="en"></script>
     <link rel="stylesheet" href="../../assets/css/suite-base.css">
@@ -50,15 +50,15 @@
       <div class="row explanation hidden" id="explanationWrap">
         <p id="explanation" aria-live="polite"></p>
       </div>
-      <button type="button" class="btn hidden" id="btnNext" data-suite-flow-button>Siguiente &#8594;</button>
+      <button type="button" class="btn hidden" id="btnNext" data-i18n="ui.next" data-suite-flow-button>Siguiente →</button>
     </section>
 
       <section id="endScreen" class="hidden centered stack-list" aria-live="polite">
         <div class="emoji-large" aria-hidden="true">&#x1F38A;</div>
-        <h2>Ronda completada!</h2>
+        <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
         <p id="endSummary"></p>
-        <p class="transferencia">Sigue praticando para aprender mas.</p>
-        <button type="button" class="btn" id="repeatBtn">Jugar otra vez</button>
+        <p class="transferencia" data-i18n="ui.keepPractising">Sigue practicando para aprender más.</p>
+        <button type="button" class="btn" id="repeatBtn" data-i18n="core.playAgain">Jugar otra vez</button>
       </section>
     </main>
     <div data-suite-flow-block data-suite-up="../../"></div>

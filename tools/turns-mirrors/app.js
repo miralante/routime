@@ -126,7 +126,7 @@
     modelEl.textContent = isLetters ? item.modelo : item.pictogram;
     modelEl.classList.toggle('letter', isLetters);
     var typeCap = currentLevel.type.charAt(0).toUpperCase() + currentLevel.type.slice(1);
-    questionEl.textContent = App.i18n.t('pregunta' + typeCap);
+    questionEl.textContent = App.i18n.t('question' + typeCap);
 
     optionsEl.innerHTML = '';
     buildOptions(item).forEach(function (op, i) {
@@ -175,10 +175,10 @@
       App.feedback.encourage(feedbackEl);
       if (attempts === 1) {
         /* Rule 12: first mistake → hint, never the answer */
-        explanationEl.textContent = App.i18n.t(keyType('pista'));
+        explanationEl.textContent = App.i18n.t(keyType('hint'));
       } else {
         /* Second mistake → the correct one is marked and explained */
-        var text = App.i18n.t(keyType('mal'));
+        var text = App.i18n.t(keyType('wrong'));
         if (currentLevel.type === 'letras') text = text.replace('{letra}', itemCurrent.options[itemCurrent.correct]);
         explanationEl.textContent = text;
         if (buttonCorrect) buttonCorrect.classList.add('suggested');

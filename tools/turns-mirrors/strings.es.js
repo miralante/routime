@@ -16,22 +16,23 @@
     "modelo": "Modelo",
     "questionGiro": "Toca el dibujo igual al modelo, aunque esté girado.",
     "questionEspejo": "Toca el dibujo como se ve en un espejo.",
-    "questionLetters": "Toca la letra igual al modelo.",
+    "questionLetras": "Toca la letra igual al modelo.",
     "okGiro": "✅ ¡Correcto! Es el mismo dibujo, aunque esté girado.",
     "okEspejo": "✅ ¡Correcto! En el espejo, el dibujo mira al lado contrario.",
-    "okLetters": "✅ ¡Correcto! Es la misma letra.",
+    "okLetras": "✅ ¡Correcto! Es la misma letra.",
     "hintGiro": "🤔 Gira el dibujo con la imaginación. ¿Cuál tiene la misma forma que el modelo?",
     "hintEspejo": "🤔 Mira hacia dónde mira el modelo. En un espejo miraría al lado contrario.",
-    "hintLetters": "🤔 Mira hacia dónde mira la barriga de la letra.",
+    "hintLetras": "🤔 Mira hacia dónde mira la barriga de la letra.",
     "wrongGiro": "❌ Ese es otro dibujo. El igual al modelo es el que está marcado.",
     "wrongEspejo": "❌ Ese no es el reflejo. El reflejo es el que está marcado.",
-    "wrongLetters": "❌ Esa es otra letra. La letra igual es: {letra}. Está marcada.",
+    "wrongLetras": "❌ Esa es otra letra. La letra igual es: {letra}. Está marcada.",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "proximoLevel": "Siguiente step: {n}",
+    "proximoLevel": "Siguiente paso: {n}",
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
     "ariaOption": "Opción {n}"
   ,
-  "transfer": "Esto te ayuda a orientarte y a entender planos y direcciones."
+  "transfer": "Esto te ayuda a orientarte y a entender planos y direcciones.",
+    listenQuestion: '🔊 Escuchar la pregunta'
 }, 'es');
 })();

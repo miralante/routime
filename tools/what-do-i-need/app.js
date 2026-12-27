@@ -47,7 +47,7 @@
       return App.utils.shuffle(currentLevel.items).slice(0, bank().perRound);
     },
     mount: function (item, play) {
-      textQuestionEl.textContent = item.textContent;
+      textQuestionEl.textContent = item.text;
       optionsEl.innerHTML = '';
       /* The bag of the task: what the person has put in it so far. */
       backpackEl.innerHTML = '';
@@ -79,7 +79,7 @@
           }
           play.attempt(op.isCorrect, {
             control: btn,
-            hint: App.i18n.t('hint') + '"' + item.textContent + '"',
+            hint: App.i18n.t('hint') + '"' + item.text + '"',
             explanation: op.isCorrect
               ? App.i18n.t('explanationCorrect')
               : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'

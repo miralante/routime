@@ -383,7 +383,7 @@
     setInstruction(null);
     routineScreen.classList.add('hidden');
     endScreen.classList.remove('hidden');
-    $('#finalSummary').textContent = App.i18n.t('finalSummary').replace('{name}', currentRoutine.name);
+    $('#finalSummary').textContent = App.i18n.t('finalSummary', { name: currentRoutine.name });
     $('#transfer').textContent = App.i18n.t('transfer');
     App.feedback.celebrate(App.i18n.t('routineCompletedTitle'));
     renderStars();
@@ -436,7 +436,7 @@
     freeListScreen.classList.add('hidden');
     orderScreen.classList.remove('hidden');
     setInstruction('orderInstruction');
-    orderTitle.textContent = App.i18n.t('orderTitle').replace('{name}', routine.pictogram + ' ' + routine.name);
+    orderTitle.textContent = App.i18n.t('orderTitle', { name: routine.pictogram + ' ' + routine.name });
     orderFeedback.textContent = '';
     orderFeedback.className = 'feedback';
     renderOrder();
@@ -469,7 +469,7 @@
         var step = routine.steps[stepId];
         li.setAttribute(
           'aria-label',
-          App.i18n.t('ariaSlotFilled').replace('{n}', i + 1).replace('{text}', step.text)
+          App.i18n.t('ariaSlotFilled', { n: i + 1, text: step.text })
         );
         var pictogram = document.createElement('span');
         pictogram.className = 'slot-pictogram';
@@ -513,7 +513,7 @@
       btn.dataset.stepRef = stepId;
       btn.setAttribute(
         'aria-label',
-        App.i18n.t('ariaStepAvailable').replace('{text}', step.text)
+        App.i18n.t('ariaStepAvailable', { text: step.text })
       );
       var p = document.createElement('span');
       p.className = 'step-available-pictogram';
@@ -784,14 +784,14 @@
         btnMoveUp.className = 'btn-arrow-item';
         btnMoveUp.textContent = '↑';
         btnMoveUp.disabled = i === 0;
-        btnMoveUp.setAttribute('aria-label', App.i18n.t('ariaMoveUpItem').replace('{text}', text));
+        btnMoveUp.setAttribute('aria-label', App.i18n.t('ariaMoveUpItem', { text: text }));
         btnMoveUp.addEventListener('click', function () { moveItem(i, -1); });
         var btnMoveDown = document.createElement('button');
         btnMoveDown.type = 'button';
         btnMoveDown.className = 'btn-arrow-item';
         btnMoveDown.textContent = '↓';
         btnMoveDown.disabled = i === freeList.items.length - 1;
-        btnMoveDown.setAttribute('aria-label', App.i18n.t('ariaMoveDownItem').replace('{text}', text));
+        btnMoveDown.setAttribute('aria-label', App.i18n.t('ariaMoveDownItem', { text: text }));
         btnMoveDown.addEventListener('click', function () { moveItem(i, 1); });
         arrows.appendChild(btnMoveUp);
         arrows.appendChild(btnMoveDown);
@@ -803,7 +803,7 @@
         btnRemove.type = 'button';
         btnRemove.className = 'btn-remove-item';
         btnRemove.textContent = '✕';
-        btnRemove.setAttribute('aria-label', App.i18n.t('ariaRemoveItem').replace('{text}', text));
+        btnRemove.setAttribute('aria-label', App.i18n.t('ariaRemoveItem', { text: text }));
         btnRemove.addEventListener('click', function () { removeItem(i); });
         li.appendChild(span);
         li.appendChild(arrows);
@@ -872,7 +872,7 @@
     var editing = freeList.editing !== null;
     $('#editingNotice').classList.toggle('hidden', !editing);
     if (editing) {
-      $('#editingNoticeText').textContent = App.i18n.t('editingListNotice').replace('{name}', freeList.originalName);
+      $('#editingNoticeText').textContent = App.i18n.t('editingListNotice', { name: freeList.originalName });
     }
     $('#btnSaveList').textContent = App.i18n.t(editing ? 'btnSaveChanges' : 'btnSaveList');
   }
@@ -932,7 +932,7 @@
       info.type = 'button';
       info.className = 'saved-list-info';
       info.setAttribute('aria-expanded', 'false');
-      info.setAttribute('aria-label', App.i18n.t('ariaViewList').replace('{name}', savedList.name));
+      info.setAttribute('aria-label', App.i18n.t('ariaViewList', { name: savedList.name }));
       var name = document.createElement('span');
       name.className = 'name';
       name.textContent = savedList.name;
@@ -963,13 +963,13 @@
       btnEdit.type = 'button';
       btnEdit.textContent = '✏️';
       btnEdit.disabled = editingNow;
-      btnEdit.setAttribute('aria-label', App.i18n.t('ariaEditList').replace('{name}', savedList.name));
+      btnEdit.setAttribute('aria-label', App.i18n.t('ariaEditList', { name: savedList.name }));
       btnEdit.addEventListener('click', function () { editList(savedList); });
       var btnErase = document.createElement('button');
       btnErase.type = 'button';
       btnErase.textContent = '🗑️';
       btnErase.disabled = editingNow;
-      btnErase.setAttribute('aria-label', App.i18n.t('ariaDeleteList').replace('{name}', savedList.name));
+      btnErase.setAttribute('aria-label', App.i18n.t('ariaDeleteList', { name: savedList.name }));
       btnErase.addEventListener('click', function () {
         progress.myLists.splice(i, 1);
         save();

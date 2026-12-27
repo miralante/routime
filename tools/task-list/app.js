@@ -302,7 +302,7 @@
         sel.type = 'button';
         sel.className = 'item-select';
         sel.setAttribute('aria-label',
-          App.i18n.t('ariaSelectItem').replace('{n}', i + 1).replace('{text}', itemText(it)));
+          App.i18n.t('ariaSelectItem', { n: i + 1, text: itemText(it) }));
         sel.textContent = '↕';
         sel.addEventListener('click', function (e) {
           e.stopPropagation();
@@ -313,7 +313,7 @@
         remove.type = 'button';
         remove.className = 'item-remove';
         remove.textContent = '✕';
-        remove.setAttribute('aria-label', App.i18n.t('ariaRemoveItem').replace('{text}', itemText(it)));
+        remove.setAttribute('aria-label', App.i18n.t('ariaRemoveItem', { text: itemText(it) }));
         remove.addEventListener('click', function (e) {
           e.stopPropagation();
           removeItemCreate(i);
@@ -393,7 +393,7 @@
   }
 
   function removeItemCreate(i) {
-    var text = listCreate.items[i].textContent;
+    var text = itemText(listCreate.items[i]);
     listCreate.items.splice(i, 1);
     if (listCreate.selected === i) listCreate.selected = -1;
     else if (listCreate.selected > i) listCreate.selected -= 1;
@@ -474,7 +474,7 @@
       info.type = 'button';
       info.className = 'saved-list-info';
       info.setAttribute('aria-expanded', 'false');
-      info.setAttribute('aria-label', App.i18n.t('ariaViewList').replace('{name}', list.name));
+      info.setAttribute('aria-label', App.i18n.t('ariaViewList', { name: list.name }));
       var name = document.createElement('span');
       name.className = 'name';
       name.textContent = list.name;
@@ -490,7 +490,7 @@
       var btnOpen = document.createElement('button');
       btnOpen.type = 'button';
       btnOpen.textContent = '✏️';
-      btnOpen.setAttribute('aria-label', App.i18n.t('ariaAbrirList').replace('{name}', list.name));
+      btnOpen.setAttribute('aria-label', App.i18n.t('ariaAbrirList', { name: list.name }));
       btnOpen.addEventListener('click', function (e) {
         e.stopPropagation();
         openSavedList(i);
@@ -499,7 +499,7 @@
       var btnErase = document.createElement('button');
       btnErase.type = 'button';
       btnErase.textContent = '🗑️';
-      btnErase.setAttribute('aria-label', App.i18n.t('ariaDeleteList').replace('{name}', list.name));
+      btnErase.setAttribute('aria-label', App.i18n.t('ariaDeleteList', { name: list.name }));
       btnErase.addEventListener('click', function (e) {
         e.stopPropagation();
         progress.myLists.splice(i, 1);

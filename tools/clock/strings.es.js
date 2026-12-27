@@ -24,7 +24,7 @@
     hintConvert: '🤔 Prueba otra vez. Compara el reloj con los números.',
     convertAnalogToDigital: '¿Qué hora marca este reloj?',
     convertDigitalToAnalog: 'Toca el reloj que marca esta hora.',
-    putLabel: 'Pon el reloj en esta hour:',
+    putLabel: 'Pon el reloj en esta hora:',
     putHour: 'Hora',
     putMinute: 'Minutos',
     putIncrement: 'Subir',
@@ -66,6 +66,7 @@
       snack: { name: 'la merienda', question: '¿A qué hora es la merienda?' },
       dinner:     { name: 'la cena',     question: '¿A qué hora es la cena?' },
       sleep:   { name: 'dormir',      question: '¿A qué hora te vas a dormir?' }
-    }
+    },
+    otherMode: 'Elegir otro modo'
   }, 'es');
 })();

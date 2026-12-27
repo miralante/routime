@@ -16,7 +16,7 @@
     "btnPlay": "¡Jugar!",
     "placeCount": { one: "sitio", other: "sitios" },
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
-    "proximoLevel": "Siguiente step: {n}",
+    "proximoLevel": "Siguiente paso: {n}",
     "btnMenu": "Volver al inicio",
     "explanationCorrect": "Va en ese sitio.",
     "explanationIncorrectaA": "❌ Ese no es el sitio. Va en: ",

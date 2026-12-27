@@ -66,6 +66,7 @@
       snack: { name: 'snack time',  question: 'What time is snack time?' },
       dinner:     { name: 'dinner',      question: 'What time is dinner?' },
       sleep:   { name: 'bedtime',     question: 'What time do you go to bed?' }
-    }
+    },
+    otherMode: 'Choose another mode'
   }, 'en');
 })();

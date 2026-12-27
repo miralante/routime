@@ -182,7 +182,7 @@
     name.className = 'row-name';
     name.textContent = t.name;
     name.setAttribute('aria-label',
-      App.i18n.t('ariaOpenSteps').replace('{name}', t.name));
+      App.i18n.t('ariaOpenSteps', { name: t.name }));
     name.addEventListener('click', function () { openSteps(t); });
     li.appendChild(name);
 
@@ -192,7 +192,7 @@
       moveBtn.className = 'row-btn move-right';
       moveBtn.textContent = '\u2192';
       moveBtn.setAttribute('aria-label',
-        App.i18n.t('ariaMoveRight').replace('{name}', t.name));
+        App.i18n.t('ariaMoveRight', { name: t.name }));
       moveBtn.addEventListener('click', function () { moveToOrder(t); });
       li.appendChild(moveBtn);
     }
@@ -222,7 +222,7 @@
     name.className = 'row-name';
     name.textContent = t.name;
     name.setAttribute('aria-label',
-      App.i18n.t('ariaOpenSteps').replace('{name}', t.name));
+      App.i18n.t('ariaOpenSteps', { name: t.name }));
     name.addEventListener('click', function () { openSteps(t); });
     li.appendChild(name);
 
@@ -252,7 +252,7 @@
     returnBtn.className = 'row-btn move-left';
     returnBtn.textContent = '\u2190';
     returnBtn.setAttribute('aria-label',
-      App.i18n.t('ariaMoveLeft').replace('{name}', t.name));
+      App.i18n.t('ariaMoveLeft', { name: t.name }));
     returnBtn.addEventListener('click', function () { removeFromOrder(t); });
     controls.appendChild(returnBtn);
 

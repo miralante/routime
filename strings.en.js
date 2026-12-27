@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    docTitle: 'Activities to train your mind and your skills',
+    partsNavAria: 'Go to a module',
     suiteBy: 'An app by',
     "title": "Routime",
     "saludo": "Hi. What do you want to do today?",

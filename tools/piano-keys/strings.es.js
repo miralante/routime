@@ -17,7 +17,7 @@
     "yourNameAria": "Tu nombre",
     "vamos": "✅ ¡Vamos!",
     "menu": "← Menú",
-    "myName": "✏️ Mi name",
+    "myName": "✏️ Mi nombre",
     "saludoMusico": "¡Hola, músico! 🎵",
     "saludoWithName": "¡Hola, {name}! 🎵",
     "chooseMode": "Elige cómo quieres tocar 🎶",

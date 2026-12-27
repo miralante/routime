@@ -415,7 +415,7 @@
   function correctText(p) {
     if (p.type === 'read') {
       var c0 = p.options.filter(function (o) { return o.isCorrect; })[0];
-      return c0 ? c0.textContent : '';
+      return c0 ? c0.text : '';
     }
     if (p.type === 'put') return textHour(p.hour, p.minute);
     if (p.type === 'convert') {

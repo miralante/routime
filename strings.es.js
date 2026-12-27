@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    docTitle: 'Actividades para entrenar tu mente y tus habilidades',
+    partsNavAria: 'Ir a un módulo',
     suiteBy: 'Una app de',
     "title": "Routime",
     "saludo": "Hola. ¿Qué quieres hacer hoy?",

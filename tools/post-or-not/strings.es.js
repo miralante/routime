@@ -1,5 +1,6 @@
 /* Routime - Post Or Not strings ES */
 App.i18n.register({
+  "accountAria": "Tu cuenta",
   "title": "¿Lo publico?",
   "instruction": "Lee la situación y elige si lo publicas o no.",
   "btnPlay": "Jugar!",

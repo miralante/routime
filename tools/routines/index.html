@@ -29,7 +29,7 @@
     <main id="content" class="suite-main">
 
 
-    <div class="routine-tabs" role="tablist" aria-label="Secciones de rutinas">
+    <div class="routine-tabs" role="tablist" data-i18n-aria="ariaSections" aria-label="Secciones de rutinas">
       <button type="button" class="routine-tab active" id="predefinedTab" role="tab" aria-selected="true" aria-controls="menuScreen" data-i18n="predefinedTab">Rutinas predefinidas</button>
       <button type="button" class="routine-tab" id="ownTab" role="tab" aria-selected="false" aria-controls="freeListScreen" data-i18n="ownTab">Mis listas</button>
     </div>
@@ -57,9 +57,9 @@
         <div class="order-col order-col-your">
           <p class="tag centered" data-i18n="labelYourOrder">Tu orden</p>
           <ol id="slotsList" class="slots-stack"></ol>
-          <div class="move-slot-bar" role="group" aria-label="Mover el slot selected">
-            <button type="button" class="btn-arrow-slot btn-move-slot-up" id="btnMoveStepUp" aria-label="Subir el paso selected" disabled>↑</button>
-            <button type="button" class="btn-arrow-slot btn-move-slot-down" id="btnMoveStepDown" aria-label="Bajar el paso selected" disabled>↓</button>
+          <div class="move-slot-bar" role="group" data-i18n-aria="ariaMoveStep" aria-label="Mover el paso seleccionado">
+            <button type="button" class="btn-arrow-slot btn-move-slot-up" id="btnMoveStepUp" data-i18n-aria="ariaMoveUp" aria-label="Subir el paso seleccionado" disabled>↑</button>
+            <button type="button" class="btn-arrow-slot btn-move-slot-down" id="btnMoveStepDown" data-i18n-aria="ariaMoveDown" aria-label="Bajar el paso seleccionado" disabled>↓</button>
           </div>
         </div>
         <div class="order-col order-col-steps">

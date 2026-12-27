@@ -176,7 +176,7 @@
       var chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'chip' + (w.found ? ' found' : '');
-      chip.textContent = w.textContent;
+      chip.textContent = w.text;
       wordListEl.appendChild(chip);
     });
   }
@@ -301,7 +301,7 @@
       cellEl(w.cells[hintLetters]).classList.add('hint');
       hintLetters += 1;
     }
-    var msg = t(isFirst ? 'hintMessage' : 'hintAnotherLetter').replace('{word}', w.textContent);
+    var msg = t(isFirst ? 'hintMessage' : 'hintAnotherLetter').replace('{word}', w.text);
     feedbackEl.textContent = msg;
     feedbackEl.className = 'feedback';
   }

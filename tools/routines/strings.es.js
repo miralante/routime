@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    "ariaSections": "Secciones de rutinas",
+    "ariaMoveStep": "Mover el paso seleccionado",
     "ariaVaciarLista": "Vaciar la lista",
     "ariaNombreLista": "Nombre de la lista",
     "title": "📋 Mis Rutinas",

@@ -16,22 +16,23 @@
     "modelo": "Model",
     "questionGiro": "Touch the picture that matches the model, even though it is turned.",
     "questionEspejo": "Touch the picture as it looks in a mirror.",
-    "questionLetters": "Touch the letter that matches the model.",
+    "questionLetras": "Touch the letter that matches the model.",
     "okGiro": "✅ Correct! It is the same picture, even though it is turned.",
     "okEspejo": "✅ Correct! In the mirror, the picture faces the other way.",
-    "okLetters": "✅ Correct! It is the same letter.",
+    "okLetras": "✅ Correct! It is the same letter.",
     "hintGiro": "🤔 Turn the picture in your imagination. Which one has the same shape as the model?",
     "hintEspejo": "🤔 Look at which way the model faces. In a mirror it would face the other way.",
-    "hintLetters": "🤔 Look at which way the round part of the letter faces.",
+    "hintLetras": "🤔 Look at which way the round part of the letter faces.",
     "wrongGiro": "❌ That is a different picture. The one that matches the model is marked.",
     "wrongEspejo": "❌ That is not the reflection. The reflection is marked.",
-    "wrongLetters": "❌ That is a different letter. The matching letter is: {letra}. It is marked.",
+    "wrongLetras": "❌ That is a different letter. The matching letter is: {letra}. It is marked.",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
     "btnOtherLevel": "Choose another level",
     "ariaOption": "Option {n}"
   ,
-  "transfer": "This helps you orient yourself and understand maps and directions."
+  "transfer": "This helps you orient yourself and understand maps and directions.",
+    listenQuestion: '🔊 Listen to the question'
 }, 'en');
 })();

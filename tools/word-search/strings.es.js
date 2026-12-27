@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "boardAria": "Sopa de letras",
     "title": "🔍 Sopa de Letras",
     "instruction": "Busca las palabras escondidas entre las letras.",
     "fullInstruction": "Busca las palabras escondidas entre las letras. Primero elige un tema y un nivel.",

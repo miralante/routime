@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    "iconsAria": "Icono",
     "title": "\ud83c\udfe0 La Casa",
     "instruction": "Toca los pasos en el orden correcto, de primero a último.",
     "instructionList": "Elige las tareas que vas a hacer y ordénalas. Toca una tarea para ver sus pasos.",
