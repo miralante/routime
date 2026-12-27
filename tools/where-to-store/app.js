@@ -109,7 +109,7 @@
       return boxes;
     },
     summary: function (hits) {
-      return App.i18n.t('roundSummary').replace('{hits}', hits).replace('{total}', roundSize);
+      return App.i18n.t('roundSummary', { hits: hits, total: roundSize });
     },
     onEnd: function (play) {
       play.progress.position = (roundStart + roundSize) % catalog().length;

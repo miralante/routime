@@ -14,7 +14,9 @@
       data.js, styles.css, strings.es.js and strings.en.js, and no others.
    3. sw.js FILES: every entry exists on disk, and every tool file is
       listed under its canonical URL (directory form for index.html).
-   4. es/en key parity: each tools/<slug>/, about/ and legal/.
+   4. es/en key parity: each tools/<slug>/, about/ and legal/. The word bank of
+      tools/vocabulary/ has every text in every language, and no round repeats a
+      word or a meaning (its test pairs them).
    5. Catalog parity: every tools/<slug>/ has a card in index.html and
       sw.js, and every card or sw.js entry names an existing folder.
    6. Every i18n key used by a tool resolves in es and en, and flat dotted
@@ -125,6 +127,24 @@ slugs.forEach((slug) => {
 slugs.forEach((slug) => common.checkLocaleParity(report, path.join(toolsDir, slug), `tools/${slug}/`));
 common.checkLocaleParity(report, path.join(ROOT, 'about'), 'about/');
 common.checkLocaleParity(report, path.join(ROOT, 'legal'), 'legal/');
+
+const LOCALES = ['es', 'en'];
+require(path.join(toolsDir, 'vocabulary', 'data.js')).blocks.forEach((block) => {
+  const missing = (texts) => LOCALES.filter((locale) => !(texts && String(texts[locale] || '').trim()));
+  const fail = (where, what) => report.failures.push(`tools/vocabulary/data.js: ${where}: ${what}`);
+  if (missing(block.name).length) fail(block.id, 'name missing in ' + missing(block.name).join(', '));
+  block.rounds.forEach((round) => {
+    report.checks++;
+    if (missing(round.category).length) fail(round.id, 'category missing in ' + missing(round.category).join(', '));
+    LOCALES.forEach((locale) => {
+      ['word', 'definition', 'example'].forEach((field) => {
+        const texts = round.words.map((word) => String((word[locale] || {})[field] || '').trim().toLowerCase());
+        if (texts.includes('')) fail(round.id, `a word has no ${field} in ${locale}`);
+        else if (field !== 'example' && new Set(texts).size !== texts.length) fail(round.id, `repeats a ${field} in ${locale}`);
+      });
+    });
+  });
+});
 
 /* 6. Used i18n keys resolve in both locales (nested lookup). A flat dotted key
    such as 'level.level1' is registered but never resolves, because lookup walks

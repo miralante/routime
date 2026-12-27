@@ -96,7 +96,7 @@
     steps.forEach(function (step, i) {
       var slot = document.createElement('div');
       slot.className = 'agenda-slot';
-      slot.setAttribute('aria-label', App.i18n.t('slotLabel').replace('{n}', String(i + 1)));
+      slot.setAttribute('aria-label', App.i18n.t('slotLabel', { n: i + 1 }));
       slot.textContent = String(i + 1) + '. ';
       slot.dataset.index = String(i);
       options.appendChild(slot);

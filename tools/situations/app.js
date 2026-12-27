@@ -90,7 +90,7 @@
 
         var detail = document.createElement('span');
         detail.className = 'detail';
-        detail.textContent = App.i18n.t('numSituations').replace('{n}', entries.length);
+        detail.textContent = App.i18n.t('numSituations', { n: entries.length });
 
         var brand = document.createElement('span');
         brand.className = 'brand';
@@ -217,8 +217,7 @@
     progress.completed[current.key] = (progress.completed[current.key] || 0) + 1;
     save();
     showScreen(endScreen);
-    $('#endSummary').textContent = App.i18n.t('roundSummary')
-      .replace('{hits}', hits).replace('{total}', items.length);
+    $('#endSummary').textContent = App.i18n.t('roundSummary', { hits: hits, total: items.length });
     App.feedback.celebrate(App.i18n.t('roundComplete'));
     renderStars();
   }

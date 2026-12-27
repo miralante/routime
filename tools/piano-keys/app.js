@@ -284,7 +284,7 @@
     } else {
       showFeedback('feedbackFree',
         state.grabacion.length > 0
-          ? App.i18n.t('grabadoNotice').replace('{n}', state.grabacion.length)
+          ? App.i18n.t('grabadoNotice', { n: state.grabacion.length })
           : App.i18n.t('noTocado'), '');
       updateRecordButton();
     }
@@ -373,7 +373,7 @@
       }
     } else {
       simon.turnPlayer = false;
-      showFeedback('feedbackSimon', App.i18n.t('finGame').replace('{n}', simon.puntos), 'encourage');
+      showFeedback('feedbackSimon', App.i18n.t('finGame', { n: simon.puntos }), 'encourage');
       if (window.App && App.feedback && App.feedback.encourage) {
         App.feedback.encourage(document.getElementById('feedbackSimon'));
       }
@@ -523,7 +523,7 @@
 
       var name = document.createElement('span');
       name.className = 'name';
-      name.textContent = c.name + ' ' + App.i18n.t('notasCount').replace('{n}', c.notas.length);
+      name.textContent = c.name + ' ' + App.i18n.t('notasCount', { n: c.notas.length });
 
       var actions = document.createElement('div');
       actions.className = 'actions';

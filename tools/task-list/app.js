@@ -285,8 +285,7 @@
         check.setAttribute('aria-pressed', String(Boolean(it.done)));
         check.setAttribute(
           'aria-label',
-          (it.done ? App.i18n.t('ariaItemDone') : App.i18n.t('ariaItemPendiente'))
-            .replace('{text}', itemText(it))
+          App.i18n.t(it.done ? 'ariaItemDone' : 'ariaItemPendiente', { text: itemText(it) })
         );
         check.textContent = it.done ? '✔' : '○';
         check.addEventListener('click', function (e) {

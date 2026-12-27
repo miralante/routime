@@ -92,7 +92,7 @@
       el.setAttribute('fill', '#FFFFFF');
       el.setAttribute('tabindex', '0');
       el.setAttribute('role', 'button');
-      el.setAttribute('aria-label', App.i18n.t('zoneAria').replace('{name}', App.i18n.t('zone.' + zone.id)));
+      el.setAttribute('aria-label', App.i18n.t('zoneAria', { name: App.i18n.t('zone.' + zone.id) }));
       el.addEventListener('click', function () { paintZone(el); });
       el.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); paintZone(el); }
@@ -119,7 +119,7 @@
     endScreen.classList.remove('hidden');
     var paintedPart = progress.drawingsPainted === 1
       ? App.i18n.t('dibujosPintadosUno')
-      : App.i18n.t('dibujosPintadosVarios').replace('{n}', progress.drawingsPainted);
+      : App.i18n.t('dibujosPintadosVarios', { n: progress.drawingsPainted });
     $('#summary').textContent = paintedPart;
     App.i18n.applyTo('#transfer');
     App.feedback.celebrate(App.i18n.t('finalTitle'));

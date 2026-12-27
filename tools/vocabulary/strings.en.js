@@ -12,15 +12,16 @@
     "chooseBlock": "Pick a block",
     "chooseTier": "Pick a level (lower = easier)",
     "chooseLevel": "Pick a round",
-    "roundsCount": "rounds",
-    "wordsCount": "words",
-    "part": "Part",
+    "roundsCount": { "one": "{count} round", "other": "{count} rounds" },
+    "wordsCount": { "one": "{count} word", "other": "{count} words" },
+    "part": "Part {n} of {total}",
     "noRoundsForTier": "There are no rounds for this level in this block. Try another level.",
     "done": "✔ Done",
     "definitionLabel": "Means:",
     "exampleLabel": "For example:",
     "categoryLabel": "Category:",
     "tierLabel": "Level:",
+    "tierName": "Level {n}",
     "quizQuestion": "What does this word mean?",
     "correctFull": "✅ Correct!",
     "wrongExplanationPrefix": "❌ The meaning is:",
@@ -30,7 +31,10 @@
     "matchPickWordFirst": "First tap a word.",
     "matchRight": "✅ Well done! That pair is right.",
     "chooseAnotherBlock": "Pick another block",
-    "finalSummary": "You earned {n} stars this round. You now have {total} stars in total.",
+    "finalSummary": {
+      "one": "You earned {count} star this round. Stars in total: {total}.",
+      "other": "You earned {count} stars this round. Stars in total: {total}."
+    },
     "transfer": "You will remember words better by topic. That way you can talk about cooking, clothes and family."
   }, 'en');
 })();

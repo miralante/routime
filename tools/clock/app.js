@@ -71,11 +71,11 @@
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
 
   function textHour(h, minute) {
-    if (minute === 0)  return App.i18n.t('onTheHour').replace('{h}', h);
-    if (minute === 15) return App.i18n.t('quarterPast').replace('{h}', h);
-    if (minute === 30) return App.i18n.t('halfPast').replace('{h}', h);
+    if (minute === 0)  return App.i18n.t('onTheHour', { h: h });
+    if (minute === 15) return App.i18n.t('quarterPast', { h: h });
+    if (minute === 30) return App.i18n.t('halfPast', { h: h });
     var next = h === 12 ? 1 : h + 1;
-    return App.i18n.t('quarterTo').replace('{h}', next);
+    return App.i18n.t('quarterTo', { h: next });
   }
 
   function hourDigital(h, m) { return pad2(h) + ':' + pad2(m); }
@@ -374,7 +374,7 @@
         btn.type = 'button';
         btn.className = 'btn-option';
         btn.innerHTML = '<span class="dig-pair">' + hourDigital(op.h, op.m) + '</span>';
-        btn.setAttribute('aria-label', App.i18n.t('ariaClock').replace('{text}', hourDigital(op.h, op.m)));
+        btn.setAttribute('aria-label', App.i18n.t('ariaClock', { text: hourDigital(op.h, op.m) }));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
@@ -388,7 +388,7 @@
         btn.type = 'button';
         btn.className = 'btn-option option-clock';
         btn.innerHTML = svgClock(op.h, op.m);
-        btn.setAttribute('aria-label', App.i18n.t('ariaClock').replace('{text}', textHour(op.h, op.m)));
+        btn.setAttribute('aria-label', App.i18n.t('ariaClock', { text: textHour(op.h, op.m) }));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
@@ -405,7 +405,7 @@
       btn.type = 'button';
       btn.className = 'btn-option option-clock';
       btn.innerHTML = svgClock(op.h, op.m);
-      btn.setAttribute('aria-label', App.i18n.t('ariaClock').replace('{text}', textHour(op.h, op.m)));
+      btn.setAttribute('aria-label', App.i18n.t('ariaClock', { text: textHour(op.h, op.m) }));
       btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
       optionsEl.appendChild(btn);
     });

@@ -44,7 +44,7 @@
   var save = glue.save;
   var paintStars = glue.paintStars;
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* Uppercase without accents (Ñ is kept) for the board. */
   var PLAIN = { 'Á': 'A', 'É': 'E', 'Í': 'I', 'Ó': 'O', 'Ú': 'U', 'Ü': 'U' };
@@ -197,10 +197,7 @@
         cell.setAttribute('role', 'gridcell');
         cell.dataset.idx = idx;
         cell.textContent = letters[idx];
-        cell.setAttribute('aria-label', t('letterAria')
-          .replace('{letter}', letters[idx])
-          .replace('{row}', r + 1)
-          .replace('{column}', c + 1));
+        cell.setAttribute('aria-label', t('letterAria', { letter: letters[idx], row: r + 1, column: c + 1 }));
         cell.tabIndex = idx === 0 ? 0 : -1;
         cell.addEventListener('click', onCellTap);
         rowEl.appendChild(cell);
@@ -301,7 +298,7 @@
       cellEl(w.cells[hintLetters]).classList.add('hint');
       hintLetters += 1;
     }
-    var msg = t(isFirst ? 'hintMessage' : 'hintAnotherLetter').replace('{word}', w.text);
+    var msg = t(isFirst ? 'hintMessage' : 'hintAnotherLetter', { word: w.text });
     feedbackEl.textContent = msg;
     feedbackEl.className = 'feedback';
   }

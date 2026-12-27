@@ -133,7 +133,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option-figure';
-      btn.setAttribute('aria-label', App.i18n.t('ariaOption').replace('{n}', i + 1));
+      btn.setAttribute('aria-label', App.i18n.t('ariaOption', { n: i + 1 }));
       var span = document.createElement('span');
       span.className = 'figure ' + op.clase + (op.isLetter ? ' letter' : '');
       span.textContent = op.content;
@@ -178,9 +178,10 @@
         explanationEl.textContent = App.i18n.t(keyType('hint'));
       } else {
         /* Second mistake → the correct one is marked and explained */
-        var text = App.i18n.t(keyType('wrong'));
-        if (currentLevel.type === 'letras') text = text.replace('{letra}', itemCurrent.options[itemCurrent.correct]);
-        explanationEl.textContent = text;
+        explanationEl.textContent = App.i18n.t(keyType('wrong'), {
+          /* Only the letters level has written options, and only its text names one. */
+          letra: currentLevel.type === 'letras' ? itemCurrent.options[itemCurrent.correct] : ''
+        });
         if (buttonCorrect) buttonCorrect.classList.add('suggested');
       }
       explanationWrap.classList.remove('hidden');

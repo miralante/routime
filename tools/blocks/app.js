@@ -130,9 +130,7 @@
     var f = Math.floor(i / 4) + 1;
     var c = (i % 4) + 1;
     var key = painted[i] ? 'ariaCellPainted' : 'ariaCellEmpty';
-    return App.i18n.t(key)
-      .replace('{color}', painted[i] ? colorName(painted[i]) : '')
-      .replace('{f}', f).replace('{c}', c);
+    return App.i18n.t(key, { color: painted[i] ? colorName(painted[i]) : '', f: f, c: c });
   }
 
   function renderBoard() {
@@ -158,14 +156,14 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn-color c-' + c;
-      btn.setAttribute('aria-label', App.i18n.t('ariaColor').replace('{color}', colorName(c)));
+      btn.setAttribute('aria-label', App.i18n.t('ariaColor', { color: colorName(c) }));
       btn.setAttribute('aria-pressed', c === selectedColor ? 'true' : 'false');
       btn.addEventListener('click', function () {
         selectedColor = c;
         App.utils.$$('.btn-color', paletteEl).forEach(function (b) {
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
-        if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('pickColor').replace('{color}', colorName(c)));
+        if (App.tts && App.tts.speak) App.tts.speak(App.i18n.t('pickColor', { color: colorName(c) }));
       });
       paletteEl.appendChild(btn);
     });
@@ -209,7 +207,7 @@
         showNotice(App.i18n.t('wrongEmpty'));
       } else {
         /* Second mistake with a color: it's explained and self-corrected */
-        showNotice(App.i18n.t('wrongColor').replace('{color}', colorName(model[i])));
+        showNotice(App.i18n.t('wrongColor', { color: colorName(model[i]) }));
         paintCell(i, model[i]);
         checkCompleted();
       }
@@ -250,8 +248,8 @@
   /* "You have X stars · Go for Y stars": X is the current stars, Y the next goal. */
   function starsGoal(total) {
     if (!window.ApptonomiaStars) return '';
-    return App.i18n.t('core.starsReached').replace('{n}', total) + ' · ' +
-      App.i18n.t('core.starsGoal').replace('{n}', window.ApptonomiaStars.goalFor(total));
+    return App.i18n.t('core.starsReached', { n: total }) + ' · ' +
+      App.i18n.t('core.starsGoal', { n: window.ApptonomiaStars.goalFor(total) });
   }
 
   /* The round ends with the achievement screen: the "A por más" button plays again. */

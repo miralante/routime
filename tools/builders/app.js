@@ -196,12 +196,12 @@
     if (blockId) {
       cell.classList.add('with-block', 'block-' + blockId);
       cell.setAttribute('aria-label',
-        App.i18n.t('cellWithBlock').replace('{bloque}', nameBlock(blockId)));
+        App.i18n.t('cellWithBlock', { bloque: nameBlock(blockId) }));
     } else if (cell.dataset.blockPlantilla) {
       /* Ghost: the target block dimmed, to show which one goes here */
       cell.classList.add('ghost', 'block-' + cell.dataset.blockPlantilla);
       cell.setAttribute('aria-label',
-        App.i18n.t('cellFantasma').replace('{bloque}', nameBlock(cell.dataset.blockPlantilla)));
+        App.i18n.t('cellFantasma', { bloque: nameBlock(cell.dataset.blockPlantilla) }));
     } else {
       cell.classList.add('sin-block');
       cell.setAttribute('aria-label', App.i18n.t('cellEmpty'));
@@ -341,7 +341,7 @@
     modeCurrent = 'plantilla';
     templateCurrent = template;
     buildTitle.textContent =
-      App.i18n.t('plantillaActive').replace('{name}', App.i18n.t(template.name));
+      App.i18n.t('plantillaActive', { name: App.i18n.t(template.name) });
     startGame();
   }
 
@@ -411,8 +411,8 @@
     createViewThumb();
 
     var summary = modeCurrent === 'plantilla'
-      ? App.i18n.t('summaryPlantilla').replace('{n}', numBlocks)
-      : App.i18n.t('summaryFree').replace('{n}', numBlocks);
+      ? App.i18n.t('summaryPlantilla', { n: numBlocks })
+      : App.i18n.t('summaryFree', { n: numBlocks });
     $('#summaryFinal').textContent = '';
 $('#transfer').textContent = '';
 

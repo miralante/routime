@@ -336,10 +336,9 @@
         return instance;
       },
       statement: function (instance) {
-        return instance.pictogram + ' ' + App.i18n.t('enunciadoKeep')
-          .replace('{saldo}', format(instance.balance))
-          .replace('{name}', lowercase(instance.name))
-          .replace('{gasto}', format(instance.expense));
+        return instance.pictogram + ' ' + App.i18n.t('enunciadoKeep', {
+          saldo: format(instance.balance), name: lowercase(instance.name), gasto: format(instance.expense)
+        });
       },
       table: function (instance) { return decompose(instance.balance); },
       options: function (instance) {
@@ -349,11 +348,10 @@
       },
       hint: function () { return App.i18n.t('hintKeep'); },
       explanation: function (instance, ok) {
-        return App.i18n.t(ok ? 'explanationKeepOk' : 'explanationKeepAlmost')
-          .replace('{saldo}', format(instance.balance))
-          .replace('{name}', instance.name)
-          .replace('{gasto}', format(instance.expense))
-          .replace('{queda}', format(instance.left));
+        return App.i18n.t(ok ? 'explanationKeepOk' : 'explanationKeepAlmost', {
+          saldo: format(instance.balance), name: instance.name, gasto: format(instance.expense),
+          queda: format(instance.left)
+        });
       }
     },
 
@@ -377,9 +375,9 @@
         };
       },
       statement: function (instance) {
-        return instance.pictogram + ' ' + App.i18n.t('enunciadoMucho')
-          .replace('{name}', instance.name)
-          .replace('{mostrado}', format(instance.mostrado));
+        return instance.pictogram + ' ' + App.i18n.t('enunciadoMucho', {
+          name: instance.name, mostrado: format(instance.mostrado)
+        });
       },
       table: function () { return null; },
       /* Two options in fixed order (rule 11: max 3). */
@@ -390,13 +388,12 @@
         ];
       },
       hint: function (instance) {
-        return App.i18n.t('hintMucho').replace('{name}', lowercase(instance.name));
+        return App.i18n.t('hintMucho', { name: lowercase(instance.name) });
       },
       explanation: function (instance) {
-        return App.i18n.t(instance.isOk ? 'explanationMuchoOk' : 'explanationMuchoWrong')
-          .replace('{name}', lowercase(instance.name))
-          .replace('{ref}', format(instance.ref))
-          .replace('{mostrado}', format(instance.mostrado));
+        return App.i18n.t(instance.isOk ? 'explanationMuchoOk' : 'explanationMuchoWrong', {
+          name: lowercase(instance.name), ref: format(instance.ref), mostrado: format(instance.mostrado)
+        });
       }
     },
 
@@ -458,11 +455,10 @@
       },
       statement: function (instance) {
         var key = instance.isSaturday ? 'enunciadoPaySabado' : 'enunciadoPayDay';
-        return instance.pictogram + ' ' + App.i18n.t(key)
-          .replace('{dia}', App.i18n.t('dia' + instance.day))
-          .replace('{saldo}', format(instance.balance))
-          .replace('{name}', lowercase(instance.name))
-          .replace('{precio}', format(instance.price));
+        return instance.pictogram + ' ' + App.i18n.t(key, {
+          dia: App.i18n.t('dia' + instance.day), saldo: format(instance.balance),
+          name: lowercase(instance.name), precio: format(instance.price)
+        });
       },
       table: function (instance) { return decompose(instance.balance); },
       options: function (instance) {
@@ -476,16 +472,13 @@
       },
       explanation: function (instance) {
         if (instance.isSaturday) {
-          return App.i18n.t('explanationPaySabado')
-            .replace('{queda}', format(instance.wouldBeLeft));
+          return App.i18n.t('explanationPaySabado', { queda: format(instance.wouldBeLeft) });
         }
-        return App.i18n.t(instance.canDo ? 'explanationPayIf' : 'explanationPayNo')
-          .replace('{saldo}', format(instance.balance))
-          .replace('{name}', lowercase(instance.name))
-          .replace('{precio}', format(instance.price))
-          .replace('{queda}', format(instance.wouldBeLeft))
-          .replace('{objetivo}', lowercase(instance.objective.name))
-          .replace('{precioObjetivo}', format(instance.objective.priceCent));
+        return App.i18n.t(instance.canDo ? 'explanationPayIf' : 'explanationPayNo', {
+          saldo: format(instance.balance), name: lowercase(instance.name), precio: format(instance.price),
+          queda: format(instance.wouldBeLeft), objetivo: lowercase(instance.objective.name),
+          precioObjetivo: format(instance.objective.priceCent)
+        });
       }
     },
 
@@ -516,10 +509,10 @@
         };
       },
       statement: function (instance) {
-        return instance.pictogram + ' ' + App.i18n.t('enunciadoCredit')
-          .replace('{contexto}', App.i18n.t('contextoFiar' + instance.context))
-          .replace('{name}', lowercase(instance.name))
-          .replace('{precio}', format(instance.mostrado));
+        return instance.pictogram + ' ' + App.i18n.t('enunciadoCredit', {
+          contexto: App.i18n.t('contextoFiar' + instance.context), name: lowercase(instance.name),
+          precio: format(instance.mostrado)
+        });
       },
       table: function () { return null; },
       options: function (instance) {
@@ -529,13 +522,12 @@
         ];
       },
       hint: function (instance) {
-        return App.i18n.t('hintCredit').replace('{name}', lowercase(instance.name));
+        return App.i18n.t('hintCredit', { name: lowercase(instance.name) });
       },
       explanation: function (instance) {
-        return App.i18n.t(instance.isTrustworthy ? 'explanationCreditOk' : 'explanationCreditWrong')
-          .replace('{name}', instance.name)
-          .replace('{ref}', format(instance.ref))
-          .replace('{mostrado}', format(instance.mostrado));
+        return App.i18n.t(instance.isTrustworthy ? 'explanationCreditOk' : 'explanationCreditWrong', {
+          name: instance.name, ref: format(instance.ref), mostrado: format(instance.mostrado)
+        });
       }
     },
 
@@ -586,7 +578,7 @@
     progress[cfg.progressKey][level.id] = (progress[cfg.progressKey][level.id] || 0) + 1;
     save();
     var total = cfg.esQuiz ? data().perRound : data().perRoundShop;
-    $('#endSummary').textContent = App.i18n.t('roundSummary').replace('{hits}', hits).replace('{total}', total);
+    $('#endSummary').textContent = App.i18n.t('roundSummary', { hits: hits, total: total });
     show('endScreen');
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }
@@ -722,22 +714,20 @@
     zonePayEl.classList.add('hidden');
     App.dinero.paintCards(tableShopEl, purchase.purse);
     tableShopEl.classList.remove('hidden');
-    var text = App.i18n.t('paso1Enunciado')
-      .replace('{name}', purchase.producto.name)
-      .replace('{precio}', format(purchase.producto.priceCent));
+    var text = App.i18n.t('paso1Enunciado', {
+      name: purchase.producto.name, precio: format(purchase.producto.priceCent)
+    });
     statementShopEl.textContent = text;
     buttonsIfNo(answerStep1);
   }
 
   function resolveStep1() {
     var key = purchase.reaches ? 'explicaLlega' : 'explicaNoLlega';
-    var text = App.i18n.t(key)
-      .replace('{total}', format(totalPurse()))
-      .replace('{precio}', format(purchase.producto.priceCent));
+    var text = App.i18n.t(key, { total: format(totalPurse()), precio: format(purchase.producto.priceCent) });
     if (!purchase.reaches) {
-      text += ' ' + App.i18n.t('resolucionNoLlega')
-        .replace('{name}', lowercase(purchase.alternative.name))
-        .replace('{precio}', format(purchase.alternative.priceCent));
+      text += ' ' + App.i18n.t('resolucionNoLlega', {
+        name: lowercase(purchase.alternative.name), precio: format(purchase.alternative.priceCent)
+      });
     }
     showTextShop(text);
     offerContinue(function () {
@@ -771,8 +761,7 @@
   function buildStep2() {
     clearStepShop();
     paintSign();
-    statementShopEl.textContent = App.i18n.t('paso2Enunciado')
-      .replace('{precio}', format(purchase.producto.priceCent));
+    statementShopEl.textContent = App.i18n.t('paso2Enunciado', { precio: format(purchase.producto.priceCent) });
     zonePayEl.classList.remove('hidden');
     paintPay();
     var btnPay = document.createElement('button');
@@ -801,7 +790,7 @@
     counterEl.innerHTML = '';
     purchase.onCounter.forEach(function (cent, i) {
       var btn = createCard(cent, true);
-      btn.setAttribute('aria-label', App.i18n.t('ariaRemoveDelCounter').replace('{d}', ariaMoney(cent)));
+      btn.setAttribute('aria-label', App.i18n.t('ariaRemoveDelCounter', { d: ariaMoney(cent) }));
       btn.addEventListener('click', function () {
         purchase.onCounter.splice(i, 1);
         purchase.purse.push(cent);
@@ -820,7 +809,7 @@
       purchase.miss = true;
       App.feedback.encourage(feedbackShopEl);
       var text = attemptsStep === 1 ? App.i18n.t('faltaDinero1') :
-        App.i18n.t('faltaDinero2').replace('{dif}', spoken(priceValue - spot));
+        App.i18n.t('faltaDinero2', { dif: spoken(priceValue - spot) });
       showTextShop(text);
       return;
     }
@@ -856,17 +845,17 @@
 
     App.dinero.paintCards(tableShopEl, purchase.changeShown);
     tableShopEl.classList.remove('hidden');
-    statementShopEl.textContent = App.i18n.t('paso3Enunciado')
-      .replace('{pagado}', format(purchase.paid))
-      .replace('{precio}', format(purchase.producto.priceCent));
+    statementShopEl.textContent = App.i18n.t('paso3Enunciado', {
+      pagado: format(purchase.paid), precio: format(purchase.producto.priceCent)
+    });
     buttonsIfNo(answerStep3);
   }
 
   function resolveStep3() {
     var shown = purchase.changeShown.reduce(function (s, c) { return s + c; }, 0);
-    var text = App.i18n.t(purchase.changeIsOk ? 'explicaChangeOk' : 'explicaChangeWrong')
-      .replace('{bueno}', format(purchase.changeGood))
-      .replace('{mostrado}', format(shown));
+    var text = App.i18n.t(purchase.changeIsOk ? 'explicaChangeOk' : 'explicaChangeWrong', {
+      bueno: format(purchase.changeGood), mostrado: format(shown)
+    });
     text += ' ' + App.i18n.t(purchase.changeIsOk ? 'resolucionChangeOk' : 'resolucionChangeWrong');
     if (!purchase.changeIsOk) {
       /* The shopkeeper corrects it on the spot. */

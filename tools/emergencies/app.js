@@ -168,7 +168,7 @@
     App.feedback.encourage(feedbackREl);
     App.feedback.lockUntilAck(App.utils.$$('#boxesReconocer .btn-option'), explanationRWrap, function () {
       if (!explainAfterHint) return;
-      explanationREl.textContent = App.i18n.t('boxExplain').replace('{tipo}', App.i18n.t(TYPE_KEYS[item.type]));
+      explanationREl.textContent = App.i18n.t('boxExplain', { tipo: App.i18n.t(TYPE_KEYS[item.type]) });
       explanationRWrap.classList.remove('hidden');
     });
   }

@@ -36,7 +36,7 @@
   function addToQueue(text) {
     var li = document.createElement('li');
     var n = queueEl.querySelectorAll('li').length + 1;
-    li.textContent = App.i18n.t('colaItem').replace('{n}', n).replace('{texto}', text);
+    li.textContent = App.i18n.t('colaItem', { n: n, texto: text });
     queueEl.appendChild(li);
   }
 
@@ -116,7 +116,9 @@
           }
           /* The order is complete: the round counts, and the explanation shows the whole order. */
           setPhase('');
-          play.attempt(true, { control: placed[0], explanation: App.i18n.t('explanationOrder').replace('{orden}', orderText(item)) });
+          play.attempt(true, { control: placed[0], explanation: App.i18n.t('explanationOrder', {
+            orden: orderText(item)
+          }) });
         });
         optionsEl.appendChild(btn);
         buttons.push(btn);

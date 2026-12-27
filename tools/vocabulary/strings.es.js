@@ -12,15 +12,16 @@
     "chooseBlock": "Elige un bloque",
     "chooseTier": "Elige un nivel (más bajo = más fácil)",
     "chooseLevel": "Elige una ronda",
-    "roundsCount": "rondas",
-    "wordsCount": "palabras",
-    "part": "Parte",
+    "roundsCount": { "one": "{count} ronda", "other": "{count} rondas" },
+    "wordsCount": { "one": "{count} palabra", "other": "{count} palabras" },
+    "part": "Parte {n} de {total}",
     "noRoundsForTier": "No hay rondas para este nivel en este bloque. Prueba otro nivel.",
     "done": "✔ Hecha",
     "definitionLabel": "Significa:",
     "exampleLabel": "Por ejemplo:",
     "categoryLabel": "Categoría:",
     "tierLabel": "Nivel:",
+    "tierName": "Nivel {n}",
     "quizQuestion": "¿Qué significa esta palabra?",
     "correctFull": "✅ ¡Correcto!",
     "wrongExplanationPrefix": "❌ El significado es:",
@@ -30,7 +31,10 @@
     "matchPickWordFirst": "Primero toca una palabra.",
     "matchRight": "✅ ¡Muy bien! Esa pareja es correcta.",
     "chooseAnotherBlock": "Elegir otro bloque",
-    "finalSummary": "Has ganado {n} estrellas en esta ronda. Ahora tienes {total} estrellas en total.",
+    "finalSummary": {
+      "one": "Has ganado {count} estrella en esta ronda. Estrellas en total: {total}.",
+      "other": "Has ganado {count} estrellas en esta ronda. Estrellas en total: {total}."
+    },
     "transfer": "Recordarás mejor las palabras por temas. Así hablarás de cocina, ropa y familia."
   }, 'es');
 })();

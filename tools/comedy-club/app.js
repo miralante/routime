@@ -63,7 +63,7 @@
       return buttons;
     },
     summary: function (hits, stars) {
-      return App.i18n.t('summaryFinal').replace('{n}', hits).replace('{total}', stars);
+      return App.i18n.t('summaryFinal', { n: hits, total: stars });
     },
     onEnd: function () {
       $('#transfer').textContent = App.i18n.t('transfer');

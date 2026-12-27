@@ -94,7 +94,7 @@
 
     card.textContent = card.dataset.symbol;
     card.classList.add('view');
-    card.setAttribute('aria-label', App.i18n.t('cardWithSimbolo').replace('{picto}', card.dataset.symbol));
+    card.setAttribute('aria-label', App.i18n.t('cardWithSimbolo', { picto: card.dataset.symbol }));
 
     if (!firstCard) {
       firstCard = card;

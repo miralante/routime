@@ -482,7 +482,7 @@
         li.appendChild(text);
       } else {
         li.setAttribute(
-          'aria-label', App.i18n.t('ariaSlotEmpty').replace('{n}', i + 1)
+          'aria-label', App.i18n.t('ariaSlotEmpty', { n: i + 1 })
         );
         var hint = document.createElement('span');
         hint.className = 'slot-empty-hint';
@@ -713,9 +713,7 @@
     }
     currentOrder.hintSlot = slotToMark;
     currentOrder.hintUsed = true;
-    orderFeedback.textContent = App.i18n.t('hintOrder')
-      .replace('{position}', slotToMark + 1)
-      .replace('{first}', steps[slotToMark].text);
+    orderFeedback.textContent = App.i18n.t('hintOrder', { position: slotToMark + 1, first: steps[slotToMark].text });
     renderOrder();
     /* Removes the highlight after a few seconds so it does not influence the next attempt. */
     setTimeout(function () {
@@ -938,7 +936,7 @@
       name.textContent = savedList.name;
       var count = document.createElement('span');
       count.className = 'count';
-      count.textContent = App.i18n.t('itemsCount').replace('{n}', savedList.items.length);
+      count.textContent = App.i18n.t('itemsCount', { n: savedList.items.length });
       info.appendChild(name);
       info.appendChild(count);
 

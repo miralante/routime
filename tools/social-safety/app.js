@@ -161,10 +161,9 @@
     save();
     paintStars();
     $('#endText').textContent = App.i18n.t('endText');
-    $('#finalSummary').textContent = App.i18n.t('nextRound')
-      .replace('{desde}', position + 1)
-      .replace('{hasta}', Math.min(position + cases.length, total))
-      .replace('{total}', total);
+    $('#finalSummary').textContent = App.i18n.t('nextRound', {
+      desde: position + 1, hasta: Math.min(position + cases.length, total), total: total
+    });
     $('#transfer').textContent = App.i18n.t('transfer');
     showScreen('endScreen');
     App.feedback.celebrate(App.i18n.t('roundComplete'));

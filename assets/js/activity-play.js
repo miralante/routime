@@ -254,7 +254,7 @@
       if (!el.summary) return;
       var summaryText = config.summary
         ? config.summary(roundHits, progress.stars)
-        : App.i18n.t('ui.roundDone').replace('{n}', roundHits).replace('{stars}', progress.stars);
+        : App.i18n.t('ui.roundDone', { n: roundHits, stars: progress.stars });
       App.feedback.paintReward(el.summary, progress.stars, summaryText);
       paintStarLine(el.summary);
     }

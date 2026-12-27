@@ -7,11 +7,10 @@
    2) Cards: one card per word (word + meaning + real example) +
       visible category to place the learning (Ausubel's meaningful
       learning, not loose memorisation).
-   3) Test: a 3-option quiz engine. The word is seen and its meaning
-      is chosen between the correct one and those of two other
-      words of the same block. A mistake is never punished: a hint
-      with the example at the first mistake, the full explanation at
-      the second (same pattern as tools/dictionary and tools/idioms).
+   3) Test: boards of up to four pairs, each word with its meaning.
+      A mistake is never punished: a hint with the example at the
+      first mistake, the full explanation at the second (same
+      pattern as tools/dictionary).
    ============================================================ */
 (function () {
   'use strict';
@@ -60,10 +59,11 @@
   });
   var save = glue.save;
   var paintStars = glue.paintStars;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
   function bank() { return DATA; }
-  function locale() { return App.i18n.locale() || 'es'; }
-  function roundsOf(block) { return block.rounds || block.rondas || []; }
+  function roundsOf(block) { return block.rounds || []; }
+  /* The words of a round in the active language. */
+  function wordsOf(round) { return round.words.map(inLocale); }
 
   function show(screen) {
     [startScreen, cardsScreen, quizScreen, endScreen].forEach(function (s) {
@@ -78,8 +78,9 @@
     show(map[name]);
   }
 
-  function nameInLocale(o) {
-    return (o && o[locale()]) || (o && o.es) || '';
+  /* A text or a word of data.js, in the active language. */
+  function inLocale(o) {
+    return o[App.i18n.locale()] || o[App.i18n.DEFAULT_LOCALE];
   }
 
   /* ---------- Initial screen: block + tier + round ---------- */
@@ -88,15 +89,7 @@
   var selectedTier = null;
 
   function tierLabel(tier) {
-    var labels = { 1: 'Tier 1', 2: 'Tier 2', 3: 'Tier 3', 4: 'Tier 4' };
-    return labels[tier] || ('Tier ' + tier);
-  }
-
-  function roundTier(round) {
-    if (typeof round.tier === 'number') return round.tier;
-    var max = 0;
-    round.words.forEach(function (w) { if (w.tier > max) max = w.tier; });
-    return max;
+    return t('tierName', { n: tier });
   }
 
   function paintBlocks() {
@@ -109,8 +102,8 @@
       btn.setAttribute('aria-pressed', selectedBlockId === blockName.id ? 'true' : 'false');
       btn.innerHTML =
         '<span class="block-id">' + blockName.id + '</span> ' +
-        '<span class="block-name">' + nameInLocale(blockName.nombre) + '</span>' +
-        '<span class="block-meta">' + countRounds + ' ' + t('roundsCount') + '</span>';
+        '<span class="block-name">' + inLocale(blockName.name) + '</span>' +
+        '<span class="block-meta">' + t('roundsCount', { count: countRounds }) + '</span>';
       btn.addEventListener('click', function () {
         selectedBlockId = blockName.id;
         selectedTier = null;
@@ -126,7 +119,7 @@
     var blockName = bank().blocks.filter(function (b) { return b.id === blockId; })[0];
     if (!blockName) return [];
     var set = {};
-     roundsOf(blockName).forEach(function (r) { set[roundTier(r)] = true; });
+     roundsOf(blockName).forEach(function (r) { set[r.tier] = true; });
     return Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
   }
 
@@ -153,7 +146,7 @@
     var blockName = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
     if (!blockName) return [];
     if (selectedTier == null) return roundsOf(blockName);
-    return roundsOf(blockName).filter(function (r) { return roundTier(r) === selectedTier; });
+    return roundsOf(blockName).filter(function (r) { return r.tier === selectedTier; });
   }
 
   function paintRounds() {
@@ -179,12 +172,12 @@
       var done = progress.completed[round.id] ? ' ' + t('done') : '';
       btn.innerHTML =
         (round.chunkCount > 1
-          ? t('part') + ' ' + (round.chunkIndex + 1) + ' / ' + round.chunkCount + ' · '
+          ? t('part', { n: round.chunkIndex + 1, total: round.chunkCount }) + ' · '
           : '') +
-        round.category +
-        ' (' + round.words.length + ' ' + t('wordsCount') + ')' +
+        inLocale(round.category) +
+        ' (' + t('wordsCount', { count: round.words.length }) + ')' +
         done +
-        '<span class="level-info">' + tierLabel(roundTier(round)) + '</span>';
+        '<span class="level-info">' + tierLabel(round.tier) + '</span>';
       btn.addEventListener('click', function () { startRound(round); });
       roundsEl.appendChild(btn);
     });
@@ -193,7 +186,6 @@
   /* ---------- Round: cards + test ---------- */
 
   var currentRound = null;
-  var poolRound = null;
   var items = [];
   var idx = 0;
   var roundHits = 0;
@@ -202,17 +194,7 @@
 
   function startRound(ronda) {
     currentRound = ronda;
-    /* The distractor pool for the test is the whole block
-       (all the words of the block, in the active language). This always gives
-       3 plausible options that are "never invented", as in
-       tools/dictionary. */
-    var blockName = bank().blocks.filter(function (b) { return b.id === selectedBlockId; })[0];
-    var pool = [];
-    roundsOf(blockName).forEach(function (r) {
-      r.words.forEach(function (w) { pool.push(w); });
-    });
-    poolRound = pool;
-    items = App.utils.shuffle(ronda.words).slice(0, bank().perRound);
+    items = App.utils.shuffle(wordsOf(ronda)).slice(0, bank().perRound);
     idx = 0;
     roundHits = 0;
     showScreen('cards');
@@ -232,8 +214,8 @@
     wordDisplay.textContent = w.word;
     definitionText.textContent = w.definition;
     exampleText.textContent = w.example;
-    categoryDisplay.textContent = currentRound.category;
-    tierDisplay.textContent = tierLabel(w.tier || currentRound.tier || 2);
+    categoryDisplay.textContent = inLocale(currentRound.category);
+    tierDisplay.textContent = currentRound.tier;
     quizFeedback.textContent = '';
     quizFeedback.className = 'feedback';
     quizExplanationWrap.classList.add('hidden');
@@ -349,7 +331,8 @@
       }
       App.feedback.success(quizFeedback);
       quizFeedback.textContent = t('matchRight');
-      if (quizMatched === BOARD_SIZE) finishBoard();
+      /* The last board of a round may have fewer than BOARD_SIZE pairs. */
+      if (quizMatched === quizBoards[boardIdx].length) finishBoard();
       return;
     }
     answerWrong(wordBtn, btn, chosen.item);
@@ -363,7 +346,7 @@
     App.feedback.encourage(quizFeedback);
     quizExplanation.textContent = quizAttempts === 1
       ? t('hint') + ' ' + item.example
-      : t('wrongExplanationPrefix') + ' ' + item.word + ': ' + item.definition + '.';
+      : t('wrongExplanationPrefix') + ' ' + item.word + ': ' + item.definition;
     quizExplanationWrap.classList.remove('hidden');
     setTimeout(function () {
       wordBtn.classList.remove('encourage');
@@ -399,9 +382,7 @@
     save();
     pair.leave(false);
     showScreen('end');
-    finalSummary.textContent = t('finalSummary')
-      .replace('{n}', roundHits)
-      .replace('{total}', progress.stars);
+    finalSummary.textContent = t('finalSummary', { count: roundHits, total: progress.stars });
     $('#transfer').textContent = '';
     App.feedback.celebrate(t('core.roundComplete'), null, window.ApptonomiaStars.line(progress.stars, {
       reached: t('core.starsReached'),

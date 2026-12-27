@@ -61,7 +61,7 @@
   });
   var save = glue.save, levelBasedOnProgress = glue.levelFromProgress;
   var paintStars = glue.paintStars;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
   function show(screen) {
@@ -266,8 +266,7 @@
     save();
     pair.leave(false);
     show(endScreen);
-    finalSummaryEl.textContent = t('finalSummary')
-      .replace('{total}', progress.stars);
+    finalSummaryEl.textContent = t('finalSummary', { total: progress.stars });
     $('#summaryFinal').textContent = '';
     $('#summaryFinal').textContent += '\n' + App.i18n.t('proximoLevel', { n: Math.min(progress.roundsCompleted + 1, bank().length) });
     $('#transfer').textContent = '';

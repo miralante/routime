@@ -42,15 +42,7 @@
   });
   var save = glue.save;
   var paintStars = glue.paintStars;
-  function t(key) { return App.i18n.t(key); }
-
-  function fill(key, values) {
-    var text = t(key);
-    Object.keys(values || {}).forEach(function (name) {
-      text = text.split('{' + name + '}').join(values[name]);
-    });
-    return text;
-  }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   function show(screen) {
     [playScreen, finishScreen].forEach(function (s) {
@@ -121,7 +113,7 @@
       btn.style.left = dot.x + '%';
       btn.style.top = dot.y + '%';
       btn.textContent = dot.number;
-      btn.setAttribute('aria-label', fill('dotAria', { n: dot.number }));
+      btn.setAttribute('aria-label', t('dotAria', { n: dot.number }));
       btn.addEventListener('click', function () { onTap(dot); });
       playArea.appendChild(btn);
       dot.el = btn;
@@ -168,10 +160,10 @@
        the first mistake shows the hint and the second one the explanation. */
     var hint = '';
     if (mistakes === 1) {
-      hint = fill('hint', { n: nextNumber });
+      hint = t('hint', { n: nextNumber });
     } else if (!hintShown) {
       hintShown = true;
-      hint = fill('explanation', { n: nextNumber });
+      hint = t('explanation', { n: nextNumber });
       var correctDot = dots.filter(function (d) { return d.number === nextNumber; })[0];
       if (correctDot) correctDot.el.classList.add('dot-hint');
     }
@@ -183,7 +175,7 @@
     save();
     show(finishScreen);
     finishEmoji.textContent = currentShape.emoji;
-    finishText.textContent = fill('finishText', { shape: t('shape_' + currentShape.id) });
+    finishText.textContent = t('finishText', { shape: t('shape_' + currentShape.id) });
     $('#transfer').textContent = '';
     App.feedback.celebrate(App.i18n.t('core.roundComplete'));
   }

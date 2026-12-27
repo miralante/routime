@@ -21,7 +21,7 @@
   var optionsEl = $('#options');
   var currentLevel = null;
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
   /* The group follows the rounds completed: each completed round moves up one group. */
@@ -32,9 +32,9 @@
 
   function explanationFor(item) {
     if (item.hasDouble) {
-      return t('doubleExplanation').replace('{m1}', item.meanings[0]).replace('{m2}', item.meanings[1]);
+      return t('doubleExplanation', { m1: item.meanings[0], m2: item.meanings[1] });
     }
-    return t('singleExplanation').replace('{m1}', item.meanings[0]);
+    return t('singleExplanation', { m1: item.meanings[0] });
   }
 
   App.activityPlay({ collect: true,
@@ -83,8 +83,9 @@
       return buttons;
     },
     onEnd: function (play) {
-      $('#summaryFinal').textContent = t('proximoLevel')
-        .replace('{n}', Math.min(play.progress.roundsCompleted + 1, bank().length));
+      $('#summaryFinal').textContent = t('proximoLevel', {
+        n: Math.min(play.progress.roundsCompleted + 1, bank().length)
+      });
       var transferEl = $('#transfer');
       if (transferEl) transferEl.textContent = t('transfer');
     }

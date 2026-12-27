@@ -120,7 +120,7 @@
         tile.type = 'button';
         tile.className = 'sign-tile ' + pair.item.type;
         tile.textContent = pair.item.sign;
-        tile.setAttribute('aria-label', App.i18n.t('signAria').replace('{name}', pair.item.name));
+        tile.setAttribute('aria-label', App.i18n.t('signAria', { name: pair.item.name }));
         tile.addEventListener('click', function () { if (!done && !tile.disabled) chooseSign(pair); });
         pair.tile = tile;
         signsEl.appendChild(tile);

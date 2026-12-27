@@ -132,9 +132,9 @@
     var row = Math.floor(i / COLS);
     var col = (i % COLS) + 1;
     if (slots[i]) {
-      return App.i18n.t('ariaOcupado').replace('{name}', slots[i].name).replace('{c}', col);
+      return App.i18n.t('ariaOcupado', { name: slots[i].name, c: col });
     }
-    return App.i18n.t(row === 0 ? 'ariaPlaceFondo' : 'ariaPlaceDelante').replace('{c}', col);
+    return App.i18n.t(row === 0 ? 'ariaPlaceFondo' : 'ariaPlaceDelante', { c: col });
   }
 
   function paintScenario(markGoal) {
@@ -162,10 +162,7 @@
 
   function instructionText() {
     var o = orders[idxOrder];
-    return App.i18n.t('consigna')
-      .replace('{pers}', o.personaje.el)
-      .replace('{rel}', App.i18n.t('rel_' + o.rel))
-      .replace('{ref}', o.ref.del);
+    return App.i18n.t('consigna', { pers: o.personaje.el, rel: App.i18n.t('rel_' + o.rel), ref: o.ref.del });
   }
 
   function paintOrder() {
@@ -181,10 +178,9 @@
     if (i === slotGoal()) {
       slots[i] = { pictogram: o.personaje.pictogram, name: o.personaje.el };
       App.feedback.success(feedbackEl);
-      explanationEl.textContent = App.i18n.t('okPlace')
-        .replace('{pers}', cap(o.personaje.el))
-        .replace('{rel}', App.i18n.t('rel_' + o.rel))
-        .replace('{ref}', o.ref.del);
+      explanationEl.textContent = App.i18n.t('okPlace', {
+        pers: cap(o.personaje.el), rel: App.i18n.t('rel_' + o.rel), ref: o.ref.del
+      });
       explanationWrap.classList.remove('hidden');
       idxOrder += 1;
       if (idxOrder >= orders.length) {
@@ -198,15 +194,11 @@
       App.feedback.encourage(feedbackEl);
       if (attempts === 1) {
         /* Rule 12: first failure → shows which row is front/back */
-        explanationEl.textContent = App.i18n
-          .t(o.rel === 'delante' ? 'hintDelante' : 'hintDetras')
-          .replace('{ref}', o.ref.el);
+        explanationEl.textContent = App.i18n.t(o.rel === 'delante' ? 'hintDelante' : 'hintDetras', { ref: o.ref.el });
         paintScenario();
       } else {
         /* Second mistake → the correct spot is marked */
-        explanationEl.textContent = App.i18n.t('wrongPlace')
-          .replace('{rel}', App.i18n.t('rel_' + o.rel))
-          .replace('{ref}', o.ref.del);
+        explanationEl.textContent = App.i18n.t('wrongPlace', { rel: App.i18n.t('rel_' + o.rel), ref: o.ref.del });
         paintScenario(true);
       }
       explanationWrap.classList.remove('hidden');

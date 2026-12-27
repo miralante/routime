@@ -76,9 +76,7 @@
     mount: function (item, play) {
       var tries = 0;
       buttonObjective = null;
-      consignaEl.textContent = App.i18n.t('consigna')
-        .replace('{rel}', App.i18n.t('rel_' + item.rel))
-        .replace('{ref}', item.ref.del);
+      consignaEl.textContent = App.i18n.t('consigna', { rel: App.i18n.t('rel_' + item.rel), ref: item.ref.del });
       sceneEl.className = 'scene ' + (item.eje === 'fila' ? 'in-row' : 'in-column');
       sceneEl.innerHTML = '';
       var buttons = [];
@@ -87,7 +85,7 @@
         btn.type = 'button';
         btn.className = 'object';
         btn.textContent = obj.pictogram;
-        btn.setAttribute('aria-label', App.i18n.t('ariaObject').replace('{objeto}', obj.el));
+        btn.setAttribute('aria-label', App.i18n.t('ariaObject', { objeto: obj.el }));
         if (obj === item.objective) buttonObjective = btn;
         btn.addEventListener('click', function () {
           var isCorrect = obj === item.objective;
@@ -99,18 +97,14 @@
           play.attempt(isCorrect, {
             control: btn,
             /* The first miss gives the strategy, never the answer. */
-            hint: App.i18n.t('hint')
-              .replace('{ref}', item.ref.el)
-              .replace('{mira}', App.i18n.t('mira_' + item.rel)),
+            hint: App.i18n.t('hint', { ref: item.ref.el, mira: App.i18n.t('mira_' + item.rel) }),
             explanation: isCorrect
-              ? App.i18n.t('okRelacion')
-                  .replace('{objeto}', cap(item.objective.el))
-                  .replace('{rel}', App.i18n.t('rel_' + item.rel))
-                  .replace('{ref}', item.ref.del)
-              : App.i18n.t('wrongRelacion')
-                  .replace('{Rel}', cap(App.i18n.t('rel_' + item.rel)))
-                  .replace('{ref}', item.ref.del)
-                  .replace('{objeto}', item.objective.el)
+              ? App.i18n.t('okRelacion', {
+                objeto: cap(item.objective.el), rel: App.i18n.t('rel_' + item.rel), ref: item.ref.del
+              })
+              : App.i18n.t('wrongRelacion', {
+                Rel: cap(App.i18n.t('rel_' + item.rel)), ref: item.ref.del, objeto: item.objective.el
+              })
           });
         });
         sceneEl.appendChild(btn);

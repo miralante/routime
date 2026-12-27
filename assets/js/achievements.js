@@ -96,7 +96,7 @@
   var board = window.ApptonomiaAchievements.create({
     storageKey: 'routime:achievements',
     catalog: CATALOG,
-    t: function (key) { return App.i18n.t(key); }
+    t: App.i18n.t
   });
 
   /** Snapshot of the saved progress: total stars and activities with a star. */

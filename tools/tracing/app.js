@@ -162,8 +162,7 @@
 
   function paintSummarySelection() {
     var n = selectedLetters.length;
-    var template = App.i18n.has('selectionSummary') ? App.i18n.t('selectionSummary') : '{n} letters';
-    selectionSummary.textContent = template.replace('{n}', n);
+    selectionSummary.textContent = App.i18n.t('selectionSummary', { n: n });
   }
 
   /* Determines the level from the progress and prepares a guided round. */
