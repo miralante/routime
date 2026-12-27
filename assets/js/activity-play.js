@@ -93,10 +93,7 @@
       if (old) old.remove();
       var span = document.createElement('span');
       span.className = 'stars-goal';
-      span.textContent = window.ApptonomiaStars.line(progress.stars, {
-        reached: App.i18n.t('starsReached'),
-        goal: App.i18n.t('starsGoal')
-      });
+      span.textContent = window.ApptonomiaStars.line(progress.stars, { t: App.i18n.t, reached: 'starsReached', goal: 'starsGoal' });
       zone.appendChild(span);
     }
 

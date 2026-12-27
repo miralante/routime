@@ -384,10 +384,7 @@
     showScreen('end');
     finalSummary.textContent = t('finalSummary', { count: roundHits, total: progress.stars });
     $('#transfer').textContent = '';
-    App.feedback.celebrate(t('core.roundComplete'), null, window.ApptonomiaStars.line(progress.stars, {
-      reached: t('core.starsReached'),
-      goal: t('core.starsGoal')
-    }));
+    App.feedback.celebrate(t('core.roundComplete'), null, window.ApptonomiaStars.line(progress.stars, { t: App.i18n.t, reached: 'core.starsReached', goal: 'core.starsGoal' }));
   }
 
   function goStart() {

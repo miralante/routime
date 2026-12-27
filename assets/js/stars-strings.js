@@ -31,10 +31,7 @@
     var goalLine = function () {
       var total = shownStars();
       if (total === null || !window.ApptonomiaStars) return '';
-      return window.ApptonomiaStars.line(total, {
-        reached: App.i18n.t('starsReached'),
-        goal: App.i18n.t('starsGoal')
-      });
+      return window.ApptonomiaStars.line(total, { t: App.i18n.t, reached: 'starsReached', goal: 'starsGoal' });
     };
     var withGoal = function (message, after, goal) {
       return celebrate(message, after, goal || goalLine());

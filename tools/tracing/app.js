@@ -341,7 +341,6 @@
     save();
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);
-    var template = App.i18n.t('summaryFinal');
     $('#endSummary').textContent = '';
     App.feedback.celebrate(App.i18n.t('finalTitle'));
   }

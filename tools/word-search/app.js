@@ -336,10 +336,7 @@
     App.feedback.celebrate(
       App.i18n.t('core.roundComplete') + ' ' + t('transfer'),
       null,
-      window.ApptonomiaStars.line(progress.stars, {
-        reached: App.i18n.t('core.starsReached'),
-        goal: App.i18n.t('core.starsGoal')
-      })
+      window.ApptonomiaStars.line(progress.stars, { t: App.i18n.t, reached: 'core.starsReached', goal: 'core.starsGoal' })
     );
   }
 
