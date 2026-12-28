@@ -202,7 +202,7 @@ There is no build step to run the app. Before a push, run the gates below; the f
 
 - `npm run lint`, `npm run lint:markup`: the lint gates.
 - `node scripts/checks/check.js`: the validate gate, before finishing. It also runs the four GEO, AEO and LLMO gates.
-- `npm run test:picker`, `npm run test:activities`: the locale-picker and activity tests.
+- `npm run test:activities`: the activity tests.
 - `npm run test:ui`, `npm run test:crawl`, `npm run test:sw`, `npm run test:sw-redirects`, `npm run test:i18n`, `npm run test:contrast`: the browser and suite tests in [`CI-CD.md`](CI-CD.md).
 - Before a push, and only then: `npm run validate` (lint, VERSION and the browser tests; it skips what already passed with the same files). Do not push if it fails.
 - Run the tests described in [`doc/en/technical.md`](doc/en/technical.md) §12 that cover the change.
@@ -213,6 +213,7 @@ Before a change is reported as done:
 
 - [ ] `npm run lint` passes, and so does the test that covers the change (one file: `npx playwright test tests/<file>`). Do not run the whole browser suite while editing.
 - [ ] Before a push, and only then: `npm run validate` passes. It runs the browser tests and skips the ones that already passed with the same files, so do not run them again by hand.
+- [ ] A new test covers something of this app only. A part shared by the suite is tested in full once, in apptonomia; an app only proves that it works there (`apptonomia/doc/en/technical.md` §6.2.1).
 - [ ] Every trigger in §6.2 that matches the change has run.
 - [ ] A cached file changed: `VERSION` is bumped (B.1).
 - [ ] User-visible text changed: every locale is changed in the same change (B.2).
