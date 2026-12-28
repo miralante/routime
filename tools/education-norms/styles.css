@@ -43,10 +43,6 @@
 }
 
 
-.progress-bar {
-  margin: var(--espacio) 0;
-}
-
 .total-stars {
   text-align: center;
   font-size: var(--texto-base);

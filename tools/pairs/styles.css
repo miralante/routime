@@ -1,7 +1,5 @@
 /* Pairs — tool-specific styles. Shared styles live in assets/css/. */
 
-.suite-chrome-activity h1 { color: var(--mod-memoria); }
-
 .counter { margin-bottom: 4px; }
 
 .difficulty { color: var(--color-text-soft, #666); margin-bottom: var(--espacio); }

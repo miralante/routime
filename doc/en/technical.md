@@ -189,6 +189,12 @@ no code per module:
 > `scripts/checks/check.js`).
 
 Each token has its soft pair: `--mod-<x>` and `--mod-<x>-suave` (backgrounds).
+
+Each activity page says its module on the body, `<body data-module="<x>">`, and
+`components.css` gives the title of the header the colour of that module. A tool's
+`styles.css` never sets it. `scripts/checks/check.js` compares the attribute with
+the section of the landing.
+
 The functional catalog is in [`activities.md`](activities.md), and therapeutic
 purpose is in [`team.md`](team.md).
 
@@ -887,6 +893,7 @@ Only if the area does not fit the 9 existing modules (check coverage in
 2. Add the `<section class="module">` in `index.html` with
    `style="--accent: var(--mod-<name>); --accent-soft: var(--mod-<name>-suave);"`,
    an `<h2>` with emoji + name in Easy Reading, and its `grid-cards-large`.
+   Add its title colour next to the other `[data-module="…"]` rules of `components.css`.
 3. Document the module in `activities.md`, `team.md` and
    §2.2 of this document.
 4. Create the first activity of the module (recipe §9).

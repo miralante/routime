@@ -1,8 +1,6 @@
 /* Dictionary — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Lenguaje y comprensión (frambuesa --mod-lenguaje). */
 
-.suite-chrome-activity h1 { color: var(--mod-lenguaje); }
-
 .center-row { justify-content: center; }
 
 

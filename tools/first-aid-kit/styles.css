@@ -3,8 +3,6 @@
    emergencias, my-details y doctor-visit para mantener coherencia
    visual con salud/autonomía). */
 
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 

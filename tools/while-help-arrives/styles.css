@@ -2,9 +2,6 @@
    Shared styles live in assets/css/.
    Acento del módulo Autonomía y hogar (verde --mod-secuencia). */
 
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
-
 /* ---- Menu of the 2 activities ---- */
 .card-tile-activity { position: relative; color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }

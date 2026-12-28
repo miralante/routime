@@ -1,8 +1,6 @@
 /* Double Meaning — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Lenguaje y comprensión (frambuesa --mod-lenguaje). */
 
-.suite-chrome-activity h1 { color: var(--mod-lenguaje); }
-
 .btn-level { min-width: 300px; align-self: center; }
 
 .level-info { display: block; font-weight: 400; opacity: 0.9; }

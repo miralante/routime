@@ -1,7 +1,5 @@
 /* Word Search — tool-specific styles. Shared styles live in assets/css/. */
 
-.suite-chrome-activity h1 { color: var(--mod-lenguaje); }
-
 .btn-topic,
 .btn-level { min-width: 300px; align-self: center; }
 

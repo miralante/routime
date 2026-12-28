@@ -1,9 +1,6 @@
 /* Connect the Dots — tool-specific styles. Shared styles live in assets/css/.
    Coordination module accent (blue --mod-coordinacion). */
 
-.suite-chrome-activity h1 { color: var(--mod-coordinacion); }
-
-
 #playArea {
   position: relative;
   height: min(60vh, 520px);

@@ -1,7 +1,5 @@
 ﻿/* Categories — tool-specific styles. Shared styles live in assets/css/. */
 
-.suite-chrome-activity h1 { color: var(--mod-lenguaje); }
-
 /* Los botones llenos llevan el color de branding de la app (--accent, en
    assets/css/brand.css) y el texto que se lee encima: --color-on-accent.
    El comentario que antes habia aqui describia el color del modulo sobre el

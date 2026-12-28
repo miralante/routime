@@ -1,8 +1,6 @@
 ﻿/* Times of Day — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Autonomía y hogar (verde --mod-secuencia). */
 
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 

@@ -1,6 +1,4 @@
 /* Social Safety — tool-specific styles. */
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
 .centered, .centered-row { text-align: center; justify-content: center; }
 .safety-note span { font-size: 40px; }
 .safety-note p { flex: 1; font-weight: 700; }

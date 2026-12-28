@@ -13,8 +13,6 @@
    normal. La info crítica (dónde está el hueco) se sigue viendo por
    forma y contorno, no solo por color. */
 
-.suite-chrome-activity h1 { color: var(--mod-memoria); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 

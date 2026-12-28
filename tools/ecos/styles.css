@@ -1,7 +1,5 @@
 ﻿/* Echoes — tool-specific styles. Shared styles live in assets/css/. */
 
-.suite-chrome-activity h1 { color: var(--mod-memoria); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 

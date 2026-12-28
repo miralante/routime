@@ -1,5 +1,4 @@
 /* Situaciones — activity-specific layout. */
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
 .btn:not(.btn-secondary-surface) { transition: none; }
 .centered, .centered-row { text-align: center; justify-content: center; }
 .progress-bar .difficulty { display: block; margin-top: 10px; font-size: var(--text-small); color: var(--color-text-soft); }

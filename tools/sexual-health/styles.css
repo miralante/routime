@@ -1,6 +1,4 @@
 /* Sexual Health — tool-specific styles. */
-.suite-chrome-activity h1 { color: var(--mod-cuerpo); }
-
 .safety-note span { font-size: 40px; }
 .safety-note p { flex: 1; font-weight: 700; }
 .btn-level { min-width: min(100%, 420px); align-self: center; }

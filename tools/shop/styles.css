@@ -2,8 +2,6 @@
    (visual money lives in components.css + assets/js/money.js).
    Autonomy/home module accent (green --mod-secuencia). */
 
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
 .btn-level { min-width: 300px; align-self: center; }
 
 

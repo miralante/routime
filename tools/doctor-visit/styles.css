@@ -1,8 +1,6 @@
 ﻿/* Telling the Doctor — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Mi día a día (verde --mod-secuencia). */
 
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 

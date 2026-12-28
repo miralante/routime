@@ -1,7 +1,5 @@
 /* My Routines — tool-specific styles. Shared styles live in assets/css/. */
 
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
 .routine-tabs {
   display: flex;
   gap: var(--espacio);

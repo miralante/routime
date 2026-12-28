@@ -1,8 +1,6 @@
 ﻿/* The Path — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Memoria y atención (naranja --mod-memoria). */
 
-.suite-chrome-activity h1 { color: var(--mod-memoria); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 

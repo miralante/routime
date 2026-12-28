@@ -163,10 +163,6 @@
 
 .card { border: 1px solid var(--color-border); border-radius: var(--radio-grande); padding: var(--espacio-grande); margin: var(--espacio) 0; }
 
-.progress-bar {
-  margin: var(--espacio) 0;
-}
-
 /* Ocultar números (estilo runtime: barra limpia sin presión) */
 .progress-text {
   display: none;

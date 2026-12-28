@@ -4,12 +4,6 @@
    contenido más pequeño) y DELANTE abajo (suelo, más grande).
    Los sitios siguen siendo ≥64px en ambas filas (regla 2). */
 
-.suite-chrome-activity h1 { color: var(--mod-memoria); }
-
-.progress-bar {
-  margin-top: var(--espacio);
-}
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 .character-current { font-size: 48px; }

@@ -32,10 +32,6 @@
 }
 
 
-.progress-bar {
-  margin: var(--espacio) 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

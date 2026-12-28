@@ -2,8 +2,6 @@
    Acento del módulo Memoria y atención (naranja --mod-memoria).
    Colores de bloque (c-R/c-B/c-Y) con contraste alto sobre fondo claro. */
 
-.suite-chrome-activity h1 { color: var(--mod-memoria); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 

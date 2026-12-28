@@ -5,8 +5,6 @@
    a menu of 2 activities. The boxes are scoped per container (#boxesSections
    vs #listsDay) so their sizes do not clash. */
 
-.suite-chrome-activity h1 { color: var(--mod-secuencia); }
-
 .btn-level { min-width: 300px; align-self: center; }
 
 

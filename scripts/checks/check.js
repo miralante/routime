@@ -19,6 +19,7 @@
       word or a meaning (its test pairs them).
    5. Catalog parity: every tools/<slug>/ has a card in index.html and
       sw.js, and every card or sw.js entry names an existing folder.
+      Each page's <body data-module> is its section of the landing.
    6. Every i18n key used by a tool resolves in es and en, and flat dotted
       keys in the strings files are reported (they never resolve).
    7. Synced counts: the activity count in doc/es/tecnico.md and
@@ -246,6 +247,31 @@ function compareCatalog(label, listed, exceptions) {
 }
 compareCatalog('index.html', new Set(landingSlugs), LANDING_EXCEPTIONS);
 compareCatalog('sw.js', swSlugs, []);
+
+/* 5b. The module of an activity: its <body data-module> is the section of the landing that lists it, and
+   components.css gives that module its title colour. No tool sheet sets that colour itself. */
+const moduleOf = new Map();
+indexHtml.split('<section').slice(1).forEach((section) => {
+  const id = section.match(/^[^>]*\bid="mod-([\w-]+)"/);
+  if (id) for (const card of section.matchAll(/href="tools\/([\w-]+)\//g)) moduleOf.set(card[1], id[1]);
+});
+const componentsCss = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'components.css'), 'utf8');
+slugs.filter((slug) => moduleOf.has(slug)).forEach((slug) => {
+  report.checks++;
+  const expected = moduleOf.get(slug);
+  const page = path.join(toolsDir, slug, 'index.html');
+  const sheet = path.join(toolsDir, slug, 'styles.css');
+  const found = fs.existsSync(page) && fs.readFileSync(page, 'utf8').match(/<body\b[^>]*\bdata-module="([^"]*)"/);
+  if (!found || found[1] !== expected) {
+    report.failures.push(`tools/${slug}/index.html: <body> must have data-module="${expected}", its section of the landing`);
+  }
+  if (!componentsCss.includes(`[data-module="${expected}"]`)) {
+    report.failures.push(`assets/css/components.css: no title colour for [data-module="${expected}"]`);
+  }
+  if (fs.existsSync(sheet) && /\.suite-chrome-activity h1\s*\{[^}]*\bcolor\s*:/.test(fs.readFileSync(sheet, 'utf8'))) {
+    report.failures.push(`tools/${slug}/styles.css: sets the colour of the title; it comes from <body data-module>`);
+  }
+});
 
 /* 7. Synced counts in the docs */
 [['es', 'doc/es/tecnico.md', /\((\d+) actuales\)/], ['en', 'doc/en/technical.md', /\((\d+) current\)/]]

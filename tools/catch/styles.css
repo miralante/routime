@@ -1,9 +1,5 @@
 /* Catch — tool-specific styles. Shared styles live in assets/css/. */
 
-.suite-chrome-activity h1 { color: var(--mod-coordinacion); }
-
-.progress-bar { margin-bottom: var(--espacio); }
-
 #areaGame {
   position: relative;
   height: min(60vh, 520px);

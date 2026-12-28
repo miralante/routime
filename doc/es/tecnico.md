@@ -196,6 +196,12 @@ no hay código por módulo:
 > partir de los slugs reales en `tools/` (verificado por `scripts/checks/check.js`).
 
 Cada token tiene su par suave: `--mod-<x>` y `--mod-<x>-suave` (fondos).
+
+Cada página de actividad dice su módulo en el body, `<body data-module="<x>">`, y
+`components.css` da al título de la cabecera el color de ese módulo. El `styles.css` de
+una actividad nunca lo fija. `scripts/checks/check.js` compara el atributo con la
+sección de la portada.
+
 El catálogo funcional está en [`actividades.md`](actividades.md) y el propósito
 terapéutico en [`equipo.md`](equipo.md).
 
@@ -912,6 +918,7 @@ Solo si el área no encaja en los 9 módulos existentes (comprobar la cobertura 
 2. Añadir la `<section class="module">` en `index.html` con
    `style="--accent: var(--mod-<nombre>); --accent-soft: var(--mod-<nombre>-suave);"`,
    un `<h2>` con emoji + nombre en Lectura Fácil, y su `grid-cards-large`.
+   Añadir el color de su título junto a las demás reglas `[data-module="…"]` de `components.css`.
 3. Documentar el módulo en `actividades.md` / `activities.md`, `equipo.md` /
    `team.md` y §2.2 de esta documentación.
 4. Crear la primera actividad del módulo (receta §9).

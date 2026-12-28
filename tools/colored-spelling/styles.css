@@ -6,8 +6,6 @@
      - gris con subrayado (letra que falta en la oración)
    Nunca se usa rojo agresivo: spec.md §2.1 ("el error nunca castiga"). */
 
-.suite-chrome-activity h1 { color: var(--mod-lenguaje); }
-
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio); }
 
 .word-pictogram { line-height: 1.1; }

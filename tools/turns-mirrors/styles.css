@@ -3,8 +3,6 @@
    Las transformaciones (giro/espejo) se aplican al span .figure
    interior, nunca al botón (bordes y foco quedan derechos). */
 
-.suite-chrome-activity h1 { color: var(--mod-memoria); }
-
 .difficulty { color: var(--color-text-soft, #666); }
 
 
