@@ -63,12 +63,12 @@ const ESCENAS = [
         { cell: 1, pictogram: '🛏️' },
         { cell: 2, pictogram: '🧸' },
         { cell: 4, pictogram: '📚' },
-        { cell: 6, pictogram: '🪟' },
+        { cell: 6, pictogram: '🛋️' },
         { cell: 7, pictogram: '👕' },
         { cell: 9, pictogram: '🧦' },
         { cell: 11, pictogram: '⏰' },
         { cell: 12, pictogram: '🖼️' },
-        { cell: 14, pictogram: '🪴' },
+        { cell: 14, pictogram: '🌵' },
         { cell: 15, pictogram: '💡' }
       ],
       diferencias: [

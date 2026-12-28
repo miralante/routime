@@ -25,7 +25,7 @@ var DATA = {
         { text: 'Me lavo la cara.', pictogram: '🧼' },
         { text: 'Me visto.', pictogram: '👕' },
         { text: 'Desayuno.', pictogram: '🥛' },
-        { text: 'Me lavo los dientes.', pictogram: '🪥' }
+        { text: 'Me lavo los dientes.', pictogram: '🦷' }
       ]
     },
     {
@@ -59,13 +59,13 @@ var DATA = {
     {
       id: 'lavarse-dientes',
       name: 'Lavarme los dientes',
-      pictogram: '🪥',
+      pictogram: '🦷',
       timeOfDay: 'personal',
       steps: [
-        { text: 'Cojo el cepillo.', pictogram: '🪥' },
-        { text: 'Pongo pasta.', pictogram: '🪥' },
-        { text: 'Me cepillo arriba.', pictogram: '🪥' },
-        { text: 'Me cepillo abajo.', pictogram: '🪥' },
+        { text: 'Cojo el cepillo.', pictogram: '🦷' },
+        { text: 'Pongo pasta.', pictogram: '🧴' },
+        { text: 'Me cepillo arriba.', pictogram: '🦷' },
+        { text: 'Me cepillo abajo.', pictogram: '🦷' },
         { text: 'Enjuago la boca.', pictogram: '💧' }
       ]
     },
@@ -88,9 +88,9 @@ var DATA = {
       pictogram: '💇',
       timeOfDay: 'personal',
       steps: [
-        { text: 'Cojo el peine.', pictogram: '🪮' },
+        { text: 'Cojo el peine.', pictogram: '💇' },
         { text: 'Me peino el pelo.', pictogram: '💇' },
-        { text: 'Me miro al espejo.', pictogram: '🪞' }
+        { text: 'Me miro al espejo.', pictogram: '👀' }
       ]
     },
 
@@ -176,10 +176,10 @@ var DATA = {
     {
       id: 'fregar',
       name: 'Fregar el suelo',
-      pictogram: '🪣',
+      pictogram: '💧',
       timeOfDay: 'limpieza',
       steps: [
-        { text: 'Cojo el cubo.', pictogram: '🪣' },
+        { text: 'Cojo el cubo.', pictogram: '💧' },
         { text: 'Echo agua y producto.', pictogram: '🧴' },
         { text: 'Mojo la fregona.', pictogram: '🧹' },
         { text: 'Friego el suelo.', pictogram: '🧹' },
@@ -207,7 +207,7 @@ var DATA = {
         { text: 'Echo producto en el váter.', pictogram: '🧴' },
         { text: 'Limpio el lavabo.', pictogram: '🚰' },
         { text: 'Limpio la bañera.', pictogram: '🛁' },
-        { text: 'Friego el suelo.', pictogram: '🪣' }
+        { text: 'Friego el suelo.', pictogram: '🧹' }
       ]
     },
     {
@@ -252,7 +252,7 @@ var DATA = {
       pictogram: '🚮',
       timeOfDay: 'limpieza',
       steps: [
-        { text: 'Cierro la bolsa.', pictogram: '🪢' },
+        { text: 'Cierro la bolsa.', pictogram: '🛍️' },
         { text: 'La llevo al contenedor.', pictogram: '🚮' },
         { text: 'Echo una bolsa nueva.', pictogram: '🗑️' }
       ]
@@ -260,12 +260,12 @@ var DATA = {
     {
       id: 'regar-plantas',
       name: 'Regar las plantas',
-      pictogram: '🪴',
+      pictogram: '🌿',
       timeOfDay: 'limpieza',
       steps: [
         { text: 'Cojo la regadera.', pictogram: '🚰' },
         { text: 'Echo agua en la planta.', pictogram: '💧' },
-        { text: 'Compruebo la tierra.', pictogram: '🪴' }
+        { text: 'Compruebo la tierra.', pictogram: '🌿' }
       ]
     },
 
@@ -313,7 +313,7 @@ var DATA = {
       timeOfDay: 'mascotas',
       steps: [
         { text: 'Cojo la pala.', pictogram: '🧹' },
-        { text: 'Quito la arena sucia.', pictogram: '🪣' },
+        { text: 'Quito la arena sucia.', pictogram: '🗑️' },
         { text: 'Echo arena limpia.', pictogram: '🧴' }
       ]
     },
@@ -380,7 +380,7 @@ var DATA = {
       steps: [
         { text: 'Ceno.', pictogram: '🍽️' },
         { text: 'Me pongo el pijama.', pictogram: '🩳' },
-        { text: 'Me lavo los dientes.', pictogram: '🪥' },
+        { text: 'Me lavo los dientes.', pictogram: '🦷' },
         { text: 'Preparo la ropa de mañana.', pictogram: '👕' },
         { text: 'Me acuesto.', pictogram: '🛏️' }
       ]
@@ -400,7 +400,7 @@ var DATA = {
         { text: 'I wash my face.', pictogram: '🧼' },
         { text: 'I get dressed.', pictogram: '👕' },
         { text: 'I have breakfast.', pictogram: '🥛' },
-        { text: 'I brush my teeth.', pictogram: '🪥' }
+        { text: 'I brush my teeth.', pictogram: '🦷' }
       ]
     },
     {
@@ -434,13 +434,13 @@ var DATA = {
     {
       id: 'lavarse-dientes',
       name: 'Brush my teeth',
-      pictogram: '🪥',
+      pictogram: '🦷',
       timeOfDay: 'personal',
       steps: [
-        { text: 'I take the toothbrush.', pictogram: '🪥' },
-        { text: 'I put toothpaste on.', pictogram: '🪥' },
-        { text: 'I brush the top.', pictogram: '🪥' },
-        { text: 'I brush the bottom.', pictogram: '🪥' },
+        { text: 'I take the toothbrush.', pictogram: '🦷' },
+        { text: 'I put toothpaste on.', pictogram: '🧴' },
+        { text: 'I brush the top.', pictogram: '🦷' },
+        { text: 'I brush the bottom.', pictogram: '🦷' },
         { text: 'I rinse my mouth.', pictogram: '💧' }
       ]
     },
@@ -463,9 +463,9 @@ var DATA = {
       pictogram: '💇',
       timeOfDay: 'personal',
       steps: [
-        { text: 'I take the comb.', pictogram: '🪮' },
+        { text: 'I take the comb.', pictogram: '💇' },
         { text: 'I comb my hair.', pictogram: '💇' },
-        { text: 'I look in the mirror.', pictogram: '🪞' }
+        { text: 'I look in the mirror.', pictogram: '👀' }
       ]
     },
 
@@ -551,10 +551,10 @@ var DATA = {
     {
       id: 'fregar',
       name: 'Mop the floor',
-      pictogram: '🪣',
+      pictogram: '💧',
       timeOfDay: 'limpieza',
       steps: [
-        { text: 'I take the bucket.', pictogram: '🪣' },
+        { text: 'I take the bucket.', pictogram: '💧' },
         { text: 'I add water and cleaner.', pictogram: '🧴' },
         { text: 'I wet the mop.', pictogram: '🧹' },
         { text: 'I mop the floor.', pictogram: '🧹' },
@@ -582,7 +582,7 @@ var DATA = {
         { text: 'I put cleaner in the toilet.', pictogram: '🧴' },
         { text: 'I clean the sink.', pictogram: '🚰' },
         { text: 'I clean the bathtub.', pictogram: '🛁' },
-        { text: 'I mop the floor.', pictogram: '🪣' }
+        { text: 'I mop the floor.', pictogram: '🧹' }
       ]
     },
     {
@@ -627,7 +627,7 @@ var DATA = {
       pictogram: '🚮',
       timeOfDay: 'limpieza',
       steps: [
-        { text: 'I tie the bag.', pictogram: '🪢' },
+        { text: 'I tie the bag.', pictogram: '🛍️' },
         { text: 'I take it to the bin.', pictogram: '🚮' },
         { text: 'I put a new bag in.', pictogram: '🗑️' }
       ]
@@ -635,12 +635,12 @@ var DATA = {
     {
       id: 'regar-plantas',
       name: 'Water the plants',
-      pictogram: '🪴',
+      pictogram: '🌿',
       timeOfDay: 'limpieza',
       steps: [
         { text: 'I take the watering can.', pictogram: '🚰' },
         { text: 'I pour water on the plant.', pictogram: '💧' },
-        { text: 'I check the soil.', pictogram: '🪴' }
+        { text: 'I check the soil.', pictogram: '🌿' }
       ]
     },
 
@@ -688,7 +688,7 @@ var DATA = {
       timeOfDay: 'mascotas',
       steps: [
         { text: 'I take the scoop.', pictogram: '🧹' },
-        { text: 'I remove the dirty litter.', pictogram: '🪣' },
+        { text: 'I remove the dirty litter.', pictogram: '🗑️' },
         { text: 'I add clean litter.', pictogram: '🧴' }
       ]
     },
@@ -755,7 +755,7 @@ var DATA = {
       steps: [
         { text: 'I have dinner.', pictogram: '🍽️' },
         { text: 'I put on my pajamas.', pictogram: '🩳' },
-        { text: 'I brush my teeth.', pictogram: '🪥' },
+        { text: 'I brush my teeth.', pictogram: '🦷' },
         { text: "I get tomorrow's clothes ready.", pictogram: '👕' },
         { text: 'I go to bed.', pictogram: '🛏️' }
       ]

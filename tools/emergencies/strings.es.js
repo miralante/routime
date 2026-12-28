@@ -13,7 +13,7 @@
     "menuReconocerDetalle": "Distingue lo que sí lo es de lo que no.",
     "menuLlamada": "📞 Practica la llamada",
     "menuLlamadaDetalle": "Ordena qué decir si pides ayuda.",
-    "menuAscensor": "🛗 Atrapado en el ascensor",
+    "menuAscensor": "🏢 Atrapado en el ascensor",
     "menuAscensorDetalle": "Qué haces y qué dices si te quedas encerrado.",
     "backMenu": "← Volver",
     "question": "¿Qué haces?",

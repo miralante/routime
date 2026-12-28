@@ -100,7 +100,7 @@ const DATA = {
     },
     {
       id: 'cepillo',
-      pictogram: '🪥',
+      pictogram: '🦷',
       zones: [
         { id: 'mango', tag: 'rect', attrs: { x: 40, y: 40, width: 12, height: 50, rx: 4 } },
         { id: 'cabezal', tag: 'rect', attrs: { x: 35, y: 18, width: 22, height: 18, rx: 6 } },

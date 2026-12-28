@@ -36,7 +36,7 @@ const DATA = {
       { type: 'none', pictogram: '🍝', situation: 'Se te ha quemado un poco la comida.', options: ['No es una emergencia: apagar el fuego y ventilar con calma', 'Es una emergencia: llamar al 112', 'Salir corriendo de casa'], correct: 0 },
       { type: 'emergency', pictogram: '🩸', situation: 'Alguien se ha hecho una herida muy grande y sangra mucho.', options: ['Es una emergencia: pedir ayuda ya', 'No es una emergencia: ponerle una tirita', 'Esperar a ver si se le pasa solo'], correct: 0 },
       { type: 'none', pictogram: '🧦', situation: 'No encuentras un calcetín.', options: ['No es una emergencia: seguir buscando con calma', 'Es una emergencia: llamar al 112', 'Ponerte a llorar sin buscar'], correct: 0 },
-      { type: 'emergency', pictogram: '😮‍💨', situation: 'Alguien no puede respirar bien y se pone de otro color.', options: ['Es una emergencia: pedir ayuda ya', 'No es una emergencia: esperar un rato', 'Darle algo de comer'], correct: 0 },
+      { type: 'emergency', pictogram: '😰', situation: 'Alguien no puede respirar bien y se pone de otro color.', options: ['Es una emergencia: pedir ayuda ya', 'No es una emergencia: esperar un rato', 'Darle algo de comer'], correct: 0 },
       { type: 'none', pictogram: '🎮', situation: 'Se te ha quedado sin batería el videojuego.', options: ['No es una emergencia: cargarlo con calma', 'Es una emergencia: llamar al 112', 'Avisar a la policía'], correct: 0 },
       { type: 'emergency', pictogram: '🚗', situation: 'Ves un accidente de coche en la calle y alguien está herido.', options: ['Es una emergencia: pedir ayuda ya', 'No es una emergencia: seguir caminando', 'Acercarte a mover el coche'], correct: 0 },
       { type: 'none', pictogram: '🌧️', situation: 'Está lloviendo y se te ha olvidado el paraguas.', options: ['No es una emergencia: buscar cobijo o esperar con calma', 'Es una emergencia: llamar al 112', 'Correr por la calzada'], correct: 0 },
@@ -67,7 +67,7 @@ const DATA = {
       ] },
       { name: 'Un familiar no puede respirar bien', items: [
         { pictogram: '📛', text: 'Decir tu nombre' },
-        { pictogram: '😮‍💨', text: 'Decir qué está pasando: no puede respirar bien' },
+        { pictogram: '😰', text: 'Decir qué está pasando: no puede respirar bien' },
         { pictogram: '📍', text: 'Decir dónde estás' }
       ] },
       { name: 'Una persona se ha desmayado y no responde', items: [
@@ -110,7 +110,7 @@ const DATA = {
       titleCall: 'La llamada por el interfono',
       escenario: {
         steps: [
-          { type: 'narracion', pictogram: '🛗', text: 'Entras en el ascensor. Pulsas el botón de la planta. El ascensor arranca y se para. Las puertas no se abren.' },
+          { type: 'narracion', pictogram: '🏢', text: 'Entras en el ascensor. Pulsas el botón de la planta. El ascensor arranca y se para. Las puertas no se abren.' },
           { type: 'question', pictogram: '❓', text: '¿Qué haces primero?', options: [
             { text: 'Pulsar el botón de alarma del ascensor', correct: true, explanation: 'El botón de alarma avisa al edificio. Es la forma más rápida de pedir ayuda.', hint: '' },
             { text: 'Empujar la puerta para salir', correct: false, explanation: '', hint: 'Si empujas la puerta, puedes salir pero te puedes hacer mucho daño. Mira la cabina: hay un botón de alarma.' },
@@ -171,7 +171,7 @@ const DATA = {
       { type: 'none', pictogram: '🍝', situation: 'Your food got a little burnt.', options: ['It is not an emergency: turn off the heat and air the room calmly', 'It is an emergency: call 112', 'Run out of the house'], correct: 0 },
       { type: 'emergency', pictogram: '🩸', situation: 'Someone has a very big wound and is bleeding a lot.', options: ['It is an emergency: get help now', 'It is not an emergency: put a plaster on it', 'Wait and see if it stops on its own'], correct: 0 },
       { type: 'none', pictogram: '🧦', situation: 'You cannot find a sock.', options: ['It is not an emergency: keep looking calmly', 'It is an emergency: call 112', 'Start crying without looking'], correct: 0 },
-      { type: 'emergency', pictogram: '😮‍💨', situation: 'Someone cannot breathe well and changes colour.', options: ['It is an emergency: get help now', 'It is not an emergency: wait a while', 'Give them something to eat'], correct: 0 },
+      { type: 'emergency', pictogram: '😰', situation: 'Someone cannot breathe well and changes colour.', options: ['It is an emergency: get help now', 'It is not an emergency: wait a while', 'Give them something to eat'], correct: 0 },
       { type: 'none', pictogram: '🎮', situation: 'Your video game ran out of battery.', options: ['It is not an emergency: charge it calmly', 'It is an emergency: call 112', 'Tell the police'], correct: 0 },
       { type: 'emergency', pictogram: '🚗', situation: 'You see a car accident on the street and someone is hurt.', options: ['It is an emergency: get help now', 'It is not an emergency: keep walking', 'Go move the car'], correct: 0 },
       { type: 'none', pictogram: '🌧️', situation: 'It is raining and you forgot your umbrella.', options: ['It is not an emergency: find shelter or wait calmly', 'It is an emergency: call 112', 'Run onto the road'], correct: 0 },
@@ -202,7 +202,7 @@ const DATA = {
       ] },
       { name: 'A family member cannot breathe well', items: [
         { pictogram: '📛', text: 'Say your name' },
-        { pictogram: '😮‍💨', text: 'Say what is happening: they cannot breathe well' },
+        { pictogram: '😰', text: 'Say what is happening: they cannot breathe well' },
         { pictogram: '📍', text: 'Say where you are' }
       ] },
       { name: 'A person has fainted and does not respond', items: [
@@ -231,7 +231,7 @@ const DATA = {
       titleCall: 'The intercom call',
       escenario: {
         steps: [
-          { type: 'narracion', pictogram: '🛗', text: 'You get into the lift. You press the floor button. The lift starts and then stops. The doors do not open.' },
+          { type: 'narracion', pictogram: '🏢', text: 'You get into the lift. You press the floor button. The lift starts and then stops. The doors do not open.' },
           { type: 'question', pictogram: '❓', text: 'What do you do first?', options: [
             { text: 'Press the alarm button in the lift', correct: true, explanation: 'The alarm button tells the building. It is the quickest way to get help.', hint: '' },
             { text: 'Push the doors to get out', correct: false, explanation: '', hint: 'If you push the doors you may get out, but you can hurt yourself a lot. Look in the cabin: there is an alarm button.' },

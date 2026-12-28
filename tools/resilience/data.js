@@ -88,13 +88,13 @@ const DATA = {
           { pictogram: '🤝', situation: 'Alguien te hizo daño antes y ahora te cuesta confiar.', options: ['Vas confiando poco a poco, a tu ritmo', 'Decides no confiar en nadie nunca más', 'Te enfadas con todo el mundo por lo que pasó'], correct: 0 },
           { pictogram: '🙅', situation: 'Te piden hacer algo que sabes que no puedes hacer todavía.', options: ['Dices con calma que todavía no puedes', 'Lo intentas y finges que te sale bien', 'Te enfadas y dices que no quieres hacer nada'], correct: 0 },
           { pictogram: '💬', situation: 'Necesitas contarle a alguien que lo estás pasando mal.', options: ['Buscas el momento y se lo cuentas a alguien de confianza', 'Te lo callas para no molestar a nadie', 'Finges que todo va perfecto siempre'], correct: 0 },
-          { pictogram: '🫂', situation: 'Alguien te ofrece ayuda cuando estás pasándolo mal.', options: ['Aceptas la ayuda, eso también es de valientes', 'Dices que no necesitas nada aunque sí lo necesites', 'Te alejas de esa persona'], correct: 0 },
+          { pictogram: '🤝', situation: 'Alguien te ofrece ayuda cuando estás pasándolo mal.', options: ['Aceptas la ayuda, eso también es de valientes', 'Dices que no necesitas nada aunque sí lo necesites', 'Te alejas de esa persona'], correct: 0 },
           { pictogram: '🎭', situation: 'Sientes que tienes que aparentar que todo va bien siempre.', options: ['Sabes que puedes mostrar cómo te sientes de verdad', 'Sigues aparentando aunque te canses', 'Te enfadas contigo mismo/a por sentirte así'], correct: 0 },
           { pictogram: '🌧️', situation: 'Tienes un mal día y no te apetece hacer nada.', options: ['Está bien tener días así, y lo dices sin esconderlo', 'Finges estar bien para que nadie pregunte', 'Te enfadas contigo mismo/a por sentirte así'], correct: 0 },
           { pictogram: '😔', situation: 'Te sientes triste sin saber muy bien por qué.', options: ['Le pones nombre a lo que sientes y lo compartes', 'Te aíslas sin contarle a nadie', 'Dices que estás bien aunque no lo estés'], correct: 0 },
           { pictogram: '😡', situation: 'Sientes mucha rabia y quieres gritar o pegar algo.', options: ['Buscas una forma segura de calmarte, como respirar', 'Golpeas lo primero que tienes cerca', 'Te guardas la rabia hasta explotar más tarde'], correct: 0 },
           { pictogram: '🥺', situation: 'Necesitas un abrazo pero te da vergüenza pedirlo.', options: ['Se lo pides a alguien de confianza', 'Te quedas con las ganas y te sientes peor', 'Finges que no necesitas cariño nunca'], correct: 0 },
-          { pictogram: '🫥', situation: 'Te sientes diferente a los demás y eso te preocupa.', options: ['Hablas de ello con alguien que te escuche', 'Te escondes para que nadie lo note', 'Finges ser alguien que no eres'], correct: 0 }
+          { pictogram: '😟', situation: 'Te sientes diferente a los demás y eso te preocupa.', options: ['Hablas de ello con alguien que te escuche', 'Te escondes para que nadie lo note', 'Finges ser alguien que no eres'], correct: 0 }
         ]
       }
     ]
@@ -173,13 +173,13 @@ const DATA = {
           { pictogram: '🤝', situation: 'Someone hurt you before and now it is hard to trust.', options: ['You trust little by little, at your own pace', 'You decide never to trust anyone again', 'You get angry at everyone because of what happened'], correct: 0 },
           { pictogram: '🙅', situation: 'Someone asks you to do something you know you cannot do yet.', options: ['You calmly say you cannot do it yet', 'You try it and pretend it is going well', "You get angry and say you don't want to do anything"], correct: 0 },
           { pictogram: '💬', situation: 'You need to tell someone you are having a hard time.', options: ['You find the moment and tell someone you trust', 'You keep it to yourself so as not to bother anyone', 'You pretend everything is always perfect'], correct: 0 },
-          { pictogram: '🫂', situation: 'Someone offers to help you when you are struggling.', options: ['You accept the help, that takes courage too', 'You say you need nothing even though you do', 'You pull away from that person'], correct: 0 },
+          { pictogram: '🤝', situation: 'Someone offers to help you when you are struggling.', options: ['You accept the help, that takes courage too', 'You say you need nothing even though you do', 'You pull away from that person'], correct: 0 },
           { pictogram: '🎭', situation: 'You feel like you have to pretend everything is fine all the time.', options: ['You know you can show how you truly feel', 'You keep pretending even though it tires you', 'You get angry with yourself for feeling this way'], correct: 0 },
           { pictogram: '🌧️', situation: 'You are having a bad day and do not feel like doing anything.', options: ['It is okay to have days like this, and you say so without hiding it', 'You pretend to be fine so nobody asks', 'You get angry with yourself for feeling this way'], correct: 0 },
           { pictogram: '😔', situation: 'You feel sad without really knowing why.', options: ['You name what you feel and share it', 'You isolate yourself without telling anyone', 'You say you are fine even though you are not'], correct: 0 },
           { pictogram: '😡', situation: 'You feel a lot of anger and want to shout or hit something.', options: ['You look for a safe way to calm down, like breathing', 'You hit whatever is nearby', 'You keep the anger in until you explode later'], correct: 0 },
           { pictogram: '🥺', situation: 'You need a hug but feel too embarrassed to ask.', options: ['You ask someone you trust for one', 'You keep the feeling inside and feel worse', 'You pretend you never need affection'], correct: 0 },
-          { pictogram: '🫥', situation: 'You feel different from everyone else and it worries you.', options: ['You talk about it with someone who will listen', 'You hide so nobody notices', 'You pretend to be someone you are not'], correct: 0 }
+          { pictogram: '😟', situation: 'You feel different from everyone else and it worries you.', options: ['You talk about it with someone who will listen', 'You hide so nobody notices', 'You pretend to be someone you are not'], correct: 0 }
         ]
       }
     ]

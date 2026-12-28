@@ -57,7 +57,7 @@ const DATA = {
           ] },
           { name: 'Tu noche', items: [
             { pictogram: '🍽️', text: 'Cenar' },
-            { pictogram: '🪥', text: 'Lavarte los dientes' },
+            { pictogram: '🦷', text: 'Lavarte los dientes' },
             { pictogram: '😴', text: 'Irte a dormir' }
           ] },
           { name: 'Preparar el día siguiente', items: [
@@ -75,7 +75,7 @@ const DATA = {
         lists: [
           { name: 'Antes de salir a trabajar', items: [
             { pictogram: '⏰', text: 'Despertarte con la alarma' },
-            { pictogram: '🪥', text: 'Asearte' },
+            { pictogram: '🧼', text: 'Asearte' },
             { pictogram: '👕', text: 'Vestirte con la ropa de trabajo' },
             { pictogram: '🥐', text: 'Desayunar' }
           ] },
@@ -112,7 +112,7 @@ const DATA = {
           { name: 'Antes de dormir', items: [
             { pictogram: '🍽️', text: 'Cenar' },
             { pictogram: '🧴', text: 'Ducharte' },
-            { pictogram: '🪥', text: 'Lavarte los dientes' },
+            { pictogram: '🦷', text: 'Lavarte los dientes' },
             { pictogram: '😴', text: 'Meterte en la cama' }
           ] },
           { name: 'Dejar todo listo para mañana', items: [
@@ -171,7 +171,7 @@ const DATA = {
           ] },
           { name: 'Your evening', items: [
             { pictogram: '🍽️', text: 'Have dinner' },
-            { pictogram: '🪥', text: 'Brush your teeth' },
+            { pictogram: '🦷', text: 'Brush your teeth' },
             { pictogram: '😴', text: 'Go to sleep' }
           ] },
           { name: 'Getting ready for tomorrow', items: [
@@ -189,7 +189,7 @@ const DATA = {
         lists: [
           { name: 'Before leaving for work', items: [
             { pictogram: '⏰', text: 'Wake up to the alarm' },
-            { pictogram: '🪥', text: 'Wash and get ready' },
+            { pictogram: '🧼', text: 'Wash and get ready' },
             { pictogram: '👕', text: 'Put on your work clothes' },
             { pictogram: '🥐', text: 'Have breakfast' }
           ] },
@@ -226,7 +226,7 @@ const DATA = {
           { name: 'Before bed', items: [
             { pictogram: '🍽️', text: 'Have dinner' },
             { pictogram: '🧴', text: 'Take a shower' },
-            { pictogram: '🪥', text: 'Brush your teeth' },
+            { pictogram: '🦷', text: 'Brush your teeth' },
             { pictogram: '😴', text: 'Get into bed' }
           ] },
           { name: 'Getting everything ready for tomorrow', items: [

@@ -41,12 +41,12 @@ var DATA = {
       id: 'level2',
       name: 'Nivel 2 · Palabras menos evidentes',
       items: [
-        { sentence: 'Me duele la muñeca desde ayer.', hasDouble: true, meanings: ['la muñeca, parte del brazo 💪', 'una muñeca, el juguete 🪆'], hints: ['', 'La palabra «muñeca» tiene más de un sentido. Piensa en otra cosa que también se llama así.'] },
+        { sentence: 'Me duele la muñeca desde ayer.', hasDouble: true, meanings: ['la muñeca, parte del brazo 💪', 'una muñeca, el juguete 🎎'], hints: ['', 'La palabra «muñeca» tiene más de un sentido. Piensa en otra cosa que también se llama así.'] },
         { sentence: 'Mira qué copa tan alta.', hasDouble: true, meanings: ['una copa para beber 🥂', 'la copa de un árbol 🌳'], hints: ['', 'La palabra «copa» tiene más de un sentido. Piensa en la parte de arriba de un árbol.'] },
         { sentence: 'Cuida la planta del salón, que se seca.', hasDouble: true, meanings: ['una planta, un ser vivo 🌱', 'la planta del pie 🦶'], hints: ['', 'La palabra «planta» tiene más de un sentido. Piensa en una parte del cuerpo.'] },
         { sentence: 'Ayer se cayó y le duele el radio.', hasDouble: true, meanings: ['un aparato de radio 📻', 'el radio, un hueso del brazo 💪'], hints: ['', 'La palabra «radio» tiene más de un sentido. Piensa en un hueso del brazo.'] },
         { sentence: 'Tomo el café en la taza de siempre.', hasDouble: false, meanings: ['una taza para beber ☕'], hints: ['Revisa «taza» y «café»: una de ellas puede tener otro sentido aquí.', ''] },
-        { sentence: 'Abre la ventana, que hace calor.', hasDouble: false, meanings: ['una ventana de la casa 🪟'], hints: ['Revisa «ventana» y «calor»: una de ellas tiene aquí un segundo significado.', ''] },
+        { sentence: 'Abre la ventana, que hace calor.', hasDouble: false, meanings: ['una ventana de la casa 🏠'], hints: ['Revisa «ventana» y «calor»: una de ellas tiene aquí un segundo significado.', ''] },
         { sentence: 'Hoy me pongo la camisa azul.', hasDouble: false, meanings: ['una camisa para vestir 👔'], hints: ['Revisa «camisa» y «azul»: una de ellas puede significar otra cosa en la frase.', ''] },
         { sentence: 'Enciende la lámpara, que ya es de noche.', hasDouble: false, meanings: ['una lámpara para dar luz 💡'], hints: ['Revisa «lámpara» y «noche»: una de ellas puede significar otra cosa aquí.', ''] }
       ]
@@ -58,10 +58,10 @@ var DATA = {
         { sentence: 'En clase aprendimos que Madrid es la capital.', hasDouble: true, meanings: ['la capital, la ciudad principal de un país 🏛️', 'el capital, el dinero que tienes ahorrado 💰'], hints: ['', 'La palabra «capital» tiene más de un sentido. Piensa en el dinero que se ahorra.'] },
         { sentence: 'Mi abuela dice que el cura tiene la cura.', hasDouble: true, meanings: ['un cura, un sacerdote ⛪', 'la cura de una enfermedad 💊'], hints: ['', 'La palabra «cura» tiene más de un sentido. Piensa en un tratamiento para una enfermedad.'] },
         { sentence: 'Cuidado con la corriente, que está fuerte.', hasDouble: true, meanings: ['la corriente eléctrica ⚡', 'la corriente de un río 🌊'], hints: ['', 'La palabra «corriente» tiene más de un sentido. Piensa en el agua de un río.'] },
-        { sentence: 'El sábado vamos a la sierra.', hasDouble: true, meanings: ['la sierra, un grupo de montañas ⛰️', 'una sierra para cortar madera 🪚'], hints: ['', 'La palabra «sierra» tiene más de un sentido. Piensa en una herramienta que corta.'] },
+        { sentence: 'El sábado vamos a la sierra.', hasDouble: true, meanings: ['la sierra, un grupo de montañas ⛰️', 'una sierra para cortar madera 🛠️'], hints: ['', 'La palabra «sierra» tiene más de un sentido. Piensa en una herramienta que corta.'] },
         { sentence: 'Coge el paraguas, que va a llover.', hasDouble: false, meanings: ['un paraguas para la lluvia ☂️'], hints: ['Revisa «paraguas» y «llover»: una de ellas tiene aquí otro significado.', ''] },
         { sentence: 'Voy en bicicleta al colegio.', hasDouble: false, meanings: ['una bicicleta para montar 🚲'], hints: ['Revisa «bicicleta» y «colegio»: una de ellas puede significar otra cosa en la frase.', ''] },
-        { sentence: 'Sube por la escalera con cuidado.', hasDouble: false, meanings: ['una escalera para subir 🪜'], hints: ['Revisa «escalera» y «subir»: una de ellas tiene aquí un segundo significado.', ''] },
+        { sentence: 'Sube por la escalera con cuidado.', hasDouble: false, meanings: ['una escalera para subir 🧗'], hints: ['Revisa «escalera» y «subir»: una de ellas tiene aquí un segundo significado.', ''] },
         { sentence: 'Lleva los libros en la mochila.', hasDouble: false, meanings: ['una mochila para llevar cosas 🎒'], hints: ['Revisa «mochila» y «libros»: una de ellas puede significar otra cosa aquí.', ''] }
       ]
     }
@@ -90,7 +90,7 @@ var DATA = {
         { sentence: 'Listen to the bark outside!', hasDouble: true, meanings: ["a dog's bark, the sound it makes 🐕", 'the bark of a tree, its skin 🌳'], hints: ['', 'The word bark has more than one meaning. Think about a tree.'] },
         { sentence: 'It happens in spring.', hasDouble: true, meanings: ['spring, a season of the year 🌸', 'a spring, a metal coil that bounces ⚙️'], hints: ['', 'The word spring has more than one meaning. Think about a season.'] },
         { sentence: 'I always drink my tea from the blue cup.', hasDouble: false, meanings: ['a cup for drinking ☕'], hints: ['Check cup and tea: one of them may mean something else here.', ''] },
-        { sentence: 'Please open the window, it is hot.', hasDouble: false, meanings: ['a window in the house 🪟'], hints: ['Check window and hot: one of them has a second meaning here.', ''] },
+        { sentence: 'Please open the window, it is hot.', hasDouble: false, meanings: ['a window in the house 🏠'], hints: ['Check window and hot: one of them has a second meaning here.', ''] },
         { sentence: 'I put on my shirt before school.', hasDouble: false, meanings: ['a shirt to wear 👔'], hints: ['Check shirt and school: one of them may mean something else in the sentence.', ''] },
         { sentence: 'Please turn on the lamp, it is dark.', hasDouble: false, meanings: ['a lamp to give light 💡'], hints: ['Check lamp and dark: one of them may mean something else here.', ''] }
       ]
@@ -101,11 +101,11 @@ var DATA = {
       items: [
         { sentence: 'Our teacher said Madrid is the capital.', hasDouble: true, meanings: ["the capital, a country's main city 🏛️", 'capital, money you have saved 💰'], hints: ['', 'The word capital has more than one meaning. Think about money.'] },
         { sentence: 'Be careful with the current near the bridge.', hasDouble: true, meanings: ['electric current ⚡', 'the current of a river 🌊'], hints: ['', 'The word current has more than one meaning. Think about water moving in a river.'] },
-        { sentence: 'We need a plane to fix this door.', hasDouble: true, meanings: ['a plane, to fly in the sky ✈️', 'a plane, a tool to smooth wood 🪵'], hints: ['', 'The word plane has more than one meaning. Think about a tool used on wood.'] },
-        { sentence: 'Please check the seal on the jar.', hasDouble: true, meanings: ['a seal, an animal that lives in the sea 🦭', 'a seal, to close something tightly 🔒'], hints: ['', 'The word seal has more than one meaning. Think about something that closes.'] },
+        { sentence: 'We need a plane to fix this door.', hasDouble: true, meanings: ['a plane, to fly in the sky ✈️', 'a plane, a tool to smooth wood 🛠️'], hints: ['', 'The word plane has more than one meaning. Think about a tool used on wood.'] },
+        { sentence: 'Please check the seal on the jar.', hasDouble: true, meanings: ['a seal, an animal that lives in the sea 🌊', 'a seal, to close something tightly 🔒'], hints: ['', 'The word seal has more than one meaning. Think about something that closes.'] },
         { sentence: 'Take an umbrella, it will rain later.', hasDouble: false, meanings: ['an umbrella for the rain ☂️'], hints: ['Check umbrella and rain: one of them may mean something else in the sentence.', ''] },
         { sentence: 'I ride my bicycle to school.', hasDouble: false, meanings: ['a bicycle to ride 🚲'], hints: ['Check bicycle and school: one of them may mean something else here.', ''] },
-        { sentence: 'Please climb up the ladder carefully.', hasDouble: false, meanings: ['a ladder to climb 🪜'], hints: ['Check ladder and climb: one of them has a second meaning here.', ''] },
+        { sentence: 'Please climb up the ladder carefully.', hasDouble: false, meanings: ['a ladder to climb 🧗'], hints: ['Check ladder and climb: one of them has a second meaning here.', ''] },
         { sentence: 'Carry the books in your backpack today.', hasDouble: false, meanings: ['a backpack to carry things 🎒'], hints: ['Check backpack and books: one of them may mean something else in the sentence.', ''] }
       ]
     }

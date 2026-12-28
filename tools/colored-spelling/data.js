@@ -93,7 +93,7 @@ var DATA = {
         { pictogram: '🔪', correct: 'I USE A KNIFE TO CUT THE BREAD' },
         { pictogram: '⏰', correct: 'ONE HOUR HAS SIXTY MINUTES' },
         { pictogram: '🐰', correct: 'THE WHITE RABBIT RUNS IN THE GARDEN' },
-        { pictogram: '🪜', correct: 'I CLIMB THE LONG LADDER SLOWLY' },
+        { pictogram: '🧗', correct: 'I CLIMB THE LONG LADDER SLOWLY' },
         { pictogram: '🐝', correct: 'THE LITTLE BEE MAKES SWEET HONEY' },
         { pictogram: '☀️', correct: 'SUMMER IS WARM AND THE DAYS ARE LONG' }
       ]

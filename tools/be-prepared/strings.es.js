@@ -7,7 +7,7 @@
   'use strict';
 
   App.i18n.register({
-    "title": "🛟 Antes de la Emergencia",
+    "title": "🔦 Antes de la Emergencia",
     "instruction": "La mejor emergencia es la que no pasa. Prepara tu casa con tu familia.",
     "menuKnowledge": "📍 ¿Lo tengo ya?",
     "menuKnowledgeDetail": "Mira qué cosas importantes están en su sitio.",

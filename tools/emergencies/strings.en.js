@@ -13,7 +13,7 @@
     "menuReconocerDetalle": "Tell what is one from what is not.",
     "menuLlamada": "📞 Practice the call",
     "menuLlamadaDetalle": "Put in order what to say when asking for help.",
-    "menuAscensor": "🛗 Trapped in the lift",
+    "menuAscensor": "🏢 Trapped in the lift",
     "menuAscensorDetalle": "What you do and what you say if you get stuck.",
     "backMenu": "← Back",
     "question": "What do you do?",

@@ -90,7 +90,7 @@ var DATA = {
         { pictogram: '🕯️', word: 'CANDLE', blank: 0, options: ['C', 'K', 'S'] },
         { pictogram: '🏙️', word: 'CITY', blank: 0, options: ['C', 'S', 'K'] },
         { pictogram: '🐍', word: 'SNAKE', blank: 0, options: ['S', 'C', 'Z'] },
-        { pictogram: '🧌', word: 'GIANT', blank: 0, options: ['G', 'J', 'D'] },
+        { pictogram: '🦒', word: 'GIRAFFE', blank: 0, options: ['G', 'J', 'D'] },
         { pictogram: '🧃', word: 'JUICE', blank: 0, options: ['J', 'G', 'D'] },
         { pictogram: '📱', word: 'PHONE', blank: 0, options: ['P', 'F', 'B'] },
         { pictogram: '🐘', word: 'ELEPHANT', blank: 3, options: ['P', 'F', 'B'] }
@@ -105,7 +105,7 @@ var DATA = {
         { pictogram: '⏰', word: 'HOUR', blank: 0, options: ['H', '—', 'W'] },
         { pictogram: '🏝️', word: 'ISLAND', blank: 1, options: ['S', '—', 'Z'] },
         { pictogram: '🐰', word: 'RABBIT', blank: 3, options: ['B', 'P', 'D'] },
-        { pictogram: '🪜', word: 'LADDER', blank: 3, options: ['D', 'T', 'B'] },
+        { pictogram: '🍮', word: 'PUDDING', blank: 3, options: ['D', 'T', 'B'] },
         { pictogram: '🐱', word: 'KITTEN', blank: 3, options: ['T', 'D', 'P'] },
         { pictogram: '☀️', word: 'SUMMER', blank: 3, options: ['M', 'N', 'B'] }
       ]

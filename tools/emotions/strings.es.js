@@ -13,7 +13,7 @@
     "ariaQuestion": "Escuchar la pregunta",
     "seeWeek": "📅 Ver mi semana",
     "ariaOirAnswer": "Escuchar el mensaje",
-    "respirarDespacio": "🫁 Respirar despacio",
+    "respirarDespacio": "🌬️ Respirar despacio",
     "back": "Volver",
     "terminar": "Terminar",
     "cogeAire": "Coge aire…",

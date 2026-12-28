@@ -18,7 +18,7 @@
     "sectionMorning": "🌅 In the morning",
     "sectionLunch": "🍽️ Meals",
     "sectionCleaning": "🧹 Household tasks",
-    "sectionPersonal": "🪥 Personal care",
+    "sectionPersonal": "🧼 Personal care",
     "sectionPets": "🐶 Pets",
     "sectionAfternoon": "☀️ In the afternoon",
     "sectionOuting": "🚪 Leaving home",

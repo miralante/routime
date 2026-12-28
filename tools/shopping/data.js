@@ -64,7 +64,7 @@ const DATA = {
             { pictogram: '🥚', word: 'Huevos', category: 'Carnicería' },
             { pictogram: '🐔', word: 'Muslos de pollo', category: 'Carnicería' },
             { pictogram: '🧼', word: 'Jabón de manos', category: 'Limpieza' },
-            { pictogram: '🪣', word: 'Cubo', category: 'Limpieza' },
+            { pictogram: '🗑️', word: 'Cubo de basura', category: 'Limpieza' },
             { pictogram: '🧺', word: 'Cesta de la ropa', category: 'Limpieza' },
             { pictogram: '🧤', word: 'Guantes de goma', category: 'Limpieza' },
             { pictogram: '🥬', word: 'Acelgas', category: 'Frutería' },
@@ -110,14 +110,14 @@ const DATA = {
             { pictogram: '🧈', word: 'Mantequilla', timeOfDay: 'Desayuno' },
             { pictogram: '🍫', word: 'Cacao en polvo', timeOfDay: 'Desayuno' },
             { pictogram: '🍝', word: 'Pasta', timeOfDay: 'Comida' },
-            { pictogram: '🫘', word: 'Lentejas', timeOfDay: 'Comida' },
+            { pictogram: '🥘', word: 'Lentejas', timeOfDay: 'Comida' },
             { pictogram: '🌽', word: 'Maíz en lata', timeOfDay: 'Comida' },
             { pictogram: '🧅', word: 'Cebolla para el sofrito', timeOfDay: 'Comida' },
             { pictogram: '🍲', word: 'Caldo', timeOfDay: 'Cena' },
             { pictogram: '🥒', word: 'Pepino', timeOfDay: 'Cena' },
             { pictogram: '🥪', word: 'Pan de sándwich', timeOfDay: 'Cena' },
             { pictogram: '🍇', word: 'Uvas de postre', timeOfDay: 'Cena' },
-            { pictogram: '🫐', word: 'Arándanos para el yogur', timeOfDay: 'Desayuno' },
+            { pictogram: '🍒', word: 'Cerezas para el yogur', timeOfDay: 'Desayuno' },
             { pictogram: '🥫', word: 'Atún en lata', timeOfDay: 'Cena' }
           ]
         }
@@ -167,7 +167,7 @@ const DATA = {
             { pictogram: '🥚', word: 'Eggs', category: 'Butcher' },
             { pictogram: '🐔', word: 'Chicken thighs', category: 'Butcher' },
             { pictogram: '🧼', word: 'Hand soap', category: 'Cleaning' },
-            { pictogram: '🪣', word: 'Bucket', category: 'Cleaning' },
+            { pictogram: '🗑️', word: 'Rubbish bin', category: 'Cleaning' },
             { pictogram: '🧺', word: 'Laundry basket', category: 'Cleaning' },
             { pictogram: '🧤', word: 'Rubber gloves', category: 'Cleaning' },
             { pictogram: '🥬', word: 'Chard', category: 'Fruit shop' },
@@ -213,14 +213,14 @@ const DATA = {
             { pictogram: '🧈', word: 'Butter', timeOfDay: 'Breakfast' },
             { pictogram: '🍫', word: 'Cocoa powder', timeOfDay: 'Breakfast' },
             { pictogram: '🍝', word: 'Pasta', timeOfDay: 'Lunch' },
-            { pictogram: '🫘', word: 'Lentils', timeOfDay: 'Lunch' },
+            { pictogram: '🥘', word: 'Lentils', timeOfDay: 'Lunch' },
             { pictogram: '🌽', word: 'Tinned sweetcorn', timeOfDay: 'Lunch' },
             { pictogram: '🧅', word: 'Onion for the sauce', timeOfDay: 'Lunch' },
             { pictogram: '🍲', word: 'Broth', timeOfDay: 'Dinner' },
             { pictogram: '🥒', word: 'Cucumber', timeOfDay: 'Dinner' },
             { pictogram: '🥪', word: 'Sandwich bread', timeOfDay: 'Dinner' },
             { pictogram: '🍇', word: 'Grapes for dessert', timeOfDay: 'Dinner' },
-            { pictogram: '🫐', word: 'Blueberries for yoghurt', timeOfDay: 'Breakfast' },
+            { pictogram: '🍒', word: 'Cherries for yoghurt', timeOfDay: 'Breakfast' },
             { pictogram: '🥫', word: 'Tinned tuna', timeOfDay: 'Dinner' }
           ]
         }

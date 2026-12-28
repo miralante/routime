@@ -92,7 +92,7 @@ const DATA = {
           { sign: 'ℹ️', name: 'Información', type: 'signal-info-pictogram', options: ['Es peligroso', 'Aquí hay información', 'No mires'], correct: 1 },
           { sign: '📍', name: 'Ubicación', type: 'signal-info-pictogram', options: ['Estás aquí', 'Es lejos', 'No mires el mapa'], correct: 0 },
           { sign: '🗺️', name: 'Mapa', type: 'signal-info-pictogram', options: ['Para perderse', 'Para orientarte', 'Es decorativo'], correct: 1 },
-          { sign: '🛗', name: 'Ascensor', type: 'signal-info-pictogram', options: ['Por las escaleras', 'Para subir y bajar', 'Es la puerta'], correct: 1 },
+          { sign: '↕️', name: 'Ascensor', type: 'signal-info-pictogram', options: ['Por las escaleras', 'Para subir y bajar', 'Es la puerta'], correct: 1 },
           { sign: '📶', name: 'WiFi', type: 'signal-info-pictogram', options: ['No hay conexión', 'Hay WiFi aquí', 'Es un teléfono'], correct: 1 },
           { sign: '🔋', name: 'Cargador', type: 'signal-info-pictogram', options: ['Para jugar', 'Para cargar dispositivos', 'Es una pila'], correct: 1 },
           { sign: '🛎️', name: 'Recepción', type: 'signal-info-pictogram', options: ['Aquí puedes pedir ayuda o información', 'Es la cocina', 'Es la salida de emergencia'], correct: 0 },
@@ -117,10 +117,10 @@ const DATA = {
           { sign: '🩺', name: 'Estetoscopio', type: 'signal-info-pictogram', options: ['Para escuchar el corazón', 'Es un juguete', 'Para decorar'], correct: 0 },
           { sign: '🏥', name: 'Hospital', type: 'signal-info-pictogram', options: ['Para comprar', 'Centro de salud', 'Es una tienda'], correct: 1 },
           { sign: '🧯', name: 'Extintor', type: 'signal-danger-pictogram', options: ['Para encender fuego', 'Para apagar fuego', 'Es decoración'], correct: 1 },
-          { sign: '🫀', name: 'Desfibrilador', type: 'signal-info-pictogram', options: ['Aparato para emergencias del corazón', 'Es una radio', 'Es un cargador de móvil'], correct: 0 },
-          { sign: '🧑‍🚒', name: 'Punto de encuentro en emergencia', type: 'signal-exit-pictogram', options: ['Lugar seguro donde reunirse si hay una emergencia', 'Es la cafetería', 'Es la sala de espera'], correct: 0 },
+          { sign: '💓', name: 'Desfibrilador', type: 'signal-info-pictogram', options: ['Aparato para emergencias del corazón', 'Es una radio', 'Es un cargador de móvil'], correct: 0 },
+          { sign: '👥', name: 'Punto de encuentro en emergencia', type: 'signal-exit-pictogram', options: ['Lugar seguro donde reunirse si hay una emergencia', 'Es la cafetería', 'Es la sala de espera'], correct: 0 },
           { sign: '🚨', name: 'Alarma de emergencia', type: 'signal-danger-pictogram', options: ['Avisa de que hay que salir con cuidado', 'Es solo un ruido molesto', 'Avisa de que empieza una fiesta'], correct: 0 },
-          { sign: '🩼', name: 'Botiquín', type: 'signal-info-pictogram', options: ['Aquí hay material para curas básicas', 'Es una caja de juguetes', 'Es un armario de ropa'], correct: 0 }
+          { sign: '⛑️', name: 'Botiquín', type: 'signal-info-pictogram', options: ['Aquí hay material para curas básicas', 'Es una caja de juguetes', 'Es un armario de ropa'], correct: 0 }
         ]
       },
       {
@@ -255,7 +255,7 @@ const DATA = {
           { sign: 'ℹ️', name: 'Information', type: 'signal-info-pictogram', options: ['It is dangerous', 'There is information here', 'Do not look'], correct: 1 },
           { sign: '📍', name: 'Location', type: 'signal-info-pictogram', options: ['You are here', 'It is far', 'Do not look at the map'], correct: 0 },
           { sign: '🗺️', name: 'Map', type: 'signal-info-pictogram', options: ['To get lost', 'To find your way', 'It is decorative'], correct: 1 },
-          { sign: '🛗', name: 'Elevator', type: 'signal-info-pictogram', options: ['Use the stairs', 'To go up and down', 'It is a door'], correct: 1 },
+          { sign: '↕️', name: 'Elevator', type: 'signal-info-pictogram', options: ['Use the stairs', 'To go up and down', 'It is a door'], correct: 1 },
           { sign: '📶', name: 'WiFi', type: 'signal-info-pictogram', options: ['No connection', 'There is WiFi here', 'It is a phone'], correct: 1 },
           { sign: '🔋', name: 'Charger', type: 'signal-info-pictogram', options: ['To play', 'To charge devices', 'It is a battery'], correct: 1 },
           { sign: '🛎️', name: 'Reception', type: 'signal-info-pictogram', options: ['You can ask for help or information here', 'It is the kitchen', 'It is the emergency exit'], correct: 0 },
@@ -280,10 +280,10 @@ const DATA = {
           { sign: '🩺', name: 'Stethoscope', type: 'signal-info-pictogram', options: ['To listen to the heart', 'It is a toy', 'To decorate'], correct: 0 },
           { sign: '🏥', name: 'Hospital', type: 'signal-info-pictogram', options: ['To shop', 'Health center', 'It is a shop'], correct: 1 },
           { sign: '🧯', name: 'Fire extinguisher', type: 'signal-danger-pictogram', options: ['To start fire', 'To put out fire', 'It is decoration'], correct: 1 },
-          { sign: '🫀', name: 'Defibrillator', type: 'signal-info-pictogram', options: ['A device for heart emergencies', 'It is a radio', 'It is a phone charger'], correct: 0 },
-          { sign: '🧑‍🚒', name: 'Emergency meeting point', type: 'signal-exit-pictogram', options: ['A safe place to gather in an emergency', 'It is the cafeteria', 'It is the waiting room'], correct: 0 },
+          { sign: '💓', name: 'Defibrillator', type: 'signal-info-pictogram', options: ['A device for heart emergencies', 'It is a radio', 'It is a phone charger'], correct: 0 },
+          { sign: '👥', name: 'Emergency meeting point', type: 'signal-exit-pictogram', options: ['A safe place to gather in an emergency', 'It is the cafeteria', 'It is the waiting room'], correct: 0 },
           { sign: '🚨', name: 'Emergency alarm', type: 'signal-danger-pictogram', options: ['It means you should leave carefully', 'It is just an annoying noise', 'It means a party is starting'], correct: 0 },
-          { sign: '🩼', name: 'First aid kit', type: 'signal-info-pictogram', options: ['Basic first aid supplies are kept here', 'It is a toy box', 'It is a clothes cabinet'], correct: 0 }
+          { sign: '⛑️', name: 'First aid kit', type: 'signal-info-pictogram', options: ['Basic first aid supplies are kept here', 'It is a toy box', 'It is a clothes cabinet'], correct: 0 }
         ]
       },
       {

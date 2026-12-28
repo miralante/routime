@@ -59,7 +59,7 @@ const DATA = {
           { pictogram: '🍽️', situation: 'Un compañero no puede comer algunos alimentos y pide un menú distinto.', options: ['Es normal, cada persona tiene sus necesidades', 'Te burlas de lo que come', 'Le dices que coma lo mismo que todos'], correct: 0 },
           { pictogram: '🌍', situation: 'Un compañero nuevo habla otro idioma y todavía no entiende bien el tuyo.', options: ['Le ayudas con paciencia a entenderte', 'Te ríes de cómo habla', 'Dejas de hablar con él'], correct: 0 },
           { pictogram: '🎧', situation: 'A un compañero le molestan mucho los ruidos fuertes y se tapa los oídos.', options: ['Respetas lo que necesita sin hacer burla', 'Le dices que exagera', 'Haces ruido a propósito para molestarle'], correct: 0 },
-          { pictogram: '🧑‍🦰', situation: 'Un compañero tiene una manera de vestir muy distinta a la de los demás.', options: ['Piensas que cada persona puede vestir como quiera', 'Te ríes de su ropa', 'Le dices que se vista como los demás'], correct: 0 }
+          { pictogram: '🧥', situation: 'Un compañero tiene una manera de vestir muy distinta a la de los demás.', options: ['Piensas que cada persona puede vestir como quiera', 'Te ríes de su ropa', 'Le dices que se vista como los demás'], correct: 0 }
         ]
       },
       {
@@ -144,7 +144,7 @@ const DATA = {
           { pictogram: '🍽️', situation: 'A classmate cannot eat certain foods and asks for a different menu.', options: ["That is normal, everyone has their own needs", 'You make fun of what they eat', 'You tell them to eat the same as everyone'], correct: 0 },
           { pictogram: '🌍', situation: 'A new classmate speaks another language and does not understand yours well yet.', options: ['You patiently help them understand you', 'You laugh at how they speak', 'You stop talking to them'], correct: 0 },
           { pictogram: '🎧', situation: 'Loud noises really bother a classmate and they cover their ears.', options: ['You respect what they need without mocking them', 'You tell them they are overreacting', 'You make noise on purpose to bother them'], correct: 0 },
-          { pictogram: '🧑‍🦰', situation: 'A classmate dresses very differently from everyone else.', options: ['You think everyone can dress how they want', 'You laugh at their clothes', 'You tell them to dress like everyone else'], correct: 0 }
+          { pictogram: '🧥', situation: 'A classmate dresses very differently from everyone else.', options: ['You think everyone can dress how they want', 'You laugh at their clothes', 'You tell them to dress like everyone else'], correct: 0 }
         ]
       },
       {

@@ -362,7 +362,7 @@ notice: 'Proteger a quien te ha hecho daño no te protege a ti. Cuéntaselo a un
             contact: 'Grupo 6ºA',
             relacion: 'Compañeros de otra clase',
             steps: [
-              { type: 'msg', text: 'En un grupo escriben: "Fue él quien rompió la ventana del gimnasio 🪟. Mañana se lo decimos al profe."' },
+              { type: 'msg', text: 'En un grupo escriben: "Fue él quien rompió la ventana del gimnasio 💥. Mañana se lo decimos al profe."' },
               { type: 'context', text: 'Tú ni siquiera estabas allí ese día.' },
               { type: 'eleccion', options: [
                 { text: 'Me adelanto: se lo cuento yo primero a una persona de confianza, con la verdad.', safe: true,
@@ -1100,7 +1100,7 @@ notice: 'Protecting the person who hurt you does not protect you. Tell a trusted
             contact: 'Group 6A',
             relacion: 'Students from another class',
             steps: [
-              { type: 'msg', text: 'In a group they write: "He\'s the one who broke the gym window 🪟. Tomorrow we\'re telling the teacher."' },
+              { type: 'msg', text: 'In a group they write: "He\'s the one who broke the gym window 💥. Tomorrow we\'re telling the teacher."' },
               { type: 'context', text: 'You were not even there that day.' },
               { type: 'eleccion', options: [
                 { text: 'I get ahead of it: I tell a trusted person first, with the truth.', safe: true,

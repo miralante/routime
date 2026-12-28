@@ -35,7 +35,7 @@ var DATA = {
       { pictogram: '🌲', situation: 'Ves humo y fuego en el monte o en un descampado.', options: ['112', 'Acercarte a hacer fotos', 'Seguir caminando sin avisar'], correct: 0 },
       { pictogram: '🚗', situation: 'Un coche se ha incendiado en la calle.', options: ['112', 'Acercarte a apagarlo', 'Esperar a que se apague solo'], correct: 0 },
       { pictogram: '🏢', situation: 'Suena la alarma de incendios y hay humo de verdad.', options: ['112', 'Quedarte a ver qué pasa', 'Volver a por tus cosas'], correct: 0 },
-      { pictogram: '😮‍💨', situation: 'Alguien no puede respirar bien y se pone de otro color.', options: ['112', 'Esperar a que se le pase', 'Darle algo de comer'], correct: 0 },
+      { pictogram: '😰', situation: 'Alguien no puede respirar bien y se pone de otro color.', options: ['112', 'Esperar a que se le pase', 'Darle algo de comer'], correct: 0 },
       { pictogram: '😵', situation: 'Una persona se ha desmayado y no responde cuando le hablas.', options: ['112', 'Dejarla dormir', 'Echarle agua en la cara'], correct: 0 },
       { pictogram: '🩸', situation: 'Alguien se ha hecho una herida muy grande y sangra mucho.', options: ['112', 'Ponerle solo una tirita', 'Esperar a ver si para solo'], correct: 0 },
       { pictogram: '🤕', situation: 'Alguien se ha caído desde muy alto y no puede moverse.', options: ['112', 'Moverlo tú para que se levante', 'Esperar a que se le pase solo'], correct: 0 }
@@ -51,7 +51,7 @@ var DATA = {
       { pictogram: '🌲', situation: 'You see smoke and fire in the countryside or an empty lot.', options: ['112', 'Get closer to take photos', 'Keep walking without telling anyone'], correct: 0 },
       { pictogram: '🚗', situation: 'A car has caught fire in the street.', options: ['112', 'Go put it out yourself', 'Wait for it to go out on its own'], correct: 0 },
       { pictogram: '🏢', situation: 'The fire alarm goes off and there is real smoke.', options: ['112', 'Stay to see what happens', 'Go back for your things'], correct: 0 },
-      { pictogram: '😮‍💨', situation: 'Someone cannot breathe well and changes colour.', options: ['112', 'Wait for it to pass', 'Give them something to eat'], correct: 0 },
+      { pictogram: '😰', situation: 'Someone cannot breathe well and changes colour.', options: ['112', 'Wait for it to pass', 'Give them something to eat'], correct: 0 },
       { pictogram: '😵', situation: 'A person has fainted and does not respond when you talk to them.', options: ['112', 'Let them sleep', 'Throw water on their face'], correct: 0 },
       { pictogram: '🩸', situation: 'Someone has a very big wound and is bleeding a lot.', options: ['112', 'Just put a plaster on it', 'Wait to see if it stops on its own'], correct: 0 },
       { pictogram: '🤕', situation: 'Someone has fallen from a great height and cannot move.', options: ['112', 'Move them so they stand up', 'Wait for it to pass on its own'], correct: 0 }

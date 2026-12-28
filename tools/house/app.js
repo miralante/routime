@@ -288,12 +288,7 @@
      ADD-NEW-TASK FORM (session-only tasks)
      ============================================================ */
 
-  var AVAILABLE_ICONS = ITEMS.icons || [
-    '\ud83c\udfe0', '\ud83d\udecf', '\ud83c\udf7d', '\ud83e\dede', '\ud83e\uddfa', '\ud83e\uded3', '\ud83e\uddf9', '\ud83e\ude7f', '\ud83d\udcee',
-    '\ud83c\udf3f', '\ud83c\udf31', '\ud83d\udc36', '\ud83d\udc31', '\ud83d\udc26', '\ud83d\udc20', '\ud83d\udcda', '\ud83c\udf92', '\u270f',
-    '\ud83d\uded2', '\ud83d\uded6', '\ud83d\udca1', '\ud83d\uddd1', '\ud83d\udeaa', '\ud83d\udce6', '\ud83e\uddf4', '\ud83e\uded1', '\ud83d\udcf9',
-    '\ud83e\ude8a', '\ud83d\udd25', '\u2600\ufe0f', '\ud83c\udf19', '\u23f0', '\ud83d\udcdd', '\u260e\ufe0f', '\ud83d\udc8a', '\ud83e\uddf9'
-  ];
+  var AVAILABLE_ICONS = ITEMS.icons;
 
   var DEFAULT_ICON = AVAILABLE_ICONS[0];
   var chosenIcon = DEFAULT_ICON;
