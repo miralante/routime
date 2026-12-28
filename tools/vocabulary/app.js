@@ -268,9 +268,9 @@
     quizOptions.innerHTML = '';
 
     var wordsCol = document.createElement('div');
-    wordsCol.className = 'pair-column pair-words';
+    wordsCol.className = 'pair-column';
     var meaningsCol = document.createElement('div');
-    meaningsCol.className = 'pair-column pair-meanings';
+    meaningsCol.className = 'pair-column';
 
     board.forEach(function (item) {
       var btn = document.createElement('button');

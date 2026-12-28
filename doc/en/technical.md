@@ -946,9 +946,9 @@ node scripts/checks/check.js
 - Activity folder structure
 - Key parity between `strings.es.js` and `strings.en.js`
 - Service worker cache
-- Class names of each activity: every class the page uses has a CSS rule, and every
-  class or id its `styles.css` selects exists in the page or its scripts. A class that
-  only JavaScript reads goes in `HOOK_CLASSES`
+
+The names shared by pages, scripts and stylesheets are checked by `scripts/checks/check-suite-css.js`,
+in the same `npm run lint`.
 
 ### 12.3 Smoke test
 

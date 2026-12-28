@@ -24,15 +24,6 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 /* The button's size and branding are the template's (suite-base.css, .btn). Here: its states and variants. */
 .btn:active { transform: scale(0.98); }
 
-.btn-secondary-surface {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-.btn-success { background: var(--color-success); color: var(--texto-sobre-acierto, #FFFFFF); }
-
-
 /* Answer options (multiple choice)
    The .btn-option rules live in suite-base.css (answer-round block): one
    definition for every suite app. */
@@ -119,10 +110,6 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
    The .btn-entendido and button.bloqueada rules live in suite-base.css
    (answer-round block): one definition for every suite app. */
 
-
-
-
-
 @keyframes celebrar {
   0% { transform: scale(0.4); opacity: 0; }
   60% { transform: scale(1.15); }
@@ -142,7 +129,6 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 }
 
 /* Utilities */
-.centered-text { text-align: center; }
 .hidden { display: none !important; }
 /* A column of things: the answers of a question, the parts of a card. Every item takes the
    full width and none touches the next. .stack-list is the closer one, for the parts of a screen. */
@@ -247,7 +233,7 @@ button.money:disabled { cursor: default; }
     padding-top: var(--espacio);
   }
   .card-tile { margin-block: 8px; }
-  .options-list, .stack-list { gap: 8px; }}
+  .stack-list { gap: 8px; }}
 
 /* ---- Responsive: tablet (641px–1023px) ----
    Ajustes intermedios: tipografía algo mayor, padding cómodo. Layout
@@ -270,10 +256,7 @@ button.money:disabled { cursor: default; }
 @media (max-width: 640px) {
   .activity { padding-top: calc(var(--espacio) * 0.75); }
   .activity .suite-chrome-activity { margin-bottom: var(--espacio-3); }
-  .activity-objective { margin-bottom: var(--espacio-3); padding: var(--espacio-3); }
   .activity > .scene { min-height: 120px; padding: var(--espacio-3) var(--espacio-2); }
-  .activity > .options-list { gap: var(--espacio-2); margin-top: var(--espacio-3); }
-  .activity > .options-list .option-btn { min-height: 76px; padding: var(--espacio-3) var(--espacio-2); }
 }
 
 /* suite:reward-screen:begin
@@ -291,7 +274,6 @@ button.money:disabled { cursor: default; }
   display: inline;
 }
 /* suite:reward-screen:end */
-
 
 /* Neutral notice for a new achievement, shown once when an activity finishes. */
 .achievement-notice {
@@ -324,11 +306,6 @@ button.money:disabled { cursor: default; }
 .chat-messages { gap: 12px; min-height: 160px; }
 .tip-safe { background: var(--color-success-soft); border-color: var(--color-success); }
 .rule-final { display: flex; flex-direction: column; gap: var(--espacio); padding: var(--espacio-grande); text-align: center; background: var(--color-success-soft); border: 3px solid var(--color-success); border-radius: var(--radius); }
-.item-pictogram { font-size: 72px; }
-.item-word {
-  font-size: var(--text-large);
-  font-weight: 700;
-}
 .big-emoji { font-size: 96px; }
 .card-pictogram { font-size: 64px; }
 .situation-pictogram { font-size: 64px; }
@@ -356,11 +333,6 @@ button.money:disabled { cursor: default; }
   flex-wrap: wrap;
 }
 .safety-note { display: flex; align-items: center; gap: var(--espacio); padding: var(--espacio); background: var(--color-animo-suave); border: 3px solid var(--color-animo); border-radius: var(--radius); }
-.level-detail {
-  font-weight: 400;
-  font-size: var(--text-small);
-  opacity: 0.9;
-}
 .lists-day {
   display: flex;
   flex-wrap: wrap;
@@ -425,8 +397,6 @@ button.money:disabled { cursor: default; }
 .task-text { font-size: var(--text-small); font-weight: 700; text-align: center; line-height: 1.2; }
 .status { font-size: var(--texto-base); font-weight: 700; min-height: 1.4em; }
 .remote { display: flex; }
-.list-pictogram { font-size: 1.4em; margin-right: 4px; }
-.list-situations { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .answer-display { min-height: 3.5rem; margin: 0 auto; font-size: 2.25rem; font-weight: 700; text-align: center; border: 2px dashed var(--color-border); border-radius: 12px; width: min(100%, 320px); padding: 8px 12px; }
 .answer-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(100%, 320px); margin: 0 auto; }
 .answer-key { min-height: 56px; font-size: 1.5rem; font-weight: 700; }
@@ -537,14 +507,6 @@ button.money:disabled { cursor: default; }
    the activity with its pictogram, centred above the screen.
    It is hidden while the menu of activities is on screen: the menu lists
    them all, so the line would be a leftover. */
-.activity-title {
-  margin: 0;
-  text-align: center;
-  font-size: var(--text-large);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--mod-secuencia);
-}
 body:has(#menuScreen:not(.hidden)) .suite-chrome-subtitle { display: none; }
 /* Shopping: its menu is the start screen, and the engine pairs that screen
    with the game, so the start screen stays on screen while the game is played

@@ -35,36 +35,6 @@
   color: var(--color-on-accent);
 }
 
-/* Shortcuts a las apps hermanas (servicios independientes, mismo equipo) */
-.anchors-siblings {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio);
-  justify-content: center;
-  padding: 0 0 var(--espacio);
-}
-
-.anchor-sibling {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--button-min);
-  padding: 8px var(--espacio);
-  font-family: var(--font-text);
-  font-size: var(--text-small);
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 3px dashed var(--color-border);
-  border-radius: var(--radius);
-}
-
-.anchor-sibling:hover,
-.anchor-sibling:focus-visible {
-  border-color: var(--accent);
-}
-
 .logo { margin: 0 auto; }
 
 .centered-row { justify-content: center; }

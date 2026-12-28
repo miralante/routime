@@ -194,7 +194,7 @@
   function updateCellVisual(cell, blockId) {
     cell.className = 'cell';
     if (blockId) {
-      cell.classList.add('with-block', 'block-' + blockId);
+      cell.classList.add('block-' + blockId);
       cell.setAttribute('aria-label',
         App.i18n.t('cellWithBlock', { bloque: nameBlock(blockId) }));
     } else if (cell.dataset.blockPlantilla) {

@@ -273,44 +273,6 @@ slugs.filter((slug) => moduleOf.has(slug)).forEach((slug) => {
   }
 });
 
-/* 5c. A tool page and its sheet use the same names. A class renamed on one side only leaves the element
-   without its look, or the rule without an element, and both are valid code. Hook classes, which only
-   JavaScript reads, are listed here. */
-const HOOK_CLASSES = new Set(['btn-primary', 'btn-block', 'btn-up', 'btn-down', 'btn-step-down', 'btn-step-up',
-  'btn-move-slot-up', 'btn-move-slot-down', 'pair-words', 'pair-meanings', 'with-block', 'options', 'centered']);
-const stripCss = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
-const readDir = (dir, ext) => fs.readdirSync(dir).filter((f) => f.endsWith(ext))
-  .map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
-const sharedCss = stripCss(readDir(path.join(ROOT, 'assets', 'css'), '.css'));
-const sharedJs = readDir(path.join(ROOT, 'assets', 'js'), '.js');
-/* The names a sheet selects, without its declarations (a colour is not an id). */
-const selectedNames = (css, mark) => new Set([...css.replace(/[^{};]*:[^{};]*;|[^{};]*:[^{};]*(?=\})/g, '')
-  .matchAll(new RegExp(`\\${mark}([a-zA-Z][\\w-]*)`, 'g'))].map((m) => m[1]));
-slugs.forEach((slug) => {
-  const dir = path.join(toolsDir, slug);
-  const page = path.join(dir, 'index.html');
-  if (!fs.existsSync(page)) return;
-  report.checks++;
-  const html = fs.readFileSync(page, 'utf8');
-  const js = readDir(dir, '.js');
-  const css = stripCss(readDir(dir, '.css'));
-  if (css.split('{').length !== css.split('}').length) report.failures.push(`tools/${slug}/styles.css: braces do not match`);
-  const used = new Set();
-  const use = (text) => text.split(/\s+/).filter(Boolean).forEach((name) => used.add(name));
-  for (const m of html.matchAll(/\bclass="([^"]+)"/g)) use(m[1]);
-  for (const m of js.matchAll(/className\s*=\s*(['"])([^'"]+)\1|class="([\w -]+)"|classList\.add\((['"])([\w-]+)\4/g)) use(m[2] || m[3] || m[5]);
-  /* 'block-' + name: any class that starts with the prefix is in use. */
-  const prefixes = [...new Set([...js.matchAll(/['" ]([a-z][\w-]*-)['"]/g)].map((m) => m[1]))];
-  const styled = new Set([...selectedNames(css, '.'), ...selectedNames(sharedCss, '.')]);
-  const unstyled = [...used].filter((name) => !name.endsWith('-') && !styled.has(name) && !HOOK_CLASSES.has(name));
-  if (unstyled.length) report.failures.push(`tools/${slug}: classes without any CSS rule: ${unstyled.join(', ')}`);
-  const mentioned = (name) => new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(html + js + sharedJs);
-  const orphans = ['.', '#'].flatMap((mark) => [...selectedNames(css, mark)]
-    .filter((name) => !mentioned(name) && !(mark === '.' && prefixes.some((p) => name.startsWith(p))))
-    .map((name) => mark + name));
-  if (orphans.length) report.failures.push(`tools/${slug}/styles.css: selects names the page does not have: ${orphans.join(', ')}`);
-});
-
 /* 7. Synced counts in the docs */
 [['es', 'doc/es/tecnico.md', /\((\d+) actuales\)/], ['en', 'doc/en/technical.md', /\((\d+) current\)/]]
   .forEach(([loc, file, re]) => {

@@ -231,7 +231,7 @@
 
     var moveUp = document.createElement('button');
     moveUp.type = 'button';
-    moveUp.className = 'row-btn btn-up';
+    moveUp.className = 'row-btn';
     moveUp.textContent = '\u25B2';
     moveUp.disabled = (idx === 0);
     moveUp.setAttribute('aria-label', App.i18n.t('ariaMoveUp'));
@@ -240,7 +240,7 @@
 
     var moveDown = document.createElement('button');
     moveDown.type = 'button';
-    moveDown.className = 'row-btn btn-down';
+    moveDown.className = 'row-btn';
     moveDown.textContent = '\u25BC';
     moveDown.disabled = (idx === order.length - 1);
     moveDown.setAttribute('aria-label', App.i18n.t('ariaMoveDown'));

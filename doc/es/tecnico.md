@@ -970,9 +970,9 @@ node scripts/checks/check.js
 - Sintaxis JavaScript
 - Estructura de carpetas de actividades
 - Paridad de claves entre `strings.es.js` y `strings.en.js`
-- Nombres de clase de cada actividad: toda clase que usa la página tiene una regla CSS, y
-  toda clase o id que selecciona su `styles.css` existe en la página o en sus scripts. Una
-  clase que solo lee JavaScript va en `HOOK_CLASSES`
+
+Los nombres que comparten páginas, scripts y hojas de estilo los comprueba
+`scripts/checks/check-suite-css.js`, en el mismo `npm run lint`.
 
 ### 12.3 Smoke test
 
