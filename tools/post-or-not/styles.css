@@ -2,7 +2,7 @@
 .centered, .centered-row { text-align: center; justify-content: center; }
 .progress-bar .difficulty { display: block; margin-top: 10px; font-size: var(--text-small); color: var(--color-text-soft); }
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
-.stack, .options { display: flex; flex-direction: column; gap: var(--espacio); }
+.options { display: flex; flex-direction: column; gap: var(--espacio); }
 .explanation p { margin: 0; }
 .emoji-large { font-size: 96px; }
 /* The situation reads as a post in the user's own account: avatar, name, time and the picture area. */

@@ -6,7 +6,7 @@
 
 .tag { color: var(--color-text-soft); margin-top: var(--espacio); }
 
-.sequence-stack, .available-stack {
+.sequence-row, .available-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
