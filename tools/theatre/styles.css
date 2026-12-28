@@ -54,21 +54,8 @@
   box-shadow: 0 0 0 4px var(--mod-memoria-suave);
 }
 
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
 @media (max-width: 480px) {
   .place { width: 64px; height: 64px; }
   .band.back .place { font-size: 28px; }
   .band.front .place { font-size: 40px; }
-
-  #endScreen .transferencia {
-    margin: 8px auto 24px;
-    font-size: 1.1rem;
-    color: var(--color-text-soft, #555);
-    max-width: 480px;
-  }
 }

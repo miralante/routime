@@ -238,7 +238,7 @@
   gap: 6px;
 }
 
-.add-step {
+.step-add {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -283,7 +283,6 @@
 /* =================================================================
    STEP-ORDERING SCREEN (kept from the original house activity)
    ================================================================= */
-
 
 .btn-back-to-list {
   align-self: flex-start;
@@ -340,12 +339,6 @@
 
 .step.placed {
   opacity: 0.35;
-}
-
-
-#endScreen .btn {
-  align-self: center;
-  min-width: 280px;
 }
 
 #endScreen .transferencia {

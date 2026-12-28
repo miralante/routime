@@ -1,6 +1,6 @@
 /* Catch — tool-specific styles. Shared styles live in assets/css/. */
 
-#areaGame {
+#gameArea {
   position: relative;
   height: min(60vh, 520px);
   min-height: 320px;
@@ -11,7 +11,7 @@
   touch-action: manipulation;
 }
 
-#objective {
+#target {
   position: absolute;
   display: flex;
   align-items: center;
@@ -25,18 +25,5 @@
   transition: transform 0.15s ease;
 }
 
-#objective:hover { transform: scale(1.08); }
-#objective:active { transform: scale(0.92); }
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
+#target:hover { transform: scale(1.08); }
+#target:active { transform: scale(0.92); }

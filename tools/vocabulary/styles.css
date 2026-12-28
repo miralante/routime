@@ -145,7 +145,6 @@
   font-size: var(--texto-base);
 }
 
-
 .btn-level {
   display: flex;
   flex-direction: column;
@@ -166,13 +165,6 @@
 /* Ocultar números (estilo runtime: barra limpia sin presión) */
 .progress-text {
   display: none;
-}
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
 }
 
 /* Matching board: the words on the left, their meanings on the right. */

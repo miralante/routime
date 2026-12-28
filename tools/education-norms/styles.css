@@ -35,9 +35,9 @@
   50% { opacity: 0.7; }
 }
 
-.question-prompt {
+.question {
   text-align: center;
-  margin: calc(var(--espacio) * 2) 0;
+  margin: calc(var(--espacio) * 2) auto;
   font-size: var(--texto-base);
   font-weight: 500;
 }

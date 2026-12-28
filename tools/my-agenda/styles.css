@@ -5,12 +5,6 @@
   border-color: var(--mod-secuencia);
 }
 
-.level-button {
-  width: min(100%, 560px);
-  align-self: center;
-}
-
-
 .case-card {
   margin-top: var(--espacio);
   border-color: var(--mod-secuencia-suave);
@@ -47,13 +41,6 @@
   .case-card { padding: var(--espacio); }
   .case-text { font-size: var(--texto-base); }
   .centered-row { align-items: stretch; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }
 
 /* Ordering the plan: the slots fill in order; the tray holds the steps shuffled. */

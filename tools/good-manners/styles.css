@@ -7,10 +7,7 @@
   margin: var(--espacio) auto;
 }
 
-
 .stage { background: var(--mod-emocional-suave); padding: calc(var(--espacio) * 2); margin: calc(var(--espacio) * 2) 0; border-left: 5px solid var(--mod-emocional); }
-
-
 
 .message-dialogs p {
   margin: 0;
@@ -31,17 +28,9 @@
   font-weight: 500;
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
     transition: none !important;
   }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }

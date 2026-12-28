@@ -3,7 +3,6 @@
 
 .difficulty { color: var(--color-text-soft, #666); }
 
-
 .tag { color: var(--color-text-soft); margin-top: var(--espacio); }
 
 .sequence-row, .available-row {
@@ -30,19 +29,6 @@
   opacity: 0.35;
 }
 
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
-
 /* ============================================================
    Pantalla "Crea tu lista" (Nivel 3).
    Simulación y entrenamiento del flujo real de una lista:
@@ -56,29 +42,6 @@
   max-width: 480px;
   width: 100%;
 }
-
-.tip-list {
-  background: var(--mod-secuencia-suave);
-  border-radius: var(--radius);
-  padding: var(--espacio);
-}
-
-.tip-list-title {
-  margin: 0 0 8px;
-  font-weight: 700;
-  color: var(--mod-secuencia);
-}
-
-.tip-list-steps {
-  margin: 0;
-  padding-left: 1.4em;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--color-text);
-}
-
-.btn-my-lists { align-self: center; }
 
 .input-list-name,
 .input-list {
@@ -226,22 +189,6 @@
 
 /* Barra de flechas ↑/↓ para reordenar el elemento selected. */
 .move-slot-bar { margin: var(--espacio) 0; }
-
-.btn-arrow-slot:hover:not(:disabled) {
-  background: var(--mod-secuencia-suave);
-  color: var(--mod-secuencia);
-}
-.btn-arrow-slot:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  background: var(--color-surface);
-  color: var(--mod-secuencia);
-  border-color: var(--color-border);
-}
-.btn-arrow-slot:focus-visible {
-  outline: 3px solid var(--mod-secuencia);
-  outline-offset: 2px;
-}
 
 /* Input + botón Añadir, debajo del editor. */
 

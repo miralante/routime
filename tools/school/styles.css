@@ -4,9 +4,6 @@
 /* ---- Menú de subactividades ---- */
 .card-tile-activity { position: relative; color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
-.card-tile-activity .pictogram { font-size: 48px; }
-.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
 
 /* ---- Pantalla de explicación: la escala de notas ---- */
 .explain-intro { font-size: var(--texto-base); margin: 0; }
@@ -63,17 +60,4 @@
   .card { padding: var(--espacio-medio); }
   #situationText { font-size: calc(var(--text-large) * 0.86); line-height: 1.35; }
   .situation-pictogram { font-size: 44px; }
-}
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft);
-  max-width: 480px;
 }

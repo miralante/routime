@@ -2,7 +2,6 @@
 
 .difficulty { color: var(--color-text-soft, #666); }
 
-
 .tag { font-size: var(--text-large); color: var(--mod-memoria); }
 
 .grid-pads {
@@ -32,16 +31,4 @@
   transform: scale(0.95);
   opacity: 0.7;
   border-color: var(--color-text);
-}
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
 }

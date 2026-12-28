@@ -148,6 +148,7 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
    full width and none touches the next. .stack-list is the closer one, for the parts of a screen. */
 .stack { display: flex; flex-direction: column; gap: var(--espacio); }
 .stack.centered { text-align: center; }
+.stack.centered > p { margin-inline: auto; }
 /* The boxes an item is put into, one under the other. */
 .boxes-grid { display: grid; gap: var(--espacio); }
 .stack-list { display: flex; flex-direction: column; gap: 12px; }
@@ -375,6 +376,9 @@ button.money:disabled { cursor: default; }
 /* Shared base of the tool styles: one definition here. */
 .centered-row { justify-content: center; }
 .card-tile-activity { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 160px; padding: var(--espacio-grande); background: var(--color-surface); border: 3px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow); font-family: inherit; cursor: pointer; }
+.card-tile-activity .pictogram { font-size: 48px; }
+.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
+.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
 .difficulty { font-size: var(--text-small); }
 .tag { font-weight: 700; }
 .row { display: flex; align-items: center; gap: var(--espacio); flex-wrap: wrap; }
@@ -441,6 +445,16 @@ button.money:disabled { cursor: default; }
 .column-day { flex: 1 1 220px; min-width: 220px; padding: var(--espacio); background: var(--color-surface); border: 3px solid var(--mod-secuencia-suave); border-radius: var(--radius); }
 .tasks-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-height: 32px; }
 .brief { font-weight: 700; }
+/* The question or task of a round, and the picture and word it is about. */
+.prompt, .question-prompt, .question-text { color: var(--color-text-soft); }
+.pictogram-large { font-size: 96px; line-height: 1.1; }
+.word-item, .item-task { font-size: var(--text-large); font-weight: 700; }
+/* The end screen of every activity. */
+.emoji-large { font-size: 96px; }
+#endScreen { padding-top: 48px; text-align: center; }
+#endScreen > p { margin-inline: auto; }
+#endScreen .btn { align-self: center; min-width: min(280px, 100%); }
+#endScreen .transferencia { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-text-soft); max-width: 480px; }
 .object { display: flex; align-items: center; justify-content: center; border-radius: var(--radius); }
 
 /* suite:screen-menu:begin

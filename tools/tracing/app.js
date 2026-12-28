@@ -18,7 +18,7 @@
 
   var gameScreen = $('#gameScreen');
   var startScreen = $('#startScreen');
-  var pair = App.utils.pairStart(startScreen, gameScreen, $('#btnPlay'));
+  var pair = App.utils.pairStart(startScreen, gameScreen, [$('#btnPlay'), $('#btnModeFree')]);
   var endScreen = $('#endScreen');
   var selectionScreen = $('#selectionScreen');
   var shapeTitleEl = $('#formaTitle');
@@ -163,6 +163,7 @@
   function paintSummarySelection() {
     var n = selectedLetters.length;
     selectionSummary.textContent = App.i18n.t('selectionSummary', { n: n });
+    $('#btnIniciarPractica').disabled = n === 0;
   }
 
   /* Determines the level from the progress and prepares a guided round. */

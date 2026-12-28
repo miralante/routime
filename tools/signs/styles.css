@@ -2,58 +2,7 @@
 
 .difficulty { color: var(--color-text-soft, #666); }
 
-
-.signal-card { 
-  border-color: var(--mod-secuencia-suave); 
-  margin-top: var(--espacio-grande);
-  padding: var(--espacio-grande);
-}
-
-.signal-visual {
-  width: 140px;
-  height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radio-grande);
-  font-size: 80px;
-  margin: 0 auto var(--espacio);
-}
-
-.signal-name {
-  font-size: var(--text-large);
-  font-weight: 700;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.question-prompt { color: var(--color-text-soft); }
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
 /* Sign colors */
-.signal-danger { background: #FFEBEE; }
-.signal-prohibition { background: #FFF3E0; }
-.signal-obligation { background: #FFF8E1; }
-.signal-info { background: #E3F2FD; }
-.signal-exit { background: #E8F5E9; }
-.signal-danger-pictogram { background: #D32F2F; color: white; }
-.signal-prohibition-pictogram { background: #E53935; color: white; }
-.signal-obligation-pictogram { background: #FDD835; color: #333; }
-.signal-info-pictogram { background: #1976D2; color: white; }
-.signal-exit-pictogram { background: #388E3C; color: white; }
-.signal-abbr-pictogram { background: #5E35B1; color: white; font-size: 32px; font-weight: 800; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 
 /* The board: four signs on one side, their meanings (in a new order) on the other. */
 .board-area {

@@ -38,7 +38,6 @@
   user-select: none;
 }
 .digital-face .dig-pair { font-size: 2.5rem; line-height: 1; }
-.digital-face .dig-segment  { font-size: 1.5rem; opacity: 0.85; line-height: 1; }
 .btn-option .dig-pair   { font-size: 1.6rem; }
 
 /* ---- Modo "poner": steppers accesibles ---- */
@@ -119,23 +118,4 @@
 /* ---- Pictograma del timeOfDay del día ---- */
 .timeOfDay-pictogram { font-size: 72px; }
 
-
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
-
-.question-prompt { color: var(--color-text-soft); }
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn {
-  align-self: center;
-  min-width: 280px;
-}
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}

@@ -36,25 +36,6 @@
 
     <section id="gameScreen" class="hidden stack-list centered">
 
-      <div class="create-screen hidden" id="createScreen">
-        <!-- Step 1: the name of the list, and the lists already saved -->
-        <div id="panelName">
-          <h3 data-i18n="createTitle">Crear tu lista</h3>
-          <input type="text" id="inputNameListCrear" data-i18n-placeholder="promptListNameDefault" placeholder="Nombre de la lista" />
-          <button type="button" class="btn" id="btnStartCrear" data-i18n="btnStart">Empezar</button>
-          <div id="savedLists" class="saved-lists"></div>
-        </div>
-        <!-- Step 2: the items of the list -->
-        <div id="panelEditor" class="hidden">
-          <input type="text" id="inputNuevoItemCrear" data-i18n-placeholder="placeholderInputItem" placeholder="Escribe una tarea…" />
-          <button type="button" class="btn btn-secondary" id="btnAddItemCrear" data-i18n="btnAdd">Añadir</button>
-          <div id="itemsListCrear" class="items-create"></div>
-          <p id="progressListCrear"></p>
-          <button type="button" class="btn" id="btnSaveListCrear" data-i18n="btnSave">Guardar</button>
-          <button type="button" class="btn btn-secondary" id="btnClearListCrear" data-i18n="btnClear">Vaciar</button>
-          <button type="button" class="btn btn-secondary" id="btnMisLists" data-i18n="btnMyLists">Mis listas</button>
-        </div>
-      </div>
       <div id="progressBar" class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText"></span>
@@ -64,14 +45,39 @@
         <h3 id="listTitle" class="list-title"></h3>
         <div id="sequence" class="sequence-row"></div>
         <div id="disponibles" class="available-row"></div>
-        <div class="create-controls">
-          <button type="button" class="btn btn-secondary" id="btnUpItemCrear" data-i18n="btnUp">Subir</button>
-          <button type="button" class="btn btn-secondary" id="btnDownItemCrear" data-i18n="btnDown">Bajar</button>
-        </div>
-        <p id="feedbackCrear" class="feedback"></p>
       </div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="ui.next" data-suite-flow-button>Siguiente →</button>
+    </section>
+
+    <!-- Level 3: the person writes a list of their own -->
+    <section id="createScreen" class="hidden stack-list">
+      <!-- Step 1: the name of the list, and the lists already saved -->
+      <div id="panelName" class="panel-name">
+        <h2 class="centered" data-i18n="createTitle">Crear tu lista</h2>
+        <input type="text" id="inputNameListCrear" class="input-list-name" data-i18n-placeholder="promptListNameDefault" placeholder="Nombre de la lista" />
+        <button type="button" class="btn" id="btnStartCrear" data-i18n="btnStart">Empezar</button>
+        <div id="savedLists" class="saved-lists"></div>
+      </div>
+      <!-- Step 2: the items of the list -->
+      <div id="panelEditor" class="panel-editor hidden">
+        <div class="add-item-row">
+          <input type="text" id="inputNuevoItemCrear" class="input-list" data-i18n-placeholder="placeholderInputItem" placeholder="Escribe una tarea…" />
+          <button type="button" class="btn btn-secondary" id="btnAddItemCrear" data-i18n="btnAdd">Añadir</button>
+        </div>
+        <ul id="itemsListCrear" class="list-items-create"></ul>
+        <div class="move-slot-bar">
+          <button type="button" class="btn btn-secondary" id="btnUpItemCrear" data-i18n="btnUp">Subir</button>
+          <button type="button" class="btn btn-secondary" id="btnDownItemCrear" data-i18n="btnDown">Bajar</button>
+        </div>
+        <p id="progressListCrear" class="list-progress"></p>
+        <div class="row centered-row">
+          <button type="button" class="btn" id="btnSaveListCrear" data-i18n="btnSave">Guardar</button>
+          <button type="button" class="btn btn-secondary" id="btnClearListCrear" data-i18n="btnClear">Vaciar</button>
+          <button type="button" class="btn btn-secondary" id="btnMisLists" data-i18n="btnMyLists">Mis listas</button>
+        </div>
+      </div>
+      <p id="feedbackCrear" class="feedback" aria-live="polite"></p>
     </section>
 
       <section id="endScreen" class="hidden centered stack-list" aria-live="polite">

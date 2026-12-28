@@ -1,7 +1,7 @@
 /* Routime - Tracing strings ES */
 App.i18n.register({
     "ariaNoSeleccionada": "no seleccionada",
-    "selectionSummary": "{n} letras seleccionadas",
+    "selectionSummary": "Letras elegidas: {n}",
     "summaryFinal": "Has trazado {n} letras.",
     "finalTitle": "¡Trazo completado!",
   "title": "✏️ Trazos",

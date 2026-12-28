@@ -209,7 +209,7 @@
 
   /* ---------- Free mode ---------- */
   function goFree() {
-    showScreen('pantallaLibre');
+    showScreen('screenFree');
     $('#btnExitFree').onclick = goMenu;
     $('#instructionFree').textContent = '';
     state.sequenceActual = [];
@@ -238,7 +238,7 @@
       }
 
       // Only in free mode do we show the note
-      if (!screenElement('pantallaLibre').classList.contains('hidden')) {
+      if (!screenElement('screenFree').classList.contains('hidden')) {
         state.sequenceActual = state.sequenceActual || [];
         state.sequenceActual.push({ nota: nota });
         updateSequenceFree();
@@ -299,7 +299,7 @@
   var simon = { sequence: [], level: 1, puntos: 0, turnPlayer: false, idxPlayer: 0 };
 
   function goSimon() {
-    showScreen('pantallaSimon');
+    showScreen('screenSimon');
     simon.sequence = [];
     simon.level = 1;
     simon.puntos = 0;
@@ -397,7 +397,7 @@
   var seguir = { melody: null, idx: 0, esperando: true };
 
   function goFollow() {
-    showScreen('pantallaSeguir');
+    showScreen('screenFollow');
     var list = DATA.melodiesFollow;
     seguir.melody = list[Math.floor(Math.random() * list.length)];
     seguir.idx = 0;
@@ -430,7 +430,7 @@
 
   /* ---------- Canciones ---------- */
   function goSongs() {
-    showScreen('pantallaCanciones');
+    showScreen('screenSongs');
     var cont = $('#listCanciones');
     cont.innerHTML = '';
     DATA.canciones.forEach(function (c) {
@@ -456,7 +456,7 @@
   }
 
   function playSong(song) {
-    showScreen('pantallaLibre');
+    showScreen('screenFree');
     $('#btnExitFree').onclick = goSongs;
     var nameSong = App.i18n.t(SONG_KEYS[song.id]);
     $('#instructionFree').textContent = '';
@@ -476,7 +476,7 @@
   var compositor = { sequence: [] };
 
   function goComposer() {
-    showScreen('pantallaCompositor');
+    showScreen('screenComposer');
     compositor.sequence = [];
     $('#nombrarCancion').classList.add('hidden');
     renderComposer();
@@ -549,7 +549,7 @@
   }
 
   $('#cancionesGuardadas').addEventListener('click', function (e) {
-    var btn = e.target.closest('button[data-accion]');
+    var btn = e.target.closest('button[data-action]');
     if (!btn) return;
     var idx = Number(btn.dataset.idx);
     var c = state.canciones[idx];
@@ -632,7 +632,7 @@
     var key = e.key.toLowerCase();
 
     // If we're in the composer, add a note
-    if (!screenElement('pantallaCompositor').classList.contains('hidden')) {
+    if (!screenElement('screenComposer').classList.contains('hidden')) {
       var nota = KEY_NOTES[key];
       if (nota) {
         tapNote(nota, 0.5);
@@ -643,7 +643,7 @@
     }
 
     // Simon - using the ASDF keys
-    if (!screenElement('pantallaSimon').classList.contains('hidden')) {
+    if (!screenElement('screenSimon').classList.contains('hidden')) {
       var mapSimon = { 'a': 'C', 's': 'E', 'd': 'G', 'f': 'B' };
       if (mapSimon[key]) {
         clickSimon(mapSimon[key]);
@@ -652,7 +652,7 @@
     }
 
     // Follow the melody
-    if (!screenElement('pantallaSeguir').classList.contains('hidden') && !seguir.esperando) {
+    if (!screenElement('screenFollow').classList.contains('hidden') && !seguir.esperando) {
       var noteFollow = KEY_NOTES[key];
       if (noteFollow) {
         if (noteFollow === seguir.melody.sequence[seguir.idx]) {
@@ -692,10 +692,10 @@
     }
 
     // Compositor
-    if (!screenElement('pantallaCompositor').classList.contains('hidden')) {
+    if (!screenElement('screenComposer').classList.contains('hidden')) {
       compositor.sequence.push({ nota: nota, tecla: key.dataset.key.toUpperCase() });
       renderComposer();
-    } else if (!screenElement('pantallaLibre').classList.contains('hidden')) {
+    } else if (!screenElement('screenFree').classList.contains('hidden')) {
       state.sequenceActual = state.sequenceActual || [];
       state.sequenceActual.push({ nota: nota });
       updateSequenceFree();

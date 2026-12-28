@@ -3,18 +3,3 @@
 main { margin-top: var(--espacio-grande); }
 
 .card { border-color: var(--mod-lenguaje-suave); }
-
-.question-prompt { color: var(--color-text-soft); }
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; 
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
-}

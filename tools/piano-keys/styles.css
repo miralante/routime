@@ -18,6 +18,10 @@
 
 .name-song { gap: var(--espacio); margin: var(--espacio) 0; }
 
+/* ---- Menu cards ---- */
+.card-tile-mode { color: var(--color-text); }
+.card-tile-mode:hover { border-color: var(--mod-coordinacion); }
+
 /* ---- Piano visual (estilo madera pero coherente) ---- */
 /* Las teclas son <button> reales (accesibles por Tab/Enter), no divs
    decorativos. Por eso .piano-visual ya NO lleva aria-hidden en el HTML.
@@ -260,6 +264,9 @@
   height: 95px;
   width: 30px;
 }
+.piano-mini .black-key[data-note="C#"], .piano-mini .black-key[data-note="F#"] { left: 33px; }
+.piano-mini .black-key[data-note="D#"], .piano-mini .black-key[data-note="G#"] { left: 85px; }
+.piano-mini .black-key[data-note="A#"] { left: 137px; }
 
 .sequence-current {
   display: flex;
@@ -430,15 +437,6 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
-  .piano-visual {
-    transform: scale(0.6);
-    margin: 10px auto;
-  }
-  
-  .piano-mini {
-    transform: scale(0.5);
-  }
-  
   .simon-key {
     width: 120px;
     height: 120px;
@@ -450,12 +448,11 @@
 }
 
 @media (max-width: 480px) {
+  /* zoom, not a scaled transform: the piano takes its reduced width, so it stays centred and inside the screen. */
   .piano-visual {
-    transform: scale(0.5);
-  }
-  
-  .piano-mini {
-    transform: scale(0.4);
+    zoom: 0.72;
+    transform: none;
+    margin: var(--espacio) auto;
   }
   
   .controls-piano {
@@ -470,11 +467,6 @@
   }
 }
 
-/* ---- Hidden ---- */
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft);
-  max-width: 480px;
+@media (max-width: 360px) {
+  .piano-visual { zoom: 0.6; }
 }

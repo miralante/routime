@@ -3,7 +3,6 @@
 
 .center-row { justify-content: center; }
 
-
 /* ---- Fichas ---- */
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
 
@@ -28,17 +27,6 @@
 .question { color: var(--color-text-soft); }
 
 .big-emoji { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 
 /* Matching board: the words on the left, their meanings on the right. */
 .pair-column {

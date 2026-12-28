@@ -4,15 +4,11 @@
 
 .btn-level { min-width: 300px; align-self: center; }
 
-
 /* Menu cards (same pattern as The Shop) */
 .card-tile-activity { color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
-.card-tile-activity .pictogram { font-size: 48px; }
-.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
 
-.question-prompt {
+.prompt {
   font-size: var(--text-large);
   font-weight: 700;
 }
@@ -45,19 +41,6 @@
   font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-secuencia);
-}
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; 
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }
 
 /* Keypad (the amount left is typed). */

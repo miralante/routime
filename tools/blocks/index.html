@@ -41,10 +41,16 @@
         <span class="progress-text" id="progressText"></span>
         <span class="difficulty" id="level"></span>
       </div>
-      <div class="blocks-container centered stack">
+      <div class="centered stack">
         <div class="grids-row">
-          <div id="gridModelo" class="grid-4x4" data-i18n-aria="labelModelo" aria-label="Modelo"></div>
-          <div id="gridTuyo" class="grid-4x4" data-i18n-aria="labelTuyo" aria-label="Tu construcción"></div>
+          <div class="stack-grid">
+            <p class="tag" data-i18n="labelModelo">Modelo</p>
+            <div id="gridModelo" class="grid-4x4" data-i18n-aria="labelModelo" aria-label="Modelo"></div>
+          </div>
+          <div class="stack-grid">
+            <p class="tag" data-i18n="labelTuyo">Tu construcción</p>
+            <div id="gridTuyo" class="grid-4x4" data-i18n-aria="labelTuyo" aria-label="Tu construcción"></div>
+          </div>
         </div>
         <div id="paleta" class="palette"></div>
       </div>

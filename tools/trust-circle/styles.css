@@ -2,16 +2,7 @@
 
 .difficulty { color: var(--color-text-soft, #666); }
 
-
 .card { border-color: var(--mod-emocional-suave); margin-top: var(--espacio-grande); }
-
-.question-prompt { color: var(--color-text-soft); }
-
-.emoji-large { font-size: 96px; }
-
-#screenFinal { padding-top: 48px; }
-
-#screenFinal .btn { align-self: center; min-width: 280px; }
 
 /* Intro screen: friend / classmate / acquaintance cards */
 #screenIntro { align-items: center; }
@@ -64,11 +55,4 @@
   font-size: var(--texto-base);
   color: var(--color-text-soft);
   line-height: 1.5;
-}
-
-#screenFinal .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft);
-  max-width: 480px;
 }

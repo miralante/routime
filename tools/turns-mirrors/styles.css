@@ -5,13 +5,9 @@
 
 .difficulty { color: var(--color-text-soft, #666); }
 
-
-.tag-model {
-  font-weight: 700;
-  color: var(--color-text-soft);
-}
-
-.model-frame {
+.figure-model {
+  font-size: 64px;
+  line-height: 1;
   width: 130px;
   height: 130px;
   margin: 0 auto;
@@ -29,7 +25,7 @@
   line-height: 1;
 }
 
-.figure.letter {
+.figure.letter, .figure-model.letter {
   font-family: 'Atkinson Hyperlegible', sans-serif;
   font-weight: 700;
   font-size: 72px;
@@ -47,7 +43,8 @@
   color: var(--color-text);
 }
 
-.options-figures {
+#options {
+  flex-direction: row;
   display: flex;
   gap: var(--espacio);
   justify-content: center;
@@ -85,21 +82,8 @@
   box-shadow: 0 0 0 4px var(--mod-memoria-suave);
 }
 
-.emoji-large { font-size: 96px; }
-
-#screenFinal { padding-top: 48px; }
-
-#screenFinal .btn { align-self: center; min-width: 280px; }
-
 @media (max-width: 480px) {
   .option-figure { min-width: 88px; min-height: 88px; }
   .figure { font-size: 48px; }
   .figure.letter { font-size: 56px; }
-
-#screenFinal .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }

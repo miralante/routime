@@ -1,9 +1,6 @@
 /* Word Search — tool-specific styles. Shared styles live in assets/css/. */
 
-.btn-topic,
-.btn-level { min-width: 300px; align-self: center; }
-
-.level-info { display: block; font-weight: 400; opacity: 0.9; }
+.btn-topic { min-width: 300px; align-self: center; }
 
 .words-title {
   font-size: var(--texto-base);

@@ -127,7 +127,7 @@
     app.innerHTML = '';
 
     var heading = document.createElement('h2');
-    heading.className = 'tool-header';
+    heading.className = 'centered';
     heading.setAttribute('data-i18n', 'title');
     heading.textContent = App.i18n.t('title');
     app.appendChild(heading);
@@ -137,7 +137,7 @@
 
     // Scenario card (context -> decision, product.md §3)
     var scene = document.createElement('div');
-    scene.className = 'scenario';
+    scene.className = 'stage';
 
     var contextHeading = document.createElement('h3');
     contextHeading.className = 'context-title';
@@ -146,7 +146,7 @@
     scene.appendChild(contextHeading);
 
     var message = document.createElement('div');
-    message.className = 'dialog-message';
+    message.className = 'message-dialogs';
 
     var characterKey = 'character.' + state.currentSituation.character;
     var characterLabel = App.i18n.has(characterKey) ? App.i18n.t(characterKey) : state.currentSituation.character;
@@ -273,7 +273,7 @@
     app.innerHTML = '';
 
     var heading = document.createElement('h1');
-    heading.className = 'celebration-title';
+    heading.className = 'title-celebration';
     heading.setAttribute('data-i18n', 'roundEnd');
     heading.textContent = App.i18n.t('roundEnd');
     app.appendChild(heading);
@@ -284,7 +284,7 @@
     state.accumulatedStars += starsEarned;
 
     var starsEl = document.createElement('div');
-    starsEl.className = 'celebration-stars';
+    starsEl.className = 'stars-celebration';
     starsEl.setAttribute('aria-label', starsEarned + ' stars');
     var starsTxt = '';
     for (var i = 0; i < starsEarned; i++) starsTxt += '\u2B50 ';
@@ -298,7 +298,7 @@
 
     // Transfer line (product.md §3, mandatory in simulation rounds)
     var transfer = document.createElement('p');
-    transfer.className = 'transfer';
+    transfer.className = 'transferencia';
     transfer.setAttribute('data-i18n', 'transfer');
     transfer.textContent = App.i18n.t('transfer');
     app.appendChild(transfer);

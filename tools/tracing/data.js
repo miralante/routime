@@ -251,8 +251,8 @@ const DATA = {
         formas: [
           { name: 'Línea horizontal',  ref: 'lineaHorizontal' },
           { name: 'Línea vertical',    ref: 'lineaVertical' },
-          { name: 'Línea diagonal ↘',  ref: 'lineaDiagonal' },
-          { name: 'Línea diagonal ↗',  ref: 'lineaDiagonalInv' },
+          { name: 'Línea diagonal ↗',  ref: 'lineaDiagonal' },
+          { name: 'Línea diagonal ↘',  ref: 'lineaDiagonalInv' },
           { name: 'Línea horizontal',  ref: 'lineaHorizontal' },
           { name: 'Línea vertical',    ref: 'lineaVertical' }
         ]
@@ -365,8 +365,8 @@ const DATA = {
         formas: [
           { name: 'Horizontal line',  ref: 'lineaHorizontal' },
           { name: 'Vertical line',    ref: 'lineaVertical' },
-          { name: 'Diagonal line ↘',  ref: 'lineaDiagonal' },
-          { name: 'Diagonal line ↗',  ref: 'lineaDiagonalInv' },
+          { name: 'Diagonal line ↗',  ref: 'lineaDiagonal' },
+          { name: 'Diagonal line ↘',  ref: 'lineaDiagonalInv' },
           { name: 'Horizontal line',  ref: 'lineaHorizontal' },
           { name: 'Vertical line',    ref: 'lineaVertical' }
         ]

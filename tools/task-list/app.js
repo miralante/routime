@@ -224,7 +224,8 @@
 
   function openCreateScreen() {
     listCreate = { name: '', items: [], selected: -1 };
-    showScreen('pantallaCrear');
+    startScreen.classList.add('hidden');
+    showScreen('createScreen');
     $('#panelName').classList.remove('hidden');
     $('#panelEditor').classList.add('hidden');
     var inputName = $('#inputNameListCrear');

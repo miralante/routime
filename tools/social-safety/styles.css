@@ -1,21 +1,13 @@
 /* Social Safety — tool-specific styles. */
-.centered, .centered-row { text-align: center; justify-content: center; }
+.centered { text-align: center; justify-content: center; }
 .safety-note span { font-size: 40px; }
 .safety-note p { flex: 1; font-weight: 700; }
 .btn-level { min-width: min(100%, 420px); align-self: center; }
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 .case-icon { font-size: 64px; }
-.question-prompt { color: var(--color-text-soft); }
+
 .explanation-box { padding: var(--espacio); background: var(--color-success-soft); border: 3px solid var(--color-success); border-radius: var(--radius); }
 .explanation-box p { flex: 1; font-weight: 700; }
-.emoji-large { font-size: 96px; }
-#endScreen { padding-top: 48px; }
-#endScreen .btn { align-self: center; min-width: 280px; }
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
+
 .difficulty { display: block; margin-top: 10px; color: var(--color-text-soft); }
 @media (max-width: 640px) { .btn-level, #endScreen .btn { min-width: 100%; } }

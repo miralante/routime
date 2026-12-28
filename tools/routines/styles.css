@@ -61,12 +61,6 @@
   text-transform: none;
 }
 
-.routine-card-sort { background: var(--color-surface-2, #f7f4ef); }
-.routine-card-sort .routine-card-media {
-  background: var(--mod-secuencia-suave);
-  opacity: 0.85;
-}
-
 /* Routine menu cards */
 .routine-card {
   display: grid;
@@ -187,12 +181,6 @@
 }
 
 .btn-done { white-space: nowrap; }
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
 
 /* Botón "Ordena la rutina" — estilo unificado (definido arriba, en la tarjeta). */
 

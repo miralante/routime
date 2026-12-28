@@ -195,6 +195,10 @@ Each activity page says its module on the body, `<body data-module="<x>">`, and
 `styles.css` never sets it. `scripts/checks/check.js` compares the attribute with
 the section of the landing.
 
+The look of the question (`.prompt`), the large picture (`.pictogram-large`), the menu
+cards (`.card-tile-activity`) and the end screen (`#endScreen`) is set once in
+`components.css`. A tool's sheet holds only what is different in that tool.
+
 The functional catalog is in [`activities.md`](activities.md), and therapeutic
 purpose is in [`team.md`](team.md).
 
@@ -931,6 +935,9 @@ node scripts/checks/check.js
 - Activity folder structure
 - Key parity between `strings.es.js` and `strings.en.js`
 - Service worker cache
+- Class names of each activity: every class the page uses has a CSS rule, and every
+  class or id its `styles.css` selects exists in the page or its scripts. A class that
+  only JavaScript reads goes in `HOOK_CLASSES`
 
 ### 12.3 Smoke test
 

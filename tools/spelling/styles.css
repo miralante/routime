@@ -1,11 +1,6 @@
 /* Complete the Word — tool-specific styles. Shared styles live in assets/css/.
    Acento del módulo Lenguaje y comprensión (frambuesa --mod-lenguaje). */
 
-.btn-level { min-width: 300px; align-self: center; }
-
-.level-info { display: block; font-weight: 400; opacity: 0.9; }
-
-
 /* ---- Palabra con hueco ---- */
 .card { border-color: var(--mod-lenguaje-suave); margin-top: var(--espacio-grande); }
 
@@ -51,17 +46,6 @@
   text-align: center;
   font-size: 24px;
   font-weight: 800;
-}
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; 
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }
 
 /* Tap-to-place: the chosen letter in the bank and the gap that receives it. */

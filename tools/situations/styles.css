@@ -1,20 +1,16 @@
 /* Situaciones — activity-specific layout. */
-.btn:not(.btn-secondary-surface) { transition: none; }
-.centered, .centered-row { text-align: center; justify-content: center; }
+.btn { transition: none; }
+.centered { text-align: center; justify-content: center; }
 .progress-bar .difficulty { display: block; margin-top: 10px; font-size: var(--text-small); color: var(--color-text-soft); }
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
 .options { display: flex; flex-direction: column; gap: var(--espacio); }
 .explanation p { margin: 0; }
-.emoji-large { font-size: 96px; }
-#endScreen { padding-top: 48px; }
-#endScreen .btn { align-self: center; min-width: 280px; }
+
 .level-block { display: flex; flex-direction: column; gap: var(--espacio); text-align: left; }
 .level-block h2 { color: var(--mod-secuencia); margin: var(--espacio-grande) 0 0; }
 .cards-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .card-tile-activity { position: relative; color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
-.card-tile-activity .pictogram { font-size: 48px; }
-.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
+
 .card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-star); font-weight: 700; }
 @media (max-width: 640px) { .situation-text { font-size: var(--texto-base); } .pictogram-situation { font-size: 52px; } #endScreen .btn { min-width: 240px; } }

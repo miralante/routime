@@ -89,10 +89,4 @@ body { transition: background 0.5s ease; }
 .day-week .name { color: var(--color-text-soft); }
 
 #screenWeek .btn { align-self: center; min-width: 280px; 
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }

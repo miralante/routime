@@ -76,7 +76,7 @@
     cards.forEach(function (symbol) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'carta';
+      btn.className = 'card';
       btn.setAttribute('aria-label', App.i18n.t('cardTapada'));
       btn.dataset.symbol = symbol;
       btn.textContent = '❓';

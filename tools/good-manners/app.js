@@ -102,7 +102,7 @@
     app.innerHTML = '';
 
     var heading = document.createElement('h2');
-    heading.className = 'tool-header';
+    heading.className = 'centered';
     heading.setAttribute('data-i18n', 'title');
     heading.textContent = App.i18n.t('title');
     app.appendChild(heading);

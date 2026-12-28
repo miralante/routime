@@ -3,7 +3,6 @@
 
 .difficulty { color: var(--color-text-soft, #666); }
 
-
 .brief { font-size: var(--text-large); }
 
 .scene {
@@ -41,19 +40,6 @@
   box-shadow: 0 0 0 4px var(--mod-memoria-suave);
 }
 
-.emoji-large { font-size: 96px; }
-
-#screenFinal { padding-top: 48px; }
-
-#screenFinal .btn { align-self: center; min-width: 280px; }
-
 @media (max-width: 480px) {
   .object { min-width: 80px; min-height: 80px; font-size: 44px; }
-
-#screenFinal .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }

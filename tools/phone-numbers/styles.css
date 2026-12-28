@@ -35,17 +35,6 @@
 
 .quiz-question { color: var(--color-text-soft); }
 
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; 
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
-}
-
 /* Keypad: the child types the emergency number (the number is built, not picked). */
 .answer-display { letter-spacing: 0.15em; }
 

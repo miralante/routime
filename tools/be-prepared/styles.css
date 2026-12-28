@@ -5,15 +5,11 @@
 /* ---- Menu of the 2 activities ---- */
 .card-tile-activity { position: relative; color: var(--color-text); }
 .card-tile-activity:hover { border-color: var(--mod-secuencia); }
-.card-tile-activity .pictogram { font-size: 48px; }
-.card-tile-activity .name { font-weight: 800; font-size: var(--texto-base); }
-.card-tile-activity .detail { font-size: var(--text-small); color: var(--color-text-soft); text-align: center; }
+
 .card-tile-activity .brand { position: absolute; top: 10px; right: 14px; color: var(--color-star); font-weight: 700; }
 
 /* ---- Activity 1: do I have it already? (quiz engine) ---- */
 .card { border-color: var(--mod-secuencia-suave); margin-top: var(--espacio-grande); }
-
-.question-prompt { color: var(--color-text-soft); }
 
 /* ---- Activity 2: my home list (checklist) ---- */
 
@@ -61,17 +57,4 @@
 .check-name {
   flex: 1;
   line-height: 1.3;
-}
-
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
 }

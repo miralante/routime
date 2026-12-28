@@ -202,6 +202,10 @@ Cada página de actividad dice su módulo en el body, `<body data-module="<x>">`
 una actividad nunca lo fija. `scripts/checks/check.js` compara el atributo con la
 sección de la portada.
 
+El aspecto de la pregunta (`.prompt`), del dibujo grande (`.pictogram-large`), de las
+tarjetas de menú (`.card-tile-activity`) y de la pantalla final (`#endScreen`) se define
+una sola vez en `components.css`. La hoja de una actividad solo tiene lo que es distinto en ella.
+
 El catálogo funcional está en [`actividades.md`](actividades.md) y el propósito
 terapéutico en [`equipo.md`](equipo.md).
 
@@ -955,7 +959,9 @@ node scripts/checks/check.js
 - Sintaxis JavaScript
 - Estructura de carpetas de actividades
 - Paridad de claves entre `strings.es.js` y `strings.en.js`
-- Caché del service worker
+- Nombres de clase de cada actividad: toda clase que usa la página tiene una regla CSS, y
+  toda clase o id que selecciona su `styles.css` existe en la página o en sus scripts. Una
+  clase que solo lee JavaScript va en `HOOK_CLASSES`
 
 ### 12.3 Smoke test
 

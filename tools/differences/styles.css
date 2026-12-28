@@ -6,7 +6,6 @@
   color: var(--mod-memoria);
 }
 
-
 .scenes {
   display: flex;
   flex-wrap: wrap;
@@ -68,20 +67,7 @@
   50% { background: var(--color-animo-suave); }
 }
 
-.emoji-large { font-size: 96px; }
-
-#endScreen { padding-top: 48px; }
-
-#endScreen .btn { align-self: center; min-width: 280px; }
-
 @media (max-width: 480px) {
   .grid { grid-template-columns: repeat(4, 64px); grid-template-rows: repeat(4, 64px); }
   .object-btn { font-size: 32px; }
-
-#endScreen .transferencia {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }

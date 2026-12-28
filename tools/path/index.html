@@ -45,7 +45,14 @@
         <p id="promptText" class="prompt"></p>
       </div>
       <div class="path-grid" id="pathGrid"></div>
-      <div class="options stack" id="options"></div>
+      <div class="remote">
+        <button type="button" class="btn btn-arrow" id="btnUp" data-i18n-aria="ariaArriba" aria-label="Mover arriba">⬆️</button>
+        <div class="row-arrows">
+          <button type="button" class="btn btn-arrow" id="btnLeft" data-i18n-aria="ariaLeft" aria-label="Mover a la izquierda">⬅️</button>
+          <button type="button" class="btn btn-arrow" id="btnDown" data-i18n-aria="ariaAbajo" aria-label="Mover abajo">⬇️</button>
+          <button type="button" class="btn btn-arrow" id="btnRight" data-i18n-aria="ariaRight" aria-label="Mover a la derecha">➡️</button>
+        </div>
+      </div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
       <div class="row explanation hidden" id="explanationWrap">
         <p id="explanation" aria-live="polite"></p>
