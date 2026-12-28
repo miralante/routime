@@ -633,6 +633,17 @@ their own code: the ones with a menu of sub-activities or a chat (`be-prepared`,
 sort mechanics (`whats-missing`, `turns-mirrors`), and the rest, which have a
 different mechanic or are not yet reviewed.
 
+#### 4.7.2 The chat simulator (`assets/js/chat-activity.js`)
+
+`App.chatActivity(host)` is the chat that Chat Acoso, Chat Seguro and Alerta
+Phishing share: the menu, the rules, the messages, the choices with their advice
+and the closing rule. Its styles are in `assets/css/chat-activity.css`. An
+activity gives its `toolId` and its data, and adds its own parts with the
+functions listed at the top of the file; Alerta Phishing adds the email card and
+the links this way. The first mistake in a question shows `hint`, and the second
+shows `notice`. A contact whose name says it is a group (`grupo`, `chat`, `team`…)
+shows who writes each message.
+
 ### 4.8 Splitting a large activity (`model.js`)
 
 When `app.js` grows past a few hundred lines and part of it does not touch the

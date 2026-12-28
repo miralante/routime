@@ -6,7 +6,7 @@
    When adding new files: add them to FILES and bump VERSION (the
    precache still needs the list for offline use).
    ============================================================ */
-var VERSION = 'routime-v383';
+var VERSION = 'routime-v384';
 
 var FILES = [
   './',
@@ -30,6 +30,7 @@ var FILES = [
   './assets/js/locale-settings.js',
   './assets/css/base.css',
   './assets/css/components.css',
+  './assets/css/chat-activity.css',
   './assets/css/digital.css',
   './assets/fonts/atkinson-hyperlegible-400.woff2',
   './assets/fonts/atkinson-hyperlegible-700.woff2',
@@ -44,6 +45,7 @@ var FILES = [
   './assets/js/achievements.js',
   './assets/js/feedback.js',
   './assets/js/activity-glue.js',
+  './assets/js/chat-activity.js',
   './assets/js/activity-play.js',
   './assets/js/stars-engine.js',
   './assets/js/stars-strings.js',

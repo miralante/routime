@@ -642,6 +642,17 @@ código: las que tienen un menú de subactividades o un chat (`be-prepared`,
 memoria y de ordenar (`whats-missing`, `turns-mirrors`), y las demás, que tienen
 otra mecánica o aún no están revisadas.
 
+#### 4.7.2 El simulador de chat (`assets/js/chat-activity.js`)
+
+`App.chatActivity(host)` es el chat que comparten Chat Acoso, Chat Seguro y
+Alerta Phishing: el menú, las normas, los mensajes, las opciones con su consejo y
+la norma final. Sus estilos están en `assets/css/chat-activity.css`. Cada
+actividad da su `toolId` y sus datos, y añade lo propio con las funciones que se
+listan al principio del archivo; así añade Alerta Phishing la tarjeta del correo y
+los enlaces. El primer fallo en una pregunta muestra `hint` y el segundo,
+`notice`. Un contacto cuyo nombre indica que es un grupo (`grupo`, `chat`,
+`team`…) muestra quién escribe cada mensaje.
+
 ### 4.8 Partir una actividad grande (`model.js`)
 
 Cuando `app.js` pasa de unas pocas cientos de líneas y parte de él no toca la
