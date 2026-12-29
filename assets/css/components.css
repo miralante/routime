@@ -255,7 +255,7 @@ button.money:disabled { cursor: default; }
    targets. Keep the progress fill as the visual status indicator. */
 @media (max-width: 640px) {
   .activity { padding-top: calc(var(--espacio) * 0.75); }
-  .activity .suite-chrome-activity { margin-bottom: var(--espacio-3); }
+  .activity .suite-chrome-title { margin-bottom: var(--espacio-3); }
   .activity > .scene { min-height: 120px; padding: var(--espacio-3) var(--espacio-2); }
 }
 

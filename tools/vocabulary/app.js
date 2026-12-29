@@ -154,7 +154,7 @@
     var rounds = roundsFiltered();
     if (selectedBlockId && rounds.length === 0) {
       var msg = document.createElement('p');
-      msg.className = 'instruction';
+      msg.className = 'suite-chrome-instruction';
       msg.textContent = t('noRoundsForTier');
       roundsEl.appendChild(msg);
       roundsTitle.classList.add('hidden');

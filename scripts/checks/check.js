@@ -268,7 +268,7 @@ slugs.filter((slug) => moduleOf.has(slug)).forEach((slug) => {
   if (!componentsCss.includes(`[data-module="${expected}"]`)) {
     report.failures.push(`assets/css/components.css: no title colour for [data-module="${expected}"]`);
   }
-  if (fs.existsSync(sheet) && /\.suite-chrome-activity h1\s*\{[^}]*\bcolor\s*:/.test(fs.readFileSync(sheet, 'utf8'))) {
+  if (fs.existsSync(sheet) && /\.suite-chrome-title h1\s*\{[^}]*\bcolor\s*:/.test(fs.readFileSync(sheet, 'utf8'))) {
     report.failures.push(`tools/${slug}/styles.css: sets the colour of the title; it comes from <body data-module>`);
   }
 });

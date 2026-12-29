@@ -52,7 +52,7 @@
     app.appendChild(heading);
 
     var ctx = document.createElement('p');
-    ctx.className = 'instruction';
+    ctx.className = 'suite-chrome-instruction';
     ctx.setAttribute('data-i18n', 'context');
     ctx.textContent = App.i18n.t('context');
     app.insertBefore(ctx, heading);

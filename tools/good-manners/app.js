@@ -34,7 +34,7 @@
     app.appendChild(heading);
 
     var instruction = document.createElement('p');
-    instruction.className = 'instruction';
+    instruction.className = 'suite-chrome-instruction';
     instruction.textContent = App.i18n.t('instruction');
     instruction.setAttribute('data-i18n', 'instruction');
     app.insertBefore(instruction, heading);
