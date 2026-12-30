@@ -1,4 +1,5 @@
-// The two rules of Routime's activities: a hint on every miss and never the answer,
+// The two rules of Routime's activities: a hint on every miss and never the answer
+// (when the answer is typed, the hint says what to type),
 // and one star for a finished round, never for an answer. The daily check-in of
 // «Emotions» has no round: its star is one a day.
 const { test, expect } = require('./playwright.js');
@@ -61,4 +62,38 @@ test('the header counts the stars already earned in Good manners and Education n
     await page.goto(`tools/${tool}/`);
     await expect(page.locator('#stars')).toContainText('2');
   }
+});
+
+test('a typed answer is named by the hint of a miss: phone keypad and dictation', async ({ page }) => {
+  await page.goto('tools/phone-numbers/');
+  // The test is offered after the cards: they are passed until its button shows.
+  const startQuiz = page.locator('#startQuizBtn');
+  for (let card = 0; card < 12 && !(await startQuiz.isVisible()); card++) {
+    await page.locator('#nextCardBtn').click();
+  }
+  await startQuiz.click();
+  await page.locator('#quizOptions button', { hasText: /^5$/ }).click();
+  await page.locator('#quizOptions button', { hasText: '✓' }).click();
+  await expect(page.locator('#quizExplanation')).toContainText(/(Escribe|Type): 112/);
+
+  await page.goto('tools/colored-spelling/');
+  await page.locator('#btnPlay').click();
+  await page.locator('#sentenceInput').fill('X');
+  await page.locator('#checkBtn').click();
+  const legend = page.locator('#legendText');
+  await expect(legend).toContainText(/(Escribe|Type): /);
+  const sentence = (await legend.textContent()).split(/(?:Escribe|Type): /)[1];
+  await page.locator('#sentenceInput').fill(sentence);
+  await page.locator('#checkBtn').click();
+  await expect(page.locator('#nextBtn')).toBeVisible();
+});
+
+test('the shop keypad names the amount to type after a miss', async ({ page }) => {
+  await page.goto('tools/shop/');
+  await page.locator('[data-actividad="keep"]').click();
+  await page.locator('#levels button').first().click();
+  const key = (name) => page.locator('#optionsQuiz button', { hasText: name });
+  await key(/^1$/).click();
+  await key('✓').click();
+  await expect(page.locator('#explanationQuiz')).toContainText(/(Escribe|Type): \d+[.,]\d{2}/);
 });

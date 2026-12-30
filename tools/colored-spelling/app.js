@@ -219,7 +219,7 @@
       feedbackEl.textContent = t('wrongVisual');
       feedbackEl.className = 'feedback encourage';
       App.feedback.encourage(feedbackEl);
-      legendText.textContent = t('wrongLegendPrefix');
+      legendText.textContent = t('wrongLegendPrefix') + ' ' + App.i18n.t('core.answerHint', { answer: item.correct });
       legendWrap.classList.remove('hidden');
       // allows retrying without pressure (spec.md §2.1)
       inputEl.value = '';

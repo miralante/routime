@@ -264,7 +264,8 @@
       quizNextBtn.classList.remove('hidden');
       quizNextBtn.focus();
     } else {
-      quizExplanation.textContent = t('hint') + '"' + item.situation + '"';
+      quizExplanation.textContent = t('hint') + '"' + item.situation + '" ' +
+        App.i18n.t('core.answerHint', { answer: CORRECT_NUMBER });
       quizExplanationWrap.classList.remove('hidden');
       quizTyped = '';
       paintTyped();

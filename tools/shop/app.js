@@ -258,7 +258,9 @@
     keypadTyped = '';
     paintKeypad();
     App.feedback.encourage(feedbackQuizEl);
-    showTextQuiz(cfgCurrent().hint(instanceQ));
+    /* A typed amount cannot be found by ruling options out: the hint also says what to type. */
+    showTextQuiz(cfgCurrent().hint(instanceQ) + ' ' +
+      App.i18n.t('core.answerHint', { answer: format(cfgCurrent().correctCents(instanceQ)) }));
     App.feedback.lockUntilAck(keypadKeys, explanationQuizWrap);
   }
 
