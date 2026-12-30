@@ -276,14 +276,6 @@ button.money:disabled { cursor: default; }
 /* suite:reward-screen:end */
 
 /* Neutral notice for a new achievement, shown once when an activity finishes. */
-.achievement-notice {
-  margin: var(--espacio) auto 0;
-  max-width: 560px;
-  font-weight: 700;
-  text-align: center;
-}
-.achievement-notice:empty { display: none; }
-
 /* Shared by the tools: one definition here, moved from the tool sheets. */
 .situation-pictogram { font-size: 64px; }
 .text-primary {
