@@ -4,7 +4,7 @@
    Data in data.js (DATA.es/DATA.en, groups of 8 sentences each,
    deliberately mixing sentences with a double meaning and sentences
    with a single meaning). Binary question (Yes / No) per sentence:
-   a mistake is never punished; a hint at the first mistake, and when
+   a mistake is never punished; a hint on every mistake, and when
    correct the real meanings are always explained, even if the person
    got it wrong before.
    Automatic progression: starts with the easy group and goes up according to

@@ -11,8 +11,8 @@
    Content per locale (like tools/emergencies): the same scenarios in Spanish and English,
    with the same pictograms. No UI text here: buttons and labels live in strings.<locale>.js.
    Every question has 3 options (rule 11), one hint per wrong option (rule 12, Socratic:
-   the hint says what to look at, never the answer) and one explanation shown after the
-   second mistake. A round takes porRonda questions of the chosen subactivity, shuffled.
+   the hint says what to look at, never the answer) and one explanation shown with the
+   right answer. A round takes porRonda questions of the chosen subactivity, shuffled.
    app.js uses DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */
 var DATA = {

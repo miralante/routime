@@ -8,8 +8,7 @@
      you choose something cheaper; if the change is wrong and you see it,
      the shopkeeper corrects it. Never a punishment (rule 5).
    - What's left? and Much or little?: a money quiz on the generic runner
-     (same pattern as The Purse): generated cases, a Socratic hint at the
-     first mistake (rule 12) and an explanation generated from the case itself
+     (same pattern as The Purse): generated cases, a Socratic hint on every mistake (rule 12) and an explanation generated from the case itself
      (rule 11).
    Expenses and references ALWAYS use the real price from the PRODUCTOS
    bank. Amounts in cents (whole numbers).
@@ -23,7 +22,6 @@
   var starsEl = $('#stars');
 
   var format = App.dinero.format;
-  var spoken = App.dinero.spoken;
   var ariaMoney = App.dinero.aria;
   var createCard = App.dinero.createCard;
   var decompose = App.dinero.decompose;
@@ -144,7 +142,7 @@
     renderStars();
   }
 
-  function solveQuiz(ok) {
+  function solveQuiz() {
     var cfg = cfgCurrent();
     resueltoQ = true;
     optionButtons.forEach(function (par) {
@@ -152,7 +150,7 @@
       if (par.op.correcta) par.btn.classList.add('correct');
     });
     if (keypadDisplay) keypadKeys.forEach(function (key) { key.disabled = true; });
-    showTextQuiz(cfg.explanation(instanceQ, ok));
+    showTextQuiz(cfg.explanation(instanceQ));
     btnNextQuiz.classList.remove('hidden');
     btnNextQuiz.focus();
   }
@@ -162,25 +160,17 @@
     if (op.correcta) {
       if (attemptsQ === 0) {
         hitsQ += 1;
-        progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
-        save();
-        renderStars();
       }
       App.feedback.success(feedbackQuizEl);
-      solveQuiz(true);
+      solveQuiz();
       return;
     }
     attemptsQ += 1;
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackQuizEl);
-    if (attemptsQ === 1) {
-      showTextQuiz(cfgCurrent().hint(instanceQ));
-      App.feedback.lockUntilAck(optionButtons.map(function (p) { return p.btn; }), explanationQuizWrap);
-    } else {
-      solveQuiz(false);
-    }
+    showTextQuiz(cfgCurrent().hint(instanceQ));
+    App.feedback.lockUntilAck(optionButtons.map(function (p) { return p.btn; }), explanationQuizWrap);
   }
 
   /* ---------- Keypad (cfg.keypad): the child types the amount left. ----------
@@ -257,27 +247,19 @@
     if (typed === cfgCurrent().correctCents(instanceQ)) {
       if (attemptsQ === 0) {
         hitsQ += 1;
-        progress.stars += 1;
-        if (App.feedback && App.feedback.star) App.feedback.star();
-        save();
-        renderStars();
       }
       App.feedback.success(feedbackQuizEl);
       keypadDisplay.classList.add('correct');
       keypadCheck.classList.add('correct');
-      solveQuiz(true);
+      solveQuiz();
       return;
     }
     attemptsQ += 1;
     keypadTyped = '';
     paintKeypad();
     App.feedback.encourage(feedbackQuizEl);
-    if (attemptsQ === 1) {
-      showTextQuiz(cfgCurrent().hint(instanceQ));
-      App.feedback.lockUntilAck(keypadKeys, explanationQuizWrap);
-    } else {
-      solveQuiz(false);
-    }
+    showTextQuiz(cfgCurrent().hint(instanceQ));
+    App.feedback.lockUntilAck(keypadKeys, explanationQuizWrap);
   }
 
   function nextQuiz() {
@@ -347,8 +329,8 @@
         });
       },
       hint: function () { return App.i18n.t('hintKeep'); },
-      explanation: function (instance, ok) {
-        return App.i18n.t(ok ? 'explanationKeepOk' : 'explanationKeepAlmost', {
+      explanation: function (instance) {
+        return App.i18n.t('explanationKeepOk', {
           saldo: format(instance.balance), name: instance.name, gasto: format(instance.expense),
           queda: format(instance.left)
         });
@@ -574,6 +556,10 @@
   }
 
   function endRound(hits, level) {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     var cfg = cfgCurrent();
     progress[cfg.progressKey][level.id] = (progress[cfg.progressKey][level.id] || 0) + 1;
     save();
@@ -600,7 +586,6 @@
   var purchaseIdx = 0;
   var hitsT = 0;
   var purchase = null;         /* state of the purchase in progress */
-  var attemptsStep = 0;
   var alContinue = null;    /* what to do when Continue is tapped */
 
   function generateShopping(level) {
@@ -665,7 +650,6 @@
     explanationShopEl.textContent = '';
     btnContinueShop.classList.add('hidden');
     actionsShopEl.innerHTML = '';
-    attemptsStep = 0;
   }
 
   function showTextShop(text) {
@@ -744,17 +728,12 @@
       resolveStep1();
       return;
     }
-    attemptsStep += 1;
     purchase.miss = true;
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackShopEl);
-    if (attemptsStep === 1) {
-      showTextShop(App.i18n.t('hintPaso1'));
-      App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
-    } else {
-      resolveStep1();
-    }
+    showTextShop(App.i18n.t('hintPaso1'));
+    App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
   }
 
   /* ---- Paso 2: pay (monedero finito) ---- */
@@ -805,12 +784,9 @@
     var priceValue = purchase.producto.priceCent;
     var spot = totalCounter();
     if (spot < priceValue) {
-      attemptsStep += 1;
       purchase.miss = true;
       App.feedback.encourage(feedbackShopEl);
-      var text = attemptsStep === 1 ? App.i18n.t('faltaDinero1') :
-        App.i18n.t('faltaDinero2', { dif: spoken(priceValue - spot) });
-      showTextShop(text);
+      showTextShop(App.i18n.t('faltaDinero1'));
       return;
     }
     purchase.paid = spot;
@@ -871,24 +847,17 @@
       resolveStep3();
       return;
     }
-    attemptsStep += 1;
     purchase.miss = true;
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackShopEl);
-    if (attemptsStep === 1) {
-      showTextShop(App.i18n.t('hintPaso3'));
-      App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
-    } else {
-      resolveStep3();
-    }
+    showTextShop(App.i18n.t('hintPaso3'));
+    App.feedback.lockUntilAck(App.utils.$$('.btn-option', actionsShopEl), explanationShopWrap);
   }
 
   function finishPurchase() {
     if (!purchase.miss) {
       hitsT += 1;
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       save();
       renderStars();
     }

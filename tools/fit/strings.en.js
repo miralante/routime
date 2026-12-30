@@ -19,7 +19,6 @@
     "encajada": "🎉 The piece fits! Full row.",
     "hintForma": "🤔 Look at the gap. Does it have the same shape as the piece? Move it or turn it.",
     "huecoMarcado": "💡 The gap is marked. Take the piece right above it and drop it.",
-    "autoEncaje": "The piece fits like this. It has been placed.",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",

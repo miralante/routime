@@ -10,6 +10,7 @@
     "siguienteEscenaAria": "Siguiente escena",
     "title": "🔍 Diferencias",
     "instruction": "Mira los dos dibujos. Toca en el de la derecha lo que es distinto.",
+    "missHint": "Mira los dos dibujos fila por fila.",
     "start": "Empezar",
     "labelIgual": "Igual",
     "labelBusca": "Busca lo distinto",

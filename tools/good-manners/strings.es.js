@@ -87,10 +87,8 @@
     },
     feedback: {
       correct: '¡Muy bien! Esa es la respuesta correcta.',
-      hint: 'Piensa en la frase que usa la gente cuando quiere ser amable.',
-      explanation: 'Esa es la forma correcta de ser amable en esta situación. ¡Muy bien!'
+      hint: 'Piensa en la frase que usa la gente cuando quiere ser amable.'
     },
-    answerCorrect: 'La respuesta correcta es:',
     fin_ronda: 'Ronda terminada. Muy bien.',
     siguiente_nivel: 'Ya estás listo para el siguiente nivel.',
     queDices: '¿Qué dices?',
@@ -100,7 +98,6 @@
     excelente: '¡Muy bien!',
     context: 'Estás con otra persona. Elige qué decir o hacer para que se sienta bien.',
     hint: '🤔 Piensa cómo te gustaría que te hablaran.',
-    explanation: '✅ Así se dice con educación. Las personas se sienten a gusto cuando se las trata así.',
     transfer: 'Te sirve para llevarte bien en casa y en el cole. Las palabras amables siempre ayudan.'
   }, 'es');
 })();

@@ -19,7 +19,6 @@
     "encajada": "🎉 ¡La pieza encaja! Fila completa.",
     "hintForma": "🤔 Mira el hueco. ¿Tiene la misma forma que la pieza? Muévela o gírala.",
     "huecoMarcado": "💡 El hueco está marcado. Lleva la pieza justo encima y bájala.",
-    "autoEncaje": "La pieza encaja así. Ya está colocada.",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
     "proximoLevel": "Siguiente paso: {n}",
     "btnMenu": "Volver al inicio",

@@ -19,10 +19,9 @@
     "btnMenu": "Back to start",
     "btnOtherLevel": "Choose another level",
     "explanationCorrect": "Those clothes are right for that weather.",
-    "explanationIncorrectaA": "❌ Those clothes are not right. The correct answer is: ",
     "hint": "🤔 Try again. Think about the weather: ",
     "backpackTitle": "👕 What you are wearing:",
     "backpackEmpty": "Tap the clothes you would wear and they go in here.",
-  "transfer": "It helps you dress yourself every day. Look out of the window and choose clothes for the weather.",
+  "transfer": "It helps you dress yourself every day. Look out of the window and choose clothes for the weather."
   }, 'en');
 })();

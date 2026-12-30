@@ -88,8 +88,8 @@ The mandatory anatomy of a simulation round is:
 3. **Consequence with feedback**: `App.feedback.success()` celebrates the
    good choice; `App.feedback.encourage()` accompanies the wrong one
    without scoring it as an error.
-4. **Socratic help**: first mistake → `mostrarPista()`; second mistake →
-   `mostrarExplicacion()` (rule 12 of [`accessibility.md`](accessibility.md) §4).
+4. **Socratic help**: every mistake → `mostrarPista()`, which does not give the answer away; the
+   explanation (`mostrarExplicacion()`) comes with the right answer (rule 12 of [`accessibility.md`](accessibility.md) §4).
 5. **Transfer**: a closing line connects what was practised to the
    moment of the day it will be useful in (the `transferencia` string)
    — this is what turns a simulated round into meaningful learning.
@@ -150,7 +150,8 @@ disciplines. The practical guide is in [`creating-elements-guide.md`](creating-e
 4. **Good copy.** Sentences of up to 12 words, active voice, second person and positive imperatives.
 5. **Only one call to action per screen.** The last one invites the person to play again or go back to the menu, never to
    share a score.
-6. **Rewards in moderation.** From 1 to 3 stars per level, never subtracted.
+6. **Rewards in moderation.** One star for each finished activity or round, also when it is repeated. A single
+   answer earns none, and stars are never subtracted.
 
 The tone is calm: the person practises because the activity is attractive, not because we push them.
 

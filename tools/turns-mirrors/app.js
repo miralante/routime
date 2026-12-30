@@ -7,8 +7,8 @@
    - mirror: the horizontal reflection (the others: not reflected and
      reflected vertically).
    - letters: the letter identical among its mirror letters (b/d/p/q…).
-   First mistake → Socratic hint (rule 12); second mistake → the
-   correct one is marked and explained (rule 11). Round of 8.
+   Every mistake → Socratic hint (rule 12); the correct one is
+   explained only when the person chooses it. Round of 8.
    The transformations are applied with CSS (t-* classes) on an
    inner span, never on the button (so the borders and focus do not rotate).
    ============================================================ */
@@ -46,9 +46,6 @@
   var idx = 0;
   var roundHits = 0;
   var solved = false;
-  var attempts = 0;
-  var buttonCorrect = null;
-  var itemCurrent = null;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -112,10 +109,7 @@
 
   function render() {
     var item = items[idx];
-    itemCurrent = item;
     solved = false;
-    attempts = 0;
-    buttonCorrect = null;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     explanationWrap.classList.add('hidden');
@@ -138,7 +132,6 @@
       span.className = 'figure ' + op.clase + (op.isLetter ? ' letter' : '');
       span.textContent = op.content;
       btn.appendChild(span);
-      if (op.isCorrect) buttonCorrect = btn;
       btn.addEventListener('click', function () { answer(btn, op.isCorrect); });
       optionsEl.appendChild(btn);
     });
@@ -161,29 +154,17 @@
       App.feedback.success(feedbackEl);
       explanationEl.textContent = App.i18n.t(keyType('ok'));
       explanationWrap.classList.remove('hidden');
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       roundHits += 1;
       save();
       renderStars();
       btnNext.classList.remove('hidden');
       btnNext.focus();
     } else {
-      attempts += 1;
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      if (attempts === 1) {
-        /* Rule 12: first mistake → hint, never the answer */
-        explanationEl.textContent = App.i18n.t(keyType('hint'));
-      } else {
-        /* Second mistake → the correct one is marked and explained */
-        explanationEl.textContent = App.i18n.t(keyType('wrong'), {
-          /* Only the letters level has written options, and only its text names one. */
-          letra: currentLevel.type === 'letras' ? itemCurrent.options[itemCurrent.correct] : ''
-        });
-        if (buttonCorrect) buttonCorrect.classList.add('suggested');
-      }
+      /* Rule 12: every mistake gives a hint, never the answer */
+      explanationEl.textContent = App.i18n.t(keyType('hint'));
       explanationWrap.classList.remove('hidden');
       App.feedback.lockUntilAck(App.utils.$$('#options .option-figure'), explanationWrap);
     }
@@ -199,6 +180,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
     progress.roundsCompleted += 1;
     save();

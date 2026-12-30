@@ -10,6 +10,7 @@
     "boardAria": "Word search",
     "title": "🔍 Word Search",
     "instruction": "Find the words hidden among the letters.",
+    "missHint": "Words go in a straight line. Find the first letter.",
     "fullInstruction": "Find the words hidden among the letters. First choose a topic and a level.",
     "chooseTopic": "Choose a topic",
     "chooseLevel": "Choose a level",

@@ -89,8 +89,8 @@ La anatomía obligatoria de una ronda de simulación es:
 3. **Consecuencia con feedback**: `App.feedback.success()` celebra la
    buena elección; `App.feedback.encourage()` acompaña la incorrecta
    sin puntuarla como error.
-4. **Ayuda socrática**: primer fallo → `mostrarPista()`; segundo fallo →
-   `mostrarExplicacion()` (regla 12 de [`accesibilidad.md`](accesibilidad.md) §4).
+4. **Ayuda socrática**: cada fallo → `mostrarPista()`, sin desvelar la respuesta; la
+   explicación (`mostrarExplicacion()`) llega al acertar (regla 12 de [`accesibilidad.md`](accesibilidad.md) §4).
 5. **Transferencia**: una frase final conecta lo practicado con el
    momento del día en el que será útil (la clave `transferencia`) —
    es lo que convierte una ronda simulada en aprendizaje significativo.
@@ -152,7 +152,8 @@ disciplinas. La guía práctica está en [`guia-crear-elementos.md`](guia-crear-
 4. **Buen texto.** Frases de hasta 12 palabras, voz activa, segunda persona e imperativos positivos.
 5. **Una sola llamada a la acción por pantalla.** La última invita a jugar otra vez o a volver al menú, nunca a compartir
    una puntuación.
-6. **Recompensas con moderación.** De 1 a 3 estrellas por nivel, nunca restadas.
+6. **Recompensas con moderación.** Una estrella por cada actividad o ronda terminada, también al repetirla. Una
+   respuesta suelta no gana estrellas, y nunca se restan.
 
 El tono es calmado: la persona practica porque la actividad es atractiva, no porque la empujemos.
 

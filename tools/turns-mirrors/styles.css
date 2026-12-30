@@ -76,12 +76,6 @@
   background: var(--color-animo-suave);
 }
 
-/* Correct option marked after the second failure */
-.option-figure.suggested {
-  border-color: var(--mod-memoria);
-  box-shadow: 0 0 0 4px var(--mod-memoria-suave);
-}
-
 @media (max-width: 480px) {
   .option-figure { min-width: 88px; min-height: 88px; }
   .figure { font-size: 48px; }

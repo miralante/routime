@@ -8,7 +8,7 @@
    If the drop does not fit, the piece goes back up without punishment:
    1st mistake → Socratic hint; 2nd → the gap is marked; 3rd → it fits
    by itself with an explanation (nobody gets stuck).
-   Round of 4 pieces; 1 star per piece fitted.
+   Round of 4 pieces; one star when the round ends.
    Each piece type (clavePieza: duo/triI/triL/cuadrado/barra/te/
    ele) gets a class 't-<key>' on the .piece/.fitted cells to paint
    it in a fixed colour like the classic tetromino (see
@@ -216,7 +216,7 @@
     if (!insideGame) return;
     var landing = calculateLanding();
     if (sameConjunto(landing, gap)) {
-      encajar(false);
+      encajar();
     } else {
       attempts += 1;
       App.feedback.encourage(feedbackEl);
@@ -225,38 +225,29 @@
         explanationEl.textContent = App.i18n.t('hintForma');
         explanationWrap.classList.remove('hidden');
         renderBoard();
-      } else if (attempts === 2) {
+      } else {
+        /* From the second mistake on, the gap is marked: a stronger hint, the person still places the piece. */
         explanationEl.textContent = App.i18n.t('huecoMarcado');
         explanationWrap.classList.remove('hidden');
         renderBoard({ markGap: true });
-      } else {
-        /* Third mistake → the piece fits by itself (nobody gets stuck) */
-        explanationEl.textContent = App.i18n.t('autoEncaje');
-        explanationWrap.classList.remove('hidden');
-        encajar(true);
       }
     }
   }
 
-  function encajar(automatic) {
+  function encajar() {
     insideGame = false;
     gap.forEach(function (i) { filled.push(i); });
     renderBoard({ encajada: true });
     idxPiece += 1;
     roundHits += 1;
-    progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
     save();
     renderStars();
     renderProgress();
     stateEl.textContent = App.i18n.t('encajada');
-    if (!automatic) {
-      feedbackEl.textContent = '';
-      feedbackEl.className = 'feedback';
-      explanationWrap.classList.add('hidden');
-      App.feedback.success(feedbackEl);
-    }
-    App.feedback.celebrate(App.i18n.t('core.roundComplete'));
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'feedback';
+    explanationWrap.classList.add('hidden');
+    App.feedback.success(feedbackEl);
     btnNext.classList.remove('hidden');
     btnNext.focus();
   }
@@ -270,6 +261,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
     progress.roundsCompleted += 1;
     save();

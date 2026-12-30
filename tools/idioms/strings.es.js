@@ -13,9 +13,7 @@
     "roundCompletadaTitle": "¡Ronda completada!",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
     "explanationCorrect": "Eso es lo que significa.",
-    "explanationIncorrectaA": "❌ Eso no es lo que significa. El significado es: ",
-    "explanationIncorrectaB": "",
     "hint": "🤔 Prueba otra vez. Vuelve a leer el dicho: ",
-  "transfer": "Te servirá para entender los dichos de tus mayores. Salen en canciones y películas.",
+  "transfer": "Te servirá para entender los dichos de tus mayores. Salen en canciones y películas."
   }, 'es');
 })();

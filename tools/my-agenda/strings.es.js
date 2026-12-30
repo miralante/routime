@@ -15,7 +15,6 @@
     orderIntro: 'Toca los pasos en el orden en que pasan.',
     orderNext: 'Bien. Ahora toca el siguiente paso.',
     orderDone: '✅ ¡Muy bien! Has puesto el plan en orden.',
-    nextStepLabel: 'El siguiente paso es:',
     slotLabel: 'Paso {n}',
     listenCase: 'Escuchar el caso',
     listenExplanation: 'Escuchar la explicación',
@@ -25,6 +24,6 @@
     context: "Tienes una cita o una tarea. Prepara qué llevar, a qué hora salir y qué hacer primero.",
     hint: "🤔 Lee el plan entero. ¿Qué necesitas antes de salir?",
     explanation: "✅ Ese es el orden correcto. Prepararse con tiempo siempre ayuda a no llegar tarde.",
-    transfer: "Te servirá para preparar planes. Por ejemplo, una cita con el médico o una tarea de casa.",
+    transfer: "Te servirá para preparar planes. Por ejemplo, una cita con el médico o una tarea de casa."
   }, 'es');
 })();

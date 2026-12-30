@@ -5,9 +5,9 @@
    Mechanic: read a situation and choose the correct answer among
    3 options. Levels 1-2 classify the relationship; levels 3-4
    pick the healthy response to a manipulation attempt. Each item
-   carries hints, one hint per option (Socratic: the hint for the
-   option chosen on the first mistake), and its own explanation,
-   shown on the second mistake, same as social-safety.
+   carries hints, one hint per option (Socratic: each mistake shows the
+   hint of the chosen option), and its own explanation, shown with the right
+   answer, same as social-safety.
    Round of 8. No punishment for a wrong answer.
    A single pass through all the situations: levels 1 to 5, each
    in its order. The rounds continue where the previous one ended.

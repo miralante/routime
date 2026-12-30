@@ -5,7 +5,6 @@ App.i18n.register({
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
   "explanationCorrect": "That is the most suitable answer.",
-  "explanationIncorrectaA": "The most suitable answer is: ",
   "hint": "🤔 Look at the signal again and think about what your body needs.",
-  "roundSummary": "You got {hits} out of {total} signals right.",
+  "roundSummary": "You got {hits} out of {total} signals right."
 }, 'en');

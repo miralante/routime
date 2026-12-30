@@ -64,7 +64,7 @@ Routime is designed for the **typical user profile** (usuario/persona tipo): any
 ## ✨ Features
 
 - 🧩 **Many short, visual activities**, each in its own folder under `tools/`. The list is in [`doc/en/activities.md`](doc/en/activities.md).
-- ⭐ **Progressive stars**: only ever added, never subtracted.
+- ⭐ **One star per finished activity**: only ever added, never subtracted.
 - 🪶 **No runtime dependencies**, offline use once installed, and keyboard and reduced-motion support.
 
 How the app is built: [`doc/en/technical.md`](doc/en/technical.md).

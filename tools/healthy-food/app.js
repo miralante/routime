@@ -77,9 +77,7 @@
           play.attempt(isCorrect, {
             control: btn,
             hint: App.i18n.t('hint'),
-            explanation: isCorrect
-              ? App.i18n.t('acierto') + ' ' + item.consequence
-              : App.i18n.t('incorrectoA') + item.category + '. ' + item.consequence
+            explanation: App.i18n.t('acierto') + ' ' + item.consequence
           });
         });
 

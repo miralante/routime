@@ -9,7 +9,8 @@
       to stress that the number does not change.
    3) Test: a 3-option quiz (Signals/Emergencies engine) on varied
       situations; the correct answer is always 112. A mistake is never
-      punished (hint at the first mistake, explanation at the second).
+      punished (a hint on every mistake, the
+      explanation with the right answer).
    ============================================================ */
 (function () {
   'use strict';
@@ -130,7 +131,6 @@
   var quizIdx = 0;
   var quizCorrectCount = 0;
   var quizResolved = false;
-  var quizAttempts = 0;
 
   function startQuiz() {
     quizItems = App.utils.shuffle(quizBank()).slice(0, DATA.perRound);
@@ -149,7 +149,6 @@
   function renderQuiz() {
     var item = quizItems[quizIdx];
     quizResolved = false;
-    quizAttempts = 0;
     quizPictogram.textContent = item.pictogram;
     quizSituation.textContent = item.situation;
     quizFeedback.textContent = '';
@@ -258,20 +257,15 @@
       quizCheckKey.classList.add('correct');
       quizKeys.forEach(function (key) { key.disabled = true; });
       App.feedback.success(quizFeedback);
-      progress.stars += 1;
+      showQuizExplanation();
       quizCorrectCount += 1;
       save();
       paintStars();
       quizNextBtn.classList.remove('hidden');
       quizNextBtn.focus();
     } else {
-      quizAttempts += 1;
-      if (quizAttempts === 1) {
-        quizExplanation.textContent = t('hint') + '"' + item.situation + '"';
-        quizExplanationWrap.classList.remove('hidden');
-      } else {
-        showQuizExplanation();
-      }
+      quizExplanation.textContent = t('hint') + '"' + item.situation + '"';
+      quizExplanationWrap.classList.remove('hidden');
       quizTyped = '';
       paintTyped();
       App.feedback.encourage(quizFeedback);
@@ -289,6 +283,10 @@
   }
 
   function finishQuiz() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    paintStars();
     progress.completedRounds += 1;
     save();
     show(endScreen);

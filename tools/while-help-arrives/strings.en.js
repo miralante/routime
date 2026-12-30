@@ -18,7 +18,6 @@
     "times": "times",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
     "explanationCorrect": "",
-    "explanationIncorrectaA": "❌ That is not the safest choice. The safest is: ",
     "hint": "🤔 Try again. Think about the situation: ",
     "transfer": "This also helps every day. Warning others and asking for help work at home and outside. Do not move someone who is hurt.",
     "instructionArrange": "Tap the steps in order. That way you act while help arrives.",

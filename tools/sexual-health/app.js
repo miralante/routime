@@ -18,7 +18,6 @@
   var cases = [];
   var index = 0;
   var solved = false;
-  var attempts = 0;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -55,7 +54,6 @@
   function renderCase() {
     var item = cases[index];
     solved = false;
-    attempts = 0;
     $('#caseIcon').textContent = '';
     $('#caseText').textContent = '';
     $('#feedback').textContent = '';
@@ -86,15 +84,11 @@
   function answer(button, correctValue, item) {
     if (solved) return;
     if (!correctValue) {
-      attempts += 1;
-      var answerAfterHint = attempts > 1;
       button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage($('#feedback'));
       showExplanation(item.hint);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'), function () {
-        if (answerAfterHint) showExplanation(item.explanation);
-      });
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'));
       return;
     }
 
@@ -113,11 +107,9 @@
       renderCase();
       return;
     }
-    if (!progress.completed[level.id]) {
-      progress.completed[level.id] = true;
-      progress.stars += level.stars;
-      save();
-    }
+    /* One star for the finished round. */
+    progress.completed[level.id] = true;
+    progress.stars += 1;
     progress.roundsCompleted += 1;
     save();
     paintStars();

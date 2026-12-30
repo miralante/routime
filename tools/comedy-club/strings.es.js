@@ -12,9 +12,7 @@
     "question": "¿Por qué es gracioso?",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
     "explanationCorrect": "Por eso es gracioso.",
-    "explanationIncorrectaA": "❌ Esa no es la razón. La razón es: ",
-    "explanationIncorrectaB": "",
     "hint": "🤔 Prueba otra vez. Vuelve a leer el chiste:",
-  "transfer": "Te servirá para entender mejor los chistes. Así te ríes con más ganas, en familia o con amigos.",
+  "transfer": "Te servirá para entender mejor los chistes. Así te ríes con más ganas, en familia o con amigos."
   }, 'es');
 })();

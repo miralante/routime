@@ -10,6 +10,7 @@
     "tableroAria": "Cards board",
     "title": "🃏 Pairs",
     "instruction": "Find the two matching cards. Touch a card to see it.",
+    "missHint": "Notice where each picture is. Then find its match.",
     "btnPlay": "Play!",
     "pairs": "pairs",
     "boardAria": "Card board",

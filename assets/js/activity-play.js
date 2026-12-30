@@ -16,7 +16,6 @@
                    is read (an array of elements). info: { replay, index, total }.
                    Each try calls play.attempt(...), see below.
      reinforce     true: the items missed in a round come back in a mini-round
-     secondMissAt  the try number from which the explanation is shown (default 2)
      summary(n, stars)  closing text (optional; default ui.roundDone)     onEnd(play)   hook after the closing screen is shown (optional)
      autoStart     false: the page's start screen (ui.start) shows first and
                    ui.play begins the round (default true: the round starts now)
@@ -29,12 +28,11 @@
    play.attempt(correct, info):
      info.control      the element that was pressed (marked right or wrong)
      info.hint         the hint for a wrong try (shown at once)
-     info.explanation  the explanation of the item (shown on a right try, or
-                       after the second wrong one, once the hint is acknowledged)
+     info.explanation  the explanation of the item (shown on a right try)
 
    Rules that the loop keeps (SPEC, no punishment): a wrong try is never
-   punished; the hint comes first; a right try counts a star; the round ends
-   with one button.
+   punished; every wrong try gets the hint, never the answer; a finished round
+   gives one star, never an item; the round ends with one button.
 
    Requires feedback.js (App.feedback, App.reinforce) and storage.js.
    ============================================================ */
@@ -47,7 +45,6 @@
     var $ = App.utils.$;
     var toolId = config.toolId;
     var roundsKey = config.roundsKey || 'roundsCompleted';
-    var secondMissAt = config.secondMissAt || 2;
     var ui = config.ui || {};
     var el = {};
     Object.keys(ui).forEach(function (name) { el[name] = $(ui[name]); });
@@ -61,7 +58,6 @@
     var roundHits = 0;
     var replaying = false;
     var solved = false;
-    var attempts = 0;
     var controls = [];
     /* config.collect: the right choices of the round are listed in a box above the options. */
     var collect = config.collect === true;
@@ -174,7 +170,6 @@
     function render() {
       current = items[idx];
       solved = false;
-      attempts = 0;
       if (el.feedback) { el.feedback.textContent = ''; el.feedback.className = 'feedback'; }
       if (el.explanationWrap) el.explanationWrap.classList.add('hidden');
       if (el.explanation) el.explanation.textContent = '';
@@ -207,8 +202,6 @@
         if (info.control) collectChoice(info.control);
         else controls.forEach(function (c) { c.disabled = true; });
         if (el.feedback) App.feedback.success(el.feedback);
-        if (App.feedback.star) App.feedback.star();
-        progress.stars += 1;
         roundHits += 1;
         save();
         paintStars();
@@ -226,18 +219,14 @@
         return;
       }
       /* A wrong try: encouragement, the hint, and the other answers wait for «Understood». */
-      attempts += 1;
       if (!replaying) App.reinforce.add('q' + idx, current);
       if (info.control) {
         info.control.classList.add('encourage');
         info.control.disabled = true;
       }
       if (el.feedback) App.feedback.encourage(el.feedback);
-      var explainAfterHint = attempts >= secondMissAt;
       if (info.hint) showExplanation(info.hint);
-      App.feedback.lockUntilAck(controls, el.explanationWrap || null, function () {
-        if (explainAfterHint && info.explanation) showExplanation(info.explanation);
-      });
+      App.feedback.lockUntilAck(controls, el.explanationWrap || null);
     }
 
     function next() {
@@ -271,7 +260,10 @@
       App.reinforce.clear();
       replaying = false;
       progress[roundsKey] += 1;
+      /* One star for the finished round. */
+      progress.stars += 1;
       save();
+      paintStars();
       paintProgress();
       showEnd();
       paintSummary();

@@ -87,10 +87,8 @@
     },
     feedback: {
       correct: 'Very good! That is the correct answer.',
-      hint: 'Think about the phrase people use when they want to be polite.',
-      explanation: 'That is the right way to be polite in this situation. Well done!'
+      hint: 'Think about the phrase people use when they want to be polite.'
     },
-    answerCorrect: 'The correct answer is:',
     fin_ronda: 'Round finished. Very good.',
     siguiente_nivel: 'You are ready for the next level.',
     queDices: 'What do you say?',
@@ -100,7 +98,6 @@
     excelente: 'Well done!',
     context: 'You are with another person. Choose what to say or do so they feel good.',
     hint: '🤔 Think how you would like to be spoken to.',
-    explanation: '✅ That is polite. People feel comfortable when you treat them this way.',
     transfer: 'It helps you get on well at home and at school. Kind words always help.'
   }, 'en');
 })();

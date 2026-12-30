@@ -38,7 +38,6 @@
   var currentTile = null;  /* its card in the menu */
   var items = [];
   var idx = 0;
-  var attempts = 0;
   var resolved = false;
 
   function hideAll() {
@@ -175,7 +174,6 @@
 
   function renderQuestion() {
     var q = items[idx];
-    attempts = 0;
     resolved = false;
     situationPictoEl.textContent = q.pictogram;
     situationTextEl.textContent = q.texto;
@@ -215,8 +213,6 @@
       App.feedback.success(feedbackEl);
       explanationEl.textContent = q.explicacion;
       explanationWrap.classList.remove('hidden');
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       save();
       renderStars();
       btnNext.classList.remove('hidden');
@@ -224,28 +220,13 @@
       return;
     }
 
-    attempts += 1;
     btn.classList.add('encourage');
     btn.disabled = true;
 
-    if (attempts === 1) {
-      /* First mistake: the encouragement and the hint of the option chosen, in the feedback
-         zone. The options stay hidden until «Entendido» (no punishment, unlimited retries). */
-      App.feedback.encourage(feedbackEl, op.pista || App.i18n.t('hintDefault'));
-      App.feedback.lockUntilAck(buttons, feedbackEl);
-      return;
-    }
-
-    /* Second mistake: the explanation and the right answer, and the round moves on. */
-    var right = q.opciones[q.correcta].texto;
-    App.feedback.encourage(feedbackEl);
-    explanationEl.textContent = q.explicacion + ' ' + App.i18n.t('labelRight') + ': ' + right + '.';
-    explanationWrap.classList.remove('hidden');
-    buttons.forEach(function (b) { b.disabled = true; });
-    resolved = true;
-    App.feedback.lockUntilAck(buttons, explanationWrap, function () {
-      next();
-    });
+    /* Every mistake: the encouragement and the hint of the option chosen, in the feedback
+       zone. The options stay hidden until «Entendido» (no punishment, unlimited retries). */
+    App.feedback.encourage(feedbackEl, op.pista || App.i18n.t('hintDefault'));
+    App.feedback.lockUntilAck(buttons, feedbackEl);
   }
 
   function next() {
@@ -255,6 +236,10 @@
   }
 
   function finishRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completados[current.id] = (progress.completados[current.id] || 0) + 1;
     save();
     hideAll();

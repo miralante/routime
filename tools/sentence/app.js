@@ -62,9 +62,7 @@
           play.attempt(op.isCorrect, {
             control: btn,
             hint: App.i18n.t('hint') + '"' + item.sentence + '"',
-            explanation: op.isCorrect
-              ? App.i18n.t('explanationCorrect') + '"' + item.sentence + '"'
-              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
+            explanation: App.i18n.t('explanationCorrect') + '"' + item.sentence + '"'
           });
         });
         optionsEl.appendChild(btn);

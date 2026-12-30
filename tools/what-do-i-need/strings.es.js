@@ -19,10 +19,9 @@
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
     "explanationCorrect": "Eso es lo que necesitas.",
-    "explanationIncorrectaA": "❌ Eso no es lo que necesitas. Necesitas: ",
     "hint": "🤔 Prueba otra vez. Vuelve a leer la tarea:",
     "backpackTitle": "🎒 Lo que llevas:",
     "backpackEmpty": "Toca lo que necesitas y se guarda aquí.",
-  "transfer": "Te servirá para preparar lo que hace falta antes de una tarea. Por ejemplo, la mochila o los ingredientes.",
+  "transfer": "Te servirá para preparar lo que hace falta antes de una tarea. Por ejemplo, la mochila o los ingredientes."
   }, 'es');
 })();

@@ -11,7 +11,7 @@
    - 'meanings' has 2 entries if hasDouble is true (the two real
      meanings) or 1 if it is false (the only meaning).
    - 'hints' has one hint per button, in the order Yes, No. The one
-     for the correct button is empty. The hint for the first mistake points
+     for the correct button is empty. The hint for a mistake points
      to the key word without saying the answer.
    Each group deliberately mixes sentences with a double meaning and
    sentences with a single meaning (half and half): the contrast is what

@@ -76,7 +76,6 @@
       var pairs = board.map(function (item) { return { item: item, tile: null, button: null }; });
       var selected = null;   /* the pair whose sign is picked */
       var matched = 0;
-      var misses = 0;
       var done = false;
 
       function chooseSign(pair) {
@@ -107,12 +106,9 @@
           return;
         }
         /* A pair that does not go together: encouragement and the hint, no punishment. */
-        misses += 1;
         pair.button.classList.add('encourage');
         App.feedback.encourage(feedbackEl);
-        showHint(misses > 1
-          ? App.i18n.t('explanationIncorrectaA') + chosen.item.options[chosen.item.correct] + '.'
-          : App.i18n.t('hint') + '"' + chosen.item.name + '"');
+        showHint(App.i18n.t('hint') + '"' + chosen.item.name + '"');
       }
 
       pairs.forEach(function (pair) {

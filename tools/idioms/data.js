@@ -3,10 +3,9 @@
    Format: DATA.es / DATA.en = [{ text, options: string[3], correct,
      hints: string[3] }]
    - text is the saying or expression as it is said.
-   - options[correct] is its meaning. It is shown when correct and after the
-     second mistake.
+   - options[correct] is its meaning. It is shown when correct.
    - hints has one hint per option, in the same order. The one for
-     the correct option is empty. The hint for the first mistake explains why
+     the correct option is empty. The hint for a mistake explains why
      that option is not the meaning and points towards the correct one, without
      saying it.
    Each language has its own expressions: they are not translations

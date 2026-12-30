@@ -10,6 +10,7 @@
     "tableroAria": "Tablero de cartas",
     "title": "🃏 Parejas",
     "instruction": "Busca las dos cartas iguales. Toca una carta para verla.",
+    "missHint": "Fíjate dónde está cada dibujo. Luego busca su pareja.",
     "btnPlay": "¡Jugar!",
     "pairs": "parejas",
     "boardAria": "Tablero de cartas",

@@ -1,9 +1,8 @@
 /* ============================================================
    Routime — Jokes (logic)
    Data in data.js (const DATA). Shared modules in assets/js/.
-   Mechanic: a round of 8 jokes with multiple choice. The hint for
-   the first mistake is that of the chosen option (item.hints[index]);
-   the explanation only appears when correct or after the second mistake.
+   Mechanic: a round of 8 jokes with multiple choice. Each mistake shows the hint of the chosen option
+   (item.hints[index]); the explanation only appears when correct.
    A mistake is never punished: the person is encouraged to try again.
    The round is run by App.activityPlay (assets/js/activity-play.js): this
    page draws each joke and reports each attempt.
@@ -51,10 +50,7 @@
           play.attempt(op.isCorrect, {
             control: btn,
             hint: '🤔 ' + item.hints[op.index],
-            explanation: op.isCorrect
-              ? App.i18n.t('explanationCorrect')
-              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] +
-                App.i18n.t('explanationIncorrectaB') + '.'
+            explanation: App.i18n.t('explanationCorrect')
           });
         });
         optionsEl.appendChild(btn);

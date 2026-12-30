@@ -46,7 +46,6 @@
     "btnPay": "Pagar",
     "paymentJusto": "¡Pagas justo! No hay cambio. Compra terminada.",
     "faltaDinero1": "Falta dinero. Mira el precio y mira el mostrador.",
-    "faltaDinero2": "Faltan {dif}. Pon más dinero en el mostrador.",
     "ariaRemoveDelCounter": "Quitar {d} del mostrador",
     "paso3Enunciado": "Pagaste {pagado} y el precio es {precio}. Te devuelven esto. ¿Está bien el cambio?",
     "hintPaso3": "Cuenta el dinero que te han devuelto. Piensa cuánto tenían que devolverte.",
@@ -70,7 +69,6 @@
     "checkAmount": "Comprobar el importe",
     "typeAmount": "Escribe primero el importe con los botones.",
     "explanationKeepOk": "¡Eso es! Tenías {saldo}, y {name} cuesta {gasto}, así que te quedan {queda}.",
-    "explanationKeepAlmost": "Mira: tenías {saldo}. {name} cuesta {gasto}. Te quedan {queda}.",
     "summaryKeep": "Has calculado bien {n} de {t}.",
     "enunciadoMucho": "{name} cuesta {mostrado}. ¿Está bien de precio o es demasiado?",
     "thisOk": "Está bien",
@@ -92,6 +90,6 @@
   "context": "Estás en una tienda con dinero en la mano. Decide si algo te llega. Luego paga y comprueba el cambio.",
   "hint": "🤔 Cuenta el dinero despacio y comprueba si te llega.",
   "explanation": "✅ Así se usa el dinero de verdad. La próxima vez que pagues, hazlo con calma y comprueba el cambio.",
-  "transfer": "Te servirá para hacer compras reales. Sabrás si te llega, pagarás justo y revisarás el cambio.",
+  "transfer": "Te servirá para hacer compras reales. Sabrás si te llega, pagarás justo y revisarás el cambio."
   }, 'es');
 })();

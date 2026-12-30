@@ -8,8 +8,6 @@
 
   App.i18n.register({
     "pickColor": "Elige {color}.",
-    "wrongEmpty": "Ese cuadro está vacío. Elige primero un color.",
-    "wrongColor": "Ese cuadro no va así. Mira el modelo: aquí va {color}.",
     "buildComplete": "¡Lo has copiado entero!",
     "title": "🧱 Los Bloques",
     "instruction": "Copia el modelo. Elige un color y toca las casillas para pintarlas igual.",
@@ -23,8 +21,6 @@
     "okBlock": "✅ ¡Correcto! Esa casilla es de ese color.",
     "hintColor": "🤔 Mira bien el modelo. ¿De qué color es esa casilla?",
     "hintEmpty": "🤔 Mira bien el modelo. ¿Esa casilla tiene color?",
-    "wrongColor": "❌ Esa casilla es de color {color}. Ya está pintada.",
-    "wrongEmpty": "❌ En el modelo esa casilla está vacía. No hay que pintarla.",
     "construccionCompletada": "🎉 ¡Construcción completada!",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
     "btnOtherLevel": "Elegir otro nivel",

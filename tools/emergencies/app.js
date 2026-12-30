@@ -16,7 +16,7 @@
      scenario (what to do and what to say through the intercom). It is an
      emergency with its own rules, so it lives here and not as a loose
      item in another activity.
-   A mistake is never punished (rule 5); a Socratic hint at the first
+   A mistake is never punished (rule 5); a Socratic hint on every
    mistake (rule 12).
    ============================================================ */
 (function () {
@@ -72,7 +72,6 @@
   var idxR = 0;
   var hitsR = 0;
   var resueltoR = false;
-  var attemptsR = 0;
 
   var situationPictoEl = $('#situationPicto');
   var situationTextEl = $('#situationText');
@@ -86,10 +85,8 @@
   var faseReconocerEl = $('#faseReconocer');
   var boxesReconocerEl = $('#boxesReconocer');
   var boxOkR = false;
-  var attemptsBoxR = 0;
   /* The first step asks what kind of situation it is; the three boxes are these kinds. */
   var BOX_KEYS = { emergency: 'boxEmergency', urgent: 'boxUrgent', none: 'boxNone' };
-  var TYPE_KEYS = { emergency: 'typeEmergency', urgent: 'typeUrgent', none: 'typeNone' };
 
   function startRecognize() {
     activityCurrent = 'reconocer';
@@ -113,8 +110,6 @@
     var item = itemsRecognize[idxR];
     resueltoR = false;
     boxOkR = false;
-    attemptsR = 0;
-    attemptsBoxR = 0;
     situationPictoEl.textContent = item.pictogram;
     situationTextEl.textContent = item.situation;
     feedbackREl.textContent = '';
@@ -159,18 +154,12 @@
       showActions(item);
       return;
     }
-    attemptsBoxR += 1;
-    var explainAfterHint = attemptsBoxR > 1;
     explanationREl.textContent = App.i18n.t('hint') + '"' + item.situation + '"';
     explanationRWrap.classList.remove('hidden');
     btn.classList.add('encourage');
     btn.disabled = true;
     App.feedback.encourage(feedbackREl);
-    App.feedback.lockUntilAck(App.utils.$$('#boxesReconocer .btn-option'), explanationRWrap, function () {
-      if (!explainAfterHint) return;
-      explanationREl.textContent = App.i18n.t('boxExplain', { tipo: App.i18n.t(TYPE_KEYS[item.type]) });
-      explanationRWrap.classList.remove('hidden');
-    });
+    App.feedback.lockUntilAck(App.utils.$$('#boxesReconocer .btn-option'), explanationRWrap);
   }
 
   /* Step 2: the three actions of the situation, as before. */
@@ -192,38 +181,31 @@
     });
   }
 
-  function showExplanationR(isCorrect, item) {
-    var text = isCorrect
-      ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.';
-    explanationREl.textContent = text;
+  function showExplanationR(item) {
+    explanationREl.textContent = App.i18n.t('explanationCorrect');
     explanationRWrap.classList.remove('hidden');
   }
 
   function answerRecognize(btn, isCorrect, item) {
     if (resueltoR) return;
     if (isCorrect) {
-      showExplanationR(isCorrect, item);
+      showExplanationR(item);
       resueltoR = true;
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('#optionsReconocer .btn-option'));
       App.feedback.success(feedbackREl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       hitsR += 1;
       save();
       renderStars();
       btnNextRecognize.classList.remove('hidden');
       btnNextRecognize.focus();
     } else {
-      attemptsR += 1;
-      var answerAfterHint = attemptsR > 1;
       explanationREl.textContent = App.i18n.t('hint') + '"' + item.situation + '"';
         explanationRWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackREl);
-      App.feedback.lockUntilAck(App.utils.$$('#optionsReconocer .btn-option'), explanationRWrap, function () { if (answerAfterHint) showExplanationR(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#optionsReconocer .btn-option'), explanationRWrap);
     }
   }
 
@@ -237,6 +219,10 @@
   }
 
   function finishRecognize() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completadoReconocer += 1;
     save();
     hideAll();
@@ -339,8 +325,6 @@ $('#transfer').textContent = '';
   }
 
   function finishTaskL() {
-    progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
     hitsL += 1;
     save();
     renderStars();
@@ -350,6 +334,10 @@ $('#transfer').textContent = '';
   }
 
   function finishCall() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completadoLlamada += 1;
     save();
     hideAll();

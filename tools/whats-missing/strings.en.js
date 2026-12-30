@@ -34,7 +34,6 @@
     "proximoLevel": "Next step: {n}",
     "btnMenu": "Back to start",
     "explanationCorrect": "That is what was missing.",
-    "explanationIncorrectaA": "❌ That was not missing. What was missing was: ",
     "hint": "🤔 Try again. Think about the objects you saw.",
   "transfer": "It helps you notice details of everyday life. For example, when setting the table.",
     btnReady: 'Ready'

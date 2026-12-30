@@ -4,7 +4,7 @@
    Shared core in assets/js/.
    Mechanic: read / hear a daily-life or social situation, choose the
    good-manners response that fits (3 options). Error never punishes:
-   first mistake -> hint (Socratic), second -> explanation.
+   every mistake -> hint (Socratic), right answer -> explanation.
    Closes with a transfer line that anchors practice to daily life.
    ============================================================ */
 (function () {
@@ -43,6 +43,7 @@
   }
 
   function showLevelSelector() {
+    App.chrome.paintStars(state.accumulatedStars);
     var app = App.utils.$('#app');
     app.innerHTML = '';
 
@@ -233,38 +234,14 @@
       return;
     }
 
-    if (state.attempts === 1) {
-      // First mistake: Socratic hint (rule 12)
-      btn.classList.add('encourage');
-      btn.disabled = true;
-      App.feedback.encourage(feedbackZone);
-      var hint = App.i18n.t(state.currentSituation.hint);
-      feedbackZone.textContent = hint;
-      App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
-        state.showingFeedback = false;
-      });
-    } else {
-      // Second mistake: show explanation and the correct answer
-      btn.classList.add('encourage');
-      App.feedback.encourage(feedbackZone);
-      var explanation = App.i18n.t('feedback.explanation') + ' ' +
-        App.i18n.t(state.currentSituation.correct || state.currentSituation.correct) + '.';
-      feedbackZone.textContent = explanation;
-      optionBtns.forEach(function (b) { b.disabled = true; });
-      App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
-        state.completedRounds++;
-        saveProgress();
-
-        var lvl = (DATA.niveles || DATA.levels || [])[state.currentLevel];
-        if (state.completedRounds >= (lvl.maxSituations || lvl.maxSituations)) {
-          showCompletion();
-        } else {
-          state.attempts = 0;
-          state.showingFeedback = false;
-          startRound();
-        }
-      });
-    }
+    // Every mistake: a Socratic hint, never the answer (rule 12)
+    btn.classList.add('encourage');
+    btn.disabled = true;
+    App.feedback.encourage(feedbackZone);
+    feedbackZone.textContent = App.i18n.t(state.currentSituation.hint);
+    App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
+      state.showingFeedback = false;
+    });
   }
 
   function showCompletion() {
@@ -278,10 +255,10 @@
     heading.textContent = App.i18n.t('roundEnd');
     app.appendChild(heading);
 
-    // Progressive stars: 1 / 2 / 3 by level (rule 5.3, never subtracted)
-    var lvl = (DATA.niveles || DATA.levels || [])[state.currentLevel];
-    var starsEarned = 1 + state.currentLevel;
+    // One star for the finished round, never subtracted
+    var starsEarned = 1;
     state.accumulatedStars += starsEarned;
+    App.chrome.paintStars(state.accumulatedStars);
 
     var starsEl = document.createElement('div');
     starsEl.className = 'stars-celebration';

@@ -17,12 +17,11 @@
     "proximoLevel": "Next group with {n} words.",
     "noLetter": "no letter",
     "correctExplanation": "✅ Correct!",
-    "wrongExplanationPrefix": "❌ That letter is not right. It is spelled like this: ",
     "hint": "🤔 Try again. Think about how it sounds: ",
     "finalSummary": "You earned stars. Now you have {total} stars.",
     "context": "You are writing a word with a letter hidden. Pay attention to how it sounds and which letter goes there.",
     "hint": "🤔 Say the word aloud. What sound do you hear at the end?",
     "explanation": "✅ That is how to spell it right. Always listen to how the word sounds to pick the right letter.",
-    "transfer": "It helps you write better messages, notes or lists. That way people understand you first time.",
+    "transfer": "It helps you write better messages, notes or lists. That way people understand you first time."
   }, 'en');
 })();

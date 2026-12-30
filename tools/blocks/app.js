@@ -4,9 +4,8 @@
    Mechanic: a 4x4 model with colored blocks is shown; next to it,
    an empty grid and a palette of 3 colors. Pick a color and tap
    cells to copy it. Kind, immediate validation: correct paint →
-   success; first mistake on a cell → Socratic hint (rule 12);
-   second mistake → it's explained and self-corrected (rule 11),
-   nobody gets stuck. Round of 3 models; 1 star per completed build.
+   success; every mistake on a cell → Socratic hint (rule 12),
+   without painting it for the person. Round of 3 models; one star when the round ends.
    ============================================================ */
 (function () {
   'use strict';
@@ -199,18 +198,8 @@
     } else {
       cellAttempts[i] = (cellAttempts[i] || 0) + 1;
       App.feedback.encourage(feedbackEl);
-      if (cellAttempts[i] === 1) {
-        /* Rule 12: first mistake → hint, never the answer */
-        showNotice(App.i18n.t(model[i] === null ? 'hintEmpty' : 'hintColor'));
-      } else if (model[i] === null) {
-        /* Empty cell in the model: it's explained, nothing to correct */
-        showNotice(App.i18n.t('wrongEmpty'));
-      } else {
-        /* Second mistake with a color: it's explained and self-corrected */
-        showNotice(App.i18n.t('wrongColor', { color: colorName(model[i]) }));
-        paintCell(i, model[i]);
-        checkCompleted();
-      }
+      /* Rule 12: every mistake gives a hint; the cell is never painted for the person. */
+      showNotice(App.i18n.t(model[i] === null ? 'hintEmpty' : 'hintColor'));
     }
   }
 
@@ -226,13 +215,11 @@
     completed = true;
     modelIdx += 1;
     roundHits += 1;
-    progress.stars += 1;
-    if (App.feedback && App.feedback.star) App.feedback.star();
     save();
     renderStars();
     renderProgress();
     cellBtns.forEach(function (b) { b.disabled = true; });
-    App.feedback.celebrate(App.i18n.t('buildComplete'));
+    App.feedback.success(feedbackEl, App.i18n.t('buildComplete'));
     btnNext.classList.remove('hidden');
     btnNext.focus();
   }
@@ -254,6 +241,10 @@
 
   /* The round ends with the achievement screen: the "A por más" button plays again. */
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.roundsCompleted += 1;
     progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
     save();

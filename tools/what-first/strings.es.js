@@ -19,13 +19,11 @@
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
     "explanationOrder": "✅ ¡Muy bien! Este es el orden: {orden}.",
-    "explanationIncorrectaStep": "❌ Todavía no. Lo que va ahora es: ",
-    "explanationIncorrectaA": "❌ Eso no es lo primero. Lo primero es: ",
     "hint": "🤔 Prueba otra vez. Vuelve a pensar en la situación: ",
     "faseFirst": "Toca lo que harías primero.",
     "faseDespues": "Ahora toca lo que harías después.",
     "faseUltimo": "Por último, toca lo que queda.",
     "colaItem": "{n}. {texto}",
-  "transfer": "Te servirá para decidir qué hacer primero. Hay cosas que se hacen antes que otras.",
+  "transfer": "Te servirá para decidir qué hacer primero. Hay cosas que se hacen antes que otras."
   }, 'es');
 })();

@@ -23,6 +23,7 @@ App.i18n.register({
     "ariaDeleteList": "Borrar la lista {name}",
   "title": "🗒️ Lista de Tareas",
   "instruction": "Pon las tareas del día en orden. Empieza por lo que va antes.",
+  "missHint": "Piensa qué va antes y qué va después.",
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
     createTitle: 'Crear tu lista',

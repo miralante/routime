@@ -607,10 +607,10 @@ App.activityPlay({
 - `mount(item, play, info)` draws the item. `info` tells whether it is a replay.
   It returns the controls to lock while a hint is read.
 - `play.attempt(correct, info)` reports a try. A right try: the `correct`
-  class, the success message, a star, the explanation, and the next button. A
-  wrong try: the `encourage` class, the encouragement, the hint at once, the other
-  controls locked until «Understood»; the explanation comes after the hint only
-  from the second wrong try (`secondMissAt`).
+  class, the success message, the explanation, and the next button. A wrong try,
+  every time the same: the `encourage` class, the encouragement, the hint at once
+  and the other controls locked until «Understood»; the answer is not given away.
+  There is one star, when the round ends (with its replay mini-round).
 - `reinforce: true` keeps the misses (`App.reinforce.add`); at the end of the
   round they come back in a mini-round, then the closing screen.
 - `roundsKey` names the progress field that counts the rounds (`rounds` in
@@ -640,8 +640,8 @@ Phishing share: the menu, the rules, the messages, the choices with their advice
 and the closing rule. Its styles are in `assets/css/chat-activity.css`. An
 activity gives its `toolId` and its data, and adds its own parts with the
 functions listed at the top of the file; Alerta Phishing adds the email card and
-the links this way. The first mistake in a question shows `hint`, and the second
-shows `notice`. A contact whose name says it is a group (`grupo`, `chat`, `team`…)
+the links this way. Every mistake in a question shows
+the option's hint (`hint` or, without one, `notice`). A contact whose name says it is a group (`grupo`, `chat`, `team`…)
 shows who writes each message.
 
 ### 4.8 Splitting a large activity (`model.js`)
@@ -708,7 +708,7 @@ It is in [`i18n.md`](i18n.md): how the language is chosen, which files there are
   reading pause (rule 12), never a punishment or a progress block.
   Chat activities (`bullying-chat`, `safe-chat`, `phishing-alert`) apply the same lock
   with the hint of each risky option (see "Hint per option" below).
-- **Hint per option**: the first-mistake hint explains why *that* option does not fit and points toward the right one. There are two shapes, depending on how the options are written: (a) *quiz*: `pistas: string[n]` aligned with `opciones`/`options`, with `''` at the correct option and text at each wrong one (`post-or-not`, `friends`, `trust-circle`, `social-safety`); (b) *chat*: each wrong option carries its own `pista` (and `aviso` where relevant), and the safe option carries no hint, though it may carry `avisoSeguro` (`bullying-chat`, `safe-chat`, `phishing-alert`). On the second mistake, quiz activities show their explanation: `explicacion` per case in `trust-circle` and `social-safety`, and the generic i18n explanation in `post-or-not` and `friends`. Chat activities have no second stage in the current app. No wrong option may be left without a hint in either locale.
+- **Hint per option**: the hint of each mistake explains why *that* option does not fit and points toward the right one. There are two shapes, depending on how the options are written: (a) *quiz*: `pistas: string[n]` aligned with `opciones`/`options`, with `''` at the correct option and text at each wrong one (`post-or-not`, `friends`, `trust-circle`, `social-safety`); (b) *chat*: each wrong option carries its own `pista` (and `aviso` where relevant), and the safe option carries no hint, though it may carry `avisoSeguro` (`bullying-chat`, `safe-chat`, `phishing-alert`). The explanation shows with the right answer: `explicacion` per case in `trust-circle` and `social-safety`, and the generic i18n explanation in `post-or-not` and `friends`. No wrong option may be left without a hint in either locale.
 - **No visible timers**: measuring times internally is allowed (data in storage),
   showing them as pressure isn't.
 - **UI texts**: Spain's Spanish and English, Easy Reading in both, no clinical
@@ -732,8 +732,8 @@ It is in [`i18n.md`](i18n.md): how the language is chosen, which files there are
   `transferencia` closing line. Mechanically the activity **must** expose the
   i18n keys `contexto`, `instruccion` (already in the standard anatomy) and
   `transferencia` on the closing screen, and **must** keep the Socratic
-  pattern (`mostrarPista()` on first mistake, `mostrarExplicacion()` on
-  second). When the therapeutic goal is to train a pure skill (memory, fine
+  pattern (`mostrarPista()` on every mistake, `mostrarExplicacion()` on
+  the right answer). When the therapeutic goal is to train a pure skill (memory, fine
   motor, logic, puzzles, perception) the activity follows the
   **pure-skill vehicle** (per [`product.md`](product.md) §4): `contexto` and
   `transferencia` are required when they add value, `pistas` (one per wrong option) / `explicacion`
@@ -767,7 +767,7 @@ It is in [`i18n.md`](i18n.md): how the language is chosen, which files there are
   effects with care (slow ≥ 300 ms, single-element, no flashing, respects
   `prefers-reduced-motion`), use a warm micro-narrative and good copy,
   offer one clear CTA per screen, and use gamification in moderation
-  (progressive stars added, never subtracted, no leaderboards). The full
+  (one star per finished round, never subtracted, no leaderboards). The full
   operational details live in [`creating-elements-guide.md` §5 and §6](creating-elements-guide.md).
   Equally important, the activity **must not** ship any of the forbidden
   marketing patterns listed in `spec.md` §2.8: scarcity ("only 1 left"),
@@ -876,7 +876,7 @@ right before "Configuración".
    structure and script footer from an existing activity in the same module.
 3. **`data.js`**: `var DATA = {...}` — data only, with its format documented in a
    header comment. No logic or UI text. A quiz has at most 3 options, one
-   explanation for the second mistake and a hint per wrong option (`pistas`
+   explanation for the right answer and a hint per wrong option (`pistas`
    format, §7). If there are levels, each
    changes only one difficulty variable (§5).
 4. **`strings.es.js` and `strings.en.js`**: register one dictionary per file with

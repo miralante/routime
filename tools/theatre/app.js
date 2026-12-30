@@ -7,8 +7,8 @@
    one at a time ("Put the dog in front of the tree") and the
    correct spot is the other row of the column of the named reference.
    First mistake → a hint that shows which row is in front/behind
-   (rule 12); second mistake → the spot is marked (rule 11).
-   Round of 3 scenes; 1 star per completed scene.
+   (rule 12), on every mistake; the spot is never marked.
+   Round of 3 scenes; one star when the round ends.
    Automatic progression: starts with 2 characters and goes up according to
    the saved progress, without showing a level choice to the user.
    ============================================================ */
@@ -46,7 +46,6 @@
   var slots = [];           /* 8 posiciones (row*COLS+col): {pictogram, name} | null */
   var orders = [];         /* [{ personaje, ref, refCol, rel }] */
   var idxOrder = 0;
-  var attempts = 0;
   var insideScene = false;
 
   var glue = App.activityGlue({
@@ -109,7 +108,6 @@
     });
 
     idxOrder = 0;
-    attempts = 0;
     insideScene = true;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
@@ -137,7 +135,7 @@
     return App.i18n.t(row === 0 ? 'ariaPlaceFondo' : 'ariaPlaceDelante', { c: col });
   }
 
-  function paintScenario(markGoal) {
+  function paintScenario() {
     scenarioEl.innerHTML = '';
     for (var row = 0; row < 2; row++) {
       var band = document.createElement('div');
@@ -150,7 +148,6 @@
         btn.textContent = slots[i] ? slots[i].pictogram : '';
         btn.disabled = !insideScene || slots[i] !== null;
         btn.setAttribute('aria-label', ariaSlot(i));
-        if (markGoal && i === slotGoal()) btn.classList.add('suggested');
         (function (idx, b) {
           b.addEventListener('click', function () { tapPlace(idx); });
         })(i, btn);
@@ -166,7 +163,6 @@
   }
 
   function paintOrder() {
-    attempts = 0;
     var o = orders[idxOrder];
     characterEl.textContent = o.personaje.pictogram;
     consignaEl.textContent = instructionText();
@@ -190,17 +186,10 @@
         paintOrder();
       }
     } else {
-      attempts += 1;
       App.feedback.encourage(feedbackEl);
-      if (attempts === 1) {
-        /* Rule 12: first failure → shows which row is front/back */
-        explanationEl.textContent = App.i18n.t(o.rel === 'delante' ? 'hintDelante' : 'hintDetras', { ref: o.ref.el });
-        paintScenario();
-      } else {
-        /* Second mistake → the correct spot is marked */
-        explanationEl.textContent = App.i18n.t('wrongPlace', { rel: App.i18n.t('rel_' + o.rel), ref: o.ref.del });
-        paintScenario(true);
-      }
+      /* Rule 12: every mistake shows which row is front or back, never the spot. */
+      explanationEl.textContent = App.i18n.t(o.rel === 'delante' ? 'hintDelante' : 'hintDetras', { ref: o.ref.el });
+      paintScenario();
       explanationWrap.classList.remove('hidden');
     }
   }
@@ -209,15 +198,13 @@
     insideScene = false;
     idxScene += 1;
     roundHits += 1;
-    progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
     save();
     renderStars();
     renderProgress();
     paintScenario();
     characterEl.textContent = '';
     consignaEl.textContent = App.i18n.t('sceneCompletada');
-    App.feedback.celebrate(App.i18n.t('core.roundComplete'));
+    App.feedback.success(feedbackEl);
     btnNext.classList.remove('hidden');
     btnNext.focus();
   }
@@ -231,6 +218,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.roundsCompleted += 1;
     save();
     pair.leave(false);

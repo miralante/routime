@@ -66,9 +66,7 @@
           play.attempt(op.isCorrect, {
             control: btn,
             hint: hint ? '🤔 ' + hint : App.i18n.t('hint'),
-            explanation: op.isCorrect
-              ? App.i18n.t('explanationCorrect')
-              : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.'
+            explanation: App.i18n.t('explanationCorrect')
           });
         });
         optionsEl.appendChild(btn);

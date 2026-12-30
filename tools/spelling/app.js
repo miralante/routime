@@ -4,9 +4,8 @@
    For each word one letter is hidden (DATA.<loc>[i].words[j]
    .blank) and 3 options are offered (options[0] is always the
    correct one; they are shuffled when painted). Quiz engine like
-   the Dictionary/Roman Numerals one: a mistake is never punished, a hint
-   at the first mistake (the whole word is heard), the answer
-   revealed at the second.
+   the Dictionary/Roman Numerals one: a mistake is never punished, a hint on every mistake
+   (the whole word is heard); the answer is never revealed.
    Automatic progression: starts with the easy group and goes up according to
    the saved progress, without showing a level choice.
    ============================================================ */
@@ -86,7 +85,6 @@
   var idx = 0;
   var correctCount = 0;
   var resolved = false;
-  var attempts = 0;
 
   function paintProgress() {
     var total = items.length;
@@ -131,7 +129,6 @@
   function render() {
     var item = items[idx];
     resolved = false;
-    attempts = 0;
     selected = null;
     wordPicto.textContent = item.pictogram;
     paintTiles(item, null);
@@ -199,26 +196,18 @@
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option'));
       App.feedback.success(feedbackEl);
-      progress.stars += 1;
       correctCount += 1;
       save();
       paintStars();
       nextBtn.classList.remove('hidden');
       nextBtn.focus();
     } else {
-      attempts += 1;
-      var answerAfterHint = attempts > 1;
       explanationEl.textContent = t('hint') + '"' + maskedWord(item) + '"';
       explanationWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), explanationWrap, function () {
-        if (answerAfterHint) {
-          explanationEl.textContent = t('wrongExplanationPrefix') + item.word;
-          explanationWrap.classList.remove('hidden');
-        }
-      });
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), explanationWrap);
     }
   }
 
@@ -232,6 +221,10 @@
   }
 
   function finish() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    paintStars();
     progress.roundsCompleted += 1;
     save();
     pair.leave(false);

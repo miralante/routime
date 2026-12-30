@@ -11,6 +11,7 @@
     "iconsAria": "Icon",
     "title": "\ud83c\udfe0 The House",
     "instruction": "Tap the steps in the right order, from first to last.",
+    "missHint": "Think about what comes first and what comes next.",
     "instructionList": "Pick the tasks you will do and put them in order. Tap a task to see its steps.",
     "labelOrder": "Your order",
     "labelSteps": "Steps",

@@ -15,7 +15,6 @@
     orderIntro: 'Tap the steps in the order they happen.',
     orderNext: 'Good. Now tap the next step.',
     orderDone: '✅ Well done! You have put the plan in order.',
-    nextStepLabel: 'The next step is:',
     slotLabel: 'Step {n}',
     listenCase: 'Listen to the case',
     listenExplanation: 'Listen to the explanation',
@@ -25,6 +24,6 @@
     context: "You have an appointment or a task. Plan what to take, when to leave and what comes first.",
     hint: "🤔 Read the whole plan. What do you need before leaving?",
     explanation: "✅ That is the right order. Getting ready in time always helps you not be late.",
-    transfer: "It helps you plan things. For example, a doctor's appointment or a task at home.",
+    transfer: "It helps you plan things. For example, a doctor's appointment or a task at home."
   }, 'en');
 })();

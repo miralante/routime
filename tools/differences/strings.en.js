@@ -10,6 +10,7 @@
     "siguienteEscenaAria": "Next scene",
     "title": "🔍 Spot the Difference",
     "instruction": "Look at the two pictures. Touch the different thing on the right.",
+    "missHint": "Look at both pictures row by row.",
     "start": "Start",
     "labelIgual": "Same",
     "labelBusca": "Find the difference",

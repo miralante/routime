@@ -17,7 +17,6 @@
     ariaClock: 'Clock: {text}',
     finalSummary: 'You won {n} stars. You now have {total} stars.',
     explanationCorrect: "It's ",
-    explanationIncorrectA: "❌ That is not the time. It's ",
     hintRead: '🤔 Try again. Look calmly at the clock.',
     hintMatch: '🤔 Try again. Think about that time of day.',
     hintPut: '🤔 Try again. Adjust the time with the buttons.',

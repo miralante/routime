@@ -26,6 +26,7 @@
   }
 
   function showLevelSelector() {
+    App.chrome.paintStars(state.accumulatedStars);
     var app = App.utils.$('#app');
     app.innerHTML = '';
 
@@ -200,38 +201,14 @@
           startRound();
         }
       });
-    } else if (state.attempts === 1) {
-      // First attempt: show hint (Socratic rule 12)
+    } else {
+      // Every mistake: a hint, never the answer (rule 12)
       btnEl.classList.add('encourage');
       btnEl.disabled = true;
       App.feedback.encourage(feedbackZone);
       feedbackZone.textContent = App.i18n.t('hint');
       App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
         state.showingFeedback = false;
-      });
-    } else {
-      // Second attempt: show explanation and correct answer
-      btnEl.classList.add('encourage');
-      App.feedback.encourage(feedbackZone);
-      feedbackZone.textContent = App.i18n.t('hint');
-      App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
-        var explanation = App.i18n.t('answerCorrect') + ' ' + App.i18n.t(state.currentSituation.correct);
-        feedbackZone.textContent = explanation;
-        feedbackZone.classList.remove('hidden');
-        App.feedback.lockUntilAck(optionBtns, feedbackZone, function () {
-          state.completedRounds++;
-          saveProgress();
-
-          var lvl = DATA.levels[state.currentLevel];
-          if (state.completedRounds >= lvl.maxSituations) {
-            showCompletion();
-          } else {
-            state.attempts = 0;
-            state.selectedAnswer = null;
-            state.showingFeedback = false;
-            startRound();
-          }
-        });
       });
     }
   }
@@ -249,8 +226,9 @@
     var starsEl = document.createElement('div');
     starsEl.className = 'stars-celebration';
     var lvl = DATA.levels[state.currentLevel];
-    var starsEarned = 1 + state.currentLevel; // Level 1 = 1 star, Level 2 = 2 stars, Level 3 = 3 stars
+    var starsEarned = 1; // One star for the finished round
     state.accumulatedStars += starsEarned;
+    App.chrome.paintStars(state.accumulatedStars);
 
     for (var i = 0; i < starsEarned; i++) {
       starsEl.innerHTML += '⭐ ';

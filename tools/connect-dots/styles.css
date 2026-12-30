@@ -61,15 +61,6 @@
   opacity: 0.6;
 }
 
-/* Second mistake on the same number (rule 12: explanation step) —
-   a slow, soft glow, never a harsh flash. */
-@keyframes connectDotsHintGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.5); }
-  50% { box-shadow: 0 0 0 10px rgba(184, 134, 11, 0); }
-}
-
-.dot-hint { animation: connectDotsHintGlow 1.6s ease-in-out infinite; }
-
 #finishScreen { padding-top: 48px; }
 
 #finishScreen .btn { align-self: center; min-width: 280px; }

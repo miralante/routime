@@ -34,12 +34,6 @@
   background: var(--color-animo-suave);
 }
 
-/* Objetivo marcado tras el segundo fallo */
-.object.suggested {
-  border-color: var(--mod-memoria);
-  box-shadow: 0 0 0 4px var(--mod-memoria-suave);
-}
-
 @media (max-width: 480px) {
   .object { min-width: 80px; min-height: 80px; font-size: 44px; }
 }

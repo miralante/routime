@@ -12,7 +12,6 @@
     "playAreaAria": "Play area. Touch the numbers in order.",
     "dotAria": "Number {n}",
     "hint": "🤔 Look for number {n}.",
-    "explanation": "✅ This is number {n}.",
     "finishText": "You drew {shape}! Well done.",
     "shape_house": "a house",
     "shape_boat": "a boat",

@@ -17,7 +17,6 @@
     "startQuiz": "Take the test",
     "quizQuestion": "What does each word mean?",
     "correctExplanation": "✅ Correct!",
-    "wrongExplanationPrefix": "❌ That's not it. The meaning is: ",
     "hint": "🤔 Try again. Think about the example: ",
     "matchInstruction": "Match each word with its meaning. Tap a word, then its meaning.",
     "matchPickMeaning": "Now tap the meaning of that word.",
@@ -27,6 +26,6 @@
     "context": "You are learning new words. First you see them with an example. Then you test yourself.",
     "hint": "🤔 Look at the examples again. Which one fits the word?",
     "explanation": "✅ You now know that word and can use it in a real conversation.",
-    "transfer": "It helps you understand new words. They come up in talks, books or at school.",
+    "transfer": "It helps you understand new words. They come up in talks, books or at school."
   }, 'en');
 })();

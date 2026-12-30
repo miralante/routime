@@ -19,10 +19,9 @@
     "btnMenu": "Volver al inicio",
     "btnOtherLevel": "Elegir otro nivel",
     "explanationCorrect": "Esa ropa es la adecuada para ese tiempo.",
-    "explanationIncorrectaA": "❌ Esa ropa no es la adecuada. Lo correcto es: ",
     "hint": "🤔 Prueba otra vez. Piensa en el tiempo que hace: ",
     "backpackTitle": "👕 Lo que te pones:",
     "backpackEmpty": "Toca la ropa que te pondrías y se guarda aquí.",
-  "transfer": "Te servirá para vestirte solo/a cada día. Mira por la ventana y elige la ropa según el tiempo.",
+  "transfer": "Te servirá para vestirte solo/a cada día. Mira por la ventana y elige la ropa según el tiempo."
   }, 'es');
 })();

@@ -616,10 +616,10 @@ App.activityPlay({
 - `mount(item, play, info)` dibuja el elemento. `info` dice si es una repetición.
   Devuelve los controles que se bloquean mientras se lee una pista.
 - `play.attempt(correcto, info)` comunica un intento. Intento acertado: la clase
-  `correct`, el mensaje de acierto, una estrella, la explicación y el botón
-  siguiente. Intento fallado: la clase `encourage`, el ánimo, la pista de inmediato,
-  y los demás controles bloqueados hasta «Entendido»; la explicación llega tras
-  la pista solo desde el segundo fallo (`secondMissAt`).
+  `correct`, el mensaje de acierto, la explicación y el botón siguiente. Intento
+  fallado, siempre igual: la clase `encourage`, el ánimo, la pista de inmediato y
+  los demás controles bloqueados hasta «Entendido»; la respuesta no se desvela.
+  La estrella es una, al terminar la ronda (con su mini-ronda de repaso).
 - `reinforce: true` guarda los fallos (`App.reinforce.add`); al terminar la ronda
   vuelven en una mini-ronda, y después la pantalla final.
 - `roundsKey` nombra el campo del progreso que cuenta las rondas (`rounds` en
@@ -649,8 +649,8 @@ Alerta Phishing: el menú, las normas, los mensajes, las opciones con su consejo
 la norma final. Sus estilos están en `assets/css/chat-activity.css`. Cada
 actividad da su `toolId` y sus datos, y añade lo propio con las funciones que se
 listan al principio del archivo; así añade Alerta Phishing la tarjeta del correo y
-los enlaces. El primer fallo en una pregunta muestra `hint` y el segundo,
-`notice`. Un contacto cuyo nombre indica que es un grupo (`grupo`, `chat`,
+los enlaces. Cada fallo en una pregunta muestra
+la pista de la opción (`hint` o, si no tiene, `notice`). Un contacto cuyo nombre indica que es un grupo (`grupo`, `chat`,
 `team`…) muestra quién escribe cada mensaje.
 
 ### 4.8 Partir una actividad grande (`model.js`)
@@ -721,7 +721,7 @@ Está en [`i18n.md`](i18n.md): cómo se elige el idioma, qué archivos hay y có
   castigo ni un bloqueo del progreso. Las actividades de chat
   (`bullying-chat`, `safe-chat`, `phishing-alert`) aplican el mismo bloqueo con la pista de cada
   opción arriesgada (ver «Pista por opción» abajo).
-- **Pista por opción**: la pista del primer fallo explica por qué *esa* opción no encaja y apunta hacia la correcta. Hay dos formas, según cómo estén escritas las opciones: (a) *quiz*: `pistas: string[n]` alineado con `opciones`/`options`, con `''` en la correcta y texto en cada incorrecta (`post-or-not`, `friends`, `trust-circle`, `social-safety`); (b) *chat*: cada opción incorrecta lleva su propia `pista` (y `aviso` si procede), y la opción segura no lleva pista, aunque puede llevar `avisoSeguro` (`bullying-chat`, `safe-chat`, `phishing-alert`). En el segundo fallo, las actividades de quiz muestran su explicación: `explicacion` por caso en `trust-circle` y `social-safety`, y la explicación genérica de i18n en `post-or-not` y `friends`. Las de chat no tienen segunda fase en la app actual. Ninguna opción incorrecta puede quedar sin pista en ningún idioma.
+- **Pista por opción**: la pista de cada fallo explica por qué *esa* opción no encaja y apunta hacia la correcta. Hay dos formas, según cómo estén escritas las opciones: (a) *quiz*: `pistas: string[n]` alineado con `opciones`/`options`, con `''` en la correcta y texto en cada incorrecta (`post-or-not`, `friends`, `trust-circle`, `social-safety`); (b) *chat*: cada opción incorrecta lleva su propia `pista` (y `aviso` si procede), y la opción segura no lleva pista, aunque puede llevar `avisoSeguro` (`bullying-chat`, `safe-chat`, `phishing-alert`). La explicación sale al acertar: `explicacion` por caso en `trust-circle` y `social-safety`, y la explicación genérica de i18n en `post-or-not` y `friends`. Ninguna opción incorrecta puede quedar sin pista en ningún idioma.
 - **Sin cronómetros visibles**: medir tiempos internamente está permitido (dato en
   storage), mostrarlos como presión no.
 - **Textos de la UI**: español de España e inglés, Lectura Fácil en los dos, sin
@@ -746,8 +746,8 @@ Está en [`i18n.md`](i18n.md): cómo se elige el idioma, qué archivos hay y có
   ayuda socrática y una línea `transferencia` al cierre. Mecánicamente la
   actividad **debe** exponer las claves i18n `contexto`, `instruccion`
   (ya parte de la anatomía estándar) y `transferencia` en la pantalla
-  final, y **debe** mantener el patrón socrático (`mostrarPista()` en el
-  primer fallo, `mostrarExplicacion()` en el segundo). Cuando el objetivo
+  final, y **debe** mantener el patrón socrático (`mostrarPista()` en cada
+  fallo, `mostrarExplicacion()` al acertar). Cuando el objetivo
   terapéutico es entrenar una habilidad pura (memoria, motricidad fina,
   lógica, puzzles, percepción), la actividad sigue el **vehículo de
   habilidad pura** (según [`producto.md`](producto.md) §4): `contexto` y
@@ -784,8 +784,8 @@ Está en [`i18n.md`](i18n.md): cómo se elige el idioma, qué archivos hay y có
   permanente), aplicar art effects con cuidado (lentos ≥ 300 ms, de un
   solo elemento, sin destellos, respetando `prefers-reduced-motion`),
   usar un micro-relato cercano y buen copy, ofrecer un único CTA claro
-  por pantalla y gamificación con moderación (estrellas progresivas que
-  se suman, nunca se restan, sin leaderboards). El detalle operativo vive
+  por pantalla y gamificación con moderación (una estrella por ronda
+  terminada, que nunca se resta, sin leaderboards). El detalle operativo vive
   en [`guia-crear-elementos.md` §5 y §6](guia-crear-elementos.md).
   Igual de importante, la actividad **no debe** incluir ninguno de los
   patrones de mercado prohibidos listados en `spec.md` §2.8: escasez
@@ -901,7 +901,7 @@ cuadrícula de logros es solo una pieza de diseño, documentada en `producto.md`
    HTML y el pie de scripts de una actividad existente del mismo módulo.
 3. **`data.js`**: `var DATA = {...}` — solo datos, con el formato documentado en un
    comentario de cabecera. Sin lógica ni textos de interfaz. En un quiz debe haber
-   como máximo 3 opciones, una explicación para el segundo fallo y una pista por
+   como máximo 3 opciones, una explicación para el acierto y una pista por
    opción incorrecta (formato `pistas`, §7). Si hay niveles, cada uno cambia una sola variable de dificultad (§5).
 4. **`strings.es.js` y `strings.en.js`**: registrar un diccionario por archivo con
    `App.i18n.register(dict, 'es' | 'en')`. Ambos deben tener las mismas claves (§6).

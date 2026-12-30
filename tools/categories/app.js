@@ -57,9 +57,7 @@
           play.attempt(category === item.category, {
             control: btn,
             hint: App.i18n.t('hint'),
-            explanation: category === item.category
-              ? App.i18n.t('explanationCorrect')
-              : App.i18n.t('explanationIncorrectaA') + item.category + '.'
+            explanation: App.i18n.t('explanationCorrect')
           });
         });
         boxesEl.appendChild(btn);

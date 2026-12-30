@@ -5,10 +5,8 @@
    10, then a random shape with that count — no level selection.
    Numbered dots are always visible; tapping them in order draws
    a line to the previous one and, after the last dot, closes the
-   outline back to the first. A mistake is never punished: a hint
-   comes on the first wrong tap, the correct dot is highlighted on
-   the second — the person still has to tap it themselves to keep
-   going.
+   outline back to the first. A mistake is never punished: every
+   wrong tap gets a hint and the correct dot is not marked: the person finds it.
    ============================================================ */
 (function () {
   'use strict';
@@ -54,8 +52,6 @@
   var currentShape = null;
   var dots = [];
   var nextNumber = 1;
-  var mistakes = 0;
-  var hintShown = false;
 
   function pickShape() {
     var count = MIN_DOTS + Math.floor(Math.random() * (MAX_DOTS - MIN_DOTS + 1));
@@ -66,8 +62,6 @@
   function startRound() {
     currentShape = pickShape();
     nextNumber = 1;
-    mistakes = 0;
-    hintShown = false;
     show(playScreen);
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
@@ -123,10 +117,6 @@
     paintStars();
   }
 
-  function clearHint() {
-    dots.forEach(function (d) { d.el.classList.remove('dot-hint'); });
-  }
-
   function onTap(dot) {
     if (dot.done) return;
     if (dot.number === nextNumber) onCorrectTap(dot);
@@ -134,15 +124,11 @@
   }
 
   function onCorrectTap(dot) {
-    clearHint();
-    mistakes = 0;
-    hintShown = false;
     dot.done = true;
     dot.el.disabled = true;
     dot.el.classList.add('dot-done');
     if (nextNumber > 1) drawSegment(dots[nextNumber - 2], dot);
     App.feedback.success(feedbackEl);
-    progress.stars += 1;
     save();
     paintStars();
     nextNumber += 1;
@@ -155,22 +141,15 @@
   }
 
   function onWrongTap() {
-    mistakes += 1;
-    /* The phrase of encouragement and the hint of the activity are two lines:
-       the first mistake shows the hint and the second one the explanation. */
-    var hint = '';
-    if (mistakes === 1) {
-      hint = t('hint', { n: nextNumber });
-    } else if (!hintShown) {
-      hintShown = true;
-      hint = t('explanation', { n: nextNumber });
-      var correctDot = dots.filter(function (d) { return d.number === nextNumber; })[0];
-      if (correctDot) correctDot.el.classList.add('dot-hint');
-    }
-    App.feedback.encourage(feedbackEl, hint);
+    /* The phrase of encouragement and the hint of the activity are two lines; the next dot is never marked. */
+    App.feedback.encourage(feedbackEl, t('hint', { n: nextNumber }));
   }
 
   function finish() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    paintStars();
     progress.rounds += 1;
     save();
     show(finishScreen);

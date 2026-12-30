@@ -1,7 +1,7 @@
 /* ============================================================
    Data: Word Search — words by topic (es/en).
    Format:
-     DATA.levels = [{ id, size, numWords, directions, stars }]
+     DATA.levels = [{ id, size, numWords, directions }]
        - size: board side (size × size).
        - numWords: how many words are hidden per game.
        - directions: 'H' (across →) and/or 'V' (down ↓).
@@ -18,9 +18,9 @@
    ============================================================ */
 var DATA = {
   levels: [
-    { id: 'level1', size: 6, numWords: 4, directions: ['H'], stars: 1 },
-    { id: 'level2', size: 8, numWords: 4, directions: ['H'], stars: 2 },
-    { id: 'level3', size: 8, numWords: 4, directions: ['H', 'V'], stars: 3 }
+    { id: 'level1', size: 6, numWords: 4, directions: ['H'] },
+    { id: 'level2', size: 8, numWords: 4, directions: ['H'] },
+    { id: 'level3', size: 8, numWords: 4, directions: ['H', 'V'] }
   ],
   es: {
     topics: [

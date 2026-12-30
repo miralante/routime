@@ -31,7 +31,6 @@
   var index = 0;
   var hits = 0;
   var solved = false;
-  var attempts = 0;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -141,7 +140,6 @@
     if (!entry) return endRound();
     var item = entry.item;
     solved = false;
-    attempts = 0;
     levelEl.textContent = entry.level.name + ' · ' + entry.level.description + ' · ' + entry.level.groups[item.group];
     situationIcon.textContent = item.pictogram;
     situationText.textContent = item.situation;
@@ -176,19 +174,12 @@
   function answer(button, correctValue, item) {
     if (solved) return;
     if (!correctValue) {
-      attempts += 1;
-      var answerAfterHint = attempts > 1;
       button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage(feedbackEl);
       explanationEl.textContent = App.i18n.t('hint') + ' "' + item.situation + '"';
       explanationWrap.classList.remove('hidden');
-      App.feedback.lockUntilAck(optionsEl.querySelectorAll('.btn-option'), explanationWrap, function () {
-        if (answerAfterHint) {
-          explanationEl.textContent = App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.';
-          explanationWrap.classList.remove('hidden');
-        }
-      });
+      App.feedback.lockUntilAck(optionsEl.querySelectorAll('.btn-option'), explanationWrap);
       return;
     }
 
@@ -197,7 +188,6 @@
     App.feedback.markCorrect(button, optionsEl.querySelectorAll('.btn-option'));
     App.feedback.success(feedbackEl);
     showExplanation(true, item);
-    progress.stars += 1;
     hits += 1;
     if (App.feedback && App.feedback.star) App.feedback.star();
     save();
@@ -213,6 +203,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.roundsCompleted += 1;
     progress.completed[current.key] = (progress.completed[current.key] || 0) + 1;
     save();

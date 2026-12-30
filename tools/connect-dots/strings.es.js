@@ -12,7 +12,6 @@
     "playAreaAria": "Zona de juego. Toca los números en orden.",
     "dotAria": "Número {n}",
     "hint": "🤔 Busca el número {n}.",
-    "explanation": "✅ Este es el número {n}.",
     "finishText": "¡Has dibujado {shape}! Muy bien.",
     "shape_house": "una casa",
     "shape_boat": "un barco",

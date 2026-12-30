@@ -4,10 +4,9 @@ App.i18n.register({
   "instruction": "Learn what each sign means.",
   "btnPlay": "Play!",
   "explanationCorrect": "That is how that sign is understood.",
-  "explanationIncorrectaA": "❌ That is not what it means. It means: ",
   "hint": "🤔 Look at the sign again: ",
   "boardInstruction": "Tap a sign, then what it means.",
   "boardSignificado": "Now tap what it means.",
   "signAria": "Sign: {name}",
-  "btnMenu": "Back to start",
+  "btnMenu": "Back to start"
 }, 'en');

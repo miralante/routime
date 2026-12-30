@@ -8,8 +8,8 @@
       (meaningful learning, not loose memorisation).
    2) Test: a board of pairs of 4 words. You touch a word and then
       its meaning: the correct pair stays marked.
-      A mistake is never punished: a hint with the example at the first
-      mistake, the full meaning at the second.
+      A mistake is never punished: a hint with the example on every
+      mistake.
    Automatic progression: starts with the easy group and goes up according to
    the saved progress, without showing a level choice.
    ============================================================ */
@@ -118,7 +118,6 @@
   var quizIdx = 0;
   var quizCorrectCount = 0;
   var quizResolved = false;
-  var quizAttempts = 0;
   var quizSelectedWord = null;   /* { item, button } waiting for its meaning */
   var quizMatched = 0;
   var quizMissed = {};           /* word -> true once a pair of that word was missed */
@@ -143,7 +142,6 @@
   function renderQuiz() {
     var board = quizBoards[quizIdx];
     quizResolved = false;
-    quizAttempts = 0;
     quizMatched = 0;
     quizSelectedWord = null;
     quizMissed = {};
@@ -215,11 +213,6 @@
       wordBtn.disabled = true;
       btn.disabled = true;
       quizMatched += 1;
-      if (!quizMissed[item.word]) {
-        progress.stars += 1;
-        save();
-        paintStars();
-      }
       App.feedback.success(quizFeedback);
       quizFeedback.textContent = t('matchRight');
       if (quizMatched === BOARD_SIZE) finishBoard();
@@ -229,14 +222,11 @@
   }
 
   function answerWrong(wordBtn, meaningBtn, item) {
-    quizAttempts += 1;
     quizMissed[item.word] = true;
     wordBtn.classList.add('encourage');
     meaningBtn.classList.add('encourage');
     App.feedback.encourage(quizFeedback);
-    quizExplanation.textContent = quizAttempts === 1
-      ? t('hint') + '"' + item.example + '"'
-      : t('wrongExplanationPrefix') + item.word + ': ' + item.definition;
+    quizExplanation.textContent = t('hint') + '"' + item.example + '"';
     quizExplanationWrap.classList.remove('hidden');
     setTimeout(function () {
       wordBtn.classList.remove('encourage');
@@ -260,6 +250,10 @@
   }
 
   function finishQuiz() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    paintStars();
     progress.roundsCompleted += 1;
     save();
     pair.leave(false);

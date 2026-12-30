@@ -1,7 +1,7 @@
 /*
  * Content bank for My Schedule.
  * Format: DATA.<locale> = { roundSize, levels[] }.
- * Each level has { id, name, description, stars, cases[] }.
+ * Each level has { id, name, description, cases[] }.
  * Each case has { icon, scenario, hint, steps[], explanation }: the steps of
  * the plan, in the order they must happen. The person puts them in order.
  * Progression changes one planning variable at a time: order, preparation, time.
@@ -14,7 +14,6 @@ var DATA = {
         "id": "order",
         "name": "Nivel 1",
         "description": "Ordena el plan",
-        "stars": 1,
         "cases": [
           {
             "icon": "🏥",
@@ -122,7 +121,6 @@ var DATA = {
         "id": "prepare",
         "name": "Nivel 2",
         "description": "Prepara lo necesario",
-        "stars": 1,
         "cases": [
           {
             "icon": "🏊",
@@ -216,7 +214,6 @@ var DATA = {
         "id": "time",
         "name": "Nivel 3",
         "description": "Elige cuándo",
-        "stars": 1,
         "cases": [
           {
             "icon": "🏥",
@@ -309,7 +306,6 @@ var DATA = {
         "id": "order",
         "name": "Level 1",
         "description": "Put the plan in order",
-        "stars": 1,
         "cases": [
           {
             "icon": "🏥",
@@ -417,7 +413,6 @@ var DATA = {
         "id": "prepare",
         "name": "Level 2",
         "description": "Prepare what you need",
-        "stars": 1,
         "cases": [
           {
             "icon": "🏊",
@@ -511,7 +506,6 @@ var DATA = {
         "id": "time",
         "name": "Level 3",
         "description": "Choose when",
-        "stars": 1,
         "cases": [
           {
             "icon": "🏥",

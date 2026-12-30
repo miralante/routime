@@ -88,11 +88,7 @@ If Level 1 is still too difficult, you can:
 
 ### Stars
 
-Each activity saves **stars** when completed:
-
-- ⭐ = 1 star (level completed)
-- ⭐⭐ = 2 stars (several levels)
-- ⭐⭐⭐ = 3 stars (all levels)
+Each time an activity or a round is finished it earns **one star** ⭐, also when it is repeated.
 
 To view progress:
 

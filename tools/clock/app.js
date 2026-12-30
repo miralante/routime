@@ -9,9 +9,8 @@
 
    Data in data.js (DATA.modes, DATA.levels, DATA.moments).
    Shared modules in assets/js/. Texts in strings.<locale>.js.
-   A mistake is never punished: 2 attempts, a Socratic hint,
-   the correct answer at the second mistake, and the question is
-   repeated at the end (App.reinforce). Stars only add up.
+   A mistake is never punished: a Socratic hint on every mistake, the
+   explanation with the right answer, and a question answered wrong is repeated at the end (App.reinforce). Stars only add up.
    ============================================================ */
 (function () {
   'use strict';
@@ -431,16 +430,13 @@
     return '';
   }
 
-  function showExplanation(isCorrect, p) {
-    var prefix = isCorrect ? App.i18n.t('explanationCorrect')
-                             : App.i18n.t('explanationIncorrectA');
-    explanationEl.textContent = prefix + correctText(p) + '.';
+  function showExplanation(p) {
+    explanationEl.textContent = App.i18n.t('explanationCorrect') + correctText(p) + '.';
     explanationWrap.classList.remove('hidden');
   }
 
-  /* Socratic method: on the first mistake the answer is not given —
-     the person is encouraged to look again. Only at the second mistake
-     is the correct time explained (showExplanation). */
+  /* Socratic method: a mistake never gives the answer — the person is
+     encouraged to look again. The time is explained with the right answer. */
   function showHint(p) {
     var key;
     if (p.type === 'read') key = 'hintRead';
@@ -458,15 +454,13 @@
         explanationEl.textContent = '';
         explanationWrap.classList.add('hidden');
       } else {
-        showExplanation(isCorrect, p);
+        showExplanation(p);
       }
       solved = true;
       App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option, #options .btn-step'));
       App.utils.$$('#btnConfirmPut').forEach(function (b) { b.disabled = true; });
       btn.classList.add('correct');
       App.feedback.success(feedbackEl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       roundHits += 1;
       save();
       renderStars();
@@ -475,14 +469,13 @@
     } else {
       attempts += 1;
       if (attempts === 1 && !inReinforce) App.reinforce.add('q' + index, p);
-      var answerAfterHint = attempts > 1;
       showHint(p);
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
       App.feedback.lockUntilAck(
         App.utils.$$('#options .btn-option, #options .btn-step, #btnConfirmPut'),
-        explanationWrap, function () { if (answerAfterHint) showExplanation(isCorrect, p); });
+        explanationWrap);
     }
   }
 
@@ -509,6 +502,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     save();
     pair.leave(false);
     App.utils.showEnd(gameScreen, endScreen);

@@ -12,7 +12,6 @@
   var cases = [];
   var caseIndex = 0;
   var solved = false;
-  var attempts = 0;
 
   var progress = App.storage.getWithStars(TOOL_ID);
   if (typeof progress.roundsCompleted !== 'number') progress.roundsCompleted = 0;
@@ -74,7 +73,6 @@
   function renderCase() {
     var currentCase = cases[caseIndex];
     solved = false;
-    attempts = 0;
     nextStep = 0;
     steps = currentCase.steps.slice();
 
@@ -132,14 +130,9 @@
     if (solved || button.disabled) return;
     if (index !== nextStep) {
       /* The wrong step is not disabled: it stays in the tray, to be placed later. */
-      attempts += 1;
       button.classList.add('encourage');
       App.feedback.encourage($('#feedback'));
-      if (attempts === 1) {
-        showExplanation('hintLabel', currentCase.hint);
-      } else {
-        showExplanation('explanationLabel', App.i18n.t('nextStepLabel') + ' ' + steps[nextStep]);
-      }
+      showExplanation('hintLabel', currentCase.hint);
       App.feedback.lockUntilAck(App.utils.$$('#options .agenda-step'), $('#explanationWrap'));
       return;
     }
@@ -161,12 +154,9 @@
   }
 
   function finishRound() {
-    var firstCompletion = !progress.completed[level.id];
-    if (firstCompletion) {
-      progress.completed[level.id] = true;
-      progress.stars += level.stars;
-      save();
-    }
+    /* One star for the finished round. */
+    progress.completed[level.id] = true;
+    progress.stars += 1;
     progress.roundsCompleted += 1;
     save();
     paintStars();

@@ -18,7 +18,6 @@
   var cases = [];
   var index = 0;
   var solved = false;
-  var attempts = 0;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -80,7 +79,6 @@
     var entry = cases[index];
     var item = entry.item;
     solved = false;
-    attempts = 0;
     $('#caseGroup').textContent = entry.level.name + ' · ' + entry.level.groups[item.group];
     $('#caseIcon').textContent = item.pictogram;
     $('#caseText').textContent = item.situation;
@@ -114,15 +112,11 @@
   function answer(button, correct, item, index) {
     if (solved) return;
     if (!correct) {
-      attempts += 1;
-      var answerAfterHint = attempts > 1;
       button.classList.add('encourage');
       button.disabled = true;
       App.feedback.encourage($('#feedback'));
       showExplanation('🤔 ' + item.hints[index]);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'), function () {
-        if (answerAfterHint) showExplanation(item.explanation);
-      });
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), $('#explanationWrap'));
       return;
     }
 
@@ -149,11 +143,9 @@
   }
 
   function endRound() {
-    // The topic gives stars the first time it is practised.
-    if (!progress.completed[topic.id]) {
-      progress.completed[topic.id] = true;
-      progress.stars += topic.stars || 1;
-    }
+    /* One star for the finished round. */
+    progress.completed[topic.id] = true;
+    progress.stars += 1;
     var total = topic.cases.length;
     var position = (roundStart + cases.length) % total;
     progress.positions[topic.id] = position;

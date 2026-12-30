@@ -29,6 +29,12 @@
   });
   var save = glue.save;
 
+  if (typeof progress.stars !== 'number') progress.stars = 0;
+
+  function paintStars() {
+    App.chrome.paintStars(progress.stars, $('#stars'));
+  }
+
   function showScreen(screen) {
     [selectionScreen, responseScreen, breathingScreen, weekScreen]
       .forEach(function (p) { p.classList.add('hidden'); });
@@ -58,6 +64,7 @@
 
     /* Log it (one entry per day: the last one chosen) */
     var today = App.utils.hoy();
+    var loggedToday = progress.historial.some(function (r) { return r.date === today; });
     progress.historial = progress.historial.filter(function (r) {
       return r.date !== today;
     });
@@ -66,7 +73,11 @@
     if (progress.historial.length > 30) {
       progress.historial = progress.historial.slice(-30);
     }
+    /* One star for the day's check-in, whatever the emotion. It is only counted in the header:
+       no celebration screen, which would cover the answer to someone who is not feeling well. */
+    if (!loggedToday) progress.stars += 1;
     save();
+    paintStars();
 
     /* Paint the adapted response */
     $('#answerPicto').textContent = '';
@@ -171,4 +182,5 @@
   $('#btnBackDeWeek').addEventListener('click', backSelection);
 
   renderEmotions();
+  paintStars();
 })();

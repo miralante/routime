@@ -46,9 +46,8 @@ daily life).
 
 1. **Clear didactic goal**: each screen has **one idea** and one
    explicit goal in everyday language.
-2. **Socratic**: the answer is never given directly. First mistake →
-   `mostrarPista()`; second mistake → `mostrarExplicacion()` (see
-   [`technical.md` §9 step 3](technical.md)).
+2. **Socratic**: the answer is never given. Every mistake → `mostrarPista()`;
+   right answer → `mostrarExplicacion()` (see [`technical.md` §9 step 3](technical.md)).
 3. **Gamified in moderation**: positive reinforcement, no punishments,
    no "game over", no subtracting points. Stars are added, never
    removed.
@@ -122,8 +121,8 @@ Every round must follow this 5-step anatomy:
 3. **Consequence with feedback** — `App.feedback.success()` on the good
    choice; `App.feedback.encourage()` on the bad one. Never score the
    bad choice as an error.
-4. **Socratic help** — first mistake → `mostrarPista()`; second
-   mistake → `mostrarExplicacion()` (rule 12).
+4. **Socratic help** — every mistake → `mostrarPista()`; the explanation
+   comes with the right answer (rule 12).
 5. **Transfer** — the round ends with a `transferencia` line that
    anchors what was practised to a moment of the day it will be useful
    in ("This will help you the next time you go shopping.").
@@ -152,7 +151,7 @@ ethical neuromarketing). The summary that every activity must satisfy:
 | Storytelling | Warm micro-narrative; closing line connects learning to a moment of the day. | §5.6 |
 | Good copy | ≤ 12 words, active voice, second person, positive, TTS-friendly. | §5.5 |
 | Clear CTA | One visible CTA per screen; closing CTAs invite to play again / back to menu, **never** share score or unlock the next. | §5.7 |
-| Gamification in moderation | Progressive stars (1 → 2 → 3), added never subtracted, no leaderboards. | §5.3 |
+| Gamification in moderation | One star per finished round, added never subtracted, no leaderboards. | §5.3 |
 | Ethical neuromarketing | The seven keys used to anchor attention and concepts, never to sell. | §6.1, §6.2 |
 
 **Forbidden by [`spec.md`](spec.md) §2.8**: scarcity, false urgency,
@@ -179,7 +178,7 @@ Operational summary (full source: [`accessibility.md` §4](accessibility.md)):
 | 9 | ARIA | `aria-label` on icon buttons and `role`/`aria-live` on feedback. |
 | 10 | Max 4–6 options | Count `<button>` per game screen. |
 | 11 | Quiz: 3 options + explanation | Check the quiz `data.js`. |
-| 12 | Socratic method | `intentos` counter → hint on 1, explanation on 2. |
+| 12 | Socratic method | Hint on every mistake; explanation on the right answer. |
 | 13 | Gradual progression | Each level changes **one single variable**. |
 
 > **Known and legitimate exceptions**: rule 12 admits a **third
@@ -270,9 +269,8 @@ which one was harder, and they will get frustrated.
 
 Copy the pattern from
 [`tools/categories/app.js`](../../tools/categories/app.js) around
-lines 120–160: an `intentos` counter, `mostrarPista()` on the first
-mistake, `mostrarExplicacion()` on the second. **Never** give the
-correct answer on the first mistake.
+lines 120–160: `mostrarPista()` on every mistake and `mostrarExplicacion()`
+on the right answer. **Never** give the correct answer on a mistake.
 
 ### Step 8 · Audio and feedback
 
@@ -322,13 +320,12 @@ contract.
 
 ### 5.2 Socratic method (rule 12 + a bit more)
 
-The Socratic method in Routime has three levels:
+The Socratic method in Routime has two moments:
 
 | Moment | What the app shows | Implicit message |
 |---|---|---|
-| First mistake | `pistas[i]` of the option chosen (help: a clue that points to what to look at or do, without giving the answer) | "You can do it; think again". |
-| Second mistake | `explicacion` with the answer and why | "Now you see it; next time you'll do it alone". |
-| Correct answer | `explicacionCorrecta` celebrating | "You thought well; that is what matters". |
+| Every mistake | `pistas[i]` of the option chosen (help: a clue that points to what to look at or do, without giving the answer) | "You can do it; think again". |
+| Correct answer | `explicacion` with the answer and why, celebrating | "You thought well; that is what matters". |
 
 > Teaching tip: `pista` is **help, not a question**. Do not phrase it as a
 > quiz question ("Is bit.ly really Amazon's address?"), and do not give the
@@ -344,8 +341,8 @@ The Socratic method in Routime has three levels:
 
 ### 5.3 Gamification
 
-- **Progressive stars**: 1 ⭐ easy → 2 ⭐ → 3 ⭐ by level. Never
-  subtract.
+- **One star** per finished activity or round, also when it is repeated.
+  Never for a single answer, and never subtracted.
 - **Visual achievements**: at the end of a round, a final screen
   with the stars earned **and** the running total.
 - **Micro-celebrations**: on each correct answer, a small animation
@@ -625,9 +622,7 @@ boton.addEventListener('click', function () {
   if (correcto) {
     App.feedback.success(el);
   } else {
-    intentos++;
-    if (intentos === 1) mostrarPista();        // rule 12
-    else if (intentos >= 2) mostrarExplicacion();
+    mostrarPista();                            // rule 12: on every mistake
     App.feedback.lockUntilAck(opciones, explicacionWrap); // reading pause
   }
 });
@@ -654,7 +649,7 @@ Good examples in the catalogue: `tools/situations/`, `tools/emergencies/`,
 | Mistake | Why it is a problem | Solution |
 |---|---|---|
 | Saying "incorrect" | Clashes with `spec.md` §2.1 | Use `App.feedback.encourage()`. |
-| Giving the answer on the first mistake | Breaks rule 12 and the Socratic method | Show the `pistas[i]` of the option chosen first. |
+| Giving the answer on a mistake | Breaks rule 12 and the Socratic method | Show the `pistas[i]` of the option chosen first. |
 | Leaving the other options active after a mistake | Lets people guess by elimination instead of thinking | Call `App.feedback.lockUntilAck()` on every mistake. |
 | Changing two variables between levels | Breaks rule 13 and frustrates | Change **only one**. |
 | Condescending tone ("Great job, champ!") | Infantalises | Close but dignified tone: "You did very well!". |
@@ -707,8 +702,9 @@ guide):
       exists, in `data.js` for `es` **and** `en`, with the same number of entries.
 - [ ] `App.feedback.success()` and `App.feedback.encourage()` are
       wired.
-- [ ] First mistake → `mostrarPista()`; second →
+- [ ] Every mistake → `mostrarPista()`; right answer →
       `mostrarExplicacion()`.
+- [ ] The star is earned when the round ends, not on each right answer.
 - [ ] Every mistake calls `App.feedback.lockUntilAck()` (hides the
       options until "Got it" is tapped).
 - [ ] Persistence: only `estrellas` and `completados` in

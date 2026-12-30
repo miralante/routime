@@ -16,7 +16,6 @@
     "rel_detras": "detrás",
     "hintDelante": "🤔 Busca {ref}. Delante es la fila de abajo, la más cerca de ti.",
     "hintDetras": "🤔 Busca {ref}. Detrás es la fila de arriba, al fondo.",
-    "wrongPlace": "❌ El sitio correcto está marcado: {rel} {ref}. Toca ahí.",
     "okPlace": "✅ ¡Muy bien! {pers} está {rel} {ref}.",
     "sceneCompletada": "🎭 ¡Escena completada!",
     "summaryFinal": "Has ganado {n} estrellas. Ahora tienes {total} estrellas.",
@@ -28,6 +27,6 @@
   "context": "Estás montando una escena. Coloca cada personaje en su sitio para que la frase tenga sentido.",
   "hint": "🤔 Lee la frase. ¿Quién va delante y quién detrás?",
   "explanation": "✅ Así se entiende la escena. Colocar bien las cosas es útil cada día.",
-  "transfer": "Te servirá para entender indicaciones de lugar, como delante o detrás. Sirve en la vida real y en los cuentos.",
+  "transfer": "Te servirá para entender indicaciones de lugar, como delante o detrás. Sirve en la vida real y en los cuentos."
   }, 'es');
 })();

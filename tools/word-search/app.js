@@ -265,7 +265,7 @@
     });
     clearSelection();
     if (!match) {
-      App.feedback.encourage(feedbackEl);
+      App.feedback.encourage(feedbackEl, t('missHint'));
       return;
     }
     match.found = true;
@@ -327,8 +327,8 @@
      stays on screen. "Play again" appears under the board. */
   function finish() {
     progress.roundsCompleted += 1;
-    var earned = level.stars || 1;
-    progress.stars += earned;
+    /* One star for the finished round. */
+    progress.stars += 1;
     save();
     paintStars();
     pair.leave(false);

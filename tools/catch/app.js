@@ -77,8 +77,6 @@
 
   function hit() {
     taps += 1;
-    progress.stars += 1;
-    if (App.feedback && App.feedback.star) App.feedback.star();
     save();
     renderStars();
     renderProgress();
@@ -91,6 +89,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.rounds += 1;
     save();
     endScreen.classList.remove('hidden');

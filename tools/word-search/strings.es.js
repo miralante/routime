@@ -10,6 +10,7 @@
     "boardAria": "Sopa de letras",
     "title": "🔍 Sopa de Letras",
     "instruction": "Busca las palabras escondidas entre las letras.",
+    "missHint": "Las palabras van en línea recta. Busca la primera letra.",
     "fullInstruction": "Busca las palabras escondidas entre las letras. Primero elige un tema y un nivel.",
     "chooseTopic": "Elige un tema",
     "chooseLevel": "Elige un nivel",

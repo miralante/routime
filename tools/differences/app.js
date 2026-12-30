@@ -10,7 +10,6 @@
 
   var TOOL_ID = 'diferencias';
   var CELDAS = 16;
-  var FALLOS_PARA_AYUDA = 3;
   var $ = App.utils.$;
 
   var gameScreen = $('#gameScreen');
@@ -38,8 +37,6 @@
   var differencesMap = {};   /* cell -> pictoDerecha */
   var encontradas = {};       /* cell -> true */
   var totalDifferences = 0;
-  var missesSeguidos = 0;
-  var helpTimeout = null;
   var roundHits = 0;
 
   var glue = App.activityGlue({
@@ -80,13 +77,11 @@
   }
 
   function paintScene() {
-    if (helpTimeout) { clearTimeout(helpTimeout); helpTimeout = null; }
     var scene = escenas[sceneIdx];
     sceneTitleEl.textContent = App.i18n.t(scene.nameKey);
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
     btnNext.classList.add('hidden');
-    missesSeguidos = 0;
     encontradas = {};
     differencesMap = {};
     scene.diferencias.forEach(function (d) { differencesMap[d.cell] = d.pictoRight; });
@@ -127,10 +122,7 @@
       encontradas[cellValue] = true;
       btn.classList.add('found');
       btn.disabled = true;
-      missesSeguidos = 0;
       App.feedback.success(feedbackEl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       roundHits += 1;
       save();
       renderStars();
@@ -139,27 +131,8 @@
         finishScene();
       }
     } else {
-      missesSeguidos += 1;
-      App.feedback.encourage(feedbackEl);
-      if (missesSeguidos >= FALLOS_PARA_AYUDA) {
-        showHelp();
-        missesSeguidos = 0;
-      }
+      App.feedback.encourage(feedbackEl, App.i18n.t('missHint'));
     }
-  }
-
-  /* Help without punishment: a soft blink on a difference not found yet */
-  function showHelp() {
-    var pendientes = Object.keys(differencesMap).filter(function (cellValue) {
-      return !encontradas[cellValue];
-    });
-    if (!pendientes.length) return;
-    var cellValue = pendientes[Math.floor(Math.random() * pendientes.length)];
-    var btn = gridRightEl.querySelector('[data-celda="' + cellValue + '"]');
-    if (!btn) return;
-    btn.classList.add('help');
-    if (helpTimeout) clearTimeout(helpTimeout);
-    helpTimeout = setTimeout(function () { btn.classList.remove('help'); }, 2500);
   }
 
   function finishScene() {
@@ -182,6 +155,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.rounds += 1;
     save();
     pair.leave(false);

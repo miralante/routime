@@ -49,7 +49,6 @@
   var itemsS = [];
   var indexS = 0;
   var solvedS = false;
-  var attemptsS = 0;
 
   var itemPictoSEl = $('#itemPictoSections');
   var itemWordSEl = $('#itemWordSections');
@@ -89,7 +88,6 @@
   function renderSections() {
     var item = itemsS[indexS];
     solvedS = false;
-    attemptsS = 0;
     feedbackSEl.textContent = '';
     feedbackSEl.className = 'feedback';
     explanationSWrap.classList.add('hidden');
@@ -118,24 +116,19 @@
     renderStars();
   }
 
-  function showExplanationS(isCorrect, item) {
-    var text = isCorrect
-      ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectA') + item.category + '.';
-    explanationSEl.textContent = text;
+  function showExplanationS(item) {
+    explanationSEl.textContent = App.i18n.t('explanationCorrect');
     explanationSWrap.classList.remove('hidden');
   }
 
   function answerSections(btn, isCorrect, item) {
     if (solvedS) return;
     if (isCorrect) {
-      showExplanationS(isCorrect, item);
+      showExplanationS(item);
       solvedS = true;
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('.box', boxesSEl));
       App.feedback.success(feedbackSEl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       save();
       renderStars();
       if (btnNextSections) {
@@ -143,14 +136,12 @@
         btnNextSections.focus();
       }
     } else {
-      attemptsS += 1;
-      var answerAfterHint = attemptsS > 1;
       explanationSEl.textContent = App.i18n.t('hint');
         explanationSWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackSEl);
-      App.feedback.lockUntilAck(App.utils.$$('.box', boxesSEl), explanationSWrap, function () { if (answerAfterHint) showExplanationS(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('.box', boxesSEl), explanationSWrap);
     }
   }
 
@@ -164,6 +155,10 @@
   }
 
   function finishSections() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.roundsCompletedSections += 1;
     save();
     hideAll();
@@ -180,7 +175,6 @@
   var itemsL = [];
   var indexL = 0;
   var solvedL = false;
-  var attemptsL = 0;
   var listsEl = {};
 
   var itemPictoLEl = $('#itemPictoList');
@@ -251,7 +245,6 @@
   function renderList() {
     var item = itemsL[indexL];
     solvedL = false;
-    attemptsL = 0;
     feedbackLEl.textContent = '';
     feedbackLEl.className = 'feedback';
     explanationLWrap.classList.add('hidden');
@@ -270,11 +263,8 @@
     renderStars();
   }
 
-  function showExplanationL(isCorrect, item) {
-    var text = isCorrect
-      ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectA') + item.timeOfDay + '.';
-    explanationLEl.textContent = text;
+  function showExplanationL(item) {
+    explanationLEl.textContent = App.i18n.t('explanationCorrect');
     explanationLWrap.classList.remove('hidden');
   }
 
@@ -288,13 +278,11 @@
   function answerList(btn, isCorrect, item) {
     if (solvedL) return;
     if (isCorrect) {
-      showExplanationL(isCorrect, item);
+      showExplanationL(item);
       solvedL = true;
       addAList(item);
       App.utils.$$('.btn.box', listsDayEl).forEach(function (b) { b.disabled = true; });
       App.feedback.success(feedbackLEl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       save();
       renderStars();
       if (btnNextList) {
@@ -302,14 +290,12 @@
         btnNextList.focus();
       }
     } else {
-      attemptsL += 1;
-      var answerAfterHint = attemptsL > 1;
       explanationLEl.textContent = App.i18n.t('hint');
         explanationLWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackLEl);
-      App.feedback.lockUntilAck(App.utils.$$('.btn.box', listsDayEl), explanationLWrap, function () { if (answerAfterHint) showExplanationL(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('.btn.box', listsDayEl), explanationLWrap);
     }
   }
 
@@ -323,6 +309,10 @@
   }
 
   function finishList() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.roundsCompletedList += 1;
     save();
     hideAll();

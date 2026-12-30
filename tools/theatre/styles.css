@@ -47,13 +47,6 @@
   cursor: default;
 }
 
-/* Sitio correct marcado tras el segundo fallo */
-.place.suggested {
-  border-color: var(--mod-memoria);
-  border-style: solid;
-  box-shadow: 0 0 0 4px var(--mod-memoria-suave);
-}
-
 @media (max-width: 480px) {
   .place { width: 64px; height: 64px; }
   .band.back .place { font-size: 28px; }

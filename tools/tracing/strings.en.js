@@ -6,6 +6,7 @@ App.i18n.register({
     "finalTitle": "Tracing complete!",
   "title": "✏️ Tracing",
   "instruction": "Trace the shape with your finger or the mouse. Do not go outside the line.",
+  "missHint": "Follow the shape slowly, staying on the line.",
   "btnPlay": "Play!",
   "btnMenu": "Back to start",
     btnUppercase: 'Capital letters',

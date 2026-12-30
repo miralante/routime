@@ -14,7 +14,6 @@
     "labelRemember": "⭐ To remember",
     "labelMeans": "What it means",
     "labelHappens": "What happens",
-    "labelRight": "The right answer is",
     "hintDefault": "Think about what you read and try again."
   }, 'en');
 })();

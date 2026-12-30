@@ -42,7 +42,6 @@
   var solved = false;
   var sceneCurrent = [];   /* objects of the current scene */
   var missing = null;
-  var attempts = 0;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -113,7 +112,6 @@
   }
 
   function hideOne() {
-    attempts = 0;
     var i = Math.floor(Math.random() * sceneCurrent.length);
     missing = sceneCurrent[i];
     var alongGap = sceneCurrent.slice();
@@ -198,11 +196,8 @@
     answer(s.btn, s.isCorrect);
   }
 
-  function showExplanation(isCorrect) {
-    var text = isCorrect
-      ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectaA') + missing;
-    explanationEl.textContent = text;
+  function showExplanation() {
+    explanationEl.textContent = App.i18n.t('explanationCorrect');
     explanationWrap.classList.remove('hidden');
   }
 
@@ -217,29 +212,25 @@
   function answer(btn, isCorrect) {
     if (solved) return;
     if (isCorrect) {
-      showExplanation(isCorrect);
+      showExplanation();
       solved = true;
       /* The scene is complete again: the object goes back into its gap. */
       paintObjects(sceneCurrent);
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('#options .btn-option'));
       App.feedback.success(feedbackEl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       roundHits += 1;
       save();
       renderStars();
       btnNext.classList.remove('hidden');
       btnNext.focus();
     } else {
-      attempts += 1;
-      var answerAfterHint = attempts > 1;
       showHint();
       /* Reveal the explanation only after the hint is acknowledged. */
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), explanationWrap, function () { if (answerAfterHint) showExplanation(isCorrect); });
+      App.feedback.lockUntilAck(App.utils.$$('#options .btn-option'), explanationWrap);
     }
   }
 
@@ -253,6 +244,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
     progress.roundsCompleted += 1;
     save();

@@ -10,7 +10,7 @@ var DATA = {
     perRound: 5,
     levels: [
       {
-        id: 'manipulacion', name: 'Manipulación y engaños', description: '13 casos', stars: 1,
+        id: 'manipulacion', name: 'Manipulación y engaños', description: '13 casos', 
         groups: {
           presion: 'Presión y secretos',
           peticiones: 'Peticiones sexuales y encuentros',
@@ -34,7 +34,7 @@ var DATA = {
         ]
       },
       {
-        id: 'intimidad', name: 'Sexo, imágenes y pornografía', description: '17 casos', stars: 1,
+        id: 'intimidad', name: 'Sexo, imágenes y pornografía', description: '17 casos', 
         groups: {
           imagenes: 'Fotos que te piden o te llegan',
           montajes: 'Grabaciones y montajes',
@@ -63,7 +63,7 @@ var DATA = {
         ]
       },
       {
-        id: 'ley', name: 'Amenazas, ayuda y consecuencias', description: '13 casos', stars: 1,
+        id: 'ley', name: 'Amenazas, ayuda y consecuencias', description: '13 casos', 
         groups: {
           chantaje: 'Chantaje, amenazas y bulos',
           difusion: 'Compartir imágenes',
@@ -92,7 +92,7 @@ var DATA = {
     perRound: 5,
     levels: [
       {
-        id: 'manipulation', name: 'Manipulation and deception', description: '13 cases', stars: 1,
+        id: 'manipulation', name: 'Manipulation and deception', description: '13 cases', 
         groups: {
           presion: 'Pressure and secrets',
           peticiones: 'Sexual requests and meetings',
@@ -116,7 +116,7 @@ var DATA = {
         ]
       },
       {
-        id: 'intimacy', name: 'Sex, images and pornography', description: '17 cases', stars: 1,
+        id: 'intimacy', name: 'Sex, images and pornography', description: '17 cases', 
         groups: {
           imagenes: 'Photos you are asked for or receive',
           montajes: 'Recordings and fakes',
@@ -145,7 +145,7 @@ var DATA = {
         ]
       },
       {
-        id: 'law', name: 'Threats, help and consequences', description: '13 cases', stars: 1,
+        id: 'law', name: 'Threats, help and consequences', description: '13 cases', 
         groups: {
           chantaje: 'Blackmail, threats and hoaxes',
           difusion: 'Sharing images',

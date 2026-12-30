@@ -95,9 +95,7 @@
           if (op.index !== item.order[step]) {
             play.attempt(false, {
               control: btn,
-              hint: App.i18n.t('hint') + '"' + item.situation + '"',
-              explanation: App.i18n.t(step === 0 ? 'explanationIncorrectaA' : 'explanationIncorrectaStep') +
-                item.options[item.order[step]] + '.'
+              hint: App.i18n.t('hint') + '"' + item.situation + '"'
             });
             return;
           }

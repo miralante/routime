@@ -3,9 +3,9 @@
    Format: DATA.es / DATA.en = [{ text, options: string[3], correct,
      hints: string[3], explanation }]
    - options[correct] is the answer. explanation says why it is and
-     is shown when correct and after the second mistake.
+     is shown when correct.
    - hints has one hint per option, in the same order. The one for
-     the correct option is empty. The hint for the first mistake explains why
+     the correct option is empty. The hint for a mistake explains why
      that option does not fit the riddle and points towards the correct one,
      without saying it.
    Each language has its own riddles: they are not translations

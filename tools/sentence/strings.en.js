@@ -4,7 +4,6 @@ App.i18n.register({
   "instruction": "Read the sentence and choose which question it answers.",
   "btnPlay": "Play!",
   "explanationCorrect": "The sentence says: ",
-  "explanationIncorrectaA": "❌ That is not the answer. The right one is: ",
   "hint": "🤔 Read the sentence again and think about what the question asks: ",
-  "btnMenu": "Back to start",
+  "btnMenu": "Back to start"
 }, 'en');

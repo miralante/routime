@@ -65,7 +65,7 @@ Routime está pensada para el usuario/persona tipo: quien quiera practicar habil
 ## ✨ Características
 
 - 🧩 **Muchas actividades cortas y visuales**, cada una en su carpeta bajo `tools/`. La lista está en [`doc/es/actividades.md`](doc/es/actividades.md).
-- ⭐ **Estrellas progresivas**: solo se suman, nunca se restan.
+- ⭐ **Una estrella por actividad terminada**: solo se suman, nunca se restan.
 - 🪶 **Sin dependencias en tiempo de ejecución**, uso sin conexión una vez instalada, y compatibilidad con teclado y movimiento reducido.
 
 Cómo está construida la app: [`doc/es/tecnico.md`](doc/es/tecnico.md).

@@ -12,9 +12,7 @@
     "question": "Why is it funny?",
     "summaryFinal": "You won {n} stars. You now have {total} stars.",
     "explanationCorrect": "That is why it is funny.",
-    "explanationIncorrectaA": "❌ That is not the reason. The reason is: ",
-    "explanationIncorrectaB": "",
     "hint": "🤔 Try again. Read the joke again: ",
-  "transfer": "It helps you understand jokes better. That way you laugh more, with family, friends or on TV.",
+  "transfer": "It helps you understand jokes better. That way you laugh more, with family, friends or on TV."
   }, 'en');
 })();

@@ -15,7 +15,7 @@ var DATA = {
   ],
 
   // Each scenario has: context, character, message, options[], correct, level, hint
-  // hint is a Socratic question shown on the FIRST mistake (rule 12)
+  // hint is a Socratic question shown on every mistake (rule 12)
   // Progression: simple classroom rules -> public spaces -> civic judgement
 
   situations: [

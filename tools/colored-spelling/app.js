@@ -209,7 +209,6 @@
       feedbackEl.textContent = t('correctFull');
       feedbackEl.className = 'feedback success';
       App.feedback.success(feedbackEl);
-      progress.stars += 1;
       save();
       paintStars();
       legendWrap.classList.add('hidden');
@@ -262,6 +261,10 @@
   }
 
   function finish() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    paintStars();
     progress.roundsCompleted += 1;
     save();
     pair.leave(false);

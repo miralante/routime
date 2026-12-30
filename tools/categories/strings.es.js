@@ -4,7 +4,6 @@ App.i18n.register({
   "instruction": "Elige a qué grupo pertenece cada cosa.",
   "btnPlay": "Jugar!",
   "explanationCorrect": "Esa palabra va en ese grupo.",
-  "explanationIncorrectaA": "❌ Ese grupo no es. La palabra va en: ",
   "hint": "🤔 Prueba otra vez. Piensa a qué grupo pertenece: ",
-  "btnMenu": "Volver al inicio",
+  "btnMenu": "Volver al inicio"
 }, 'es');

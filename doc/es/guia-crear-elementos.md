@@ -43,9 +43,8 @@ Una actividad de Routime debe ser **autónoma** (usable sin profesional),
 
 1. **Didáctica clara**: cada pantalla tiene **una sola idea** y un objetivo
    explícito en lenguaje cotidiano.
-2. **Socrática**: nunca se da la respuesta directamente. Primer fallo →
-   `mostrarPista()`; segundo fallo → `mostrarExplicacion()` (ver
-   [`tecnico.md` §9 paso 3](tecnico.md)).
+2. **Socrática**: nunca se da la respuesta. Cada fallo → `mostrarPista()`; al
+   acertar → `mostrarExplicacion()` (ver [`tecnico.md` §9 paso 3](tecnico.md)).
 3. **Gamificada con moderación**: refuerzo positivo, sin castigos, sin
    "game over", sin restar puntos. Las estrellas se suman, no se quitan.
 4. **Concreta**: la persona sabe qué ha hecho bien sin tener que
@@ -121,8 +120,8 @@ Cada ronda debe seguir esta anatomía de 5 pasos:
 3. **Consecuencia con feedback** — `App.feedback.success()` ante la
    buena elección; `App.feedback.encourage()` ante la mala. Nunca se
    puntúa la mala como un error.
-4. **Ayuda socrática** — primer fallo → `mostrarPista()`; segundo
-   fallo → `mostrarExplicacion()` (regla 12).
+4. **Ayuda socrática** — cada fallo → `mostrarPista()`; la explicación
+   llega al acertar (regla 12).
 5. **Transferencia** — la ronda termina con una línea `transferencia`
    que ancla lo practicado a un momento del día en el que será útil
    ("Esto te servirá la próxima vez que vayas a comprar").
@@ -152,7 +151,7 @@ actividad debe cumplir:
 | Storytelling | Micro-relato cercano; una frase final conecta el aprendizaje con un momento del día. | §5.6 |
 | Buen copy | ≤ 12 palabras, voz activa, segunda persona, positivo, amigable con TTS. | §5.5 |
 | CTA clara | Un único CTA visible por pantalla; los CTAs finales invitan a jugar otra vez / volver al menú, **nunca** a compartir puntuación ni desbloquear. | §5.7 |
-| Gamificación con moderación | Estrellas progresivas (1 → 2 → 3), sumadas nunca restadas, sin leaderboards. | §5.3 |
+| Gamificación con moderación | Una estrella por ronda terminada, sumada y nunca restada, sin leaderboards. | §5.3 |
 | Neuromarketing ético | Las siete claves usadas para anclar atención y conceptos, nunca para vender. | §6.1, §6.2 |
 
 **Prohibidos por [`spec.md`](spec.md) §2.8**: escasez, falsa urgencia,
@@ -180,7 +179,7 @@ Resumen operativo (fuente completa: [`accesibilidad.md` §4](accesibilidad.md)):
 | 9 | ARIA | `aria-label` en botones de icono y `role`/`aria-live` en feedback. |
 | 10 | 4–6 opciones máx. | Contar `<button>` por pantalla de juego. |
 | 11 | Quiz: 3 opciones + explicación | Ver `data.js` del quiz. |
-| 12 | Método socrático | Contador `intentos` → pista en 1, explicación en 2. |
+| 12 | Método socrático | Pista en cada fallo; explicación al acertar. |
 | 13 | Progresión gradual | Cada nivel cambia **una sola variable**. |
 
 > **Excepciones conocidas y legítimas**: la regla 12 admite un **tercer
@@ -270,9 +269,8 @@ costado más y se frustra.
 ### Paso 7 · Implementar la lógica con el patrón socrático
 
 Copia el patrón de [`tools/categories/app.js`](../../tools/categories/app.js)
-líneas ~120–160: un contador `intentos`, `mostrarPista()` en el primer
-fallo, `mostrarExplicacion()` en el segundo. **Nunca** des la respuesta
-correcta en el primer fallo.
+líneas ~120–160: `mostrarPista()` en cada fallo y `mostrarExplicacion()`
+al acertar. **Nunca** des la respuesta correcta al fallar.
 
 ### Paso 8 · Audio y feedback
 
@@ -321,13 +319,12 @@ contrato de §7.
 
 ### 5.2 Método socrático (regla 12 + algo más)
 
-El método socrático en Routime tiene tres niveles:
+El método socrático en Routime tiene dos momentos:
 
 | Momento | Lo que muestra la app | Mensaje implícito |
 |---|---|---|
-| Primer fallo | `pistas[i]` de la opción elegida (ayuda: una pista que indica qué mirar o qué hacer, sin dar la respuesta) | "Tú puedes; vuelve a pensarlo". |
-| Segundo fallo | `explicacion` con la respuesta y por qué | "Ahora ya lo ves; a la próxima lo harás solo/a". |
-| Acierto | `explicacionCorrecta` celebrando | "Has pensado bien; eso es lo que importa". |
+| Cada fallo | `pistas[i]` de la opción elegida (ayuda: una pista que indica qué mirar o qué hacer, sin dar la respuesta) | "Tú puedes; vuelve a pensarlo". |
+| Acierto | `explicacion` con la respuesta y por qué, celebrando | "Has pensado bien; eso es lo que importa". |
 
 > Truco pedagógico: la `pista` es **ayuda, no una pregunta**. No la
 > formules como pregunta de examen ("¿De verdad es la dirección oficial de
@@ -343,8 +340,8 @@ El método socrático en Routime tiene tres niveles:
 
 ### 5.3 Gamificación
 
-- **Estrellas progresivas**: 1 ⭐ fácil → 2 ⭐ → 3 ⭐ según nivel. Nunca
-  restar.
+- **Una estrella** por actividad o ronda terminada, también al repetirla.
+  Nunca por una respuesta suelta, y nunca se resta.
 - **Logros visuales**: al terminar una ronda, pantalla final con el
   número de estrellas conseguidas **y** el total acumulado.
 - **Micro-celebraciones**: en cada acierto, una pequeña animación
@@ -624,9 +621,7 @@ boton.addEventListener('click', function () {
   if (correcto) {
     App.feedback.success(el);
   } else {
-    intentos++;
-    if (intentos === 1) mostrarPista();        // regla 12
-    else if (intentos >= 2) mostrarExplicacion();
+    mostrarPista();                            // regla 12: en cada fallo
     App.feedback.lockUntilAck(opciones, explicacionWrap); // pausa de lectura
   }
 });
@@ -653,7 +648,7 @@ Buenos ejemplos en el catálogo: `tools/situations/`, `tools/emergencies/`,
 | Error | Por qué es un problema | Solución |
 |---|---|---|
 | Decir "incorrecto" | Choca con `spec.md` §2.1 | Usar `App.feedback.encourage()`. |
-| Dar la respuesta en el primer fallo | Rompe la regla 12 y el método socrático | Mostrar primero la `pistas[i]` de la opción elegida. |
+| Dar la respuesta al fallar | Rompe la regla 12 y el método socrático | Mostrar primero la `pistas[i]` de la opción elegida. |
 | Dejar activas las demás opciones tras un fallo | Permite adivinar por eliminación en vez de pensar | Llamar a `App.feedback.lockUntilAck()` en cada fallo. |
 | Cambiar dos variables entre niveles | Rompe la regla 13 y frustra | Cambiar **una sola**. |
 | Tono condescendiente ("¡Muy bien, campeón!") | Infantiliza | Tono cercano pero digno: "¡Lo has hecho muy bien!". |
@@ -703,7 +698,8 @@ Checklist final (combina [`tecnico.md` §9](tecnico.md) con esta guía):
       El enganche nace del diseño, no de la presión.
 - [ ] Cada opción incorrecta tiene su `pistas[i]` no vacía, y `explicacion` existe, en `data.js` de `es` **y** de `en`, con el mismo número de entradas.
 - [ ] `App.feedback.success()` y `App.feedback.encourage()` están conectados.
-- [ ] Primer fallo → `mostrarPista()`; segundo → `mostrarExplicacion()`.
+- [ ] Cada fallo → `mostrarPista()`; acierto → `mostrarExplicacion()`.
+- [ ] La estrella se gana al terminar la ronda, no en cada acierto.
 - [ ] Cada fallo llama a `App.feedback.lockUntilAck()` (oculta las opciones
       mientras se ve la pista, hasta pulsar "Entendido").
 - [ ] Persistencia: solo `estrellas` y `completados` en `localStorage`.

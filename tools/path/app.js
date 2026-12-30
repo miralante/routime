@@ -5,7 +5,7 @@
    random trees, and a BFS guarantees a solvable board. The turtle
    moves with 4 arrow buttons (and physical keyboard arrows).
    Hitting a tree or border only gives a calm notice (rule 5).
-   Reaching the star earns 1 star. 3-path rounds.
+   Rounds of 3 paths; one star when the round ends.
    ============================================================ */
 (function () {
   'use strict';
@@ -190,8 +190,6 @@
     inGame = false;
     pathIdx += 1;
     roundHits += 1;
-    progress.stars += 1;
-    if (App.feedback && App.feedback.star) App.feedback.star();
     save();
     renderStars();
     renderProgress();
@@ -210,6 +208,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.roundsCompleted += 1;
     progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
     save();

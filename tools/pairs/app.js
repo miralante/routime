@@ -114,7 +114,7 @@
       if (encontradas === currentLevel.pairs) finish();
     } else {
       locked = true;
-      App.feedback.encourage(feedbackEl);
+      App.feedback.encourage(feedbackEl, App.i18n.t('missHint'));
       var p = firstCard;
       setTimeout(function () {
         p.textContent = '❓';
@@ -130,7 +130,7 @@
   }
 
   function finish() {
-    progress.stars += currentLevel.stars;
+    progress.stars += 1;
     progress.roundsCompleted += 1;
     save();
     renderStars();

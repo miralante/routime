@@ -46,7 +46,6 @@
     "btnPay": "Pay",
     "paymentJusto": "You pay the exact amount! No change. Purchase complete.",
     "faltaDinero1": "Not enough money. Look at the price and look at the counter.",
-    "faltaDinero2": "{dif} missing. Put more money on the counter.",
     "ariaRemoveDelCounter": "Take {d} off the counter",
     "paso3Enunciado": "You paid {pagado} and the price is {precio}. You get this back. Is the change right?",
     "hintPaso3": "Count the money you got back. Think how much they had to give you back.",
@@ -70,7 +69,6 @@
     "checkAmount": "Check the amount",
     "typeAmount": "First type the amount with the keys.",
     "explanationKeepOk": "That is it! You had {saldo}, and {name} costs {gasto}, so you have {queda} left.",
-    "explanationKeepAlmost": "Look: you had {saldo}. {name} costs {gasto}. You have {queda} left.",
     "summaryKeep": "You worked it out correctly {n} of {t}.",
     "enunciadoMucho": "{name} costs {mostrado}. Is that fair or too much?",
     "thisOk": "It is fair",
@@ -92,6 +90,6 @@
   "context": "You are in a shop with money in your hand. Decide if you can afford something. Then pay and check the change.",
   "hint": "🤔 Count the money slowly and check whether it is enough.",
   "explanation": "✅ That is how to use real money. Next time you pay, do it calmly and check the change.",
-  "transfer": "It helps you do real shopping. You will know if it fits, pay exactly and check your change.",
+  "transfer": "It helps you do real shopping. You will know if it fits, pay exactly and check your change."
   }, 'en');
 })();

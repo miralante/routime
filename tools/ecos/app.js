@@ -170,7 +170,7 @@
         finishSequence();
       }
     } else {
-      App.feedback.encourage(feedbackEl);
+      App.feedback.encourage(feedbackEl, App.i18n.t('missHint'));
       positionEsperada = 0;
       stageTextEl.textContent = App.i18n.t('etapaAlmost');
       /* The pads stay locked until «Entendido»; then the sequence plays again. */
@@ -184,8 +184,6 @@
 
   function finishSequence() {
     App.feedback.success(feedbackEl);
-    progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
     roundHits += 1;
     save();
     renderStars();
@@ -204,6 +202,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completed[currentLevel.id] = (progress.completed[currentLevel.id] || 0) + 1;
     save();
     pair.leave(false);

@@ -148,9 +148,19 @@ async function exerciseRoutimeSafeChat(page) {
 /* Routime activities played to their closing screen. Each entry lists, per round,
    the clicks that open the round from the page's menu (none when it starts by itself). */
 
-/* Keypad activities: the number the child types. The emergency number is 112 in every
-   country the app covers, so the same digits answer every situation of the activity. */
-const ROUTIME_KEYPAD_ANSWERS = { 'phone-numbers': '112' };
+/* Keypad activities: the number the child types. A wrong one only gets a hint, so the
+   walker needs the right one to finish the round. The emergency number is 112 in every
+   country the app covers, so the same digits answer every situation of that activity.
+   In «What is left?» the statement names the money and then the price: the answer is
+   their difference, typed in cents. */
+const ROUTIME_KEYPAD_ANSWERS = {
+  'phone-numbers': async () => '112',
+  shop: async (page) => {
+    const statement = await page.locator('#enunciadoQuiz').innerText();
+    const [money, price] = statement.match(/\d+[.,]\d{2}/g).map((amount) => Number(amount.replace(/\D/g, '')));
+    return String(money - price);
+  },
+};
 
 
 const ROUTIME_ROUNDS = [
@@ -298,7 +308,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
     if (await endVisible()) return false;
     throw error;
   });
-  const keypadDigits = ROUTIME_KEYPAD_ANSWERS[slug];
+  const keypadAnswer = ROUTIME_KEYPAD_ANSWERS[slug];
   let keypadTurns = 0;
   let cursor = 0;
   const ANSWERS = [
@@ -338,9 +348,9 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       }
       await safeClick(PAY);
       label = 'pay';
-    } else if (keypadDigits && await page.locator('.answer-pad .answer-key').first().isVisible().catch(() => false)) {
+    } else if (keypadAnswer && await page.locator('.answer-pad .answer-key').first().isVisible().catch(() => false)) {
       keypadTurns += 1;
-      await typeKeypad(page, keypadDigits, keypadTurns % 2 === 0);
+      await typeKeypad(page, await keypadAnswer(page), keypadTurns % 2 === 0);
       answered += 1;
       label = 'keypad';
     } else if (await page.locator('.is-selected').first().isVisible().catch(() => false)) {

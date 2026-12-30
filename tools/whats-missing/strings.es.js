@@ -34,7 +34,6 @@
     "proximoLevel": "Siguiente paso: {n}",
     "btnMenu": "Volver al inicio",
     "explanationCorrect": "Eso era lo que faltaba.",
-    "explanationIncorrectaA": "❌ Eso no faltaba. Lo que faltaba era: ",
     "hint": "🤔 Prueba otra vez. Piensa en los objetos que viste.",
   "transfer": "Te servirá para fijarte en los detalles del día a día. Por ejemplo, al poner la mesa.",
     btnReady: 'Listo'

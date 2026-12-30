@@ -19,13 +19,11 @@
     "btnMenu": "Back to start",
     "btnOtherLevel": "Choose another level",
     "explanationOrder": "✅ Well done! This is the order: {orden}.",
-    "explanationIncorrectaStep": "❌ Not yet. What comes now is: ",
-    "explanationIncorrectaA": "❌ That is not first. The first thing is: ",
     "hint": "🤔 Try again. Think about the situation again: ",
     "faseFirst": "Tap what you would do first.",
     "faseDespues": "Now tap what you would do next.",
     "faseUltimo": "Last, tap what is left.",
     "colaItem": "{n}. {texto}",
-  "transfer": "It helps you decide what to do first. Some things must come before others.",
+  "transfer": "It helps you decide what to do first. Some things must come before others."
   }, 'en');
 })();

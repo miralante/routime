@@ -7,6 +7,7 @@ App.i18n.register({
   "roundCompletadaTitle": "¡Ronda completada!",
   "title": "Ecos",
   "instruction": "Escucha la secuencia de sonidos. Repítela tocando los colores en el mismo orden.",
+  "missHint": "Mira otra vez el orden de los colores.",
   "colorRojo": "Rojo",
   "colorAzul": "Azul",
   "colorVerde": "Verde",

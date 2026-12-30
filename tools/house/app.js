@@ -474,13 +474,11 @@
         completeTask();
       }
     } else {
-      App.feedback.encourage(feedbackEl);
+      App.feedback.encourage(feedbackEl, App.i18n.t('missHint'));
     }
   }
 
   function completeTask() {
-    progress.stars += 1;
-    if (App.feedback && App.feedback.star) App.feedback.star();
     progress.done[roundTasks[roundIdx].id] = true;
     roundHits += 1;
     save();
@@ -499,6 +497,10 @@
   }
 
   function endRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     App.utils.showEnd(gameScreen, endScreen);
     $('#summaryFinal').textContent = App.i18n.t('core.roundComplete');
     $('#transfer').textContent = App.i18n.t('transfer');

@@ -14,7 +14,7 @@
      with the family.
    No levels (rule 13 does not apply: each round already mixes
    difficulty on purpose, as a teaching contrast, not as progression).
-   Socratic hint on the first mistake (rule 12).
+   Socratic hint on every mistake (rule 12).
    ============================================================ */
 (function () {
   'use strict';
@@ -75,7 +75,6 @@
   var indexS = 0;
   var hitsS = 0;
   var solvedS = false;
-  var attemptsS = 0;
 
   var knowledgePictoEl = $('#knowledgePicto');
   var knowledgeTextEl = $('#knowledgeText');
@@ -108,7 +107,6 @@
   function renderKnowledge() {
     var item = itemsKnowledge[indexS];
     solvedS = false;
-    attemptsS = 0;
     knowledgePictoEl.textContent = item.pictogram;
     knowledgeTextEl.textContent = item.question;
     feedbackSEl.textContent = '';
@@ -134,38 +132,31 @@
     renderStars();
   }
 
-  function showExplanationS(isCorrect, item) {
-    var text = isCorrect
-      ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectA') + item.options[item.correct] + '.';
-    explanationSEl.textContent = text;
+  function showExplanationS(item) {
+    explanationSEl.textContent = App.i18n.t('explanationCorrect');
     explanationSWrap.classList.remove('hidden');
   }
 
   function answerKnowledge(btn, isCorrect, item) {
     if (solvedS) return;
     if (isCorrect) {
-      showExplanationS(isCorrect, item);
+      showExplanationS(item);
       solvedS = true;
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('#optionsKnowledge .btn-option'));
       App.feedback.success(feedbackSEl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       hitsS += 1;
       save();
       renderStars();
       btnNextKnow.classList.remove('hidden');
       btnNextKnow.focus();
     } else {
-      attemptsS += 1;
-      var answerAfterHint = attemptsS > 1;
       explanationSEl.textContent = App.i18n.t('hint') + '"' + item.question + '"';
         explanationSWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackSEl);
-      App.feedback.lockUntilAck(App.utils.$$('#optionsKnowledge .btn-option'), explanationSWrap, function () { if (answerAfterHint) showExplanationS(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#optionsKnowledge .btn-option'), explanationSWrap);
     }
   }
 
@@ -179,6 +170,10 @@
   }
 
   function finishKnowledge() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completedKnowledge += 1;
     save();
     hideAll();
@@ -245,12 +240,10 @@
     item.marked = !item.marked;
     progress.checklistMarked[item.id] = item.marked;
     if (item.marked) {
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       hitsC += 1;
       App.feedback.success(feedbackCEl);
     } else {
-      /* Unchecking takes no stars away */
+      /* Unchecking takes nothing away */
     }
     save();
     /* Re-paint the single item without resetting scroll */
@@ -271,6 +264,10 @@
   }
 
   function finishChecklist() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completedChecklist += 1;
     save();
     hideAll();

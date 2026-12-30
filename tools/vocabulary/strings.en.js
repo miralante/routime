@@ -24,7 +24,6 @@
     "tierName": "Level {n}",
     "quizQuestion": "What does this word mean?",
     "correctFull": "✅ Correct!",
-    "wrongExplanationPrefix": "❌ The meaning is:",
     "hint": "🤔 Hint with the example:",
     "matchInstruction": "Match each word with its meaning. Tap a word, then its meaning.",
     "matchPickMeaning": "Now tap the meaning of that word.",

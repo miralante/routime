@@ -11,6 +11,7 @@
     "iconsAria": "Icono",
     "title": "\ud83c\udfe0 La Casa",
     "instruction": "Toca los pasos en el orden correcto, de primero a último.",
+    "missHint": "Piensa qué va antes y qué va después.",
     "instructionList": "Elige las tareas que vas a hacer y ordénalas. Toca una tarea para ver sus pasos.",
     "labelOrder": "Tu orden",
     "labelSteps": "Pasos",

@@ -39,7 +39,6 @@
     /* Chat in progress */
     var scenario = null;
     var idx = 0;
-    var attempts = 0;   /* mistakes in the current question (rule 12) */
     var lastSender = null;     /* who sent the last bubble (group chats show names) */
     var GROUP_NAMES = ['Lucas', 'Marta', 'Dani', 'Sara', 'Hugo', 'Julia'];
     /* A group has several people writing; a chat with one person does not. */
@@ -310,7 +309,6 @@
 
     function paintChoice(step) {
       clearZoneAnswer();
-      attempts = 0;
       $('#chatQuestion').classList.remove('hidden');
       var cont = $('#chatOptions');
       App.utils.shuffle(step.options).forEach(function (op) {
@@ -337,14 +335,11 @@
           nextStep();
         });
       } else {
-        attempts += 1;
         btn.classList.add('encourage');
         btn.disabled = true;
         App.feedback.encourage($('#feedback'));
-        /* Socratic: the first mistake gets a hint; the second explains the danger. */
-        $('#consejoText').textContent = attempts > 1
-          ? (op.notice || op.hint || App.i18n.t('hint'))
-          : (op.hint || op.notice || App.i18n.t('hint'));
+        /* Socratic: every mistake gets the hint of the answer chosen, never the right one. */
+        $('#consejoText').textContent = op.hint || op.notice || App.i18n.t('hint');
         $('#consejo').classList.remove('hidden');
         App.feedback.lockUntilAck($$('#chatOptions .btn-option'), $('#consejo'));
       }
@@ -369,13 +364,11 @@
 
     function finishChat() {
       var esc = scenario;
-      if (!progress.completed[esc.id]) {
-        progress.completed[esc.id] = true;
-        progress.stars += 1;
-        if (App.feedback && App.feedback.star) App.feedback.star();
-        save();
-        renderStars();
-      }
+      /* One star for the finished conversation. */
+      progress.completed[esc.id] = true;
+      progress.stars += 1;
+      save();
+      renderStars();
       $('#reglaText').textContent = esc.rule;
       if (host.finish) host.finish();
       $('#reglaFinal').classList.remove('hidden');

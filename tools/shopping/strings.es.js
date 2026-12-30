@@ -21,7 +21,6 @@
     "finalSummary": "Has ganado estrellas. Ahora tienes {total} estrellas.",
     "btnOtherLevel": "Elegir otro nivel",
     "explanationCorrect": "Va ahí.",
-    "explanationIncorrectA": "❌ Ese no es el sitio. Va en: ",
     "hint": "🤔 Prueba otra vez. Piensa para qué sirve ese producto.",
     "nextLevel": "Siguiente nivel {n}.",
     "transfer": "Te servirá para hacer la compra de verdad. Sabrás dónde está cada producto y para qué lo necesitas."

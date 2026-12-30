@@ -9,7 +9,7 @@ var DATA = {
     perRound: 5,
     levels: [
       {
-        id: 'consentimiento', name: 'Mi cuerpo y el consentimiento', description: '8 casos', stars: 1,
+        id: 'consentimiento', name: 'Mi cuerpo y el consentimiento', description: '8 casos', 
         casos: [
           { pictogram: '🤗', situation: 'Un familiar te pide un abrazo pero tú no quieres.', options: ['Digo que no quiero, y está bien decirlo', 'Abrazo aunque no quiera, para no ofender', 'Me escondo sin decir nada'], correct: 0, hint: '🤔 Tu cuerpo es tuyo. Piensa si quieres ese abrazo y di lo que sientes.', explanation: '✅ Tu cuerpo es tuyo. Puedes decir que no a un abrazo, aunque sea alguien conocido.' },
           { pictogram: '🏥', situation: 'Vas al médico y necesita revisarte el cuerpo.', options: ['Pregunto si puede venir conmigo una persona de confianza', 'Voy sola/o sin preguntar nada', 'Digo que no a cualquier revisión'], correct: 0, hint: '🤔 Puedes pedir que una persona de confianza te acompañe en la revisión.', explanation: '✅ Puedes pedir que te acompañe una persona de confianza en una revisión médica. Es tu derecho.' },
@@ -26,7 +26,7 @@ var DATA = {
         ]
       },
       {
-        id: 'relaciones', name: 'Relaciones sanas', description: '8 casos', stars: 1,
+        id: 'relaciones', name: 'Relaciones sanas', description: '8 casos', 
         casos: [
           { pictogram: '🚷', situation: 'Tu pareja no te deja ver a tus amigos/as.', options: ['Hablo con alguien de confianza, eso no es normal', 'Dejo de ver a mis amigos/as para tener paz', 'Le doy explicaciones cada vez que quiero salir'], correct: 0, hint: '🤔 Una relación sana te permite ver a tus amigos y a tu familia.', explanation: '✅ Una relación sana no te aísla de la gente que quieres. Eso es una señal de alarma.' },
           { pictogram: '📱', situation: 'Tu pareja quiere leer todos tus mensajes y saber dónde estás siempre.', options: ['Pongo un límite: mi privacidad importa, y pido apoyo si insiste', 'Le doy acceso a todo para que confíe en mí', 'Le enseño solo algunos mensajes'], correct: 0, hint: '🤔 La confianza no necesita controlar tus mensajes ni dónde estás.', explanation: '✅ Controlar tus mensajes y tus movimientos no es amor, es control. Puedes pedir ayuda.' },
@@ -43,7 +43,7 @@ var DATA = {
         ]
       },
       {
-        id: 'anticoncepcion', name: 'Anticoncepción', description: '8 casos', stars: 1,
+        id: 'anticoncepcion', name: 'Anticoncepción', description: '8 casos', 
         casos: [
           { pictogram: '❓', situation: 'Quieres saber qué métodos anticonceptivos existen.', options: ['Pregunto a un profesional de la salud (médico, matrona, centro de salud)', 'Busco solo en internet y lo que diga una amistad', 'No pregunto porque me da vergüenza'], correct: 0, hint: '🤔 Un profesional de salud puede explicarte los métodos de forma segura.', explanation: '✅ Un profesional de la salud te explica las opciones y cuál te conviene, sin ningún problema.' },
           { pictogram: '💊', situation: 'Una amistad te da una pastilla y dice que es anticonceptiva.', options: ['No la tomo sin que me lo indique un profesional de la salud', 'La tomo porque mi amistad lo dice', 'La tomo sin preguntar nada'], correct: 0, hint: '🤔 No tomes medicinas sin que te las indique un profesional.', explanation: '✅ Nunca tomes una medicina que no te indique un profesional de la salud. Puede ser peligroso.' },
@@ -60,7 +60,7 @@ var DATA = {
         ]
       },
       {
-        id: 'higiene', name: 'Higiene y salud sexual', description: '8 casos', stars: 1,
+        id: 'higiene', name: 'Higiene y salud sexual', description: '8 casos', 
         casos: [
           { pictogram: '🩹', situation: 'Notas algo raro en tu cuerpo y no sabes si es normal.', options: ['Voy al médico o al centro de salud a preguntar', 'Espero a ver si se pasa solo', 'Se lo pregunto solo a una amistad'], correct: 0, hint: '🤔 Un profesional de salud puede revisarlo con seguridad.', explanation: '✅ Un profesional de la salud puede revisarlo y explicarte qué pasa, sin ningún problema.' },
           { pictogram: '🧼', situation: 'Quieres saber qué hábitos de higiene son importantes para tu cuerpo.', options: ['Pregunto a un profesional de la salud o a una persona de confianza', 'No pregunto porque debería saberlo ya', 'Copio lo que hacen mis amistades sin preguntar'], correct: 0, hint: '🤔 Pedir que te expliquen la higiene es una buena idea.', explanation: '✅ Puedes preguntar sobre higiene sin vergüenza. Un profesional o una persona de confianza te puede orientar.' },
@@ -77,7 +77,7 @@ var DATA = {
         ]
       },
       {
-        id: 'presion', name: 'Presión y decisión', description: '8 casos', stars: 1,
+        id: 'presion', name: 'Presión y decisión', description: '8 casos', 
         casos: [
           { pictogram: '💞', situation: 'Tu pareja te dice que si le quieres de verdad, tienes que demostrarlo manteniendo relaciones.', options: ['El amor no obliga a eso; puedo decir que no y pedir apoyo', 'Lo hago para que vea que le quiero', 'Lo hago aunque no quiera, para no perderle'], correct: 0, hint: '🤔 El amor no obliga a nada con tu cuerpo. Puedes decir que no.', explanation: '✅ Querer a alguien no te obliga a hacer nada con tu cuerpo. Una persona de confianza puede ayudarte a verlo claro.' },
           { pictogram: '😟', situation: 'Te sientes culpable por querer decir que no a algo con tu cuerpo.', options: ['No tengo que sentir culpa por proteger mi cuerpo, y puedo hablarlo con alguien de confianza', 'Sigo aunque me sienta mal, para no decepcionar', 'Finjo que no me importa'], correct: 0, hint: '🤔 Lo que sientes es válido. Tienes derecho a decir que no.', explanation: '✅ No tienes que sentir culpa por decir que no. Cuidarte está bien. Hablarlo con alguien de confianza te ayuda.' },
@@ -94,7 +94,7 @@ var DATA = {
         ]
       },
       {
-        id: 'proteccion', name: 'Protección e infecciones', description: '8 casos', stars: 1,
+        id: 'proteccion', name: 'Protección e infecciones', description: '8 casos', 
         casos: [
           { pictogram: '🛡️', situation: 'Quieres saber cómo se usa correctamente un método de protección.', options: ['Pregunto a un profesional de la salud y me lo explica bien', 'Lo aprendo probando yo sola/o', 'Lo que dice internet me vale'], correct: 0, hint: '🤔 Un profesional de salud o un centro de salud puede enseñarte a usarlo bien.', explanation: '✅ Un profesional de la salud te enseña a usarlo bien y te resuelve dudas. Es la fuente más segura.' },
           { pictogram: '📍', situation: 'No sabes dónde comprar protección o te da vergüenza comprarla.', options: ['Se puede comprar en farmacia u otros sitios; puedo pedir a alguien de confianza que me acompañe', 'No la compro por vergüenza', 'Pido a una amistad que la compre por mí'], correct: 0, hint: '🤔 Puedes comprar protección en farmacias o centros de salud, con discreción.', explanation: '✅ Se puede comprar en farmacias y otros sitios. Si te da vergüenza, una persona de confianza puede acompañarte.' },
@@ -116,7 +116,7 @@ var DATA = {
     perRound: 5,
     levels: [
       {
-        id: 'consent', name: 'My body and consent', description: '8 cases', stars: 1,
+        id: 'consent', name: 'My body and consent', description: '8 cases', 
         casos: [
           { pictogram: '🤗', situation: 'A family member asks for a hug but you do not want one.', options: ['I say I do not want to, and that is okay', 'I hug anyway so I do not offend them', 'I hide without saying anything'], correct: 0, hint: '🤔 Your body is yours. Think about whether you want that hug and say how you feel.', explanation: '✅ Your body is yours. You can say no to a hug, even from someone you know.' },
           { pictogram: '🏥', situation: 'You go to the doctor and they need to examine your body.', options: ['I ask if a trusted person can come with me', 'I go alone without asking anything', 'I say no to any examination'], correct: 0, hint: '🤔 You can ask someone you trust to come with you to the check-up.', explanation: '✅ You can ask a trusted person to be with you during a medical exam. It is your right.' },
@@ -133,7 +133,7 @@ var DATA = {
         ]
       },
       {
-        id: 'relationships', name: 'Healthy relationships', description: '8 cases', stars: 1,
+        id: 'relationships', name: 'Healthy relationships', description: '8 cases', 
         casos: [
           { pictogram: '🚷', situation: 'Your partner does not let you see your friends.', options: ['I talk to someone I trust, that is not normal', 'I stop seeing my friends for peace', 'I explain myself every time I want to go out'], correct: 0, hint: '🤔 A healthy relationship lets you see your friends and family.', explanation: '✅ A healthy relationship does not isolate you from people you love. That is a warning sign.' },
           { pictogram: '📱', situation: 'Your partner wants to read all your messages and always know where you are.', options: ['I set a boundary: my privacy matters, and I ask for support if they insist', 'I give them access to everything so they trust me', 'I only show them some messages'], correct: 0, hint: '🤔 Trust does not need to control your messages or where you are.', explanation: '✅ Controlling your messages and movements is not love, it is control. You can ask for help.' },
@@ -150,7 +150,7 @@ var DATA = {
         ]
       },
       {
-        id: 'contraception', name: 'Contraception', description: '8 cases', stars: 1,
+        id: 'contraception', name: 'Contraception', description: '8 cases', 
         casos: [
           { pictogram: '❓', situation: 'You want to know what contraceptive methods exist.', options: ['I ask a health professional (doctor, midwife, health centre)', 'I only search online or ask a friend', 'I do not ask because I feel embarrassed'], correct: 0, hint: '🤔 A health professional can explain the methods to you safely.', explanation: '✅ A health professional explains the options and which one suits you, with no problem at all.' },
           { pictogram: '💊', situation: 'A friend gives you a pill and says it is a contraceptive.', options: ['I do not take it unless a health professional tells me to', 'I take it because my friend says so', 'I take it without asking anything'], correct: 0, hint: '🤔 Do not take medicine unless a professional tells you to.', explanation: '✅ Never take medicine that a health professional has not told you to take. It can be dangerous.' },
@@ -167,7 +167,7 @@ var DATA = {
         ]
       },
       {
-        id: 'health', name: 'Hygiene and sexual health', description: '8 cases', stars: 1,
+        id: 'health', name: 'Hygiene and sexual health', description: '8 cases', 
         casos: [
           { pictogram: '🩹', situation: 'You notice something unusual on your body and do not know if it is normal.', options: ['I go to the doctor or health centre to ask', 'I wait to see if it goes away on its own', 'I only ask a friend about it'], correct: 0, hint: '🤔 A health professional can check it safely.', explanation: '✅ A health professional can check it and explain what is happening, with no problem at all.' },
           { pictogram: '🧼', situation: 'You want to know which hygiene habits matter for your body.', options: ['I ask a health professional or a trusted person', 'I do not ask because I should already know', 'I copy what my friends do without asking'], correct: 0, hint: '🤔 Asking for hygiene to be explained is a good idea.', explanation: '✅ You can ask about hygiene without embarrassment. A professional or trusted person can guide you.' },
@@ -184,7 +184,7 @@ var DATA = {
         ]
       },
       {
-        id: 'pressure', name: 'Pressure and decision', description: '8 cases', stars: 1,
+        id: 'pressure', name: 'Pressure and decision', description: '8 cases', 
         casos: [
           { pictogram: '💞', situation: 'Your partner says that if you really love them, you have to prove it by having sex.', options: ['Love does not require that; I can say no and ask for support', 'I do it to show that I love them', 'I do it even though I do not want to, so I do not lose them'], correct: 0, hint: '🤔 Real love does not require anything with your body. You can say no.', explanation: '✅ Loving someone does not require you to do anything with your body. A trusted person can help you see it clearly.' },
           { pictogram: '😟', situation: 'You feel guilty for wanting to say no to something with your body.', options: ['I do not have to feel guilty for protecting my body; I can talk about it with someone I trust', 'I keep going even though I feel bad, so I do not disappoint', 'I pretend I do not care'], correct: 0, hint: '🤔 What you feel is valid. You have a right to say no.', explanation: '✅ You do not have to feel guilty for saying no. Taking care of yourself is okay. Talking it through with someone you trust can help.' },
@@ -201,7 +201,7 @@ var DATA = {
         ]
       },
       {
-        id: 'protection', name: 'Protection and infections', description: '8 cases', stars: 1,
+        id: 'protection', name: 'Protection and infections', description: '8 cases', 
         casos: [
           { pictogram: '🛡️', situation: 'You want to know how to use a protection method correctly.', options: ['I ask a health professional and they explain it well', 'I learn by trying it on my own', 'What the internet says is enough for me'], correct: 0, hint: '🤔 A health professional or health centre can teach you to use it safely.', explanation: '✅ A health professional teaches you to use it correctly and answers your questions. That is the safest source.' },
           { pictogram: '📍', situation: 'You do not know where to buy protection, or you feel embarrassed about buying it.', options: ['You can buy it at a pharmacy or other places; I can ask a trusted person to come with me', 'I do not buy it because of embarrassment', 'I ask a friend to buy it for me'], correct: 0, hint: '🤔 You can buy protection at pharmacies or health centres, discreetly.', explanation: '✅ You can buy it at pharmacies and other places. If you feel embarrassed, a trusted person can go with you.' },

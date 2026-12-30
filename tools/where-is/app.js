@@ -4,9 +4,9 @@
    generated on the fly: 3 objects (reference in the centre, target to
    one side, distractor to the other) placed in a row or column according to
    the axis of the level, and a spatial instruction ("Touch what is on the
-   left of the house"). First mistake → Socratic hint that teaches the
-   strategy (find the reference, then look to the side); second mistake →
-   the target is marked and explained (rules 11/12).
+   left of the house"). Every mistake → Socratic hint that teaches the
+   strategy (find the reference, then look to the side); the target is never
+   marked (rule 12).
    Round of 8. A mistake is never punished.
    The round is run by App.activityPlay (assets/js/activity-play.js): this
    page generates each scene and reports each attempt.
@@ -19,7 +19,6 @@
   var sceneEl = $('#scene');
   var levelEl = $('#level');
   var currentLevel = null;
-  var buttonObjective = null;
 
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -74,8 +73,6 @@
       return out;
     },
     mount: function (item, play) {
-      var tries = 0;
-      buttonObjective = null;
       consignaEl.textContent = App.i18n.t('consigna', { rel: App.i18n.t('rel_' + item.rel), ref: item.ref.del });
       sceneEl.className = 'scene ' + (item.eje === 'fila' ? 'in-row' : 'in-column');
       sceneEl.innerHTML = '';
@@ -86,14 +83,8 @@
         btn.className = 'object';
         btn.textContent = obj.pictogram;
         btn.setAttribute('aria-label', App.i18n.t('ariaObject', { objeto: obj.el }));
-        if (obj === item.objective) buttonObjective = btn;
         btn.addEventListener('click', function () {
           var isCorrect = obj === item.objective;
-          if (!isCorrect) {
-            tries += 1;
-            /* Second miss: the target is marked, as before. */
-            if (tries >= 2 && buttonObjective) buttonObjective.classList.add('suggested');
-          }
           play.attempt(isCorrect, {
             control: btn,
             /* The first miss gives the strategy, never the answer. */

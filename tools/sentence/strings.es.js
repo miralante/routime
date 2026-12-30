@@ -4,7 +4,6 @@ App.i18n.register({
   "instruction": "Lee la frase y elige qué pregunta responde.",
   "btnPlay": "Jugar!",
   "explanationCorrect": "La frase dice: ",
-  "explanationIncorrectaA": "❌ Esa no es la respuesta. La correcta es: ",
   "hint": "🤔 Vuelve a leer la frase y piensa qué pregunta responde: ",
-  "btnMenu": "Volver al inicio",
+  "btnMenu": "Volver al inicio"
 }, 'es');

@@ -5,7 +5,6 @@ App.i18n.register({
   "btnPlay": "Play!",
   "hint": "🤔 Think about how often this food is best eaten.",
   "acierto": "✅ Correct!",
-  "incorrectoA": "❌ That is not its box. It goes in: ",
   "listenCategory": "Listen to {categoria}",
-  "btnMenu": "Back to start",
+  "btnMenu": "Back to start"
 }, 'en');

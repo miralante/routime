@@ -5,7 +5,6 @@ App.i18n.register({
   "btnPlay": "Jugar!",
   "btnMenu": "Volver al inicio",
   "explanationCorrect": "Esa es la respuesta más adecuada.",
-  "explanationIncorrectaA": "La respuesta más adecuada es: ",
   "hint": "🤔 Lee la situación otra vez y piensa qué puedes hacer.",
-  "roundSummary": "Has acertado {hits} de {total} situaciones.",
+  "roundSummary": "Has acertado {hits} de {total} situaciones."
 }, 'es');

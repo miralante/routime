@@ -21,7 +21,6 @@
     "finalSummary": "You won stars. You now have {total} stars.",
     "btnOtherLevel": "Choose another level",
     "explanationCorrect": "It goes there.",
-    "explanationIncorrectA": "❌ That is not the place. It goes in: ",
     "hint": "🤔 Try again. Think about what that product is for.",
     "nextLevel": "Next level {n}.",
     "transfer": "It helps you do a real shop. You will know where each item is and why you need it."

@@ -24,7 +24,6 @@
     "tierName": "Nivel {n}",
     "quizQuestion": "¿Qué significa esta palabra?",
     "correctFull": "✅ ¡Correcto!",
-    "wrongExplanationPrefix": "❌ El significado es:",
     "hint": "🤔 Pista con el ejemplo:",
     "matchInstruction": "Une cada palabra con su significado. Toca una palabra y luego su significado.",
     "matchPickMeaning": "Ahora toca el significado de esa palabra.",

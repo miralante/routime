@@ -58,15 +58,6 @@
   cursor: default;
 }
 
-.object-btn.help {
-  animation: parpadeo 0.8s ease-in-out infinite;
-}
-
-@keyframes parpadeo {
-  0%, 100% { background: var(--color-surface); }
-  50% { background: var(--color-animo-suave); }
-}
-
 @media (max-width: 480px) {
   .grid { grid-template-columns: repeat(4, 64px); grid-template-rows: repeat(4, 64px); }
   .object-btn { font-size: 32px; }

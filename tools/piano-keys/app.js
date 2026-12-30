@@ -193,14 +193,14 @@
     updateStars();
   }
 
-  function reward(keyName) {
-    if (!state.completed[keyName]) {
-      state.completed[keyName] = true;
-      state.stars += 1;
-      save();
-      updateStars();
-      createParticles();
-    }
+  /* One star for a finished game or melody. With firstOnly (a song only listened to) just the first time. */
+  function reward(keyName, firstOnly) {
+    if (firstOnly && state.completed[keyName]) return;
+    state.completed[keyName] = true;
+    state.stars += 1;
+    save();
+    updateStars();
+    createParticles();
   }
 
   function updateStars() {
@@ -466,7 +466,7 @@
     showFeedback('feedbackFree', App.i18n.t('escuchando'), '');
     playMelody(seq, function () {
       showFeedback('feedbackFree', App.i18n.t('nowYourRepite'), 'success');
-      reward(song.id);
+      reward(song.id, true);
     });
   }
 

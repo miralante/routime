@@ -13,7 +13,7 @@
      emergency so that sequencing is LEARNED, not a fixed script.
    No levels (rule 13 does not apply: each round already mixes difficulty
    on purpose, as teaching contrast, not as progression).
-   Socratic hint at the first mistake (rule 12).
+   Socratic hint on every mistake (rule 12).
    ============================================================ */
 (function () {
   'use strict';
@@ -69,7 +69,6 @@
   var idxQ = 0;
   var hitsQ = 0;
   var resueltoQ = false;
-  var attemptsQ = 0;
 
   var situationPictoEl = $('#situationPicto');
   var situationTextEl = $('#situationText');
@@ -102,7 +101,6 @@
   function renderWhatToDo() {
     var item = itemsWhatToDo[idxQ];
     resueltoQ = false;
-    attemptsQ = 0;
     situationPictoEl.textContent = item.pictogram;
     situationTextEl.textContent = item.situation;
     feedbackQEl.textContent = '';
@@ -128,38 +126,31 @@
     renderStars();
   }
 
-  function showExplanationQ(isCorrect, item) {
-    var textValue = isCorrect
-      ? App.i18n.t('explanationCorrect')
-      : App.i18n.t('explanationIncorrectaA') + item.options[item.correct] + '.';
-    explanationQEl.textContent = textValue;
+  function showExplanationQ(item) {
+    explanationQEl.textContent = App.i18n.t('explanationCorrect');
     explanationQWrap.classList.remove('hidden');
   }
 
   function answerWhatToDo(btn, isCorrect, item) {
     if (resueltoQ) return;
     if (isCorrect) {
-      showExplanationQ(isCorrect, item);
+      showExplanationQ(item);
       resueltoQ = true;
       btn.classList.add('correct');
       App.feedback.markCorrect(btn, App.utils.$$('#optionsQueHago .btn-option'));
       App.feedback.success(feedbackQEl);
-      progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
       hitsQ += 1;
       save();
       renderStars();
       btnNextWhatToDo.classList.remove('hidden');
       btnNextWhatToDo.focus();
     } else {
-      attemptsQ += 1;
-      var answerAfterHint = attemptsQ > 1;
       explanationQEl.textContent = App.i18n.t('hint') + '"' + item.situation + '"';
         explanationQWrap.classList.remove('hidden');
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackQEl);
-      App.feedback.lockUntilAck(App.utils.$$('#optionsQueHago .btn-option'), explanationQWrap, function () { if (answerAfterHint) showExplanationQ(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#optionsQueHago .btn-option'), explanationQWrap);
     }
   }
 
@@ -173,6 +164,10 @@
   }
 
   function finishWhatToDo() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completadoQueHago += 1;
     save();
     hideAll();
@@ -275,8 +270,6 @@
   }
 
   function finishTaskO() {
-    progress.stars += 1;
-      if (App.feedback && App.feedback.star) App.feedback.star();
     hitsO += 1;
     save();
     renderStars();
@@ -286,6 +279,10 @@
   }
 
   function finishSort() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    renderStars();
     progress.completadoArrange += 1;
     save();
     hideAll();

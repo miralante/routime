@@ -8,9 +8,8 @@
       visible category to place the learning (Ausubel's meaningful
       learning, not loose memorisation).
    3) Test: boards of up to four pairs, each word with its meaning.
-      A mistake is never punished: a hint with the example at the
-      first mistake, the full explanation at the second (same
-      pattern as tools/dictionary).
+      A mistake is never punished: a hint with the example on every
+      mistake (same pattern as tools/dictionary).
    ============================================================ */
 (function () {
   'use strict';
@@ -245,7 +244,6 @@
   var quizSelectedWord = null;
   var quizMatched = 0;
   var quizMissed = {};
-  var quizAttempts = 0;
 
   function paintQuizProgress() {
     var total = quizBoards.length;
@@ -258,7 +256,6 @@
     quizSelectedWord = null;
     quizMatched = 0;
     quizMissed = {};
-    quizAttempts = 0;
     quizWordDisplay.textContent = t('matchInstruction');
     quizFeedback.textContent = '';
     quizFeedback.className = 'feedback';
@@ -324,10 +321,7 @@
       btn.disabled = true;
       quizMatched += 1;
       if (!quizMissed[item.word]) {
-        progress.stars += 1;
         roundHits += 1;
-        save();
-        paintStars();
       }
       App.feedback.success(quizFeedback);
       quizFeedback.textContent = t('matchRight');
@@ -339,14 +333,11 @@
   }
 
   function answerWrong(wordBtn, meaningBtn, item) {
-    quizAttempts += 1;
     quizMissed[item.word] = true;
     wordBtn.classList.add('encourage');
     meaningBtn.classList.add('encourage');
     App.feedback.encourage(quizFeedback);
-    quizExplanation.textContent = quizAttempts === 1
-      ? t('hint') + ' ' + item.example
-      : t('wrongExplanationPrefix') + ' ' + item.word + ': ' + item.definition;
+    quizExplanation.textContent = t('hint') + ' ' + item.example;
     quizExplanationWrap.classList.remove('hidden');
     setTimeout(function () {
       wordBtn.classList.remove('encourage');
@@ -378,6 +369,10 @@
   }
 
   function finishRound() {
+    /* One star for the finished round. */
+    progress.stars += 1;
+    save();
+    paintStars();
     progress.completed[currentRound.id] = (progress.completed[currentRound.id] || 0) + 1;
     save();
     pair.leave(false);
