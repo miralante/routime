@@ -82,6 +82,10 @@ It applies to the 25 activities that have a start screen or an explanation. *In 
 on the left and the choices are hidden during play. In the card and quiz ones, the cards stay on the left and the test on
 the right.
 
+**Width of an activity.** An activity screen is one centred column of at most
+760 px (header, progress, card and buttons), with room at both sides on a computer.
+On a phone it uses the whole width. The card is as tall as its content.
+
 ## 2. Type and theme
 
 The base text is 20 px. The light theme is the starting one, and there are dark and high-contrast themes in the gear drawer.

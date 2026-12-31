@@ -81,6 +81,11 @@ la opción `pairedStart` del motor compartido; el resto, `App.utils.pairStart`. 
 queda a la izquierda y las opciones se ocultan al jugar. En las de tarjetas y cuestionario, las tarjetas quedan a la
 izquierda y la prueba a la derecha.
 
+**Ancho de una actividad.** Una pantalla de actividad es una columna centrada de
+760 px como máximo (cabecera, progreso, tarjeta y botones), con margen a los lados
+en el ordenador. En el móvil usa todo el ancho. La tarjeta mide lo que mide su
+contenido.
+
 ## 2. Tipografía y tema
 
 El texto base es de 20 px. El tema claro es el de partida, y hay tema oscuro y de alto contraste en el cajón del engranaje.
